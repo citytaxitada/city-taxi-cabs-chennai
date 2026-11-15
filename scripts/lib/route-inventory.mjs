@@ -52,7 +52,7 @@ export const UTILITY_ROUTES = {
   },
   '/best-practices': {
     title: 'Best Practices - Cab Booking | City Cabs Chennai',
-    description: 'Internal cab-booking best-practice notes for City Cabs Chennai. Disallowed in robots.txt and excluded from the indexable site.',
+    description: 'Internal cab-booking best-practice notes for City Cabs Chennai. Marked noindex and excluded from the indexable site.',
     h1: 'Cab Booking Best Practices',
   },
 };

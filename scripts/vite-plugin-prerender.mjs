@@ -907,7 +907,13 @@ export function prerenderPlugin() {
       STATIC_PAGE_META['/services'] = { ...STATIC_PAGE_META['/services'], intro: sph.SERVICES_SECTION_INTRO, heroStyle: 'servicesSection' };
       STATIC_PAGE_META['/routes'] = { ...STATIC_PAGE_META['/routes'], intro: sph.ROUTES_INTRO, heroStyle: 'routesIntro' };
       STATIC_PAGE_META['/locations'] = { ...STATIC_PAGE_META['/locations'], intro: sph.LOCATIONS_HERO_INTRO, heroStyle: 'locationsHero' };
-      STATIC_PAGE_META['/cab-booking-chennai'] = { ...STATIC_PAGE_META['/cab-booking-chennai'], intro: sph.CAB_BOOKING_HERO_INTRO, heroStyle: 'cabBookingHero' };
+      STATIC_PAGE_META['/cab-booking-chennai'] = { ...STATIC_PAGE_META['/cab-booking-chennai'], intro: sph.CAB_BOOKING_HERO_INTRO, heroStyle: 'cabBookingHero',
+       // Soft-404 fix (GSC Nov 2026): give crawlers substantive first-pass HTML using facts already published on the page/metadata.
+       answers: [
+        { heading: 'Cab services you can book in Chennai', answer: 'City Cabs Chennai books three main trip types, available 24/7:', points: ['Chennai Airport (MAA) pickup and drop — sedan from ₹800', 'Outstation one-way and round-trip cabs from Chennai — from ₹15/km', 'Full-day local rental in Chennai — 8 hr / 80 km from ₹1,800'] },
+        { heading: 'Vehicles and passenger capacity', answer: 'Choose the vehicle that fits your group and luggage:', points: ['Sedan (Hyundai Aura or similar) — 4+1 passengers', 'SUV (Toyota Innova Crysta) — 6+1 passengers', 'Maxi Cab (Tempo Traveller) — 12+1 passengers'] },
+        { heading: 'How booking works', answer: 'Book online, by phone or on WhatsApp. You get booking confirmation, and driver and vehicle details are shared before pickup. Pricing is transparent and quoted before you travel.' },
+       ] };
      }
      const gs = await ssrServer.ssrLoadModule('/src/data/gummidipoondiSchema.ts');
      if (gs.buildGummidipoondiServiceNodes) {

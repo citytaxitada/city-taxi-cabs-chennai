@@ -160,7 +160,7 @@ const pages = [
   { path: '/cancellation-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/refund-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/delivery-policy', priority: '0.3', changefreq: 'yearly' },
-  // /best-practices intentionally excluded — page is noindex and blocked in robots.txt;
+  // /best-practices intentionally excluded — page is noindex (crawlable so Google can read the noindex tag);
   // submitting it as indexable caused "submitted but noindex" demotions in GSC.
   // /data-deletion intentionally excluded — page is noindex (GSC "excluded by noindex").
 ];

@@ -380,7 +380,6 @@ Disallow: /*?vehicle=
 Disallow: /*?service=
 Disallow: /*?search=
 Disallow: /*?s=
-Disallow: /best-practices
 
 Sitemap: https://cabschennai.in/sitemap-index.xml
 # LLM content guidance (non-standard, read by Perplexity / some AI crawlers)
