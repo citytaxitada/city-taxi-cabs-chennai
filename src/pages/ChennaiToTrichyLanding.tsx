@@ -92,7 +92,7 @@ const faqs = [
 const internalLinks = [
   { to: "/chennai-to-bangalore-taxi", label: "Chennai → Bangalore Taxi" },
   { to: "/chennai-to-pondicherry-taxi", label: "Chennai → Pondicherry Taxi" },
-  { to: "/chennai-to-tirupati-cab", label: "Chennai → Tirupati Cab" },
+  { to: "/chennai-to-tirupati-taxi", label: "Chennai → Tirupati Cab" },
   { to: "/outstation-taxi-chennai", label: "All Outstation Routes" },
   { to: "/tariff", label: "Full Tariff & Fare Chart" },
   { to: "/tamil-nadu", label: "Tamil Nadu Locations Hub" },

@@ -162,7 +162,7 @@ const pages = [
   { path: '/delivery-policy', priority: '0.3', changefreq: 'yearly' },
   // /best-practices intentionally excluded — page is noindex and blocked in robots.txt;
   // submitting it as indexable caused "submitted but noindex" demotions in GSC.
-  { path: '/data-deletion', priority: '0.3', changefreq: 'yearly' },
+  // /data-deletion intentionally excluded — page is noindex (GSC "excluded by noindex").
 ];
 
 // NOTE: per-type sitemap files (sitemap-pages.xml / -routes.xml /

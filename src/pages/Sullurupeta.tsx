@@ -604,7 +604,7 @@ const Sullurupeta = () => {
                   ["/chennai-to-sullurupeta-taxi", "Chennai → Sullurupeta Taxi (Fares)"],
                   ["/sri-city", "Sri City Cab"],
                   ["/airport-transfers", "Chennai Airport Taxi"],
-                  ["/chennai-to-tirupati-cab", "Chennai to Tirupati"],
+                  ["/chennai-to-tirupati-taxi", "Chennai to Tirupati"],
                   ["/outstation-taxi-chennai", "Outstation Cabs"],
                   ["/one-way-cab-chennai", "One Way Drop Taxi"],
                   ["/round-trip-taxi-chennai", "Round Trip Taxi"],

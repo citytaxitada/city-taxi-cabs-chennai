@@ -57,7 +57,7 @@ export const contentFreshness: FreshnessRecord[] = [
   { id: "page:/service-network", url: "https://cabschennai.in/service-network", lastReviewed: today, reviewedBy: "Content Editor", reviewMethod: "manual", nextReviewDue: plusDays(today, 180) },
 
   // ---------- Top routes ----------
-  { id: "route:chennai-tirupati", url: "https://cabschennai.in/chennai-to-tirupati-cab", lastReviewed: today, reviewedBy: "Operations Desk", reviewMethod: "field-verified", nextReviewDue: plusDays(today, 90) },
+  { id: "route:chennai-tirupati", url: "https://cabschennai.in/chennai-to-tirupati-taxi", lastReviewed: today, reviewedBy: "Operations Desk", reviewMethod: "field-verified", nextReviewDue: plusDays(today, 90) },
   { id: "route:chennai-pondicherry", url: "https://cabschennai.in/chennai-to-pondicherry-taxi", lastReviewed: today, reviewedBy: "Operations Desk", reviewMethod: "field-verified", nextReviewDue: plusDays(today, 90) },
   { id: "route:chennai-bangalore", url: "https://cabschennai.in/chennai-to-bangalore-taxi", lastReviewed: today, reviewedBy: "Content Editor", reviewMethod: "manual", nextReviewDue: plusDays(today, 90) },
 
