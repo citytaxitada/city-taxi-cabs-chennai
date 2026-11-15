@@ -183,8 +183,8 @@ const TNLocationsIndex = () => {
     <>
       <SEOHead path="/tamil-nadu" />
       <Helmet>
-        <title>Tamil Nadu Cab Service | Outstation Taxi to All Districts | City Cabs Chennai</title>
-        <meta name="description" content="Book outstation cab service from Chennai to all districts in Tamil Nadu. Thiruvallur, Kanchipuram, Vellore, Trichy, Madurai, Coimbatore and more. Airport transfers, one way drops." />
+        <title>Tamil Nadu Cab Service ₹15/km | 350+ Cities · 24/7 Drop</title>
+        <meta name="description" content="Cab across Tamil Nadu — Coimbatore, Madurai, Trichy, Salem, Vellore + 350 towns. Outstation sedan ₹15/km, SUV ₹22/km. Airport-to-anywhere. WhatsApp." />
         <meta name="keywords" content="outstation cabs Tamil Nadu, Chennai to Tamil Nadu taxi, cab service all districts TN, Chennai airport transfers, one way cab booking Tamil Nadu" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
         <meta property="og:title" content="Tamil Nadu Cab Service | All Districts | City Cabs Chennai" />

@@ -221,8 +221,8 @@ const TravelGuide = () => {
     <>
       <SEOHead path="/travel-guide" />
       <Helmet>
-        <title>How to Reach Mahabalipuram & Kanchipuram from Chennai Airport | Travel Guide</title>
-        <meta name="description" content="Complete travel guide to reach Mahabalipuram and Kanchipuram from Chennai Airport. Distance, routes, cab booking, tourist attractions. Book Chennai cab service." />
+        <title>South India Travel Guide | Best Routes from Chennai 2026</title>
+        <meta name="description" content="South India travel guide — best routes from Chennai, must-visit destinations, temple tours, hill stations, beaches, festivals with cab fares." />
         <meta name="keywords" content="Chennai Airport to Mahabalipuram, Chennai Airport to Kanchipuram, Mahabalipuram cab booking, Kanchipuram taxi Chennai, temple town tour, ECR coastal drive, Kanchipuram silk sarees" />
         
         <meta property="og:title" content="How to Reach Mahabalipuram & Kanchipuram from Chennai Airport | Travel Guide" />

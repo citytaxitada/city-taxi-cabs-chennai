@@ -16,6 +16,7 @@ const NotFound = () => {
         <meta name="prerender-status-code" content="404" />
         <link rel="canonical" href="https://cabschennai.in/" />
         <title>Page Not Found | City Cabs Chennai</title>
+        <meta name="description" content="Page not found. Return to City Cabs Chennai for 24/7 airport and outstation taxi booking." />
       </Helmet>
       <div className="flex min-h-screen items-center justify-center bg-muted">
         <div className="text-center max-w-md px-4">

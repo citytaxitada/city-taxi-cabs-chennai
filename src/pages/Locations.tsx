@@ -115,8 +115,8 @@ const Locations = () => {
   return (
     <>
       <Helmet>
-        <title>Chennai Cab Service Locations | All Areas Covered | City Cabs</title>
-        <meta name="description" content="Find cab services in all Chennai localities - Anna Nagar, T. Nagar, Adyar, Velachery, OMR, Tambaram & more. Doorstep pickup, outstation cabs, airport transfers. 24/7 service." />
+        <title>Chennai Cab Pickup Locations | 30+ Areas · Doorstep 24/7</title>
+        <meta name="description" content="Doorstep cab pickup from Anna Nagar, T.Nagar, OMR, Velachery, Adyar, Porur, ECR + 30 areas. Airport ₹800, outstation ₹15/km. WhatsApp instant book." />
         <meta name="keywords" content="Chennai cab localities, taxi service Chennai areas, cab booking Anna Nagar, T Nagar cab, Adyar taxi, Velachery cab, OMR taxi service, Chennai outstation cab pickup locations, drop taxi pickup Chennai" />
         
         <meta property="og:title" content="Chennai Cab Service Locations | All Areas Covered | City Cabs" />

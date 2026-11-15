@@ -127,7 +127,7 @@ export default function ServiceNetwork() {
     <div className="min-h-screen bg-background">
       <SEOHead path="/service-network" />
       <Helmet>
-        <title>Service Network Cabs Chennai | 30+ Localities · 23 Districts · 6 Airports</title>
+        <title>Cabs Chennai Service Network | 30+ Areas · 23 Districts</title>
         <meta
           name="description"
           content="Cabs Chennai service network — 30+ Chennai localities, 23 Tamil Nadu districts, 6 regional airports, railway hubs, industrial corridors, pilgrimage, medical & corporate travel from one dispatch."

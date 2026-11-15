@@ -192,6 +192,7 @@ export default function Auth() {
     <>
       <Helmet>
         <title>Admin Login - City Cabs Chennai</title>
+        <meta name="description" content="City Cabs Chennai administrator sign-in portal." />
         <meta name="robots" content="noindex, nofollow" />
         <script type="application/ld+json">
           {serializeGraph(schemaGraph)}
@@ -210,7 +211,7 @@ export default function Auth() {
             <span className="hidden sm:inline">Home</span>
           </Button>
           <CardHeader className="text-center pt-16 sm:pt-14">
-            <CardTitle className="text-2xl mt-4">City Cabs Admin</CardTitle>
+            <CardTitle className="text-2xl mt-4"><h1>City Cabs Admin</h1></CardTitle>
             <CardDescription>
               {authMethod === 'password' 
                 ? 'Sign in with your credentials'
