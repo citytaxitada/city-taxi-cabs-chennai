@@ -15,6 +15,7 @@ import { serializeGraph } from "@/lib/schemaSerializer";
 const PageStickyNav = lazy(() => import("@/components/PageStickyNav"));
 const ProductTrustBar = lazy(() => import("@/components/home/ProductTrustBar"));
 const ServicePromiseBlock = lazy(() => import("@/components/home/ServicePromiseBlock"));
+const FixedFareAdvantage = lazy(() => import("@/components/home/FixedFareAdvantage"));
 const BookingFlowStrip = lazy(() => import("@/components/home/BookingFlowStrip"));
 const Services = lazy(() => import("@/components/Services"));
 const ServiceCoverage = lazy(() => import("@/components/ServiceCoverage"));
@@ -252,6 +253,11 @@ const Index = () => {
           <div className="cv-auto">
             <Suspense fallback={<SectionLoader />}>
               <ServicePromiseBlock />
+            </Suspense>
+          </div>
+          <div className="cv-auto">
+            <Suspense fallback={<SectionLoader />}>
+              <FixedFareAdvantage />
             </Suspense>
           </div>
           <div className="cv-auto">
