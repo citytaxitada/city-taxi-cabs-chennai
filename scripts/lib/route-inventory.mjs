@@ -50,6 +50,11 @@ export const UTILITY_ROUTES = {
     description: 'Navigate City Cabs Chennai easily. Find all pages including services, locations, routes, tariff and booking information in one place.',
     h1: 'Site Map',
   },
+  '/data-deletion': {
+    title: 'Data Deletion Policy - City Cabs Chennai',
+    description: 'Request deletion of your personal data from City Cabs Chennai. Clear procedures for data removal, privacy protection, and GDPR compliance.',
+    h1: 'Data Deletion Policy',
+  },
   '/best-practices': {
     title: 'Best Practices - Cab Booking | City Cabs Chennai',
     description: 'Internal cab-booking best-practice notes for City Cabs Chennai. Marked noindex and excluded from the indexable site.',

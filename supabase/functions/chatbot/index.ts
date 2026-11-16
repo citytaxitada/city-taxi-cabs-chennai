@@ -210,6 +210,16 @@ Visit https://cabschennai.in/locations for all localities.
    - Best for: Large groups, weddings, corporate events
    - Rate: 24 Rupees/km, billed as a round trip (minimum 250 km per day)
 
+=== WRITTEN FIXED-FARE GUARANTEE (City Cabs vs typical app/local cabs) ===
+Slogan: Before You Book, Fix Your Fare. No Surprises, No Arguments.
+- Surge pricing: No surge pricing — the same published rate day and night.
+- Bill shock at drop: The fare is confirmed in writing on WhatsApp or email before the trip.
+- Tolls and extras: All-inclusive fixed fares on popular corridors; any other charge is listed upfront.
+- Cancellations: Pre-booked trip with driver and vehicle details shared before pickup.
+- Verbal promises: Written itinerary and fare the customer can show at any time.
+- Billing proof: Booking reference and GST invoice on request.
+- Long multi-day or interstate trips get a written itemised quote (distance, driver allowance, permits) before departure. Never claim blanket free tolls or permits outside the all-inclusive corridors.
+
 === CHENNAI AIRPORT PICKUP INFO ===
 - Pre-booked pickup follows the current airport instructions for West MLCP; name board on request. PRM and senior citizens may be picked up at the Arrival Kerb
 - Free waiting: 30 minutes for domestic and 60 minutes for international arrivals, from actual landing time
