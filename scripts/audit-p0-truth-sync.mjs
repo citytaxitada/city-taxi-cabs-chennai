@@ -388,8 +388,22 @@ banned('29. No toll-extra wording on the fixed-fare Gummidipoondi corridors', [
 
 banned('29b. No toll-included claims on the Gummidipoondi ↔ Chennai corridor', [
   /Fares up to 60 km include toll charges/i,
-  /Gummidipoondi[^\n]{0,80}Toll \(NH-16\)', value: 'Included in the flat fare/i,
 ]);
+{
+  const label = '29c. Gummidipoondi → Chennai route record makes no toll-included claim';
+  const src = read('src/data/reverseRouteContent.ts');
+  const start = src.indexOf("'gummidipoondi-to-chennai-taxi': {");
+  if (start < 0) failures.push(`${label} — route record not found`);
+  else {
+    const rest = src.slice(start + 10);
+    const next = rest.search(/\n  '[a-z0-9-]+': \{/);
+    const block = next < 0 ? rest : rest.slice(0, next);
+    const pats = [/toll[^\n]{0,60}\bincluded\b/i, /\bincluded\b[^\n]{0,40}toll/i, /Toll[^\n]{0,40}value: .Included/i];
+    const hits = pats.filter((re) => re.test(block)).map(String);
+    if (hits.length) failures.push(`${label} — matched ${hits.join(', ')}`);
+    else notes.push(`OK  ${label}`);
+  }
+}
 
 banned('30. No retired Gummidipoondi → Chennai Airport ₹2,100 / ₹3,200 fares', [
   /Gummidipoondi[^\n]{0,200}₹2,100/i,

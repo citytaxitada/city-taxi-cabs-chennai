@@ -17,7 +17,7 @@ const priorityRoutes = [
     distance: "160 km",
     duration: "~3 hours",
     fareFrom: "₹3,500",
-    badge: "Most Booked",
+    badge: "Temple Route",
     badgeIcon: TrendingUp,
     contextLabel: "Popular",
     tagline: "Daily darshan trips · Pre-paid temple drop",
@@ -29,7 +29,7 @@ const priorityRoutes = [
     distance: "150 km",
     duration: "3 hours",
     fareFrom: "₹3,200",
-    badge: "Popular Weekend",
+    badge: "Weekend Escape",
     badgeIcon: Sparkles,
     contextLabel: "Weekend",
     tagline: "ECR scenic route · Beach & French quarter",
@@ -98,9 +98,9 @@ const PopularRoutes = () => {
     <section id="routes" className="py-16 md:py-24">
       <div className="container px-4">
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Popular Outstation Routes</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Outstation Routes from Chennai</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
-            Book outstation cabs for these frequently traveled routes from Chennai
+            Book outstation cabs for key destination corridors from Chennai
           </p>
           <div className="max-w-3xl mx-auto text-left">
             <p className="text-sm text-muted-foreground leading-relaxed mb-3 text-justify">
@@ -119,7 +119,7 @@ const PopularRoutes = () => {
               . Each is served by sedans (from ₹15/km), spacious SUVs (from ₹22/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing. WhatsApp enquiries are accepted 24/7 (human dispatch 05:00–22:00, automated assistance overnight).
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed text-justify">
-              City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across South India's most popular intercity corridors. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight monitoring on applicable pre-booked airport bookings and meet-and-greet service at the airport — accessible from any time zone worldwide.
+              City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across intercity travel corridors in South India. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight monitoring on applicable pre-booked airport bookings and meet-and-greet service at the airport — accessible from any time zone worldwide.
             </p>
           </div>
         </div>
