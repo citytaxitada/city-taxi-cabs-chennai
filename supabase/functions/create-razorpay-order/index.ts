@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
 
     const { data: booking, error } = await supabase
       .from('bookings')
-      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, base_fare, night_surcharge, extra_baggage_charge, child_seat_charge, payment_status, client_submission_token, service_type, special_notes, pickup_locations, dropoff_locations, vehicles(vehicle_type)')
+      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, base_fare, night_surcharge, extra_baggage_charge, child_seat_charge, payment_status, status, deleted_at, client_submission_token, service_type, special_notes, pickup_locations, dropoff_locations, vehicles(vehicle_type)')
       .eq('id', bookingId)
       .maybeSingle();
 
@@ -57,6 +57,12 @@ Deno.serve(async (req) => {
     if (digits(booking.customer_phone).slice(-10) !== digits(customerPhone).slice(-10)) {
       return new Response(JSON.stringify({ error: 'Not authorised for this booking' }), {
         status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (booking.deleted_at || ['cancelled', 'refunded', 'no_show', 'completed'].includes(String(booking.status))) {
+      return new Response(JSON.stringify({ error: 'This booking is no longer open for payment' }), {
+        status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
