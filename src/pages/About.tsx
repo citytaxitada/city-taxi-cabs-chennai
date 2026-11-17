@@ -73,7 +73,6 @@ export default function About() {
         "logo": { "@id": "https://cabschennai.in/about#logo" },
         "foundingDate": "2015",
         "founder": { "@id": "https://cabschennai.in/about#founder" },
-        "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 25, "maxValue": 75 },
         "slogan": "Outstation, airport and one-way cabs from Chennai",
         "knowsAbout": [
           "Outstation taxi service",

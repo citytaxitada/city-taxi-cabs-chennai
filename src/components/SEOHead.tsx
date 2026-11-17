@@ -15,7 +15,9 @@ interface SEOHeadProps {
 
 const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination }: SEOHeadProps) => {
   const fullUrl = buildHreflangUrl(siteConfig.siteUrl, path);
-  const currentDate = dateModified || new Date().toISOString().split('T')[0];
+  // Only emit freshness meta when a page supplies a genuine content date.
+  // article:modified_time is emitted by editorial pages (BlogArticle) only.
+  const currentDate = dateModified;
 
   // Per-route booking-intent schema (ReserveAction → TaxiReservation).
   // Schema.org-valid shape: TaxiReservation uses pickupLocation /
@@ -77,9 +79,8 @@ const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination 
       {noIndex && <meta name="robots" content="noindex,follow" />}
       
       {/* Freshness signals for search engines */}
-      <meta name="date" content={currentDate} />
-      <meta name="last-modified" content={currentDate} />
-      <meta property="article:modified_time" content={`${currentDate}T00:00:00+05:30`} />
+      {currentDate && <meta name="date" content={currentDate} />}
+      {currentDate && <meta name="last-modified" content={currentDate} />}
       
       {/* Geo-targeting meta tags for local SEO (GEO) */}
       <meta name="geo.region" content={siteConfig.geo.region} />

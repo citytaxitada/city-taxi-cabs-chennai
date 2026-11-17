@@ -15,7 +15,7 @@ import { businessFacts } from "@/data/businessFacts";
 
 
 /** GBP CID → maps.google.com deep link used as `hasMap` + `sameAs`. */
-export const GBP_CID_URL = "https://www.google.com/search?q=City+Cabs+Chennai";
+export const GBP_CID_URL = "https://maps.google.com/?cid=13392160875195607514";
 
 export interface GbpBusinessOptions {
   /** Schema @id (page-scoped). Defaults to the sitewide LocalBusiness id. */

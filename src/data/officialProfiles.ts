@@ -33,7 +33,7 @@ export const officialProfiles: OfficialProfile[] = [
   {
     category: "map",
     platform: "Google Business Profile",
-    url: "https://www.google.com/search?q=City+Cabs+Chennai",
+    url: "https://maps.google.com/?cid=13392160875195607514",
     verified: true,
     note: "Primary NAP source — Anna Nagar HQ; used by Google Search, Maps and AI Overviews.",
   },
@@ -132,7 +132,7 @@ export const googleProfiles: GoogleBusinessProfileRecord[] = [
     id: "profile-a",
     brand: "City Cabs Chennai",
     cid: "13392160875195607514",
-    mapUrl: "https://www.google.com/search?q=City+Cabs+Chennai",
+    mapUrl: "https://maps.google.com/?cid=13392160875195607514",
     role: "primary-service-area",
     locality: "Chennai (service area)",
     rating: 4.8,

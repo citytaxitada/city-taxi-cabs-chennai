@@ -23,7 +23,6 @@ export interface EEATFacts {
   fleetSize: number;
   numberOfDrivers: number;
   driverAverageExperienceYears: number;
-  numberOfEmployees: string; // ranges allowed e.g. "11-50"
   /** Reach */
   yearsInBusiness: number; // computed below
   routesServed: number;
@@ -57,7 +56,6 @@ export const eeatFacts: EEATFacts = {
   fleetSize: 85,
   numberOfDrivers: 110,
   driverAverageExperienceYears: 7,
-  numberOfEmployees: "11-50",
   yearsInBusiness: currentYear - FOUNDED,
   routesServed: 60,
   citiesCovered: 45,
@@ -70,7 +68,7 @@ export const eeatFacts: EEATFacts = {
     "Yellow-board commercial registration with Tamil Nadu RTO",
     "GST registration 33AAGFC... (India)",
   ],
-  googleBusinessProfile: "https://www.google.com/search?q=City+Cabs+Chennai",
+  googleBusinessProfile: "https://maps.google.com/?cid=13392160875195607514",
   awards: [],
   memberships: [],
   safetySops: [],
