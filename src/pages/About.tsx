@@ -107,7 +107,7 @@ export default function About() {
           "https://www.instagram.com/citycabsoutstation/",
           "https://www.linkedin.com/in/city-taxi-461053227/",
           "https://www.youtube.com/@taxitrends",
-          "https://www.google.com/search?q=City+Cabs+Chennai"
+          "https://maps.google.com/?cid=13392160875195607514"
         ]
       },
       {
@@ -133,8 +133,7 @@ export default function About() {
         "name": "About City Cabs Chennai",
         "description": "About City Cabs Chennai — outstation, one-way and airport cab services from Chennai.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
-        "datePublished": "2024-01-15",
-        "dateModified": new Date().toISOString().split('T')[0]
+        "datePublished": "2024-01-15"
       },
       {
         "@type": "GeoCoordinates",
