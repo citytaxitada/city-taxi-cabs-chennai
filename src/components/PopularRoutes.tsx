@@ -104,7 +104,7 @@ const PopularRoutes = () => {
           </p>
           <div className="max-w-3xl mx-auto text-left">
             <p className="text-sm text-muted-foreground leading-relaxed mb-3 text-justify">
-              Our most-booked outstation services are{" "}
+              Popular outstation routes from Chennai include{" "}
               <Link to="/chennai-to-tirupati-taxi" className="text-primary font-medium hover:underline">
                 Chennai to Tirupati taxi
               </Link>
@@ -116,7 +116,7 @@ const PopularRoutes = () => {
               <Link to="/chennai-to-bangalore-taxi" className="text-primary font-medium hover:underline">
                 Chennai to Bangalore taxi
               </Link>
-              {" "}— our most requested corridors. Each is served by sedans (from ₹15/km), spacious SUVs (from ₹22/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing. WhatsApp enquiries are accepted 24/7 (human dispatch 05:00–22:00, automated assistance overnight).
+              . Each is served by sedans (from ₹15/km), spacious SUVs (from ₹22/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing. WhatsApp enquiries are accepted 24/7 (human dispatch 05:00–22:00, automated assistance overnight).
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed text-justify">
               City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across South India's most popular intercity corridors. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight monitoring on applicable pre-booked airport bookings and meet-and-greet service at the airport — accessible from any time zone worldwide.

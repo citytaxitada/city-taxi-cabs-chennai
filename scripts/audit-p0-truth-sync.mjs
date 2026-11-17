@@ -386,6 +386,11 @@ banned('29. No toll-extra wording on the fixed-fare Gummidipoondi corridors', [
   /(₹60-100|₹80-120|₹80–120)[^\n]{0,200}Gummidipoondi/i,
 ]);
 
+banned('29b. No toll-included claims on the Gummidipoondi ↔ Chennai corridor', [
+  /Fares up to 60 km include toll charges/i,
+  /Gummidipoondi[^\n]{0,80}Toll \(NH-16\)', value: 'Included in the flat fare/i,
+]);
+
 banned('30. No retired Gummidipoondi → Chennai Airport ₹2,100 / ₹3,200 fares', [
   /Gummidipoondi[^\n]{0,200}₹2,100/i,
   /₹2,100[^\n]{0,80}sedan[^\n]{0,80}₹3,200/i,

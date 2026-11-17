@@ -969,7 +969,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     sedanFare: '1,800',
     suvFare: '2,800',
     maxiCabFare: '7,500',
-    tollCharges: 'Included in the flat fare',
+    tollCharges: 'Confirmed in the written quotation',
     forwardSlug: 'chennai-to-gummidipoondi-taxi',
     pickupZones: [
       'Gummidipoondi SIPCOT Phase-1 & Phase-2 industrial area',
@@ -983,7 +983,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     highlights: [
       'Door-to-door pickup from any Gummidipoondi SIPCOT factory gate, town address or railway station',
       'Chennai International Airport (MAA) terminal drop in 75–90 minutes via NH-16 + Outer Ring Road (ORR)',
-      'Fares up to 60 km include toll charges. No permit charges apply to this Tamil Nadu route.',
+      'No interstate permit applies to this Tamil Nadu route; toll and other applicable inclusions are confirmed in the written quotation.',
       'GST invoices available on request.',
       'Tempo Traveller (12-seat) for factory shift-batch and vendor delegation transport',
       '24/7 service on advance booking for shift-change pickups and pre-dawn MAA departures',
@@ -1043,7 +1043,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         { label: 'SUV (flat)', value: '₹2,800' },
         { label: 'Tempo Traveller', value: '₹7,500' },
         { label: 'MAA airport', value: '62 km · T1 / T2 / T4 all served' },
-        { label: 'Toll (NH-16)', value: 'Included in the flat fare' },
+        { label: 'Toll (NH-16)', value: 'Confirmed in written quotation' },
         { label: 'Availability', value: '24/7 service on advance booking · GST invoice on request' },
       ],
       keyTakeaways: [
@@ -1374,7 +1374,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         audience: 'First-time travellers',
         tips: [
           'Quote your SIPCOT gate number or a nearby landmark — the town has several similar-sounding approach roads.',
-          'Fares up to 60 km include toll charges. No permit charges apply to this Tamil Nadu route.',
+          'Check the written quotation for toll and other inclusions; no interstate permit applies.',
           'Keep UPI ready — it avoids the 3.5% card gateway fee.',
         ],
       },
@@ -1548,7 +1548,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         misconception: 'A Gummidipoondi to Chennai taxi charges an inter-state permit.',
         correction:
-          'Gummidipoondi is in Tiruvallur district, Tamil Nadu, so the trip never crosses a state border. Fares up to 60 km include toll charges. No permit charges apply to this Tamil Nadu route.',
+          'Gummidipoondi is in Tiruvallur district, Tamil Nadu, so the trip never crosses a state border. No interstate permit applies to this Tamil Nadu route. Toll inclusion is confirmed in the written quotation.',
         evidenceRef: 'fp-gummidipoondi-no-permit',
       },
       {
