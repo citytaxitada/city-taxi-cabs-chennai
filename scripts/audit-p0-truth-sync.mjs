@@ -249,7 +249,7 @@ banned('13. No stale Chennai Airport → Tirupati distance or fare', [
 requires('14. llms.txt publishes the pinned airport routes', 'public/llms.txt', [
   /Chennai Airport → Tirupati \(160 km, one way — Sedan ₹3,500, SUV Ertiga\/Carens ₹5,800, Innova Crysta ₹9,050, Tempo Traveller ₹14,050\)/,
   /Chennai Airport → Tirumala \(180 km, one way — Sedan ₹4,200, SUV Ertiga\/Carens ₹6,300, Innova Crysta ₹9,520, Tempo Traveller ₹15,550\)/,
-  /₹150 per hour for sedans, ₹200 per hour for SUVs and ₹200 per hour for an Innova Crysta/,
+  /₹150 per hour for sedans, ₹200 per hour for SUVs, ₹300 per hour for an Innova Crysta and ₹300 per hour for a Tempo Traveller/,
   /Chennai city → Tirupati \(160 km, SUV Ertiga\/Carens ₹5,800\)/,
   /Chennai city → Tirumala \(180 km, SUV ₹6,300\)/,
 ]);

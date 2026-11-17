@@ -75,7 +75,7 @@ const routes: Array<{
   { from: "Chennai", to: "Gummidipoondi", distance: "60 km", duration: "1.5 hours", slug: "/gummidipoondi" },
   { from: "Chennai", to: "Bangalore", distance: "330 km", duration: "6 hours", slug: "/chennai-to-bangalore-taxi" },
   { from: "Chennai", to: "Sullurupeta", distance: "85 km", duration: "3 hours", slug: "/sullurupeta" },
-  { from: "Chennai", to: "Sri City", distance: "", duration: "about 2 hours", slug: "/sri-city" },
+  { from: "Chennai", to: "Sri City", distance: "90 km", duration: "about 2 hours", slug: "/sri-city" },
   { from: "Chennai", to: "Kanchipuram", distance: "75 km", duration: "1.5 hours", slug: "/chennai-to-kanchipuram-taxi" },
   { from: "Chennai", to: "Vellore", distance: "140 km", duration: "3 hours", slug: "/chennai-to-vellore-taxi" },
 ];
@@ -116,7 +116,7 @@ const PopularRoutes = () => {
               <Link to="/chennai-to-bangalore-taxi" className="text-primary font-medium hover:underline">
                 Chennai to Bangalore taxi
               </Link>
-              {" "}— together accounting for over 60% of our daily bookings. Each is served by sedans (from ₹15/km), spacious SUVs (from ₹22/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing and 24/7 WhatsApp support.
+              {" "}— our most requested corridors. Each is served by sedans (from ₹15/km), spacious SUVs (from ₹22/km), and group-friendly Tempo Travellers with transparent per-kilometre pricing. WhatsApp enquiries are accepted 24/7 (human dispatch 05:00–22:00, automated assistance overnight).
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed text-justify">
               City Cabs Chennai offers reliable <strong>drop taxi service</strong> and <strong>one way cab booking</strong> across South India's most popular intercity corridors. NRI visitors can <strong>pre-book their outstation cab from Chennai</strong> before arriving in India, with flight monitoring on applicable pre-booked airport bookings and meet-and-greet service at the airport — accessible from any time zone worldwide.

@@ -66,7 +66,7 @@ export const HOMEPAGE_FAQ_GROUPS: HomepageFaqGroup[] = [
       },
       {
         question: "What are the Gummidipoondi cab fares?",
-        answer: `Gummidipoondi ↔ Chennai one-way: Sedan ${pin("GUMMIDIPOONDI_CHENNAI", "sedan")}, SUV ${pin("GUMMIDIPOONDI_CHENNAI", "suv")}, Tempo Traveller ${pin("GUMMIDIPOONDI_CHENNAI", "tempo")} (toll included up to 60 km; no interstate permit on this Tamil Nadu route). Gummidipoondi ↔ Chennai Airport: Sedan ${pin("GUMMIDIPOONDI_AIRPORT", "sedan")}, SUV ${pin("GUMMIDIPOONDI_AIRPORT", "suv")}.`,
+        answer: `Gummidipoondi ↔ Chennai one-way: Sedan ${pin("GUMMIDIPOONDI_CHENNAI", "sedan")}, SUV ${pin("GUMMIDIPOONDI_CHENNAI", "suv")}, Tempo Traveller ${pin("GUMMIDIPOONDI_CHENNAI", "tempo")} (no interstate permit on this Tamil Nadu route; inclusions are confirmed in your written quotation). Gummidipoondi ↔ Chennai Airport: Sedan ${pin("GUMMIDIPOONDI_AIRPORT", "sedan")}, SUV ${pin("GUMMIDIPOONDI_AIRPORT", "suv")}.`,
       },
     ],
   },
