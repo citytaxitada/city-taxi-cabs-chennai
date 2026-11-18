@@ -169,6 +169,18 @@ export const googleProfiles: GoogleBusinessProfileRecord[] = [
   },
 ];
 
+/**
+ * City Cabs Gummidipoondi branch Google Business Profile (owner-confirmed
+ * 2026-11-18, verification pending at Google). Data only — add a Maps CID /
+ * sameAs entry only after Google completes verification.
+ */
+export const gummidipoondiBranchProfile = {
+  businessProfileId: "17244611702622899280",
+  brand: "City Cabs",
+  address: "KAT Complex, 221, GNT Rd, Gummidipoondi, Tamil Nadu 601201",
+  category: "Transportation service",
+} as const;
+
 /** The single profile that represents the canonical cabschennai.in entity. */
 export const canonicalGoogleProfile: GoogleBusinessProfileRecord =
   googleProfiles.find((p) => p.isCanonicalWebsiteEntity) ?? googleProfiles[0];

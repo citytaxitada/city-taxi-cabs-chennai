@@ -100,6 +100,17 @@ export const businessFacts: BusinessFacts = {
       longitude: 80.0254,
       role: "branch",
     },
+    {
+      // Owner-confirmed 2026-11-18. Google Business Profile ID 17244611702622899280.
+      name: "City Cabs — Gummidipoondi Branch",
+      street: "KAT Complex, 221, GNT Rd",
+      locality: "Gummidipoondi",
+      city: "Gummidipoondi",
+      state: "Tamil Nadu",
+      pincode: "601201",
+      country: "IN",
+      role: "branch",
+    },
   ],
   phone: "+91 84282 97982",
   phoneE164: "+918428297982",

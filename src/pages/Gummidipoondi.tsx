@@ -24,8 +24,8 @@ const PHONE_TEL = "+918428297982";
 const PHONE_DISPLAY = "+91 84282 97982";
 const WHATSAPP =
   "https://wa.me/918428297982?text=Hi,%20I%20need%20a%20taxi%20in%20Gummidipoondi";
-/** Gummidipoondi town centre — geographic SERVICE-AREA context only. This is
- *  NOT a City Cabs office; City Cabs has no premises in Gummidipoondi. */
+/** Gummidipoondi town centre — geographic service-area reference. The City Cabs
+ *  branch office is at KAT Complex, 221, GNT Rd (see businessFacts.ts). */
 const GEO = { lat: 13.4085, lng: 80.1094 };
 const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${GEO.lat},${GEO.lng}`;
 const DIRECTIONS_LINK = `https://www.google.com/maps/dir/?api=1&destination=${GEO.lat},${GEO.lng}`;
@@ -35,7 +35,7 @@ const fareRows = GUMMIDIPOONDI_FARE_ROWS;
 const faqs = [
   {
     q: "Does City Cabs provide taxi service in Gummidipoondi?",
-    a: "Yes. Gummidipoondi is a City Cabs service area with a stationed fleet — sedans, SUVs and Tempo Travellers are dispatched here on pre-booked trips. There is no City Cabs walk-in office in Gummidipoondi; cabs are booked by phone, WhatsApp or online at cabschennai.in and the vehicle reaches your pickup point in Gummidipoondi town, SIPCOT, Manallur, Madharpakkam or along the GNT Road / NH-16 corridor.",
+    a: "Yes. Gummidipoondi is a City Cabs service area with a stationed fleet — sedans, SUVs and Tempo Travellers are dispatched here on pre-booked trips. The City Cabs Gummidipoondi branch office is at KAT Complex, 221, GNT Rd, Gummidipoondi 601201; cabs are booked by phone, WhatsApp or online at cabschennai.in and the vehicle reaches your pickup point in Gummidipoondi town, SIPCOT, Manallur, Madharpakkam or along the GNT Road / NH-16 corridor.",
   },
   {
     q: "What are the taxi fares from Gummidipoondi to Chennai?",
@@ -132,7 +132,7 @@ const Gummidipoondi = () => {
           <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-8 md:py-12">
             <div className="container px-4">
               <div className="flex flex-wrap gap-2 mb-3">
-                <Badge variant="secondary">Service area · stationed fleet</Badge>
+                <Badge variant="secondary">Branch office · KAT Complex, GNT Rd</Badge>
                 <Badge variant="secondary">SIPCOT &amp; Manallur industrial travel</Badge>
                 <Badge variant="secondary">Thiruvallur district · 601201</Badge>
               </div>
@@ -199,15 +199,15 @@ const Gummidipoondi = () => {
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-base flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-primary" /> What a stationed fleet means
+                    <ShieldCheck className="w-4 h-4 text-primary" /> Gummidipoondi branch office
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="text-sm text-muted-foreground space-y-2">
                   <p>
-                    Gummidipoondi is a <strong>service area and stationed-fleet operating
-                    hub</strong>, not a branch office. City Cabs has two physical offices — the
-                    Anna Nagar head office in Chennai and the Sri City branch. There is no
-                    walk-in counter, storefront or taxi stand in Gummidipoondi.
+                    City Cabs has a <strong>branch office in Gummidipoondi</strong> at KAT
+                    Complex, 221, GNT Rd, Gummidipoondi, Tamil Nadu 601201, alongside the
+                    Anna Nagar head office in Chennai and the Sri City branch. Call
+                    +91 84282 97982 for bookings.
                   </p>
                   <p>
                     Vehicles positioned along the corridor are allocated to confirmed bookings.
@@ -443,8 +443,8 @@ const Gummidipoondi = () => {
                   <li><strong>Gummidipoondi Bypass</strong> — highway navigation landmark used for pickup reference</li>
                 </ul>
                 <p className="text-xs text-muted-foreground mt-3">
-                  These are service and dispatch reference points only. City Cabs has no office,
-                  branch or premises at any of them, and fares for locations without a published
+                  These are service and dispatch reference points only (the branch office is at
+                  KAT Complex, GNT Rd), and fares for locations without a published
                   rate are quoted per trip.
                 </p>
               </div>
@@ -461,9 +461,9 @@ const Gummidipoondi = () => {
                     aria-label="Gummidipoondi service-area location"
                   >
                     <Navigation className="w-6 h-6 text-primary mb-2" aria-hidden="true" />
-                    <p className="font-medium text-foreground">Gummidipoondi, Thiruvallur district, Tamil Nadu 601201</p>
+                    <p className="font-medium text-foreground">City Cabs Gummidipoondi Branch — KAT Complex, 221, GNT Rd, Gummidipoondi, Tamil Nadu 601201</p>
                     <p className="text-xs mt-1">
-                      {GEO.lat}, {GEO.lng} — geographic service-area reference, not a City Cabs office.
+                      Phone +91 84282 97982 · bookings by phone, WhatsApp or online.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">

@@ -1,7 +1,7 @@
 // Shared Gummidipoondi hub corridor table + TaxiService/Service structured data.
 // Read by src/pages/Gummidipoondi.tsx AND scripts/vite-plugin-prerender.mjs so the
 // same nodes exist in the static HTML before hydration.
-// SERVICE AREA ONLY — no LocalBusiness, PostalAddress, office, phone or address.
+// Branch LocalBusiness node lives on /contact (#localbusiness-gummidipoondi).
 import { getClusterLeg } from "@/data/clusterLegFacts";
 import { toAreaServedNode } from "@/data/areaEntities";
 
@@ -106,7 +106,7 @@ export function renderGummidipoondiStaticSectionHtml(): string {
 <li><strong>Elavur</strong> — NH-16 stretch toward Ponneri</li>
 <li><strong>Gummidipoondi Bypass</strong> — highway landmark used for pickup reference</li>
 </ul>
-<p style="margin:0.5rem 0 0"><small>Service and dispatch reference points only. City Cabs has no office, branch or premises at any of them.</small></p>
+<p style="margin:0.5rem 0 0"><small>Service and dispatch reference points only. The City Cabs Gummidipoondi branch office is at KAT Complex, 221, GNT Rd, Gummidipoondi 601201.</small></p>
 </section>
 <section id="related" style="margin:1.5rem 0;color:#374151;line-height:1.6">
 <h2 ${h2}>Related routes and service areas</h2>

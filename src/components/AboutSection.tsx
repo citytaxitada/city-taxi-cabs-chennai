@@ -8,7 +8,7 @@ const AboutSection = () => {
             About City Cabs Chennai
           </h2>
           <div className="prose prose-lg max-w-none mb-12">
-            <p className="text-muted-foreground text-justify mb-8">Welcome to City Cabs Chennai, your trusted partner for reliable and comfortable outstation cab services in Chennai. With years of experience in the transportation industry, we have established ourselves as one of the most dependable cab service providers in Tamil Nadu. Our Sri City branch serves the Sri City industrial area, and a stationed fleet at our Gummidipoondi operating hub covers the northern corridor.</p>
+            <p className="text-muted-foreground text-justify mb-8">Welcome to City Cabs Chennai, your trusted partner for reliable and comfortable outstation cab services in Chennai. With years of experience in the transportation industry, we have established ourselves as one of the most dependable cab service providers in Tamil Nadu. Our Sri City branch serves the Sri City industrial area, and our Gummidipoondi branch (KAT Complex, GNT Rd) with its stationed fleet covers the northern corridor.</p>
             
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               <div>

@@ -65,7 +65,7 @@ const contactFaqs = [
 
 /**
  * VERIFIED PHYSICAL PREMISES ONLY.
- * Source of truth: src/data/businessFacts.ts (Anna Nagar HQ + Sri City branch).
+ * Source of truth: src/data/businessFacts.ts (Anna Nagar HQ, Sri City and Gummidipoondi branches).
  * Owner-confirmed 2026-09-24. Never add a location here unless it is a real
  * public-facing office — service areas and stationed-fleet hubs belong in
  * `operatingHubs` below and must never be rendered as a branch office.
@@ -80,6 +80,11 @@ const physicalOffices = [
   name: "City Cabs Sri City Branch",
   address: "Near KREA University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646",
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d79.9895!3d13.5560!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
+ },
+ {
+  name: "City Cabs Gummidipoondi Branch",
+  address: "KAT Complex, 221, GNT Rd, Gummidipoondi, Tamil Nadu 601201",
+  mapEmbed: "https://www.google.com/maps?q=KAT+Complex,+221+GNT+Rd,+Gummidipoondi,+Tamil+Nadu+601201&output=embed"
  }
 ];
 
@@ -88,7 +93,7 @@ const physicalOffices = [
  * NOT separate business entities. Owner-confirmed 2026-09-24.
  */
 const operatingHubs = [
- { name: "Gummidipoondi", note: "Stationed fleet — SIPCOT and GNT Road corridor" },
+ { name: "Gummidipoondi", note: "Branch office at KAT Complex, GNT Rd, plus stationed fleet for SIPCOT and the GNT Road corridor" },
  { name: "Ponneri", note: "Stationed fleet — Ponneri taluk and Minjur–Kattupalli belt" },
  { name: "Tada", note: "Stationed fleet — Tada and Sri City north gates" },
  { name: "Sullurupeta", note: "Stationed fleet — Sullurupeta and Sriharikota road" },
@@ -209,6 +214,22 @@ export default function Contact() {
      "@type": "GeoCoordinates",
      "latitude": "13.5567",
      "longitude": "79.9895"
+    }
+   },
+   {
+    "@type": "LocalBusiness",
+    "@id": "https://cabschennai.in/#localbusiness-gummidipoondi",
+    "name": "City Cabs - Gummidipoondi Branch",
+    "telephone": "+918428297982",
+    "email": "booking@cabschennai.in",
+    "url": "https://cabschennai.in/gummidipoondi",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "KAT Complex, 221, GNT Rd",
+     "addressLocality": "Gummidipoondi",
+     "addressRegion": "Tamil Nadu",
+     "postalCode": "601201",
+     "addressCountry": "IN"
     }
    },
    {
@@ -621,7 +642,7 @@ export default function Contact() {
       </div>
      </section>
 
-     {/* Physical offices — verified premises only (Anna Nagar HQ + Sri City) */}
+     {/* Physical offices — verified premises only (Anna Nagar HQ, Sri City, Gummidipoondi) */}
      <section className="py-16 bg-background">
       <div className="container mx-auto px-4">
        <h2 className="text-3xl font-bold text-center mb-4 text-primary">
@@ -629,10 +650,10 @@ export default function Contact() {
         City Cabs Chennai Offices
        </h2>
        <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
-        We have two physical offices — the Anna Nagar head office in Chennai and the Sri City branch in Andhra Pradesh. Visit either for in-person assistance with your travel needs.
+        We have three physical offices — the Anna Nagar head office in Chennai, the Sri City branch in Andhra Pradesh and the Gummidipoondi branch at KAT Complex, GNT Rd. Visit any of them for in-person assistance with your travel needs.
        </p>
 
-       <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+       <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
         {physicalOffices.map((office, index) => (
          <Card key={index} className="brand-border-card rounded-lg overflow-hidden h-full flex flex-col">
           <CardHeader className="pb-3">
@@ -666,7 +687,7 @@ export default function Contact() {
        <div className="mt-12 max-w-4xl mx-auto">
         <h3 className="text-xl font-bold text-center mb-2">Service &amp; Stationed-Fleet Operating Hubs</h3>
         <p className="text-center text-muted-foreground text-sm mb-6">
-         These are operating hubs where we keep vehicles stationed for faster pickup. They are service points, not separate offices — bookings, billing and support are handled by the Anna Nagar head office and the Sri City branch.
+         These are operating hubs where we keep vehicles stationed for faster pickup. Apart from Gummidipoondi, they are service points, not separate offices — bookings, billing and support are handled by our three offices.
         </p>
         <ul className="grid gap-3 sm:grid-cols-2">
          {operatingHubs.map((hub) => (

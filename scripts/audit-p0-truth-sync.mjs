@@ -7,7 +7,7 @@
  *
  *   Airport waiting      → src/data/airportFacts.ts (MAA_WAITING_POLICY)
  *   Driver details SLA   → src/data/airportFacts.ts (DRIVER_DETAILS_POLICY)
- *   Physical branches    → src/data/businessFacts.ts (Anna Nagar HQ + Sri City)
+ *   Physical branches    → src/data/businessFacts.ts (Anna Nagar HQ, Sri City, Gummidipoondi)
  *   Cancellation slabs   → src/pages/CancellationPolicy.tsx
  *   Per-km + driver bata → src/lib/pricing.ts
  *   All-inclusive routes → src/data/canonicalFacts.ts (ALL_INCLUSIVE_ROUTES)
@@ -80,10 +80,10 @@ banned('2. Driver details SLA must be 60–90 min before pickup (or 21:00 IST)',
 ]);
 
 // 3. Physical branches vs service hubs ------------------------------------
-banned('3. No multi-branch network claims (2 physical offices only)', [
+banned('3. No multi-branch network claims (3 physical offices only)', [
   /\b(6|six|5|five|4|four|3|three)[\s-]?branch(es)?\s+(network|across|in)/i,
   /\bbranch\s+network\s+(of|covering)\s+(3|4|5|6|three|four|five|six)/i,
-  /(Gummidipoondi|Tada|Ponneri|Sullurupeta|Naidupeta|Gudur|Nellore)\s+Branch\b/,
+  /(Tada|Ponneri|Sullurupeta|Naidupeta|Gudur|Nellore)\s+Branch\b/,
   /MAA\s+Chennai\s+Airport\s+Branch/i,
 ]);
 
@@ -91,13 +91,13 @@ banned('3. No multi-branch network claims (2 physical offices only)', [
   const contact = read('src/pages/Contact.tsx');
   const ids = contact.match(/#localbusiness[a-z-]*/g) || [];
   const uniq = [...new Set(ids)];
-  const allowed = ['#localbusiness-hq', '#localbusiness-sricity', '#localbusiness'];
+  const allowed = ['#localbusiness-hq', '#localbusiness-sricity', '#localbusiness-gummidipoondi', '#localbusiness'];
   const extra = uniq.filter((id) => !allowed.includes(id));
   if (extra.length) failures.push(`3b. Contact page declares non-verified LocalBusiness entities: ${extra.join(', ')}`);
   else notes.push('OK  3b. Contact page LocalBusiness nodes limited to HQ + Sri City');
 
   const lbCount = (contact.match(/"@type":\s*"LocalBusiness"/g) || []).length;
-  if (lbCount > 2) failures.push(`3c. Contact page has ${lbCount} LocalBusiness nodes; expected at most 2`);
+  if (lbCount > 3) failures.push(`3c. Contact page has ${lbCount} LocalBusiness nodes; expected at most 3`);
   else notes.push(`OK  3c. Contact page LocalBusiness node count = ${lbCount}`);
 }
 
@@ -182,7 +182,8 @@ requires('8. llms.txt states the verified operating facts', 'public/llms.txt', [
   /30 minutes of complimentary waiting/,
   /60 minutes for international/,
   /60–90 minutes before the scheduled pickup/,
-  /Physical offices \(2\)/,
+  /Physical offices \(3\)/,
+  /KAT Complex, 221, GNT Rd, Gummidipoondi/,
   /NOT branch offices/,
   /Sedan ₹15\/km, SUV ₹22\/km/,
   /free of charge up to 6 hours before pickup/,
@@ -365,8 +366,8 @@ banned('25. No 35 km Gummidipoondi ↔ Sullurupeta/SPE distance anywhere', [
   /35 km[^\\n]{0,80}Gummidipoondi/i,
 ]);
 
-banned('26. No fake Gummidipoondi office, branch or separate business entity', [
-  /Gummidipoondi[^\\n]{0,60}(branch office|our office in|office in Gummidipoondi|walk-in office)(?![^\\n]{0,40}(no |not |never ))/i,
+banned('26. No Gummidipoondi office claim other than the KAT Complex branch', [
+  /no (City Cabs )?(walk-in )?office[^\\n]{0,20}in Gummidipoondi/i,
   /(branch|office|showroom|taxi stand)[^\\n]{0,30}at Gummidipoondi/i,
 ]);
 

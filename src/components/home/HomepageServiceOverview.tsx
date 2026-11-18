@@ -69,7 +69,7 @@ const HomepageServiceOverview = () => (
             <div>
               <dt className="font-medium">Northern corridor</dt>
               <dd className="text-muted-foreground">
-                Ponneri, Gummidipoondi (stationed fleet, not an office), Tada, Sri City and Sullurupeta.
+                Ponneri, Gummidipoondi (branch office, KAT Complex, GNT Rd), Tada, Sri City and Sullurupeta.
               </dd>
             </div>
             <div>
