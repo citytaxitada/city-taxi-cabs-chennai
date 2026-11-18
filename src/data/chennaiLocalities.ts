@@ -151,7 +151,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Mahabalipuram", distance: "30-50 km", fare: "₹800-1,500" },
       { destination: "Pondicherry", distance: "130 km", fare: "₹3,200" },
-      { destination: "Chennai Airport", distance: "15-25 km", fare: "₹600-1,000" },
+      { destination: "Chennai Airport", distance: "15-25 km", fare: "₹1,000-1,200" },
       { destination: "Tirupati", distance: "150 km", fare: "₹3,600" }
     ],
     faqs: [
@@ -181,10 +181,10 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Pondicherry", distance: "140 km", fare: "₹3,200" },
       { destination: "Madurai", distance: "450 km", fare: "₹8,500" },
       { destination: "Trichy", distance: "320 km", fare: "₹6,200" },
-      { destination: "Chennai Airport", distance: "8 km", fare: "₹400" }
+      { destination: "Chennai Airport", distance: "8 km", fare: "₹800" }
     ],
     faqs: [
-      { question: "What is the cab fare from Tambaram to Chennai Airport?", answer: "Just ₹350-500 for sedan. Tambaram is very close to Chennai Airport (8 km). Book City Cabs for reliable airport transfers." },
+      { question: "What is the cab fare from Tambaram to Chennai Airport?", answer: "Just ₹800 (sedan, fixed distance slab). Tambaram is very close to Chennai Airport (8 km). Book City Cabs for reliable airport transfers." },
       { question: "Can I book a cab from Tambaram to Madurai?", answer: "Yes, one-way sedan fare to Madurai is ₹8,000-9,000. Journey takes 7-8 hours via NH44. AC vehicle with driver." },
       { question: "Are there early morning cabs available at Tambaram Railway Station?", answer: "Yes, pre-book City Cabs for station pickups at any hour. We serve all trains arriving at Tambaram Railway Junction." }
     ],
@@ -265,13 +265,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "CSIR Road"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "8 km", fare: "₹350" },
+      { destination: "Chennai Airport", distance: "8 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" },
       { destination: "Vellore", distance: "140 km", fare: "₹2,700" }
     ],
     faqs: [
-      { question: "What is the taxi fare from Guindy to Chennai Airport?", answer: "Just ₹300-450. Guindy is very close to the airport. Book City Cabs for quick 15-20 minute airport transfers." },
+      { question: "What is the taxi fare from Guindy to Chennai Airport?", answer: "Just ₹800 (sedan, fixed distance slab). Guindy is very close to the airport. Book City Cabs for quick 15-20 minute airport transfers." },
       { question: "Can I book corporate cab services from Guindy Industrial Estate?", answer: "Yes. Employee transport and business travel bookings are available on advance booking. GST invoices available on request." },
       { question: "Are there cabs for IIT Madras faculty and students?", answer: "Yes, special rates for IIT Madras community. Airport pickups, outstation trips, and local travel available." }
     ],
@@ -294,7 +294,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Greams Road"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "18 km", fare: "₹650" },
+      { destination: "Chennai Airport", distance: "18 km", fare: "₹1,000" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Pondicherry", distance: "165 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
@@ -329,13 +329,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Tirupati", distance: "130 km", fare: "₹3,200" },
       { destination: "Nellore", distance: "175 km", fare: "₹4,200" },
-      { destination: "Chennai Airport", distance: "22 km", fare: "₹800" },
+      { destination: "Chennai Airport", distance: "22 km", fare: "₹1,200" },
       { destination: "Vellore", distance: "140 km", fare: "₹2,900" }
     ],
     faqs: [
       { question: "How to book a cab from Perambur to Tirupati?", answer: "Call +91 8428297982 or book online. Perambur to Tirupati sedan fare is ₹3,500. Early morning pickup available for darshan." },
       { question: "Are cabs available from ICF Colony Perambur?", answer: "Yes, City Cabs provides doorstep pickup from ICF Colony and all Perambur areas. 24/7 service available." },
-      { question: "What is the taxi fare from Perambur to Chennai Airport?", answer: "Airport transfer from Perambur costs ₹700-900 for sedan. Journey takes 45-60 minutes depending on traffic." }
+      { question: "What is the taxi fare from Perambur to Chennai Airport?", answer: "Airport transfer from Perambur costs ₹1,200 (sedan, fixed distance slab). Journey takes 45-60 minutes depending on traffic." }
     ],
     latitude: 13.1072,
     longitude: 80.2394,
@@ -358,7 +358,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,300" },
       { destination: "Srikalahasti", distance: "115 km", fare: "₹2,800" },
-      { destination: "Chennai Airport", distance: "25 km", fare: "₹900" },
+      { destination: "Chennai Airport", distance: "25 km", fare: "₹1,200" },
       { destination: "Nellore", distance: "180 km", fare: "₹4,300" }
     ],
     faqs: [
@@ -387,7 +387,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Tirupati", distance: "132 km", fare: "₹3,200" },
       { destination: "Chennai Central", distance: "5 km", fare: "₹250" },
-      { destination: "Chennai Airport", distance: "23 km", fare: "₹850" },
+      { destination: "Chennai Airport", distance: "23 km", fare: "₹1,200" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
@@ -445,13 +445,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Vellore", distance: "130 km", fare: "₹2,700" },
-      { destination: "Chennai Airport", distance: "20 km", fare: "₹750" },
+      { destination: "Chennai Airport", distance: "20 km", fare: "₹1,000" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
       { question: "How to book a cab from Kolathur to Tirupati?", answer: "Call +91 8428297982 or book online. Kolathur to Tirupati sedan one-way fare is ₹3,500. Doorstep pickup available." },
       { question: "Are cabs available from Retteri Junction?", answer: "Yes, City Cabs serves Retteri, Villivakkam, and all Kolathur areas. 24/7 booking available." },
-      { question: "What is the airport taxi fare from Kolathur?", answer: "Chennai Airport transfer from Kolathur costs ₹700-900. Takes 40-50 minutes via Chennai Bypass." }
+      { question: "What is the airport taxi fare from Kolathur?", answer: "Chennai Airport transfer from Kolathur costs ₹1,000 (sedan, fixed distance slab). Takes 40-50 minutes via Chennai Bypass." }
     ],
     latitude: 13.1233,
     longitude: 80.2128,
@@ -476,13 +476,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Pondicherry", distance: "140 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "45 km", fare: "₹1,200" },
-      { destination: "Chennai Airport", distance: "18 km", fare: "₹650" },
+      { destination: "Chennai Airport", distance: "18 km", fare: "₹1,000" },
       { destination: "Auroville", distance: "135 km", fare: "₹3,200" }
     ],
     faqs: [
       { question: "What is the cab fare from Thiruvanmiyur to Pondicherry?", answer: "Sedan ₹3,200, SUV ₹4,800 — all-inclusive. Scenic ECR route takes 2.5-3 hours." },
       { question: "Can I book a cab from Thiruvanmiyur to Mahabalipuram?", answer: "Yes, one-way fare ₹1,200-1,500. Perfect for day trips to shore temple and monuments." },
-      { question: "Are airport cabs available from Thiruvanmiyur?", answer: "Yes, airport transfer ₹600-800. Pre-book for early morning/late night flights." }
+      { question: "Are airport cabs available from Thiruvanmiyur?", answer: "Yes, airport transfer ₹1,000 (sedan, fixed distance slab). Pre-book for early morning/late night flights." }
     ],
     latitude: 12.9830,
     longitude: 80.2594,
@@ -505,13 +505,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "50 km", fare: "₹1,300" },
-      { destination: "Chennai Airport", distance: "17 km", fare: "₹600" },
+      { destination: "Chennai Airport", distance: "17 km", fare: "₹1,000" },
       { destination: "Yelagiri", distance: "220 km", fare: "₹4,400" }
     ],
     faqs: [
       { question: "How to book a cab from Besant Nagar to Pondicherry?", answer: "Call +91 8428297982. Besant Nagar to Pondicherry sedan fare ₹3,200 all-inclusive. ECR scenic route recommended." },
       { question: "Are cabs available from Elliot's Beach area?", answer: "Yes, City Cabs serves all Besant Nagar areas including Elliot's Beach 24/7. Beach-side hotel pickups available." },
-      { question: "What is the airport taxi fare from Besant Nagar?", answer: "Airport transfer costs ₹550-750. Quick 30-35 minute ride via Adyar." }
+      { question: "What is the airport taxi fare from Besant Nagar?", answer: "Airport transfer costs ₹1,000 (sedan, fixed distance slab). Quick 30-35 minute ride via Adyar." }
     ],
     latitude: 13.0007,
     longitude: 80.2670,
@@ -532,14 +532,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Kandanchavadi"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "14 km", fare: "₹550" },
+      { destination: "Chennai Airport", distance: "14 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "140 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "40 km", fare: "₹1,100" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
       { question: "Are cabs available from Perungudi IT parks?", answer: "Yes, City Cabs provides pickup from all Perungudi IT parks including Olympia, Ascendas, and others. Corporate billing available." },
-      { question: "What is the airport fare from Perungudi?", answer: "Airport transfer ₹500-650. Quick 25-30 minute ride. Flight tracking available." },
+      { question: "What is the airport fare from Perungudi?", answer: "Airport transfer ₹800 (sedan, fixed distance slab). Quick 25-30 minute ride. Flight tracking available." },
       { question: "Can I book late night cabs from Perungudi?", answer: "Yes, 24/7 service for IT shift drops and pickups. No night surcharge." }
     ],
     latitude: 12.9634,
@@ -590,13 +590,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Keelkattalai"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "11 km", fare: "₹450" },
+      { destination: "Chennai Airport", distance: "11 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "40 km", fare: "₹1,100" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
-      { question: "Are cabs available from Medavakkam to Chennai Airport?", answer: "Yes, airport transfer ₹400-550. Quick 20-25 minute ride via Velachery." },
+      { question: "Are cabs available from Medavakkam to Chennai Airport?", answer: "Yes, airport transfer ₹800 (sedan, fixed distance slab). Quick 20-25 minute ride via Velachery." },
       { question: "What is the taxi fare from Medavakkam to Pondicherry?", answer: "Sedan fare ₹3,200 all-inclusive. Journey takes 3 hours via OMR-ECR." },
       { question: "Can I book round trip cabs from Medavakkam?", answer: "Yes, round trip packages available with 250km/day minimum. Driver accommodation included." }
     ],
@@ -619,14 +619,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Navalur OMR"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "18 km", fare: "₹700" },
+      { destination: "Chennai Airport", distance: "18 km", fare: "₹1,000" },
       { destination: "Pondicherry", distance: "125 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "25 km", fare: "₹700" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
       { question: "Are cabs available from SIPCOT IT Park?", answer: "Yes, City Cabs provides 24/7 pickup from all IT parks in Sholinganallur. Corporate accounts available." },
-      { question: "What is the airport fare from Sholinganallur?", answer: "Airport transfer ₹650-850. Takes 35-45 minutes depending on traffic." },
+      { question: "What is the airport fare from Sholinganallur?", answer: "Airport transfer ₹1,000 (sedan, fixed distance slab). Takes 35-45 minutes depending on traffic." },
       { question: "Can I book daily office cabs from Sholinganallur?", answer: "Office cab trips can be pre-booked. Contact us with your schedule for a quote." }
     ],
     latitude: 12.9010,
@@ -681,13 +681,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Mahabalipuram", distance: "55 km", fare: "₹1,400" },
-      { destination: "Chennai Airport", distance: "15 km", fare: "₹600" },
+      { destination: "Chennai Airport", distance: "15 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" }
     ],
     faqs: [
       { question: "Can I book a cab from Mylapore to Tirupati?", answer: "Yes, one-way sedan fare ₹3,500. Early morning pickup available for darshan." },
       { question: "Are cabs available near Kapaleeshwarar Temple?", answer: "Yes, City Cabs serves all Mylapore areas 24/7. Temple vicinity pickup available." },
-      { question: "What is the airport taxi fare from Mylapore?", answer: "Airport transfer ₹550-700. Takes 30-40 minutes via Adyar." }
+      { question: "What is the airport taxi fare from Mylapore?", answer: "Airport transfer ₹800 (sedan, fixed distance slab). Takes 30-40 minutes via Adyar." }
     ],
     latitude: 13.0339,
     longitude: 80.2676,
@@ -737,7 +737,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Chetpet"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "17 km", fare: "₹650" },
+      { destination: "Chennai Airport", distance: "17 km", fare: "₹1,000" },
       { destination: "Vellore CMC", distance: "135 km", fare: "₹2,800" },
       { destination: "Tirupati", distance: "145 km", fare: "₹3,500" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
@@ -745,7 +745,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     faqs: [
       { question: "Are cabs available from Kilpauk Medical College?", answer: "Yes, 24/7 pickup from KMC and surrounding areas. Medical emergency travel available." },
       { question: "What is the fare from Kilpauk to Vellore CMC?", answer: "Sedan fare ₹2,800-3,300. 2.5-3 hour journey. Medical travel packages available." },
-      { question: "Can I book airport cabs from Kilpauk?", answer: "Yes, airport transfer ₹600-750. Pre-book for early morning flights." }
+      { question: "Can I book airport cabs from Kilpauk?", answer: "Yes, airport transfer ₹1,000 (sedan, fixed distance slab). Pre-book for early morning flights." }
     ],
     latitude: 13.0833,
     longitude: 80.2417,
@@ -766,14 +766,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "West Mambalam"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "14 km", fare: "₹550" },
+      { destination: "Chennai Airport", distance: "14 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Rameshwaram", distance: "550 km", fare: "₹10,500" }
     ],
     faqs: [
       { question: "Are cabs available from Kodambakkam film studios?", answer: "Yes, City Cabs serves all studios and production houses. Film industry packages available." },
-      { question: "What is the airport fare from Kodambakkam?", answer: "Airport transfer ₹500-650. Takes 30-35 minutes via Guindy." },
+      { question: "What is the airport fare from Kodambakkam?", answer: "Airport transfer ₹800 (sedan, fixed distance slab). Takes 30-35 minutes via Guindy." },
       { question: "Can I book a cab from Vadapalani Temple?", answer: "Yes, temple area pickup available 24/7. Tirupati packages from Vadapalani also available." }
     ],
     latitude: 13.0510,
@@ -798,13 +798,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
-      { destination: "Chennai Airport", distance: "12 km", fare: "₹500" },
+      { destination: "Chennai Airport", distance: "12 km", fare: "₹800" },
       { destination: "Palani", distance: "350 km", fare: "₹6,800" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
       { question: "Can I book a cab from Vadapalani Temple to Palani?", answer: "Yes, Vadapalani to Palani (Lord Murugan temple tour) sedan fare ₹6,800-7,500. Pilgrimage packages available." },
-      { question: "What is the airport fare from Vadapalani?", answer: "Airport transfer ₹450-600. Quick 25-30 minute ride via Guindy." },
+      { question: "What is the airport fare from Vadapalani?", answer: "Airport transfer ₹800 (sedan, fixed distance slab). Quick 25-30 minute ride via Guindy." },
       { question: "Are cabs available from Forum Vijaya Mall?", answer: "Yes, City Cabs provides pickup from Forum Vijaya Mall and all Vadapalani areas." }
     ],
     latitude: 13.0525,
@@ -826,14 +826,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Ashok Pillar"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "13 km", fare: "₹500" },
+      { destination: "Chennai Airport", distance: "13 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
       { destination: "Ooty", distance: "530 km", fare: "₹9,500" }
     ],
     faqs: [
       { question: "How to book a cab from Ashok Nagar?", answer: "Call +91 8428297982 or book online. Doorstep pickup from all Ashok Nagar avenues." },
-      { question: "What is the airport taxi fare from Ashok Nagar?", answer: "Airport transfer ₹450-600. Takes 25-30 minutes via Guindy." },
+      { question: "What is the airport taxi fare from Ashok Nagar?", answer: "Airport transfer ₹800 (sedan, fixed distance slab). Takes 25-30 minutes via Guindy." },
       { question: "Are outstation cabs available 24/7?", answer: "Yes, City Cabs operates 24/7 in Ashok Nagar. Early morning and late night pickups available." }
     ],
     latitude: 13.0375,
@@ -855,14 +855,14 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Nesapakkam"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "11 km", fare: "₹450" },
+      { destination: "Chennai Airport", distance: "11 km", fare: "₹800" },
       { destination: "Tirupati", distance: "138 km", fare: "₹3,300" },
       { destination: "Pondicherry", distance: "158 km", fare: "₹3,200" },
       { destination: "Madurai", distance: "460 km", fare: "₹8,800" }
     ],
     faqs: [
       { question: "Are cabs available from K.K. Nagar 100 Feet Road?", answer: "Yes, City Cabs serves all K.K. Nagar areas 24/7. Pickup from 100 Feet Road, Anna Arch, and all streets." },
-      { question: "What is the airport fare from K.K. Nagar?", answer: "Airport transfer ₹400-550. Quick 20-25 minute ride via Guindy." },
+      { question: "What is the airport fare from K.K. Nagar?", answer: "Airport transfer ₹800 (sedan, fixed distance slab). Quick 20-25 minute ride via Guindy." },
       { question: "Can I book a round trip to Tirupati from K.K. Nagar?", answer: "Yes, round trip packages available with darshan time. One-way drop from ₹3,500. " + TIRUPATI_PACKAGE_SUMMARY }
     ],
     latitude: 13.0333,
@@ -884,13 +884,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Ambattur OT"
     ],
     popularRoutes: [
-      { destination: "Chennai Airport", distance: "18 km", fare: "₹700" },
+      { destination: "Chennai Airport", distance: "18 km", fare: "₹1,000" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,300" },
       { destination: "Vellore", distance: "125 km", fare: "₹2,600" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
-      { question: "How to book a cab from Mogappair to Chennai Airport?", answer: "Call +91 8428297982. Airport transfer ₹650-800. Takes 35-45 minutes via Chennai Bypass." },
+      { question: "How to book a cab from Mogappair to Chennai Airport?", answer: "Call +91 8428297982. Airport transfer ₹1,000 (sedan, fixed distance slab). Takes 35-45 minutes via Chennai Bypass." },
       { question: "Are cabs available from Mogappair Golden Flats?", answer: "Yes, doorstep pickup from Golden Flats and all Mogappair areas 24/7." },
       { question: "What is the taxi fare from Mogappair to Tirupati?", answer: "One-way sedan fare ₹3,500. Early morning pickup available for darshan." }
     ],

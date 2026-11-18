@@ -706,6 +706,28 @@ requires('47d. /routes React intro from shared source', 'src/pages/Routes.tsx', 
 requires('47e. /locations React intro from shared source', 'src/pages/Locations.tsx', [/\{LOCATIONS_HERO_INTRO\}/]);
 requires('47f. /cab-booking-chennai React intro from shared source', 'src/pages/BookReliableCab.tsx', [/\{CAB_BOOKING_HERO_INTRO\}/]);
 
+
+// 48b–48d. Pricing truth: no ₹399 night fare, no night surcharge/surge multipliers,
+// Sedan airport transfers within 15 km never below the ₹800 floor.
+{
+  const PRICE_FILES = ['src/pages/NightTaxiChennai.tsx', 'scripts/vite-plugin-prerender.mjs', 'src/pages/Contact.tsx',
+    'src/pages/ReliableCabBookingServiceAlias.tsx', 'src/data/chennaiLocalities.ts', 'src/config/seoConfig.ts', 'index.html'];
+  const bad = [];
+  for (const f of PRICE_FILES) {
+    const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    if (/₹\s?399\b|price:\s*"399"/.test(t)) bad.push(`${f}: ₹399 night fare`);
+    if (/(?<!no |zero |without )night (surcharge|charge) (applies|of|extra)|\b[23](x|×) (surge|fare)|surge (pricing )?applies at City Cabs/i.test(t)) bad.push(`${f}: night/surge multiplier claim`);
+  }
+  const loc = fs.readFileSync(path.join(ROOT, 'src/data/chennaiLocalities.ts'), 'utf8');
+  for (const m of loc.matchAll(/destination: "Chennai Airport", distance: "(\d+) km", fare: "₹([\d,]+)/g)) {
+    if (+m[1] <= 15 && +m[2].replace(/,/g, '') < 800) bad.push(`chennaiLocalities: ${m[1]} km airport ₹${m[2]} < ₹800`);
+  }
+  const c = fs.readFileSync(path.join(ROOT, 'src/pages/Contact.tsx'), 'utf8');
+  if (/"lowPrice":\s*"[3-7]\d{2}"/.test(c) || /airport fares from ₹[3-7]\d{2}\b/.test(c)) bad.push('Contact.tsx: sub-₹800 airport floor');
+  if (bad.length) failures.push('48b. Pricing truth: ' + bad.join('; '));
+  else notes.push('OK  48b. No ₹399 night fare, no surcharge/surge multiplier, Sedan ≤15 km airport ≥ ₹800');
+}
+
 // ── Report ────────────────────────────────────────────────────────────────
 console.log('\nP0/P1 TRUTH-SYNC REGRESSION GUARD\n' + '='.repeat(60));
 notes.forEach((n) => console.log('  ' + n));

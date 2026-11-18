@@ -137,7 +137,7 @@ const ReliableCabBookingServiceAlias = () => {
                   <p className="text-muted-foreground">
                     Flight-tracked pickup at T1/T2/T4, 30 min free wait (domestic) · 60 min (international), meet-and-greet
                     at arrivals. Fixed sedan ₹800 / SUV ₹1,200 to most Chennai localities;
-                    OMR/ECR and Tambaram from ₹650.
+                    Tambaram and OMR/ECR from ₹800 (sedan, up to 15 km; longer trips follow the distance slab).
                   </p>
                 </CardContent>
               </Card>

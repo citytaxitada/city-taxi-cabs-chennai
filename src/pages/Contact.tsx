@@ -55,7 +55,7 @@ const contactFaqs = [
  },
  {
   question: "What is the one-way fare from Chennai Airport to popular destinations?",
-  answer: "One-way drop fares from Chennai Airport (MAA): To T Nagar/Anna Nagar: ₹800-1000 (Sedan), To OMR/Velachery: ₹700-900, To Pondicherry: ₹3000-3300, To Tirupati: ₹3,500, To Bangalore: ₹6300-7000. Fares include fuel and driver charges. Toll, permit and parking are extra; there is no night surcharge. SUVs cost approximately 40% more. Get exact quotes by sharing your pickup and drop locations."
+  answer: "One-way drop fares from Chennai Airport (MAA): To T Nagar/Anna Nagar: ₹800-1000 (Sedan), To OMR/Velachery: ₹800-1,200 by distance slab, To Pondicherry: ₹3000-3300, To Tirupati: ₹3,500, To Bangalore: ₹6300-7000. Fares include fuel and driver charges. Toll, permit and parking are extra; there is no night surcharge. SUVs cost approximately 40% more. Get exact quotes by sharing your pickup and drop locations."
  },
  {
   question: "Do you provide airport transfers for both domestic and international terminals?",
@@ -397,7 +397,7 @@ export default function Contact() {
     "offers": {
      "@type": "AggregateOffer",
      "priceCurrency": "INR",
-     "lowPrice": "700",
+     "lowPrice": "800",
      "highPrice": "5500",
      "offerCount": "20",
      "availability": "https://schema.org/InStock"
@@ -746,7 +746,7 @@ export default function Contact() {
           <CardTitle className="text-base text-primary">Transparent Pricing</CardTitle>
          </CardHeader>
          <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
-          Fixed airport fares from ₹700, outstation sedans ₹15/km, SUVs ₹22/km. Instant WhatsApp quotes, no surge pricing, no hidden tolls — what you see is what you pay.
+          Fixed airport fares from ₹800 (sedan, up to 15 km), outstation sedans ₹15/km, SUVs ₹22/km. Instant WhatsApp quotes, no surge pricing, no hidden tolls — what you see is what you pay.
          </CardContent>
         </Card>
         <Card className="brand-border-card rounded-lg">

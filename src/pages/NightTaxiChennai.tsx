@@ -16,7 +16,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const NightTaxiChennai = () => {
   const currentDate = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/night-taxi-chennai";
-  const pageTitle = "24 Hour Taxi Chennai ₹399 | Late-Night & Early Cab";
+  const pageTitle = "24 Hour Taxi Chennai | Late-Night & Early Morning Cab";
   const pageDescription = "Late-night Chennai cab for early-morning airport runs, red-eye flights and outstation trips. 24/7 service on advance booking.";
 
   const faqs = [
@@ -37,7 +37,7 @@ const NightTaxiChennai = () => {
         { "@type": "ListItem", position: 2, name: "Services", item: "https://cabschennai.in/services" },
         { "@type": "ListItem", position: 3, name: "Night Taxi", item: pageUrl }
       ]},
-      { "@type": "TaxiService", name: "Night Taxi Service Chennai - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Night Taxi Service", offers: { "@type": "Offer", priceCurrency: "INR", price: "399", availability: "https://schema.org/InStock", description: "24/7 night cab from ₹399 base fare, no night surcharge" }, hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" }, areaServed: { "@type": "City", name: "Chennai" } },
+      { "@type": "TaxiService", name: "Night Taxi Service Chennai - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Night Taxi Service", hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" }, areaServed: { "@type": "City", name: "Chennai" } },
       { "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
       { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹",   }
     ]
