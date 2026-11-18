@@ -266,8 +266,7 @@ export default function Contact() {
     "name": "Contact City Cabs Chennai - 24/7 Taxi Booking",
     "description": "Contact City Cabs Chennai for reliable taxi services. Call +91 8428297982 for airport transfers, outstation cabs, and local taxi booking.",
     "isPartOf": { "@id": "https://cabschennai.in/#website" },
-    "datePublished": "2024-01-15",
-    "dateModified": new Date().toISOString().split('T')[0]
+    "datePublished": "2024-01-15"
    },
    {
     "@type": "BreadcrumbList",
@@ -419,7 +418,7 @@ export default function Contact() {
 
  const seo = {
   title: "Contact City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982",
-  description: "Contact City Cabs Chennai for reliable, safe & affordable cab service across Chennai, Gummidipoondi, Ponneri, Tada, Sri City and MAA Airport counter. Call +91 8428297982 for 24/7 airport transfers, outstation cabs and one-way drops.",
+  description: "Contact City Cabs Chennai for reliable, safe & affordable cab service across Chennai, Gummidipoondi, Ponneri, Tada, Sri City and Chennai Airport (MAA). Call +91 8428297982 for 24/7 airport transfers, outstation cabs and one-way drops.",
   keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, MAA airport cab counter, Tada cab, Ponneri taxi, Chennai airport drop taxi, City Cabs booking, drop taxi Chennai"
  };
 
@@ -486,7 +485,7 @@ export default function Contact() {
             <div>
              <h3 className="font-semibold mb-1">Phone</h3>
              <p className="text-muted-foreground">+91 8428297982</p>
-             <p className="text-sm text-muted-foreground">Available 24/7</p>
+             <p className="text-sm text-muted-foreground">Human support 05:00–22:00 · 24/7 service on advance booking</p>
             </div>
            </div>
 
@@ -522,9 +521,9 @@ export default function Contact() {
             <div>
              <h3 className="font-semibold mb-1">Business Hours</h3>
              <p className="text-muted-foreground">
-              <strong>24/7 Service Available</strong> (Reservation)<br />
-              Office: Monday - Sunday<br />
-              09:00 hours - 21:00 hours
+              <strong>24/7 service on advance booking</strong><br />
+              05:00–22:00 human dispatch/support<br />
+              22:01–04:59 AI support
              </p>
             </div>
            </div>
@@ -550,7 +549,7 @@ export default function Contact() {
             <Button variant="outline" size="lg" className="w-full justify-start border-primary text-primary hover:bg-primary/10" asChild>
              <a href="tel:+918428297982" aria-label="Call City Cabs Chennai at +91 8428297982">
               <Phone className="mr-2 h-5 w-5" aria-hidden="true" />
-              Call Now - 24/7 Available
+              Call Now (05:00–22:00)
              </a>
             </Button>
             <Button variant="outline" size="lg" className="w-full justify-start border-primary text-primary hover:bg-primary/10" asChild>
@@ -708,7 +707,7 @@ export default function Contact() {
         Reliable, Safe & Affordable Cab Service Across Chennai, Tamil Nadu & Andhra Pradesh
        </h2>
        <p className="text-center text-muted-foreground mb-10 max-w-3xl mx-auto text-justify">
-        City Cabs Chennai runs two offices — the Anna Nagar head office in Chennai and the Sri City branch in Andhra Pradesh — supported by stationed-fleet operating hubs at Gummidipoondi, Ponneri, Tada, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our drivers, fleet and transparent fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
+        City Cabs Chennai runs three offices — the Anna Nagar head office in Chennai, the Sri City branch in Andhra Pradesh and the Gummidipoondi branch at KAT Complex, GNT Rd — supported by stationed-fleet operating hubs at Ponneri, Tada, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our drivers, fleet and transparent fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
        </p>
 
        <Card className="brand-border-card rounded-lg mb-8 max-w-5xl mx-auto bg-gradient-to-br from-primary/5 to-secondary/5">
@@ -728,7 +727,7 @@ export default function Contact() {
           <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Fixed transparent fares — no surge, no hidden charges</li>
           <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Sanitised AC sedans, SUVs and Tempo Travellers (4–17 seats)</li>
           <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Direct intercity drops: MAA → Tirupati, Tada, Sri City, Ponneri, Pondicherry, Bangalore, Vellore, Mahabalipuram</li>
-          <li className="flex gap-2"><span className="text-primary font-bold">✓</span> 24/7 helpline, rides, multilingual drivers (English, Tamil, Hindi)</li>
+          <li className="flex gap-2"><span className="text-primary font-bold">✓</span> 24/7 rides on advance booking, human support 05:00–22:00, multilingual drivers (English, Tamil, Hindi)</li>
          </ul>
         </CardContent>
        </Card>
@@ -755,7 +754,7 @@ export default function Contact() {
           <CardTitle className="text-base text-primary">Wide Coverage</CardTitle>
          </CardHeader>
          <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
-          6 physical branches plus 350+ Tamil Nadu locations served. Outstation reach across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry — round-trip or one-way, plus one-way drops into Kerala.
+          3 physical offices plus 350+ Tamil Nadu locations served. Outstation reach across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry — round-trip or one-way, plus one-way drops into Kerala.
          </CardContent>
         </Card>
        </div>
@@ -805,7 +804,7 @@ export default function Contact() {
         <MessageCircle className="h-16 w-16 text-primary mx-auto mb-4" aria-hidden="true" />
         <h2 className="text-3xl font-bold mb-4 text-primary">Need Immediate Assistance? Chat With Us Now!</h2>
         <p className="text-lg text-muted-foreground mb-8 text-justify">
-         Get instant support through our live chat channels. Whether you need urgent taxi booking, have questions about our services, want to modify an existing booking, or need assistance with your journey, our customer support team is available 24/7 to help you. Connect via WhatsApp for fastest response time or call us directly for immediate booking confirmation.
+         Get instant support through our live chat channels. Whether you need urgent taxi booking, have questions about our services, want to modify an existing booking, or need assistance with your journey, our team is here to help: 24/7 service on advance booking, human support 05:00–22:00 and AI support 22:01–04:59. Connect via WhatsApp for fastest response time or call us directly for immediate booking confirmation.
         </p>
         <div className="grid gap-4 md:grid-cols-2 max-w-2xl mx-auto">
          {/* Blue Filled Button */}
@@ -819,7 +818,7 @@ export default function Contact() {
          <Button size="lg" variant="outline" className="h-16 text-lg border-2 border-primary text-primary bg-transparent hover:bg-primary/10" asChild>
           <a href="tel:+918428297982" aria-label="Call City Cabs Chennai now">
            <Phone className="mr-2 h-6 w-6" aria-hidden="true" />
-           Call Now - 24/7
+           Call Now (05:00–22:00)
           </a>
          </Button>
         </div>
@@ -840,7 +839,7 @@ export default function Contact() {
         We sincerely appreciate your interest in City Cabs Chennai, the leading taxi service provider in Chennai and Tamil Nadu. 
         Whether you're planning an airport transfer, outstation trip, wedding transportation, corporate travel, or daily commute, we're committed to 
         making your journey safe, comfortable, and memorable. Your trust drives us to maintain the highest standards of service, 
-        cleanliness, and punctuality. Our driver and vehicle details shared before pickup and well-maintained fleet are ready to serve you 24/7.
+        cleanliness, and punctuality. Our driver and vehicle details shared before pickup and well-maintained fleet are ready to serve you 24/7 on advance booking.
        </p>
        <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8 text-justify">
         Thank you for choosing City Cabs Chennai - where every journey matters. We look forward to serving you and making your travel experience exceptional!
@@ -868,7 +867,7 @@ export default function Contact() {
        <div className="max-w-4xl mx-auto">
         <h2 className="text-2xl font-bold text-center mb-6 text-primary">About City Cabs Chennai</h2>
         <p className="text-lg text-muted-foreground text-justify leading-relaxed">
-         Welcome to City Cabs Chennai, your taxi service in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our driver and vehicle details shared before pickup support comfortable, punctual service 24/7. Located in Anna Nagar West Extension, Chennai, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and book your next trip with City Cabs Chennai.
+         Welcome to City Cabs Chennai, your taxi service in Chennai and Tamil Nadu. We specialize in airport transfers, outstation trips, full-day and half-day rentals, and intercity travel. Our driver and vehicle details shared before pickup support comfortable, punctual service 24/7 on advance booking. Located in Anna Nagar West Extension, Chennai, we offer competitive rates, well-maintained vehicles including sedans, SUVs, and maxi cabs, and instant booking through phone, email, or WhatsApp. Whether you need a quick airport pickup, a family trip to Pondicherry, or corporate transportation, City Cabs Chennai delivers reliable service with a smile. Our fleet includes Hyundai Aura sedans, Toyota Innova Crysta SUVs, and Tempo Traveller maxi cabs to accommodate all your travel needs. Contact us today for hassle-free booking and book your next trip with City Cabs Chennai.
         </p>
        </div>
       </div>
