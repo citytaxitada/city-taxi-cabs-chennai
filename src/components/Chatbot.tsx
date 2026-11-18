@@ -430,7 +430,7 @@ const Chatbot = () => {
     } catch (error) {
       console.error('Error calling chatbot:', error);
       
-      const fallbackMessage = "I'm having trouble connecting right now. For immediate assistance, please call/WhatsApp +91 84282 97982. We're available 24/7!";
+      const fallbackMessage = "I'm having trouble connecting right now. For immediate assistance, please call/WhatsApp +91 84282 97982. Human support is available 05:00–22:00 IST.";
       setMessages(prev => [...prev, { role: "bot", content: fallbackMessage }]);
       
       if (voiceEnabled) {

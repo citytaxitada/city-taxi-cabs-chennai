@@ -23,7 +23,7 @@ import { CONTACT_HERO } from "@/data/staticPageHeroes";
 const contactFaqs = [
  {
   question: "What taxi services does City Cabs Chennai offer?",
-  answer: "City Cabs Chennai provides comprehensive taxi services including airport transfers to Chennai International Airport, outstation trips to popular destinations like Pondicherry, Tirupati, Coimbatore, and Bangalore, full-day rentals (12 hours/120 km), half-day rentals (4 hours/40 km), corporate transportation, wedding car rentals, and intercity travel across Tamil Nadu. We operate 24/7 with driver and vehicle details shared before pickup and well-maintained vehicles."
+  answer: "City Cabs Chennai provides comprehensive taxi services including airport transfers to Chennai International Airport, outstation trips to popular destinations like Pondicherry, Tirupati, Coimbatore, and Bangalore, full-day rentals (12 hours/120 km), half-day rentals (4 hours/40 km), corporate transportation, wedding car rentals, and intercity travel across Tamil Nadu. We offer 24/7 service on advance booking with driver and vehicle details shared before pickup and well-maintained vehicles."
  },
  {
   question: "What types of vehicles are available for booking?",
@@ -51,7 +51,7 @@ const contactFaqs = [
  },
  {
   question: "How do I book airport pickup for late-night or early morning flights?",
-  answer: "We provide 24/7 airport transfer services for all flight timings including red-eye and early morning flights. Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide, so pickup can be revised for confirmed delays. For international arrivals, we offer name-board meet-and-greet at the current airport pickup point. Book at least 4 hours in advance for domestic flights and 6 hours for international arrivals. There is no night surcharge."
+  answer: "We provide pre-booked 24/7 airport transfer services, subject to booking confirmation, for all flight timings including red-eye and early morning flights. Flight monitoring is available for applicable pre-booked airport bookings using the flight details you provide, so pickup can be revised for confirmed delays. For international arrivals, we offer name-board meet-and-greet at the current airport pickup point. Book at least 4 hours in advance for domestic flights and 6 hours for international arrivals. There is no night surcharge."
  },
  {
   question: "What is the one-way fare from Chennai Airport to popular destinations?",

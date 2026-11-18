@@ -154,7 +154,7 @@ const Routes = () => {
             "name": "How do I book an outstation cab from Chennai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can book an outstation cab through our website cabschennai.in, call us at +91 84282 97982, or WhatsApp us directly. We provide instant confirmation and 24/7 booking support."
+              "text": "You can book an outstation cab through our website cabschennai.in, call us at +91 84282 97982, or WhatsApp us directly. We provide online booking requests any time; human support 05:00–22:00 IST, subject to confirmation and vehicle availability."
             }
           }
         ]
@@ -464,7 +464,7 @@ const Routes = () => {
               Ready to Book Your Outstation Cab?
             </h2>
             <p className="text-lg mb-6 opacity-90">
-              Get instant quote and confirmation. 24/7 booking available.
+              Get instant quote and confirmation. Online booking requests accepted any time.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 

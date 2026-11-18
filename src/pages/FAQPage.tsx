@@ -20,7 +20,7 @@ const faqCategories = [
     faqs: [
       {
         question: "How do I book an outstation cab from Chennai?",
-        answer: "Booking a cab with City Cabs Chennai is easy! You can book instantly by calling +91 84282 97982, messaging us on WhatsApp at +91 84282 97982, or filling out our online booking form on the website. Our team will confirm your booking within minutes and send you the driver details before your trip. We operate 24/7, so you can book anytime."
+        answer: "Booking a cab with City Cabs Chennai is easy! You can book instantly by calling +91 84282 97982, messaging us on WhatsApp at +91 84282 97982, or filling out our online booking form on the website. Our team will confirm your booking within minutes and send you the driver details before your trip. 24/7 service on advance booking; human dispatch/support 05:00–22:00 IST and AI support 22:01–04:59 IST."
       },
       {
         question: "Can I book a cab for same-day travel?",
@@ -68,7 +68,7 @@ const faqCategories = [
     faqs: [
       {
         question: "Do you provide airport pickup services in Chennai?",
-        answer: "Yes, we specialize in Chennai Airport (MAA) transfers with reliable pickup and drop services. Flight monitoring is available for applicable pre-booked airport bookings, with name-board meet-and-greet at the current airport pickup point. Airport transfer fares range from ₹800-₹2,500 depending on your destination within Chennai and vehicle type chosen. We're available 24/7 for all domestic and international flights."
+        answer: "Yes, we specialize in Chennai Airport (MAA) transfers with reliable pickup and drop services. Flight monitoring is available for applicable pre-booked airport bookings, with name-board meet-and-greet at the current airport pickup point. Airport transfer fares range from ₹800-₹2,500 depending on your destination within Chennai and vehicle type chosen. Pre-booked airport trips are serviced 24/7 for all domestic and international flights, subject to booking confirmation."
       },
       {
         question: "What types of vehicles are available for booking?",
@@ -342,7 +342,7 @@ const FAQPage = () => {
             <div className="max-w-3xl mx-auto mt-12 text-center p-8 bg-muted/30 rounded-2xl">
               <h2 className="text-2xl font-bold mb-4">Still Have Questions?</h2>
               <p className="text-muted-foreground mb-6">
-                Can't find the answer you're looking for? Our team is here to help 24/7.
+                Can't find the answer you're looking for? Our team is available 05:00–22:00 IST, with AI support overnight.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild size="lg">

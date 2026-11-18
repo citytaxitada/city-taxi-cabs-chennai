@@ -1337,7 +1337,7 @@ const Tariff = () => {
           <div className="text-center space-y-6 py-8 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl p-8">
             <h2 className="text-2xl md:text-3xl font-bold">Ready to Book Your Cab?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto text-justify">
-              Get instant quotes and booking confirmation. Available 24/7 for all your transportation needs.
+              Get instant quotes and booking confirmation. 24/7 service on advance booking; human support 05:00–22:00 IST.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <a href="tel:+918428297982">

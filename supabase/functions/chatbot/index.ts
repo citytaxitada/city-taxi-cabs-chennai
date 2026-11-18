@@ -15,7 +15,7 @@ COMPANY INFORMATION:
 - Phone/WhatsApp: +91 84282 97982
 - Email: booking@cabschennai.in
 - Address: #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai, Tamil Nadu 600101, India
-- Business Hours: 24/7 Service for Reservations | Office: Monday-Sunday 09:00-21:00
+- Business Hours: 24/7 service on advance booking | Human dispatch/support 05:00-22:00 IST | AI support 22:01-04:59 IST. Never claim 24/7 human support.
 - Website: https://cabschennai.in
 
 === WEBSITE PAGES & TOOLS ===
@@ -336,14 +336,14 @@ serve(async (req) => {
     }
     if (!checkGlobalCap()) {
       return new Response(
-        JSON.stringify({ response: "Our chat assistant is busy right now. Please call or WhatsApp +91 84282 97982 — we're available 24/7." }),
+        JSON.stringify({ response: "Our chat assistant is busy right now. Please call or WhatsApp +91 84282 97982 — human support 05:00–22:00 IST." }),
         { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
     const rl = checkRateLimit(clientIP);
     if (!rl.ok) {
       const msg = rl.daily
-        ? "You've reached the daily chat limit. For immediate help, please call or WhatsApp +91 84282 97982 — we're available 24/7."
+        ? "You've reached the daily chat limit. For immediate help, please call or WhatsApp +91 84282 97982 — human support 05:00–22:00 IST."
         : "You're sending too many messages. Please wait a moment and try again, or call +91 84282 97982 for immediate assistance.";
       return new Response(
         JSON.stringify({ response: msg }),
@@ -468,13 +468,13 @@ CUSTOMER QUERY: ${message}`;
       
       if (response.status === 429) {
         return new Response(
-          JSON.stringify({ response: "We're experiencing high demand right now. Please call or WhatsApp +91 84282 97982 for immediate assistance. We're available 24/7!" }),
+          JSON.stringify({ response: "We're experiencing high demand right now. Please call or WhatsApp +91 84282 97982 for immediate assistance. Human support 05:00–22:00 IST." }),
           { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
       
       return new Response(
-        JSON.stringify({ response: "I'm having trouble connecting. Please call or WhatsApp +91 84282 97982 for immediate assistance. We're available 24/7!" }),
+        JSON.stringify({ response: "I'm having trouble connecting. Please call or WhatsApp +91 84282 97982 for immediate assistance. Human support 05:00–22:00 IST." }),
         { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -492,7 +492,7 @@ CUSTOMER QUERY: ${message}`;
     console.error('Chatbot error:', error);
     
     return new Response(
-      JSON.stringify({ response: "I'm having trouble connecting. Please call or WhatsApp +91 84282 97982. We're available 24/7!" }),
+      JSON.stringify({ response: "I'm having trouble connecting. Please call or WhatsApp +91 84282 97982. Human support 05:00–22:00 IST." }),
       { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }

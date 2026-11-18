@@ -507,7 +507,7 @@ const RoutePageTemplate = ({
                     {published ? `Booking your ${from} to ${to} cab is quick and easy. ${published.directAnswer} Driver and vehicle details are shared before pickup after booking confirmation.` : <>Booking your {from} to {to} cab is quick and easy. Choose from sedan (Swift Dzire, Hyundai Aura), SUV (Innova Crysta, Ertiga), or Tempo Traveller based on your group size and luggage needs. Sedan fares start at ₹{sedanFare}, SUV at ₹{suvFare}, and Maxi Cab at ₹{maxiCabFare}. All fares include driver bata and are exclusive of toll charges ({tollCharges}). Driver and vehicle details are shared before pickup after booking confirmation.</>}
                   </p>
                   <p className="text-justify">
-                    City Cabs Chennai has been a trusted outstation taxi provider since 2015, completing over 10,000 trips on this route. Our {from} to {to} taxi service is available 24/7, including early morning airport pickups and late-night drops. NRI and international travelers can pre-book their drop cab online and pay via UPI, credit card, or cash. Experience safe, reliable, and transparent cab service on every ride.
+                    City Cabs Chennai has been a trusted outstation taxi provider since 2015, completing over 10,000 trips on this route. Our {from} to {to} taxi service is available 24/7 on advance booking, including early morning airport pickups and late-night drops. NRI and international travelers can pre-book their drop cab online and pay via UPI, credit card, or cash. Experience safe, reliable, and transparent cab service on every ride.
                   </p>
                 </div>
               </div>
@@ -635,7 +635,7 @@ const RoutePageTemplate = ({
                 Ready to Book Your {from} to {to} Cab?
               </h2>
               <p className="text-lg mb-6 opacity-90">
-                Get instant confirmation with driver details. Available 24/7.
+                Driver details shared before pickup. 24/7 service on advance booking.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" variant="secondary" onClick={() => scrollToBooking("book_now")}>

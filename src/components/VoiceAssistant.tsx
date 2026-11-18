@@ -96,7 +96,7 @@ const ROUTE_TOPICS: Topic[] = allRoutes.map((r) => ({
 
 // Service Topics — every dedicated service landing page
 const SERVICE_TOPICS: Topic[] = [
-  { label: "Airport Cabs", query: "Tell me about airport transfer services. We provide 24/7 Chennai Airport pickup and drop. Flight monitoring is available for applicable pre-booked airport bookings. Name board meet and greet at the current airport pickup point. Prices start from 600 rupees. Visit cabschennai.in/airport-transfers.", category: 'services' },
+  { label: "Airport Cabs", query: "Tell me about airport transfer services. We provide pre-booked 24/7 Chennai Airport pickup and drop. Flight monitoring is available for applicable pre-booked airport bookings. Name board meet and greet at the current airport pickup point. Prices start from 600 rupees. Visit cabschennai.in/airport-transfers.", category: 'services' },
   { label: "One Way Drop", query: "Tell me about one-way cab service from Chennai. Pay only for one-way travel with no return charges. Sedan at 14 rupees per kilometer. SUV at 20 rupees per kilometer. Visit cabschennai.in/one-way-cab-chennai.", category: 'services' },
   { label: "Outstation Taxi", query: "Tell me about outstation taxi from Chennai. We cover 48 destinations across South India with sedan, SUV and tempo traveller options. Visit cabschennai.in/outstation-taxi-chennai.", category: 'services' },
   { label: "Round Trip", query: "Tell me about round trip cab service. Book for multi-day tours with flexible itinerary. Sedan at 13 rupees per kilometer. SUV at 17 rupees per kilometer. Minimum 250 kilometers per day. Visit cabschennai.in/round-trip-taxi-chennai.", category: 'services' },
@@ -114,7 +114,7 @@ const GENERAL_TOPICS: Topic[] = [
   { label: "Book Now", query: "How do I book a cab with City Cabs? You can book by calling plus 91 8 4 2 8 2 9 7 9 8 2, or via WhatsApp, or through our website booking form at cabschennai.in/cab-booking-chennai.", category: 'general' },
   { label: "Contact", query: "What is your contact number? Call us at plus 91 8 4 2 8 2 9 7 9 8 2 or message on WhatsApp at the same number. We are available 24 hours 7 days a week.", category: 'general' },
   { label: "WhatsApp Booking", query: "How can I book via WhatsApp? Send your travel details to plus 91 8 4 2 8 2 9 7 9 8 2 on WhatsApp. Include pickup location, drop location, date, time, and vehicle preference.", category: 'general' },
-  { label: "24/7 Service", query: "Do you operate 24 hours? Yes, City Cabs operates 24 hours a day, 7 days a week, 365 days a year including holidays.", category: 'general' },
+  { label: "24/7 Service", query: "Do you operate 24 hours? City Cabs offers 24/7 service on advance booking, including holidays. Human dispatch and support is 05:00 to 22:00, and AI support covers 22:01 to 04:59.", category: 'general' },
   { label: "Travel Guide", query: "Tell me about the travel guide for Mahabalipuram and Kanchipuram from Chennai Airport. Visit cabschennai.in/travel-guide for details.", category: 'travel' },
   { label: "Sitemap", query: "Where can I find all pages on your website? Visit cabschennai.in/sitemap for the full visual sitemap with every service, route and locality we cover.", category: 'general' },
   { label: "Refund Policy", query: "What is your refund policy? Refunds are processed within 3 to 5 business days for card payments and instant for UPI. Full details at cabschennai.in/refund-policy.", category: 'general' },

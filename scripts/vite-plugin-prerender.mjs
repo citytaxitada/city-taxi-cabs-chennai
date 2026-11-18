@@ -1091,7 +1091,7 @@ export function prerenderPlugin() {
       );
       meta = {
        title: localityTitle,
-       description: `Book cabs from ${loc.name}, Chennai. Airport drops, outstation to ${loc.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.`.slice(0, 160),
+       description: `Book cabs from ${loc.name}, Chennai. Airport drops, outstation to ${loc.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 on advance booking. Sedan, SUV, Tempo.`.slice(0, 160),
        h1: `Cab Service in ${loc.name}, Chennai`,
        intro: loc.description,
        answers: [{

@@ -18,9 +18,9 @@ const services = [{
   icon: Plane,
   title: "Chennai Airport Taxi Service (MAA)",
   slug: "airport-transfer",
-  shortDescription: "Reliable 24/7 airport cab service for Chennai International Airport with flight monitoring on applicable pre-booked bookings, meet & greet service, and punctual pickups for domestic and international terminals.",
-  fullDescription: "Book hassle-free Chennai Airport cab services with City Cabs for seamless transfers to and from Chennai International Airport (MAA). Our dedicated airport taxi service operates round-the-clock, serving both domestic and international terminals with flight monitoring on applicable pre-booked bookings. Whether you're arriving at Chennai Airport or need a reliable pickup for your departure, our chauffeurs provide name-board meet-and-greet at the current airport pickup point, assist with luggage handling, and ensure comfortable transportation to any destination within Chennai or outstation locations. We understand the importance of punctuality for airport transfers, which is why our drivers arrive ahead of schedule and, where flight details are provided on a pre-booked trip, pickup times are revised for confirmed delays or early arrivals. Our airport transfer service includes complimentary waiting time, clean and air-conditioned vehicles, and fixed pricing with no surge charges during peak hours or late-night travel.",
-  features: ["Flight Monitoring on Pre-Booked Airport Trips", "Meet & Greet at Arrivals", "Complimentary 30-Minute Waiting", "Fixed Rates - No Surge Pricing", "24/7 Airport Pickup & Drop", "Multiple Vehicle Options Available"],
+  shortDescription: "Reliable pre-booked 24/7 airport cab service for Chennai International Airport with flight monitoring on applicable pre-booked bookings, meet & greet service, and punctual pickups for domestic and international terminals.",
+  fullDescription: "Book hassle-free Chennai Airport cab services with City Cabs for seamless transfers to and from Chennai International Airport (MAA). Our dedicated airport taxi service operates round-the-clock on pre-booked trips, serving both domestic and international terminals with flight monitoring on applicable pre-booked bookings. Whether you're arriving at Chennai Airport or need a reliable pickup for your departure, our chauffeurs provide name-board meet-and-greet at the current airport pickup point, assist with luggage handling, and ensure comfortable transportation to any destination within Chennai or outstation locations. We understand the importance of punctuality for airport transfers, which is why our drivers arrive ahead of schedule and, where flight details are provided on a pre-booked trip, pickup times are revised for confirmed delays or early arrivals. Our airport transfer service includes complimentary waiting time, clean and air-conditioned vehicles, and fixed pricing with no surge charges during peak hours or late-night travel.",
+  features: ["Flight Monitoring on Pre-Booked Airport Trips", "Meet & Greet at Arrivals", "Complimentary 30-Minute Waiting", "Fixed Rates - No Surge Pricing", "24/7 Pre-Booked Airport Pickup & Drop", "Multiple Vehicle Options Available"],
   keywords: "Chennai airport taxi, MAA airport cab, Chennai airport pickup, airport transfer Chennai"
 }, {
   icon: ArrowRight,
@@ -212,7 +212,7 @@ const Services = () => {
                         <div className="space-y-3">
                           <div className="p-4 bg-background rounded-lg">
                             <div className="text-3xl font-bold text-primary">24/7</div>
-                            <div className="text-sm text-muted-foreground">Available</div>
+                            <div className="text-sm text-muted-foreground">On advance booking</div>
                           </div>
                           <div className="p-4 bg-background rounded-lg">
                             <div className="text-3xl font-bold text-primary">100%</div>

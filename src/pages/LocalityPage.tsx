@@ -173,7 +173,7 @@ const LocalityPage = () => {
   ].find((t) => t.length <= 60) || `${locality.name} Cab Service`;
   const landmarkHint = locality.pickupPoints?.[0] ? ` Pickup near ${locality.pickupPoints[0]}.` : '';
   void landmarkHint;
-  const pageDescription = `Book cabs from ${locality.name}, Chennai. Airport drops, outstation to ${locality.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 service. Sedan, SUV, Tempo.`.slice(0, 160);
+  const pageDescription = `Book cabs from ${locality.name}, Chennai. Airport drops, outstation to ${locality.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 on advance booking. Sedan, SUV, Tempo.`.slice(0, 160);
   const pageKeywords = `${locality.name} cab service, taxi in ${locality.name}, ${locality.name} airport cab, outstation cab from ${locality.name}, drop taxi from ${locality.name}, drop cab ${locality.name}, ${locality.name} to Tirupati taxi, cab near ${locality.name}, taxi near ${locality.name} Chennai, cab service ${locality.name}, airport cab from ${locality.name}, cab near me ${locality.name}, cheapest cab ${locality.name}`;
   const canonicalUrl = `https://cabschennai.in/chennai/${locality.slug}`;
 
@@ -273,7 +273,7 @@ const LocalityPage = () => {
                     <Clock className="w-8 h-8 text-primary" />
                     <div>
                       <p className="text-sm text-muted-foreground">Service Hours</p>
-                      <p className="font-semibold">24/7 Available</p>
+                      <p className="font-semibold">24/7 on Advance Booking</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -416,7 +416,7 @@ const LocalityPage = () => {
                   Looking for a reliable drop taxi from {locality.name}? City Cabs Chennai provides doorstep pickup from all major points in {locality.name} for airport transfers, outstation trips, and local rides. Our drop cab service from {locality.name} covers popular destinations like Pondicherry, Tirupati, Bangalore, Vellore, and Mahabalipuram with transparent one-way pricing starting at ₹15/km for sedans. No return fare is charged on drop taxi bookings.
                 </p>
                 <p>
-                  Whether you need an airport transfer from {locality.name} to Chennai International Airport (MAA), an outstation taxi for a weekend getaway, or a local cab for errands within Chennai, City Cabs has you covered 24/7. Our fleet of well-maintained sedans, SUVs, and tempo travellers ensures a comfortable ride every time. Book your cab from {locality.name} online or call +91 8428297982 for instant confirmation with driver details.
+                  Whether you need an airport transfer from {locality.name} to Chennai International Airport (MAA), an outstation taxi for a weekend getaway, or a local cab for errands within Chennai, City Cabs offers 24/7 service on advance booking. Our fleet of well-maintained sedans, SUVs, and tempo travellers ensures a comfortable ride every time. Book your cab from {locality.name} online or call +91 8428297982 for instant confirmation with driver details.
                 </p>
               </div>
             </div>

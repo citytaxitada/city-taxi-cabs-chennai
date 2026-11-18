@@ -373,7 +373,7 @@ function generateInvoiceHTML(booking: any): string {
                 🙏 Thank you for choosing City Cabs Chennai!
               </p>
               <p style="margin: 10px 0 0; font-size: 11px; color: rgba(255,255,255,0.7);">
-                Safe Travels • Professional Service • 24/7 Support
+                Safe Travels • Pre-booked rides 24/7 • Human support 05:00–22:00 IST
               </p>
             </td>
           </tr>

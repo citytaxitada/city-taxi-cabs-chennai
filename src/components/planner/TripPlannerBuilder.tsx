@@ -445,7 +445,7 @@ export const TripPlannerBuilder = () => {
             {fare != null ? <>8 hr / 80 km package — ₹{fare.toLocaleString("en-IN")}</> : "Exact fare required for this itinerary"}
           </div>
           <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-primary" />24/7 service</span>
+            <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-primary" />24/7 on advance booking</span>
             <span className="flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-primary" />Package fare from our tariff</span>
             <span className="flex items-center gap-1"><MessageCircle className="h-3.5 w-3.5 text-whatsapp" />WhatsApp support</span>
           </div>

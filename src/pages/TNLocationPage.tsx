@@ -282,7 +282,7 @@ const TNLocationPage = () => {
               City Cabs Chennai runs one-way drop taxis and round-trip outstation cabs between
               Chennai and {districtLabel} district, Tamil Nadu. Sedans are billed at ₹15 per km and
               SUVs at ₹22 per km, with toll, driver bata and permit charges applied at actuals on
-              city routes. Bookings are confirmed 24/7 and driver details are shared 60–90 minutes
+              city routes. Booking requests are accepted any time (human confirmation 05:00–22:00 IST) and driver details are shared 60–90 minutes
               before pickup, or by 21:00 IST for early-morning departures.
             </p>
             <p className="text-muted-foreground">
@@ -768,7 +768,7 @@ const TNLocationPage = () => {
                 ) : (
                   <>
                     <p>
-                      Planning to travel from Chennai to {locationName}? Book a drop taxi from Chennai to {locationName} with City Cabs for a comfortable one-way cab ride at transparent fares. Our Chennai to {locationName} drop cab service is available 24/7 with sedan, SUV, and tempo traveller options. No return fare charged — you pay only for the one-way distance from Chennai to {locationName}.
+                      Planning to travel from Chennai to {locationName}? Book a drop taxi from Chennai to {locationName} with City Cabs for a comfortable one-way cab ride at transparent fares. Our Chennai to {locationName} drop cab service is available 24/7 on advance booking with sedan, SUV, and tempo traveller options. No return fare charged — you pay only for the one-way distance from Chennai to {locationName}.
                     </p>
                     <p>
                       Our outstation taxi from Chennai to {locationName} includes door-to-door service from any Chennai locality. NRI and international travelers arriving at Chennai Airport can pre-book their drop taxi to {locationName} online. Fares start at ₹15/km for sedans. Call +91 8428297982 for instant booking confirmation.
@@ -859,7 +859,7 @@ const TNLocationPage = () => {
                     <Clock className="w-5 h-5 sm:w-8 sm:h-8 text-primary" />
                     <div>
                       <p className="text-[10px] sm:text-sm text-muted-foreground">Hours</p>
-                      <p className="text-xs sm:text-base font-semibold">24/7</p>
+                      <p className="text-xs sm:text-base font-semibold">24/7 on booking</p>
                     </div>
                   </CardContent>
                 </Card>

@@ -136,7 +136,7 @@ const AirportTransfers = () => {
     },
     {
       question: "How much is a Gummidipoondi to Chennai Airport (MAA) taxi?",
-      answer: "Gummidipoondi to MAA is 60 km / about 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,800; inclusions are confirmed in your quotation. Available 24/7 with flight monitoring on applicable pre-booked trips for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
+      answer: "Gummidipoondi to MAA is 60 km / about 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,800; inclusions are confirmed in your quotation. Pre-booked trips are serviced 24/7, with flight monitoring on applicable pre-booked trips for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
     },
     {
       question: "Can I book a Kavaraipettai to Chennai Airport taxi?",
@@ -153,7 +153,7 @@ const AirportTransfers = () => {
   ];
 
   const features = [
-    { icon: Clock, title: "24/7 Airport Pickup", desc: "Round-the-clock service for all flights including red-eye arrivals" },
+    { icon: Clock, title: "24/7 Pre-Booked Airport Pickup", desc: "Pre-booked pickups for all flights including red-eye arrivals, subject to booking confirmation" },
     { icon: Shield, title: "Flight Tracking", desc: "We monitor your flight and adjust pickup time for delays" },
     { icon: Users, title: "Meet & Greet", desc: "Driver meets you with a name board at the current airport pickup point" },
     { icon: Briefcase, title: "Luggage Assistance", desc: "Free help with bags, extra space for heavy luggage" },
@@ -341,7 +341,7 @@ const AirportTransfers = () => {
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8">
                 Reliable airport taxi service to <strong>all 38 Tamil Nadu districts</strong>. 
-                24/7 pickup, flight tracking, meet & greet. Perfect for NRI & international travelers.
+                24/7 pre-booked pickup, flight tracking, meet & greet. Perfect for NRI & international travelers.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild>
@@ -747,7 +747,7 @@ const AirportTransfers = () => {
               Ready to Book Your Airport Transfer?
             </h2>
             <p className="text-lg opacity-90 mb-6">
-              24/7 pickup from Chennai Airport to anywhere in Tamil Nadu
+              24/7 pre-booked pickup from Chennai Airport to anywhere in Tamil Nadu
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" variant="secondary" asChild>

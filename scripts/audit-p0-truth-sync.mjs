@@ -411,6 +411,10 @@ banned('30. No retired Gummidipoondi → Chennai Airport ₹2,100 / ₹3,200 far
   /₹2,100[^\n]{0,80}sedan[^\n]{0,80}₹3,200/i,
 ]);
 
+banned('48. No unqualified 24/7 support/availability claims', [
+  /Available 24\/7\./, /24\/7 Support/, /We're available 24\/7/, /Office: Monday-Sunday 09:00-21:00/, /Bookings are confirmed 24\/7/,
+], ['src/pages/BookReliableCab.tsx']);
+
 banned('31. No unsupported Gummidipoondi corporate/client company claims', [
   /Gummidipoondi[^\n]{0,300}(Britannia|Saint-Gobain|Ashok Leyland|\bBHEL\b|Hyundai\s+(vendor|supplier)|Yamaha\s+(vendor|unit))/i,
   /(Britannia|Saint-Gobain|Ashok Leyland|\bBHEL\b|Hyundai\s+(vendor|supplier)|Yamaha\s+(vendor|unit))[^\n]{0,300}Gummidipoondi/i,
