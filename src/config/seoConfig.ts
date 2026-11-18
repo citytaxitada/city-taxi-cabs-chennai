@@ -73,8 +73,8 @@ export const companyNAP = {
 // Each page has UNIQUE title, description, and keywords to prevent cannibalization
 export const pageSEO = {
   home: {
-    title: "Chennai Drop Taxi & Sri City Cabs | Airport Taxi | City Cabs",
-    description: "Book Chennai drop taxi and Sri City cabs: 24/7 MAA airport transfers, one-way drops from ₹15/km, and outstation round trips. Transparent fares & quick booking.",
+    title: "City Cabs | Chennai Drop Taxi, Sri City, Pondicherry & TN",
+    description: "Book Chennai cabs 24/7 on advance booking. Sri City, Pondicherry, Gummidipoondi, Sullurupeta, Nellore & Tamil Nadu",
     keywords: [
       "cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai",
       "drop taxi", "drop cab Chennai", "one way cab Chennai", "online cab booking",
