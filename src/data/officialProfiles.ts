@@ -175,7 +175,7 @@ export const googleProfiles: GoogleBusinessProfileRecord[] = [
  * sameAs entry only after Google completes verification.
  */
 export const gummidipoondiBranchProfile = {
-  businessProfileId: "17244611702622899280",
+  businessProfileId: "3463458400377692837",
   brand: "City Cabs",
   address: "KAT Complex, 221, GNT Rd, Gummidipoondi, Tamil Nadu 601201",
   category: "Transportation service",
