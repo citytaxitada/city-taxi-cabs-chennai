@@ -211,6 +211,7 @@ const App = () => (
           {/* Money/landing page override — MUST come before the dynamic :district route */}
           <Route path="/tamil-nadu/tiruchirappalli" element={<Suspense fallback={<PageLoader />}><ChennaiToTrichyLanding /></Suspense>} />
           {/* Alternate spelling → canonical district slug */}
+          <Route path="/tamil-nadu/pudukottai" element={<Navigate to="/tamil-nadu/pudukkottai" replace />} />
           <Route path="/tamil-nadu/tiruvallur" element={<Navigate to="/tamil-nadu/thiruvallur" replace />} />
           {/* Legacy taluk URL → canonical Gummidipoondi hub (single hop, no chain) */}
           <Route path="/tamil-nadu/thiruvallur/gummidipoondi" element={<Navigate to="/gummidipoondi" replace />} />

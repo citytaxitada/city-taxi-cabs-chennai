@@ -444,6 +444,13 @@ const Routes = () => {
                       >
                         {route.hasDetailedInfo ? 'View Details' : 'Get Quote'}
                       </Button>
+                      <Link
+                        to={`/chennai-to-${route.id.replace(/^chennai-/, '')}-taxi`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="mt-2 flex min-h-12 items-center justify-center text-sm text-primary underline underline-offset-4"
+                      >
+                        {route.from} to {route.to} taxi page
+                      </Link>
                     </CardContent>
                   </Card>
                 ))}

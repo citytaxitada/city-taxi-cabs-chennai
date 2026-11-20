@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import { Car, Phone } from "lucide-react";
 import PageStickyNav from "@/components/PageStickyNav";
@@ -258,6 +259,23 @@ const ServicesPage = () => {
         <Suspense fallback={<div className="min-h-[400px] flex items-center justify-center"><div className="animate-pulse bg-muted h-8 w-32 rounded"></div></div>}>
           <Services />
         </Suspense>
+
+        <section className="container mx-auto px-4 py-8" aria-labelledby="service-pages-heading">
+          <h2 id="service-pages-heading" className="text-2xl font-bold mb-4">Explore Our Service Pages</h2>
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-x-6">
+              <li><Link to="/outstation-taxi-chennai" className="flex min-h-12 items-center text-primary underline underline-offset-4">Outstation Taxi</Link></li>
+              <li><Link to="/one-way-cab-chennai" className="flex min-h-12 items-center text-primary underline underline-offset-4">One Way Cab</Link></li>
+              <li><Link to="/round-trip-taxi-chennai" className="flex min-h-12 items-center text-primary underline underline-offset-4">Round Trip Taxi</Link></li>
+              <li><Link to="/drop-taxi-chennai" className="flex min-h-12 items-center text-primary underline underline-offset-4">Drop Taxi</Link></li>
+              <li><Link to="/luxury-car-rental-chennai" className="flex min-h-12 items-center text-primary underline underline-offset-4">Luxury Car Rental</Link></li>
+              <li><Link to="/tempo-traveller-chennai" className="flex min-h-12 items-center text-primary underline underline-offset-4">Tempo Traveller</Link></li>
+              <li><Link to="/corporate-cab-chennai" className="flex min-h-12 items-center text-primary underline underline-offset-4">Corporate Cab</Link></li>
+              <li><Link to="/night-taxi-chennai" className="flex min-h-12 items-center text-primary underline underline-offset-4">Late-Night Taxi</Link></li>
+              <li><Link to="/wedding-car-hire-chennai" className="flex min-h-12 items-center text-primary underline underline-offset-4">Wedding Car Hire</Link></li>
+              <li><Link to="/tariff" className="flex min-h-12 items-center text-primary underline underline-offset-4">Tariff</Link></li>
+              <li><Link to="/routes" className="flex min-h-12 items-center text-primary underline underline-offset-4">All Routes</Link></li>
+          </ul>
+        </section>
       </main>
 
       <Suspense fallback={<div className="h-64 bg-card"></div>}>
