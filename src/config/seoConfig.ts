@@ -73,8 +73,8 @@ export const companyNAP = {
 // Each page has UNIQUE title, description, and keywords to prevent cannibalization
 export const pageSEO = {
   home: {
-    title: "City Cabs | Chennai Drop Taxi, Sri City, Pondicherry & TN",
-    description: "Book Chennai cabs 24/7 on advance booking. Sri City, Pondicherry, Gummidipoondi, Sullurupeta, Nellore & Tamil Nadu",
+    title: "City Cabs | Chennai Drop Taxi, Sri City & Airport Taxi",
+    description: "Book Chennai airport transfers & local cabs 24/7 on advance booking. Drop taxis to Sri City, Pondicherry, Gummidipoondi, Sullurupeta, Nellore & Tamil Nadu.",
     keywords: [
       "cabs in chennai", "taxi in chennai", "car rental in chennai", "car travels in chennai",
       "drop taxi", "drop cab Chennai", "one way cab Chennai", "online cab booking",

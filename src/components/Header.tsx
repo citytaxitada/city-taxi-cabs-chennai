@@ -195,7 +195,7 @@ const Header = () => {
           </Link>
           
           <a 
-            href="https://www.google.com/search?q=City+Cabs+Chennai"
+            href="https://maps.google.com/?cid=13392160875195607514"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center w-6 h-6 rounded-full hover:bg-muted transition-colors"
