@@ -22,7 +22,6 @@ const Footer = lazy(() => import("@/components/Footer"));
 // Distinct content from /sri-city (consumer-focused) — this page targets B2B
 // procurement, SEZ employee shuttles, and airport-corporate routing.
 const SriCityCorporateCab = () => {
-  const today = new Date().toISOString().split("T")[0];
   const pageUrl = "https://cabschennai.in/sri-city-corporate-cab";
 
   const corporates = [
@@ -77,7 +76,6 @@ const SriCityCorporateCab = () => {
             "Arrange Sri City corporate cabs for employee shifts, factory visits, executive travel and airport drops. GST invoices available on request.",
           isPartOf: { "@id": "https://cabschennai.in/#website" },
           datePublished: "2024-06-01",
-          dateModified: today,
           breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         },
         {
@@ -117,12 +115,12 @@ const SriCityCorporateCab = () => {
         },
       ],
     }),
-    [today],
+    [],
   );
 
   return (
     <>
-      <SEOHead path="/sri-city-corporate-cab" dateModified={today} />
+      <SEOHead path="/sri-city-corporate-cab"  />
       <Helmet>
         <title>Sri City Corporate Cab | SEZ & Employee Transport</title>
         <meta

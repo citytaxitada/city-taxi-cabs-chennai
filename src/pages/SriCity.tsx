@@ -41,7 +41,6 @@ import { serializeGraph } from "@/lib/schemaSerializer";
 import { toAreaServedNode } from "@/data/areaEntities";
 const Footer = lazy(() => import("@/components/Footer"));
 
-const today = new Date().toISOString().split("T")[0];
 
 const SriCity = () => {
   const schemaGraph = {
@@ -51,52 +50,27 @@ const SriCity = () => {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/sri-city#webpage",
         url: "https://cabschennai.in/sri-city",
-        name: "Sri City Cabs | Tada Taxi | Chennai → Sri City 24×7",
+        name: "Sri City Cabs | Tada Taxi | Chennai → Sri City 24/7 on Advance Booking",
         description:
           "Cabs in Sri City & Tada — drop taxi, one way taxi, full day cabs, outstation cabs, local car rental & safe MGR Central transfers for kids & families.",
-        isPartOf: { "@id": "https://cabschennai.in/sri-city#website" },
+        isPartOf: { "@id": "https://cabschennai.in/#website" },
         inLanguage: "en-IN",
         datePublished: "2024-01-15",
-        dateModified: today,
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://cabschennai.in/sri-city#website",
-        url: "https://cabschennai.in",
-        name: "City Cabs Chennai",
-        publisher: { "@id": "https://cabschennai.in/sri-city#organization" },
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://cabschennai.in/sri-city#organization",
-        name: "City Cabs Chennai",
-        url: "https://cabschennai.in",
-        logo: {
-          "@type": "ImageObject",
-          url: "https://cabschennai.in/logo.png",
-          width: "250",
-          height: "60",
-        },
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: "+91-8428297982",
-          contactType: "Customer Service",
-          availableLanguage: ["English", "Tamil", "Hindi", "Telugu"],
-        },
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://cabschennai.in/sri-city#localbusiness",
+        "@id": "https://cabschennai.in/#localbusiness-sricity",
+        parentOrganization: { "@id": "https://cabschennai.in/#organization" },
         name: "City Cabs Chennai — Sri City & Tada",
         image: "https://cabschennai.in/city-cabs-logo-new.webp",
         telephone: "+918428297982",
         url: "https://cabschennai.in/sri-city",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
-          addressLocality: "Chennai",
-          addressRegion: "Tamil Nadu",
-          postalCode: "600101",
+          streetAddress: "Near KREA University, Central Expressway, Appaiahpalem, Chengambakkam",
+          addressLocality: "Sri City",
+          addressRegion: "Andhra Pradesh",
+          postalCode: "517646",
           addressCountry: "IN",
         },
         areaServed: ["Sri City", "Tada", "Sullurpet", "Chennai", "Tirupati"],
@@ -124,7 +98,7 @@ const SriCity = () => {
         name: "Cabs in Sri City & Tada — Drop Taxi, One Way & Outstation",
         description:
           "Taxi service in Sri City covering cabs in Tada, drop taxi, one way taxi, full day cabs, outstation cabs and local car rental with airport & MGR Central transfers.",
-        provider: { "@id": "https://cabschennai.in/sri-city#localbusiness" },
+        provider: { "@id": "https://cabschennai.in/#localbusiness-sricity" },
         areaServed: ["Sri City", "Tada", "Sullurupeta", "Chennai", "Tirupati", "Andhra Pradesh"].map(toAreaServedNode),
         offers: {
           "@type": "Offer",
@@ -265,7 +239,7 @@ const SriCity = () => {
           {
             "@type": "Question",
             name: "Is night cab service available from Tada to Chennai?",
-            acceptedAnswer: { "@type": "Answer", text: "Yes — 24×7 night taxi service is available from Sri City and Tada to Chennai Airport and city. There is no night surcharge." },
+            acceptedAnswer: { "@type": "Answer", text: "Yes — 24/7 night taxi service on advance booking is available from Sri City and Tada to Chennai Airport and city. There is no night surcharge." },
           },
           {
             "@type": "Question",
@@ -328,7 +302,7 @@ const SriCity = () => {
 
   return (
     <>
-      <SEOHead path="/sri-city" dateModified={today} />
+      <SEOHead path="/sri-city" />
       <Helmet>
         <title>Sri City Taxi Service | SEZ, Tada & Airport Cabs</title>
         <meta
@@ -349,7 +323,7 @@ const SriCity = () => {
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Chennai to Sri City Taxi ₹15/km | 24/7 Cab" />
+        <meta name="twitter:title" content="Chennai to Sri City Taxi ₹15/km | Advance Booking Cab" />
         <meta
           name="twitter:description"
           content="Drop taxi, local car rental & MGR Central safe-family transfers. From ₹3,000."
