@@ -36,6 +36,8 @@ const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
   [/koyambedu|\bcmbt\b|\bcmt\b|mofussil\s*bus\s*terminus/i, /sri\s*city/i],
   // KILAMBAKKAM_SRI_CITY
   [/kilambakkam|kcbt|kalaignar\s*centenary/i, /sri\s*city/i],
+  // CHENNAI_SRI_CITY
+  [/chennai/i, /sri\s*city/i],
   // SULLURUPETA_CHENNAI_CENTRAL
   [/sullur\w*/i, /mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i],
   // SULLURUPETA_AIRPORT

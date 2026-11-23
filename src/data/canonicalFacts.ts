@@ -253,6 +253,14 @@ export const PUBLISHED_PINS: Record<
     crysta: { fare: 6000, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
     tempo: { fare: 11500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
   },
+  // Owner-confirmed 2026-11-24 (Option A) — generic Chennai ↔ Sri City fixed
+  // one-way, all-inclusive; same matrix as MAS/CMBT terminal pins.
+  CHENNAI_SRI_CITY: {
+    sedan: { fare: 3000, verifiedAt: "2026-11-24", evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: "2026-11-24", evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: "2026-11-24", evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    tempo: { fare: 10500, verifiedAt: "2026-11-24", evidence: SRI_CITY_TERMINAL_EVIDENCE },
+  },
   // Owner-confirmed 2026-09-24. One-way airport transfer, fare inclusive of all
   // charges. DISTINCT from the city-origin Chennai → Tirupati route (160 km).
   CHENNAI_AIRPORT_TIRUPATI: {
@@ -451,6 +459,7 @@ export const ALL_INCLUSIVE_ROUTES = new Set([
   "MAS_SRI_CITY",
   "CBMT_SRI_CITY",
   "KILAMBAKKAM_SRI_CITY",
+  "CHENNAI_SRI_CITY",
   // Owner-confirmed 2026-10-01 — Sullurupeta corridor.
   "SULLURUPETA_CHENNAI_CENTRAL",
   "SULLURUPETA_AIRPORT",
@@ -491,6 +500,7 @@ export const PUBLISHED_FIXED_ONE_WAY_ROUTES = new Set([
   "MAS_SRI_CITY",
   "CBMT_SRI_CITY",
   "KILAMBAKKAM_SRI_CITY",
+  "CHENNAI_SRI_CITY",
   "SULLURUPETA_CHENNAI_CENTRAL",
   "SULLURUPETA_AIRPORT",
   "CHENNAI_BANGALORE",

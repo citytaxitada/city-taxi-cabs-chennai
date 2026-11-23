@@ -35,9 +35,16 @@ describe("Chennai terminal ↔ Sri City fixed fares", () => {
     }
   });
 
-  it("generic Chennai ↔ Sri City stays unpinned", () => {
-    expect(pinnedRouteIdFor("Chennai", "Sri City")).toBeNull();
-    expect(pinnedRouteIdFor("T. Nagar, Chennai", "Sri City")).toBeNull();
-    expect(pinnedFareFor("Anna Nagar, Chennai", "Sri City", "sedan", "outstation-oneway")).toBeNull();
+  it("generic Chennai ↔ Sri City is pinned at the owner matrix (Option A)", () => {
+    expect(pinnedRouteIdFor("Chennai", "Sri City")).toBe("CHENNAI_SRI_CITY");
+    expect(pinnedRouteIdFor("T. Nagar, Chennai", "Sri City")).toBe("CHENNAI_SRI_CITY");
+    VEHICLES.forEach((v, i) => {
+      const q = pinnedFareFor("Anna Nagar, Chennai", "Sri City", v, "outstation-oneway");
+      expect(q?.total).toBe([3000, 4500, 5500, 10500][i]);
+      expect(q?.allInclusive).toBe(true);
+      expect(pinnedFareFor("Sri City", "Anna Nagar, Chennai", v, "outstation-oneway")?.total).toBe([3000, 4500, 5500, 10500][i]);
+    });
+    expect(pinnedRouteIdFor("Chennai Airport", "Sri City")).toBe("CHENNAI_AIRPORT_SRI_CITY");
+    expect(pinnedRouteIdFor("Kilambakkam, Chennai", "Sri City")).toBe("KILAMBAKKAM_SRI_CITY");
   });
 });

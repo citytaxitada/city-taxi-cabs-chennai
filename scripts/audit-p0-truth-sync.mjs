@@ -165,6 +165,7 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
       MAS_SRI_CITY: /MAS_SRI_CITY/,
       CBMT_SRI_CITY: /CBMT_SRI_CITY/,
       KILAMBAKKAM_SRI_CITY: /KILAMBAKKAM_SRI_CITY/,
+      CHENNAI_SRI_CITY: /CHENNAI_SRI_CITY/,
       SULLURUPETA_CHENNAI_CENTRAL: /SULLURUPETA_CHENNAI_CENTRAL/,
       SULLURUPETA_AIRPORT: /SULLURUPETA_AIRPORT/,
       CHENNAI_BANGALORE: /CHENNAI_BANGALORE/,
@@ -653,8 +654,9 @@ requires('43p. /tempo-traveller-chennai round trip is ₹24/km', 'src/pages/Temp
   const leaked = Object.keys(expect).filter((id) => new RegExp('\\b' + id + '\\b').test(dist));
   leaked.length ? failures.push('44c. unverified distance published for ' + leaked.join(', ')) : notes.push('OK  44c. PUBLISHED_DISTANCES has no terminal ↔ Sri City entry');
   const pf = read('src/lib/pinnedFare.ts');
-  const genericPinned = /routeId:\s*"CHENNAI_SRI_CITY"|a:\s*\/chennai\/i,\s*b:\s*\/sri/.test(pf);
-  genericPinned ? failures.push('44d. generic Chennai ↔ Sri City must stay unpinned') : notes.push('OK  44d. generic Chennai ↔ Sri City stays unpinned');
+  const gm = pins.match(/CHENNAI_SRI_CITY:\s*\{([\s\S]*?)\n  \}/);
+  const gOk = /routeId:\s*"CHENNAI_SRI_CITY"/.test(pf) && gm && [3000, 4500, 5500, 10500].every((f, n) => new RegExp(['sedan','suv','crysta','tempo'][n] + ':\\s*\\{\\s*fare:\\s*' + f + '\\b').test(gm[1])) && ai.includes('"CHENNAI_SRI_CITY"');
+  gOk ? notes.push('OK  44d. generic Chennai ↔ Sri City pinned ₹3,000/₹4,500/₹5,500/₹10,500 all-inclusive') : failures.push('44d. generic Chennai ↔ Sri City pin missing or wrong');
   const inc = read('src/data/inclusionCopy.ts');
   const missInc = Object.keys(expect).filter((id) => !inc.includes(`// ${id}`));
   const cbmtOk = /\\bcmbt\\b/.test(pf) && /\\bcmbt\\b/.test(inc) && !/c\[bm\]t/.test(pf + inc);

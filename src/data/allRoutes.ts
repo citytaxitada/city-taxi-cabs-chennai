@@ -151,9 +151,9 @@ export const allRoutes: RouteInfo[] = [
     distanceDisplay: '90 km',
     duration: '2 hours',
     destinationType: 'industrial',
-    sedanFare: { min: 3000, max: 3500 },
-    suvFare: { min: 4500, max: 5500 },
-    maxiCabFare: { min: 10500, max: 13000 },
+    sedanFare: { min: 3000, max: 3000 },
+    suvFare: { min: 4500, max: 4500 },
+    maxiCabFare: { min: 10500, max: 10500 },
     hasDetailedInfo: true,
     metaTitle: 'Chennai to Sri City Taxi | One-Way & Airport Cabs',
     metaDescription: 'Book a Chennai to Sri City taxi via NH-16 for one-way drops, airport transfers and corporate trips. Compare sedan, SUV and Tempo options before travel.'
