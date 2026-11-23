@@ -316,9 +316,9 @@ var allRoutes = [
     distanceDisplay: "90 km",
     duration: "2 hours",
     destinationType: "industrial",
-    sedanFare: { min: 3e3, max: 3500 },
-    suvFare: { min: 4500, max: 5500 },
-    maxiCabFare: { min: 10500, max: 13e3 },
+    sedanFare: { min: 3e3, max: 3e3 },
+    suvFare: { min: 4500, max: 4500 },
+    maxiCabFare: { min: 10500, max: 10500 },
     hasDetailedInfo: true,
     metaTitle: "Chennai to Sri City Taxi | One-Way & Airport Cabs",
     metaDescription: "Book a Chennai to Sri City taxi via NH-16 for one-way drops, airport transfers and corporate trips. Compare sedan, SUV and Tempo options before travel."
@@ -1224,6 +1224,14 @@ var PUBLISHED_PINS = {
     crysta: { fare: 6e3, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE },
     tempo: { fare: 11500, verifiedAt: SRI_CITY_TERMINAL_CONFIRMED_AT, evidence: SRI_CITY_TERMINAL_EVIDENCE }
   },
+  // Owner-confirmed 2026-11-24 (Option A) — generic Chennai ↔ Sri City fixed
+  // one-way, all-inclusive; same matrix as MAS/CMBT terminal pins.
+  CHENNAI_SRI_CITY: {
+    sedan: { fare: 3e3, verifiedAt: "2026-11-24", evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    suv: { fare: 4500, verifiedAt: "2026-11-24", evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    crysta: { fare: 5500, verifiedAt: "2026-11-24", evidence: SRI_CITY_TERMINAL_EVIDENCE },
+    tempo: { fare: 10500, verifiedAt: "2026-11-24", evidence: SRI_CITY_TERMINAL_EVIDENCE }
+  },
   // Owner-confirmed 2026-09-24. One-way airport transfer, fare inclusive of all
   // charges. DISTINCT from the city-origin Chennai → Tirupati route (160 km).
   CHENNAI_AIRPORT_TIRUPATI: {
@@ -1396,6 +1404,7 @@ var ALL_INCLUSIVE_ROUTES = /* @__PURE__ */ new Set([
   "MAS_SRI_CITY",
   "CBMT_SRI_CITY",
   "KILAMBAKKAM_SRI_CITY",
+  "CHENNAI_SRI_CITY",
   // Owner-confirmed 2026-10-01 — Sullurupeta corridor.
   "SULLURUPETA_CHENNAI_CENTRAL",
   "SULLURUPETA_AIRPORT",
