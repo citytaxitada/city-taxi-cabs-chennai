@@ -56,7 +56,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     faqs: [
       { q: "How much is the taxi from Chennai Airport to Sri City?", a: "Sedan ₹3,000, SUV ₹4,500, Innova Crysta ₹5,500, Tempo Traveller ₹10,500 — all inclusive of toll. Driver bata included for one-way airport drops." },
       { q: "How long is the drive from MAA to Sri City?", a: SRI_CITY_AIRPORT_TIME_ANSWER },
-      { q: "Do you provide flight tracking and waiting time?", a: "Yes — complimentary waiting after landing is 30 minutes for domestic arrivals and 60 minutes for international arrivals. After that, ₹100 per 30 min applies for sedan, ₹150 for SUV." },
+      { q: "Do you provide flight tracking and waiting time?", a: "Yes — complimentary waiting after landing is 30 minutes for domestic arrivals and 60 minutes for international arrivals. After that, waiting is ₹150 per hour for sedans and ₹200 per hour for SUVs." },
       { q: "Can I get a GST invoice for this trip?", a: "GST invoices available on request." },
     ],
     ctaLabel: "Book MAA → Sri City Cab",
@@ -98,7 +98,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     ],
     faqs: [
       { q: "How early should I book a Sri City to MAA airport cab?", a: "For international 4–8 AM departures, book at least 24 hours ahead. For domestic flights, 4-hour notice is enough." },
-      { q: "Is the toll included in the fare?", a: "Yes. The ₹3,000 sedan fare includes NH-16 tolls. Only inter-state permit (if applicable) is extra." },
+      { q: "Is the toll included in the fare?", a: "Yes. The ₹3,000 sedan fare is all-inclusive — NH-16 tolls, AP inter-state permit, GST, parking and driver bata are included, for trips up to 90 km. Beyond 90 km, please check with the City Cabs team at enquiry or booking." },
       { q: "Do you cover Tada and Naidupet pickup?", a: "Yes — Tada town, Sri City North & South Gates, Krea University and Naidupet are all standard pickup points at the same fare." },
     ],
     ctaLabel: "Book Sri City → MAA Airport Cab",
