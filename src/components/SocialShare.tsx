@@ -112,6 +112,7 @@ const SocialShare = ({ url, title, description }: SocialShareProps) => {
             variant="ghost"
             size="sm"
             className="gap-2 text-muted-foreground hover:text-primary"
+            aria-label="Share this page"
           >
             <Share2 className="h-4 w-4" />
             <span className="hidden sm:inline">Share this page</span>

@@ -458,6 +458,7 @@ const Gummidipoondi = () => {
                   <div
                     className="rounded-md border bg-muted/40 flex flex-col items-center justify-center text-center p-6"
                     style={{ minHeight: 180 }}
+                    role="region"
                     aria-label="Gummidipoondi service-area location"
                   >
                     <Navigation className="w-6 h-6 text-primary mb-2" aria-hidden="true" />

@@ -17,7 +17,7 @@ const enquirySchema = z.object({
   customer_phone: z
     .string()
     .trim()
-    .regex(/^(\+?91)?[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile"),
+    .regex(/^(?:(?:\+?91)?[6-9]\d{9}|\+[1-9][\d\s-]{6,16}\d)$/, "Enter a 10-digit Indian mobile or international number with + country code"),
 });
 
 /** 2-field quick enquiry — creates a real lead (not a booking) and alerts the team. */

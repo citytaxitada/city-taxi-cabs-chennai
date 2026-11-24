@@ -18,7 +18,7 @@ const GoogleLogo = ({ className = "w-5 h-5" }: { className?: string }) => (
 );
 
 const Stars = ({ n }: { n: number }) => (
-  <div className="flex gap-0.5" aria-label={`${n} out of 5 stars`}>
+  <div className="flex gap-0.5" role="img" aria-label={`${n} out of 5 stars`}>
     {[1, 2, 3, 4, 5].map((i) => (
       <Star key={i} className={`w-4 h-4 ${i <= n ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground/40"}`} />
     ))}
