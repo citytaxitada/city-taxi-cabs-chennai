@@ -47,47 +47,16 @@ Deno.serve(async (req) => {
 
     const { data: order } = await supabase
       .from('payment_orders')
-      .select('id, booking_id, amount, status, provider_payment_id')
+      .select('id, status')
       .eq('provider_order_id', razorpay_order_id)
       .maybeSingle();
 
     if (!order) return json({ verified: false, error: 'Order not found' }, 404);
 
-    // Idempotency: an order is credited exactly once. A replayed confirmation
-    // (or one already recorded by the webhook) is acknowledged without credit.
-    if (order.status === 'paid') {
-      return json({ verified: order.provider_payment_id === razorpay_payment_id });
-    }
-
-    // Atomic claim: only the request that flips the order to 'paid' may credit it.
-    const { data: claimed } = await supabase
-      .from('payment_orders')
-      .update({ status: 'paid', provider_payment_id: razorpay_payment_id })
-      .eq('id', order.id)
-      .neq('status', 'paid')
-      .select('id');
-
-    if (!claimed || claimed.length === 0) {
-      return json({ verified: true }); // credited concurrently by another request
-    }
-
-    // paid_amount is recomputed from all paid orders, never incremented.
-    const [{ data: booking }, { data: paidOrders }] = await Promise.all([
-      supabase.from('bookings').select('total_fare').eq('id', order.booking_id).maybeSingle(),
-      supabase.from('payment_orders').select('amount').eq('booking_id', order.booking_id).eq('status', 'paid'),
-    ]);
-
-    const total = Number(booking?.total_fare) || 0;
-    const paidAmount = (paidOrders ?? []).reduce((s, o) => s + (Number(o.amount) || 0), 0);
-
-    await supabase.from('bookings').update({
-      payment_status: total > 0 && paidAmount < total ? 'partially_paid' : 'paid',
-      payment_method: 'online',
-      payment_transaction_id: razorpay_payment_id,
-      paid_amount: paidAmount,
-    }).eq('id', order.booking_id);
-
-    return json({ verified: true });
+    // This client-callable endpoint only confirms the checkout signature.
+    // Marking orders and bookings as paid happens solely in razorpay-webhook
+    // on a verified payment.captured event, so a direct call cannot credit.
+    return json({ verified: true, paid: order.status === 'paid' });
   } catch (e) {
     console.error('verify-razorpay-payment error:', e);
     return json({ verified: false, error: 'Payment verification failed' }, 500);
