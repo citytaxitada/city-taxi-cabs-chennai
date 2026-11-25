@@ -85,7 +85,7 @@ const HomepageServiceOverview = () => (
               </dd>
             </div>
           </dl>
-          <Link to="/service-network" className="text-sm font-semibold text-primary hover:underline inline-block mt-2">
+          <Link to="/service-network" className="text-sm font-semibold text-primary hover:underline inline-flex items-center min-h-12 mt-1">
             View service network
           </Link>
         </article>
@@ -97,7 +97,7 @@ const HomepageServiceOverview = () => (
             <li>{MAA_FLIGHT_MONITORING}</li>
             <li>{MAA_AVAILABILITY}</li>
           </ul>
-          <Link to="/airport-transfers" className="text-sm font-semibold text-primary hover:underline inline-block mt-2">
+          <Link to="/airport-transfers" className="text-sm font-semibold text-primary hover:underline inline-flex items-center min-h-12 mt-1">
             Airport transfer fares
           </Link>
         </article>
@@ -129,10 +129,10 @@ const HomepageServiceOverview = () => (
             on per-km trips. Fixed-fare routes marked all-inclusive cover them; inclusions on other fixed-fare
             routes are confirmed in your quotation.
           </p>
-          <div className="flex flex-wrap gap-x-4 mt-2 text-sm font-semibold">
-            <Link to="/one-way-cab-chennai" className="text-primary hover:underline">One-way cab fares</Link>
-            <Link to="/outstation-taxi-chennai" className="text-primary hover:underline">Outstation taxi from Chennai</Link>
-            <Link to="/tariff" className="text-primary hover:underline">Full tariff and charges</Link>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-2 text-sm font-semibold">
+            <Link to="/one-way-cab-chennai" className="inline-flex items-center min-h-12 text-primary hover:underline">One-way cab fares</Link>
+            <Link to="/outstation-taxi-chennai" className="inline-flex items-center min-h-12 text-primary hover:underline">Outstation taxi from Chennai</Link>
+            <Link to="/tariff" className="inline-flex items-center min-h-12 text-primary hover:underline">Full tariff and charges</Link>
           </div>
         </article>
 
@@ -173,9 +173,9 @@ const HomepageServiceOverview = () => (
             Employee, visitor and airport transport for Sri City and the Gummidipoondi industrial belt,
             with GST invoices available for business bookings.
           </p>
-          <div className="flex flex-wrap gap-x-4 mt-2 text-sm font-semibold">
-            <Link to="/sri-city" className="text-primary hover:underline">Sri City taxi</Link>
-            <Link to="/gummidipoondi" className="text-primary hover:underline">Gummidipoondi</Link>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-2 text-sm font-semibold">
+            <Link to="/sri-city" className="inline-flex items-center min-h-12 text-primary hover:underline">Sri City taxi</Link>
+            <Link to="/gummidipoondi" className="inline-flex items-center min-h-12 text-primary hover:underline">Gummidipoondi</Link>
           </div>
         </article>
 
@@ -191,7 +191,7 @@ const HomepageServiceOverview = () => (
               </li>
             ))}
           </ul>
-          <Link to="/tempo-traveller-chennai" className="text-sm font-semibold text-primary hover:underline inline-block mt-2">
+          <Link to="/tempo-traveller-chennai" className="text-sm font-semibold text-primary hover:underline inline-flex items-center min-h-12 mt-1">
             Tempo Traveller hire
           </Link>
         </article>
