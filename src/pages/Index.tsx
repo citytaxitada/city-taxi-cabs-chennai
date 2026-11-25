@@ -34,9 +34,6 @@ const SectionLoader = () => null;
 
 
 const Index = () => {
-  // Memoize current date so useMemo below stays stable across renders
-  const currentDate = useMemo(() => new Date().toISOString().split('T')[0], []);
-
 
   const schemaGraph = useMemo(() => ({
     "@context": "https://schema.org",
@@ -50,8 +47,7 @@ const Index = () => {
         "name": "City Cabs Chennai",
         "description": "Outstation, airport and one-way taxi booking from Chennai",
         "publisher": { "@id": "https://cabschennai.in/#organization" },
-        "inLanguage": "en-IN",
-        "dateModified": currentDate
+        "inLanguage": "en-IN"
       },
       // --- JSON-LD de-duplication (Perf Recovery Plan v2, step 2) ---
       // Organization (#organization), LocalBusiness/TaxiService (#localbusiness),
@@ -148,7 +144,7 @@ const Index = () => {
         }
       },
       // Note: AggregateRating and Reviews are nested inside LocalBusiness above
-      // WebPage schema with dynamic dateModified
+      // WebPage schema
       {
         "@type": "WebPage",
         "@id": "https://cabschennai.in/#webpage",
@@ -158,7 +154,6 @@ const Index = () => {
         "about": { "@id": "https://cabschennai.in/#localbusiness" },
         "description": pageSEO.home.description,
         "datePublished": "2023-01-01",
-        "dateModified": currentDate,
         "inLanguage": "en-IN",
         // Speakable selector — only target the H1 which is statically
         // prerendered. The TLDR/FAQ blocks are lazy-loaded and fail
@@ -180,7 +175,7 @@ const Index = () => {
 
       // Note: FAQPage schema is defined in the FAQ component to avoid duplication
     ]
-  }), [currentDate]);
+  }), []);
 
   const seo = pageSEO.home;
 
@@ -191,7 +186,6 @@ const Index = () => {
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <meta name="keywords" content={seo.keywords.join(", ")} />
-        <meta name="revised" content={currentDate} />
         <meta name="author" content="City Cabs Chennai" />
 
         {/* Open Graph - matches unique title/description */}
