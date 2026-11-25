@@ -6,15 +6,24 @@
 // minimum ₹800). Owner-pinned corridor fares can sit below the per-km formula
 // (e.g. Gummidipoondi ₹1,800), so a tolerance factor is applied to the floor.
 
+import { EDGE_CORRIDORS } from './canonicalRates.ts';
+
 type Vehicle = 'sedan' | 'suv' | 'crysta' | 'tempo';
 
 const ONEWAY_PER_KM: Record<Vehicle, number> = { sedan: 15, suv: 22, crysta: 21, tempo: 24 };
 const ROUND_PER_KM: Record<Vehicle, number> = { sedan: 14, suv: 18, crysta: 21, tempo: 24 };
 const AIRPORT_MIN: Record<Vehicle, number> = { sedan: 800, suv: 1500, crysta: 1500, tempo: 3500 };
 const LOCAL_MIN: Record<Vehicle, number> = { sedan: 1300, suv: 2000, crysta: 2000, tempo: 3500 };
-// 0.9 keeps every owner-pinned corridor fare valid (tightest: Gummidipoondi
-// ₹1,800 vs ₹1,950 formula = 92%) while rejecting meaningful under-pricing.
-export const FLOOR_TOLERANCE = 0.9;
+// No discount tolerance: a stored fare must reach the full tariff floor, unless it
+// is exactly an owner-pinned corridor fare for a trip of that corridor's length.
+
+function matchesPinnedFare(v: Vehicle, km: number, total: number): boolean {
+  if (v !== 'sedan' && v !== 'suv') return false;
+  return EDGE_CORRIDORS.some((c) => {
+    const fare = c[v];
+    return typeof fare === 'number' && total >= fare && Math.abs(km - c.km) <= c.km * 0.25;
+  });
+}
 
 const vehicleOf = (raw: string): Vehicle => {
   const k = (raw || '').toLowerCase();
@@ -53,6 +62,8 @@ async function roadDistanceKm(from: string, to: string): Promise<number | null> 
 }
 
 /** Pure tariff floor for a measured trip (no network). */
+export { matchesPinnedFare };
+
 export function computeFloor(service: string, vehicle: string, km: number): number {
   const v = vehicleOf(vehicle);
   const s = (service || '').toLowerCase();
@@ -91,12 +102,12 @@ export async function checkFareFloor(booking: {
 
   if (service === 'halfday' || service === 'fullday' && !placeText(booking.dropoff_locations)) {
     const floor = LOCAL_MIN[v];
-    return { ok: total >= floor * FLOOR_TOLERANCE, floor };
+    return { ok: total >= floor, floor };
   }
 
   const km = await roadDistanceKm(placeText(booking.pickup_locations), placeText(booking.dropoff_locations, true));
   if (km == null) return { ok: false, floor: null, reason: 'distance_unavailable' };
 
   const floor = computeFloor(service, v, km);
-  return { ok: total >= floor * FLOOR_TOLERANCE, floor };
+  return { ok: total >= floor || matchesPinnedFare(v, km, total), floor };
 }

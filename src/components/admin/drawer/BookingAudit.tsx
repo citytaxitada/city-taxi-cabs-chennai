@@ -47,7 +47,12 @@ const BookingAudit = ({ bookingId, bookingRef }: { bookingId: string; bookingRef
       r.ip_address ?? '',
       r.user_agent ?? '',
     ]);
-    const csv = [header, ...body].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = [header, ...body].map(r => r.map(c => {
+      // Neutralise spreadsheet formulas (=, +, -, @, tab, CR) before CSV quoting.
+      const v = String(c);
+      const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+      return `"${safe.replace(/"/g, '""')}"`;
+    }).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
