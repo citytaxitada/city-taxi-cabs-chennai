@@ -378,7 +378,7 @@ const Sullurupeta = () => {
                 </p>
                 <p style={{ textAlign: "justify" }}>
                   Useful references and authoritative sources:{" "}
-                  <a href="https://en.wikipedia.org/wiki/Sullurpet_mandal" target="_blank" rel="noopener noreferrer external" className="text-primary underline">Wikipedia – Sullurpet mandal</a>,{" "}
+                  <a href="https://en.wikipedia.org/wiki/Sullurpeta_mandal" target="_blank" rel="noopener noreferrer external" className="text-primary underline">Wikipedia – Sullurpet mandal</a>,{" "}
                   <a href="https://spsnellore.ap.gov.in/sullurpet-municipality/" target="_blank" rel="noopener noreferrer external" className="text-primary underline">SPSR Nellore District Portal</a>,{" "}
                   <a href="https://www.tripadvisor.in/Tourism-g17532170-Sullurupeta_Nellore_District_Andhra_Pradesh-Vacations.html" target="_blank" rel="noopener noreferrer external" className="text-primary underline">TripAdvisor – Sullurupeta Tourism</a>.
                 </p>

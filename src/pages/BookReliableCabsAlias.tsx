@@ -22,7 +22,7 @@ const Footer = lazy(() => import("@/components/Footer"));
  */
 const BookReliableCabsAlias = () => {
   const pageUrl = "https://cabschennai.in/book-reliable-cabs-in-chennai";
-  const title = "Book Reliable Cabs in Chennai – Advance Booking";
+  const title = "Book Reliable Cabs in Chennai ₹15/km | Drivers 24/7";
   const description =
     "Book reliable cabs in Chennai with transparent fares. Airport pickup, outstation drops and full-day rentals on advance booking.";
 

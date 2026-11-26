@@ -184,7 +184,7 @@ const Routes = () => {
   };
 
   const seo = {
-    title: "Popular Cab Routes from Chennai | 30+ Outstation Destinations | City Cabs",
+    title: "30+ Outstation Cab Routes from Chennai ₹15/km | Fare Guide",
     description: "Explore 30+ outstation cab routes from Chennai. One-way drops to Bangalore, Pondicherry, Tirupati, Madurai. Compare fares, book online 24/7.",
     keywords: "Chennai cab routes, outstation destinations Chennai, Chennai to Pondicherry cab, Chennai to Tirupati taxi, drop taxi Chennai"
   };

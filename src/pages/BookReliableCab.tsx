@@ -161,7 +161,7 @@ export default function BookReliableCab() {
     <>
       <SEOHead path="/cab-booking-chennai" />
       <Helmet>
-        <title>Book Reliable Cab in Chennai | 24/7 Airport & Outstation Taxi Service</title>
+        <title>Cab Booking Chennai ₹15/km | 24/7 Advance Booking</title>
         <meta name="description" content="Book reliable cabs in Chennai for airport transfers, outstation trips & local rentals. Driver and vehicle details before pickup, clean vehicles, transparent pricing. Call +91 8428297982 for instant booking. Available 24/7." />
         <meta name="keywords" content="book cab Chennai, reliable taxi Chennai, Chennai airport cab booking, outstation cab Chennai, Chennai to Bangalore cab, Chennai taxi service, cab booking near me, airport transfer Chennai, one way cab Chennai" />
         <meta name="author" content="City Cabs Chennai" />

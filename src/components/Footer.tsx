@@ -204,10 +204,10 @@ const Footer = () => {
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Useful Links</p>
           <nav className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Useful links">
-            <a href="https://www.flightradar24.com" target="_blank" rel="me noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
+            <a href="https://www.flightradar24.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
               Flight Tracking
             </a>
-            <a href="https://www.railyatri.in/live-train-status" target="_blank" rel="me noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
+            <a href="https://www.railyatri.in/live-train-status" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors py-1">
               Rail Tracking
             </a>
             <Link to="/travel-guide" className="text-muted-foreground hover:text-primary transition-colors py-1">
