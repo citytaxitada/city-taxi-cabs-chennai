@@ -13,6 +13,7 @@ interface BreadcrumbItem {
 
 interface PageStickyNavProps {
   breadcrumbs: BreadcrumbItem[];
+  sticky?: boolean;
   shareUrl?: string;
   shareTitle?: string;
   shareDescription?: string;
@@ -20,6 +21,7 @@ interface PageStickyNavProps {
 
 const PageStickyNav = ({ 
   breadcrumbs, 
+  sticky = true,
   shareUrl = typeof window !== 'undefined' ? window.location.href : '',
   shareTitle = "City Cabs Chennai",
   shareDescription = "Reliable cab services in Chennai"
@@ -106,7 +108,7 @@ const PageStickyNav = ({
   ];
 
   return (
-    <div className="sticky top-16 z-40 bg-background/95 backdrop-blur-sm border-b border-border/50 shadow-sm">
+    <div className={`${sticky ? "sticky top-16 z-40" : "relative"} bg-background/95 backdrop-blur-sm border-b border-border/50 shadow-sm`}>
       <div className="container mx-auto px-4 py-2">
         <div className="flex items-center justify-between gap-2">
           {/* Left: Home + Breadcrumb */}

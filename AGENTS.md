@@ -1,5 +1,7 @@
 # Project rules
 
+- PageStickyNav defaults to sticky; only the homepage opts out, and header calling uses companyNAP.telephone — why: homepage scroll relief must not change other pages or duplicate contact authority.
+
 - Static pages using the STATIC_PAGE_META prerender fallback must register a shared hero (src/data/staticPageHeroes.ts) or be listed in audit Check 47 — why: a prerender intro that differs from the React intro causes a late, larger LCP.
 - Sullurupeta → Chennai Central / Chennai Airport facts live only in src/data/sullurupetaFacts.ts; pages, prerender, pins and pinnedFare read from it — why: owner-confirmed fixed fares must never drift between surfaces.
 - /fare-from-chennai-to-{x} pages take sedan/SUV fares and distance from allRoutes.ts via fareDestinations.ts, and React + prerender share fareClusterMeta — why: fare pages and route pages must never publish competing prices.

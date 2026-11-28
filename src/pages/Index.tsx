@@ -216,6 +216,7 @@ const Index = () => {
             measured CLS source on the homepage. */}
         <Suspense fallback={<div className="h-[49px] md:h-[51px] border-b" aria-hidden="true" />}>
           <PageStickyNav
+            sticky={false}
             breadcrumbs={[]}
             shareUrl={`${siteConfig.siteUrl}/`}
             shareTitle={seo.title}

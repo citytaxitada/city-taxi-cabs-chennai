@@ -1,4 +1,5 @@
-import { Menu, LogIn, ChevronDown } from "lucide-react";
+import { Menu, LogIn, ChevronDown, Phone } from "lucide-react";
+import { companyNAP } from "@/config/seoConfig";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -125,7 +126,7 @@ const Header = () => {
     >
       <div className="container flex min-h-16 py-2 items-center justify-between px-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="City Cabs Chennai - Go to homepage">
+        <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="City Cabs Chennai - Go to homepage">
           <img 
             src="/city-cabs-logo-64.webp" 
             alt="City Cabs Chennai Logo" 
@@ -145,7 +146,7 @@ const Header = () => {
         </Link>
 
         {/* Desktop Menu */}
-        <nav className="hidden md:flex items-center gap-4" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-4" aria-label="Main navigation">
           {menuItems.map((item) => (
             item.isSection ? (
               <button
@@ -186,9 +187,15 @@ const Header = () => {
         </nav>
 
         {/* CTA Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
+          <Button asChild size="icon" className="h-12 w-12 xl:w-auto xl:px-3">
+            <a href={`tel:${companyNAP.telephone}`} aria-label="Call City Cabs Chennai">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden xl:inline">Call Now</span>
+            </a>
+          </Button>
           <Link to="/auth" rel="nofollow" aria-label="Admin login page">
-            <Button variant="outline" size="sm" className="hidden md:flex items-center gap-2">
+            <Button variant="ghost" size="sm" className="hidden lg:flex items-center gap-2">
               <LogIn className="h-4 w-4" aria-hidden="true" />
               Admin
             </Button>
@@ -211,7 +218,7 @@ const Header = () => {
 
           {/* Mobile Menu */}
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-            <SheetTrigger asChild className="md:hidden">
+            <SheetTrigger asChild className="lg:hidden">
               <Button variant="ghost" size="icon" aria-label="Open navigation menu">
                 <Menu className="h-5 w-5" />
               </Button>
