@@ -13,6 +13,8 @@ import { ReCaptcha, ReCaptchaHandle } from "@/components/ReCaptcha";
 import { trackFunnel, trackEvent } from "@/lib/funnelTelemetry";
 import { attributionPayload } from "@/lib/attribution";
 import { quotedLocalPackageNote } from "@/lib/pricing";
+import { contactPhoneSchema, normalizeContactPhone } from "@/lib/contactPhone";
+import { bookingServiceEnum } from "@/lib/bookingRecovery";
 import {
   startRazorpayPayment,
   advanceAmount,
@@ -122,6 +124,7 @@ export const BookingForm = ({
     if (!next) { setWhatsappFallback(null); onClose(); }
   };
   const [loading, setLoading] = useState(false);
+  const submittingRef = useRef(false);
   
   // Form state
   const [name, setName] = useState("");
@@ -161,7 +164,7 @@ export const BookingForm = ({
       await startRazorpayPayment({
         bookingId: saved.id,
         submissionToken: saved.submissionToken,
-        customerPhone: phone.trim(),
+        customerPhone: normalizeContactPhone(phone),
         mode: paymentChoice as PaymentMode,
         onSuccess: () => {
           setPaymentIssue(null);
@@ -225,7 +228,7 @@ export const BookingForm = ({
   // email check still passes.
   const bookingSchema = z.object({
     name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
-    phone: z.string().trim().regex(/^\+?[\d\s-]{10,15}$/, "Please enter a valid phone number (10-15 digits)"),
+    phone: contactPhoneSchema,
     email: z.union([z.literal(""), z.string().trim().email("Invalid email address").max(255)]).optional(),
     address: z.string().max(500, "Address must be less than 500 characters").optional(),
     notes: z.string().max(1000, "Notes must be less than 1000 characters").optional()
@@ -318,31 +321,28 @@ export const BookingForm = ({
   };
 
   const handleSubmit = async () => {
+    if (submittingRef.current || loading || verifyingCaptcha || savedBookingRef.current) return;
+    const serviceEnum = bookingServiceEnum(tripDetails?.serviceType ?? "", tripDetails?.rentalPackage);
+    if (!serviceEnum || !selectedVehicle?.vehicle_type) {
+      toast.error("Please choose a journey type and select a vehicle before booking.");
+      return;
+    }
+    submittingRef.current = true;
     trackFunnel("booking_submitted", { service: tripDetails?.serviceType });
     // Verify reCAPTCHA first
     const isVerified = await verifyRecaptcha();
-    if (!isVerified) return;
+    if (!isVerified) { submittingRef.current = false; return; }
 
     setLoading(true);
     
     
     try {
       // Create booking record with proper type mapping
-      const serviceTypeMap: Record<string, string> = {
-        "outstation-oneway": "outstation_oneway",
-        "outstation-roundtrip": "outstation_roundtrip",
-        "airport-transfer": "airport_transfer",
-        "local-cab": "fullday", // Half/full day maps to fullday
-        "luxury-rental": "fullday", // Luxury rental maps to fullday
-        "fullday": "fullday",
-        "halfday": "halfday"
-      };
-
       // Catalogue ids (e.g. "cat-sedan") are not database ids: look up the
       // matching vehicles row by vehicle_type so the booking keeps the choice.
       const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-      let resolvedVehicleId: string | null = UUID_RE.test(String(selectedVehicle?.id ?? '')) ? selectedVehicle.id : null;
-      if (!resolvedVehicleId && selectedVehicle?.vehicle_type) {
+      let resolvedVehicleId: string | null = null;
+      if (selectedVehicle?.vehicle_type) {
         try {
           const { data: vRow } = await supabase
             .from('vehicles')
@@ -356,19 +356,29 @@ export const BookingForm = ({
         }
       }
       const vehicleLabel = selectedVehicle
-        ? `Vehicle chosen: ${selectedVehicle.name ?? selectedVehicle.vehicle_type}${selectedVehicle.vehicle_type ? ` (${selectedVehicle.vehicle_type})` : ''}`
+        ? `Vehicle chosen: ${selectedVehicle.name ?? selectedVehicle.vehicle_type}${selectedVehicle.vehicle_type ? ` (${selectedVehicle.vehicle_type})` : ''}${selectedVehicle.models ? `; models: ${selectedVehicle.models}` : ''}`
         : '';
-      const combinedNotes = [vehicleLabel, notes.trim()].filter(Boolean).join(' | ');
+      const tripNotes = [
+        tripDetails.rentalPackage && `Package: ${tripDetails.rentalPackage}`,
+        tripDetails.endDate && `Return: ${tripDetails.endDate} ${tripDetails.endTime || ''}`,
+        tripDetails.preferredCategory && `Vehicle preference: ${tripDetails.preferredCategory}`,
+        tripDetails.flightNumber && `Flight: ${tripDetails.flightNumber}`,
+      ].filter(Boolean).join(' | ');
+      const combinedNotes = [vehicleLabel, tripNotes, notes.trim()].filter(Boolean).join(' | ');
+      if (combinedNotes.length > 1000) {
+        toast.error("Please shorten your notes so the vehicle and journey details can be saved.");
+        return;
+      }
 
       const bookingPayload = {
-        service_type: (serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType),
+        service_type: serviceEnum,
         vehicle_id: resolvedVehicleId,
         pickup_locations: tripDetails.pickupLocations,
         dropoff_locations: tripDetails.dropoffLocations,
         pickup_date: tripDetails.pickupDate,
         pickup_time: tripDetails.pickupTime,
         customer_name: name.trim(),
-        customer_phone: phone.trim(),
+        customer_phone: contactPhoneSchema.parse(phone),
         customer_email: email.trim() ||
           `noemail+${phone.trim().replace(/\D/g, "")}@cabschennai.in`,
         customer_address: address.trim() || undefined,
@@ -389,7 +399,7 @@ export const BookingForm = ({
       };
 
 
-      console.log('📝 [BOOKING] Creating booking for service type:', serviceTypeMap[tripDetails.serviceType] || tripDetails.serviceType);
+      console.log('📝 [BOOKING] Creating booking for service type:', serviceEnum);
 
       // SECURITY: route through SECURITY DEFINER RPC so we can return the
       // just-created id/reference WITHOUT a broad anonymous SELECT policy on
@@ -419,6 +429,8 @@ export const BookingForm = ({
       }
 
       console.log('✅ [BOOKING] Booking created:', booking.booking_reference);
+      const saved = { id: booking.id, reference: booking.booking_reference, submissionToken: submissionTokenRef.current };
+      savedBookingRef.current = saved;
       // Standard GA4 lead event — only after the backend returned a real booking.
       trackEvent('generate_lead', {
         value: Math.round(finalPrice),
@@ -436,7 +448,7 @@ export const BookingForm = ({
       const { data: notificationData, error: notificationError } = (booking as any).notification_token
         ? await supabase.functions.invoke('send-booking-notification', {
             body: { bookingId: booking.id, notificationToken: (booking as any).notification_token }
-          })
+          }).catch((error: unknown) => ({ data: null, error }))
         : { data: null, error: null };
 
       if (notificationError) {
@@ -455,8 +467,6 @@ export const BookingForm = ({
       succeededRef.current = true;
 
       if (paymentChoice !== "cash") {
-        const saved = { id: booking.id, reference: booking.booking_reference, submissionToken: submissionTokenRef.current };
-        savedBookingRef.current = saved;
         await runPayment(saved);
         return;
       }
@@ -493,6 +503,7 @@ export const BookingForm = ({
       setWhatsappFallback(`https://wa.me/918428297982?text=${encodeURIComponent(lines)}`);
       try { localStorage.setItem('cc_pending_booking', JSON.stringify({ at: new Date().toISOString(), text: lines })); } catch { /* ignore */ }
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
@@ -520,7 +531,7 @@ export const BookingForm = ({
         <div className="mt-6">
           {whatsappFallback ? (
             <div className="space-y-4 text-center py-4" role="status">
-              <h3 className="text-xl font-bold text-primary">Booking submitted successfully</h3>
+              <h3 className="text-xl font-bold text-primary">Booking not saved yet</h3>
               <p className="text-muted-foreground">
                 Your booking details are ready. Tap below to send them to City Cabs on WhatsApp for instant confirmation.
               </p>
@@ -620,7 +631,7 @@ export const BookingForm = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91-XXXXXXXXXX"
-                    maxLength={20}
+                    maxLength={48}
                   />
                 </div>
               </div>

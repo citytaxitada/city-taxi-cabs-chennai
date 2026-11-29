@@ -1,6 +1,8 @@
 # Project rules
 
 - PageStickyNav defaults to sticky; only the homepage opts out, and header calling uses companyNAP.telephone — why: homepage scroll relief must not change other pages or duplicate contact authority.
+- Booking recovery separates journey types from premium preference in src/lib/bookingRecovery.ts and normalizes contact numbers through src/lib/contactPhone.ts — why: fleet filters must not become database enums, and formatted overseas numbers must not fail digit limits.
+- Checkout reports paid only when the existing verifier returns both verified and paid — why: a valid checkout signature alone does not prove capture or reconciliation.
 
 - Static pages using the STATIC_PAGE_META prerender fallback must register a shared hero (src/data/staticPageHeroes.ts) or be listed in audit Check 47 — why: a prerender intro that differs from the React intro causes a late, larger LCP.
 - Sullurupeta → Chennai Central / Chennai Airport facts live only in src/data/sullurupetaFacts.ts; pages, prerender, pins and pinnedFare read from it — why: owner-confirmed fixed fares must never drift between surfaces.

@@ -55,6 +55,11 @@ export interface CheckoutCallbacks {
   onPending: () => void;
 }
 
+/** A checkout signature alone is not proof that the payment was captured. */
+export function isVerifiedCapturedPayment(result: { verified?: boolean; paid?: boolean } | null | undefined) {
+  return result?.verified === true && result.paid === true;
+}
+
 /**
  * Settles a checkout exactly once. A gateway failure always wins over a later
  * modal dismissal, so a closed-after-failure window is never called "cancelled",
@@ -185,7 +190,7 @@ export const startRazorpayPayment = async ({
         "verify-razorpay-payment",
         { body: response },
       );
-      if (verifyError || !verified?.verified) {
+      if (verifyError || !isVerifiedCapturedPayment(verified)) {
         outcome.unverified();
         return;
       }

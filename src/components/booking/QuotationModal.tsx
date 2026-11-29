@@ -13,6 +13,8 @@ import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { trackFunnel } from "@/lib/funnelTelemetry";
 import { QuoteCallbackForm } from "@/components/booking/QuoteCallbackForm";
 import { categoryForVehicleType } from "@/data/vehicleCapacity";
+import { preferredVehicles } from "@/lib/bookingRecovery";
+import { useMemo } from "react";
 
 type Vehicle = CatalogueVehicle;
 
@@ -28,6 +30,7 @@ interface QuotationModalProps {
   days?: number;
   pickup?: unknown;
   dropoff?: unknown;
+  preferredCategory?: "premium";
   /** Called when the customer agrees to switch a One Way trip to Round Trip. */
   onSwitchToRoundTrip?: () => void;
 }
@@ -53,10 +56,11 @@ export const QuotationModal = ({
   days = 1,
   pickup,
   dropoff,
+  preferredCategory,
   onSwitchToRoundTrip,
 }: QuotationModalProps) => {
   // Local catalogue: never depends on the database, so the step never renders empty.
-  const vehicles: readonly Vehicle[] = VEHICLE_CATALOGUE;
+  const vehicles = useMemo(() => preferredVehicles(VEHICLE_CATALOGUE, preferredCategory === "premium"), [preferredCategory]);
   const loading = false;
   const [switchFor, setSwitchFor] = useState<Vehicle | null>(null);
   const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);

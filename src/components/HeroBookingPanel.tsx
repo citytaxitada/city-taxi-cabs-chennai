@@ -16,6 +16,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { trackFunnel } from "@/lib/funnelTelemetry";
+import { bookingContext, JOURNEY_TYPES, validCoordinates, routeCallbackDetails } from "@/lib/bookingRecovery";
 
 // Lazy load heavy components for better FCP/LCP
 const RouteMap = lazy(() => import("@/components/RouteMap").then(m => ({
@@ -33,6 +34,7 @@ const ConfirmationModal = lazy(() => import("@/components/booking/ConfirmationMo
 const TimePicker = lazy(() => import("@/components/booking/TimePicker").then(m => ({
   default: m.TimePicker
 })));
+const RouteCallbackForm = lazy(() => import("@/components/booking/RouteCallbackForm").then(m => ({ default: m.RouteCallbackForm })));
 
 // Lazy load LocationAutocomplete - heavy due to Google Maps dependency
 const LocationAutocomplete = lazy(() => import("@/components/LocationAutocomplete").then(m => ({
@@ -136,7 +138,7 @@ interface Location {
     lng: number;
   };
 }
-const PREFILL_SERVICE_TYPES = ["airport-transfer", "outstation-oneway", "outstation-roundtrip", "local-cab", "luxury-rental"];
+const PREFILL_SERVICE_TYPES: readonly string[] = [...JOURNEY_TYPES, "luxury-rental", "luxury"];
 /** Parse route-CTA prefill params (?pickup=&drop=&serviceType=&routeId=). Returns null when none present. */
 export function parseBookingPrefill(search: string): { pickup: string; drop: string; serviceType: string; routeId: string } | null {
   const p = new URLSearchParams(search);
@@ -159,7 +161,11 @@ const HeroBookingPanel = () => {
   const [pickupTime, setPickupTime] = useState("");
   const [endDate, setEndDate] = useState("");
   const [endTime, setEndTime] = useState("");
-  const [serviceType, setServiceType] = useState(prefill?.serviceType || "");
+  const context = bookingContext(location.pathname, prefill?.serviceType);
+  const [serviceType, setServiceType] = useState<string>(context.serviceType);
+  const [preferredCategory, setPreferredCategory] = useState<"premium" | undefined>(context.premium ? "premium" : undefined);
+  const [validation, setValidation] = useState<"service" | "locations" | "coordinates" | "datetime" | "distance" | "package" | "return" | null>(null);
+  const [showRouteCallback, setShowRouteCallback] = useState(false);
 
   // Control popovers so selecting a date closes them reliably
   const [pickupDateOpen, setPickupDateOpen] = useState(false);
@@ -177,14 +183,19 @@ const HeroBookingPanel = () => {
   // values overwrite, so valid user input is never blanked.
   useEffect(() => {
     if (!prefill) return;
-    if (prefill.serviceType) setServiceType(prefill.serviceType);
+    if (prefill.serviceType) {
+      const next = bookingContext(location.pathname, prefill.serviceType);
+      setServiceType(next.serviceType);
+      setPreferredCategory(next.premium ? "premium" : undefined);
+      if (prefill.serviceType === "luxury-rental") setRentalPackage("8hr-80km");
+    }
     if (prefill.routeId) setRouteId(prefill.routeId);
     if (prefill.pickup) setPickupLocations(prev => prev[0]?.value === prefill.pickup ? prev : [{ id: 1, value: prefill.pickup }]);
     if (prefill.drop) setDropoffLocations(prev => prev[prev.length - 1]?.value === prefill.drop ? prev : [{ id: 1, value: prefill.drop }]);
     if (location.hash === "#booking") {
       requestAnimationFrame(() => document.getElementById("booking")?.scrollIntoView({ block: "start" }));
     }
-  }, [prefill, location.hash]);
+  }, [prefill, location.hash, location.pathname]);
 
   // Route CTA prefill: resolve coordinates with the existing Maps loader.
   // Only runs when prefill params exist, so the plain homepage stays lazy.
@@ -221,7 +232,7 @@ const HeroBookingPanel = () => {
 
   // New fields
   const [flightNumber, setFlightNumber] = useState("");
-  const [rentalPackage, setRentalPackage] = useState("");
+  const [rentalPackage, setRentalPackage] = useState(context.serviceType === "local-cab" ? "8hr-80km" : "");
 
   // Modal states
   const [showQuotationModal, setShowQuotationModal] = useState(false);
@@ -320,23 +331,20 @@ const HeroBookingPanel = () => {
   }, [serviceType]);
 
   // Memoize validity check to prevent re-renders
-  const hasValidLocations = useMemo(() => pickupLocations[0]?.coordinates && dropoffLocations[dropoffLocations.length - 1]?.coordinates, [pickupLocations, dropoffLocations]);
-  const scrollToCallback = () => {
-    const el = document.getElementById("quick-callback");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
+  const hasValidLocations = useMemo(() => [...pickupLocations, ...dropoffLocations].every(l => validCoordinates(l.coordinates)), [pickupLocations, dropoffLocations]);
+  const routeWaypoints = useMemo(() => [...pickupLocations.slice(1), ...dropoffLocations.slice(0, -1)].flatMap(l => l.coordinates ? [l.coordinates] : []), [pickupLocations, dropoffLocations]);
+  // An edited address invalidates the old route until Maps calculates the new one.
+  useEffect(() => { setDistance(0); setDuration(0); }, [pickupLocations, dropoffLocations]);
 
   const handleSearch = useCallback(() => {
     // Validation
     if (!serviceType) {
-      toast.error("Please select a service type");
+      setValidation("service");
       trackFunnel("search_blocked", { reason: "no_service_type" });
       return;
     }
-    if (!pickupLocations[0]?.value || !dropoffLocations[dropoffLocations.length - 1]?.value) {
-      toast.error("Please enter pickup and drop-off locations");
+    if ([...pickupLocations, ...dropoffLocations].some(l => !l.value.trim())) {
+      setValidation("locations");
       trackFunnel("search_blocked", { reason: "no_location_text" });
       return;
     }
@@ -344,32 +352,35 @@ const HeroBookingPanel = () => {
     // attach coordinates (offline / API blocked / typed too fast), don't
     // dead-end — nudge them to the Quick Callback strip instead of silently
     // refusing to book.
-    if (!pickupLocations[0]?.coordinates || !dropoffLocations[dropoffLocations.length - 1]?.coordinates) {
-      toast.info("We'll call you back to confirm this trip — please share your number below.");
+    if (!hasValidLocations) {
+      setValidation("coordinates");
       trackFunnel("search_blocked", { reason: "no_coords_fallback_callback" });
-      scrollToCallback();
       return;
     }
     if (!pickupDate || !pickupTime) {
-      toast.error("Please select pickup date and time");
+      setValidation("datetime");
       trackFunnel("search_blocked", { reason: "no_datetime" });
       return;
     }
     if (!distance || distance === 0) {
       // Distance calc still pending — instead of blocking, offer callback.
-      toast.info("Route is still calculating. Share your number for a call-back with a fast quote.");
+      setValidation("distance");
       trackFunnel("search_blocked", { reason: "no_distance_fallback_callback" });
-      scrollToCallback();
       return;
     }
     if (serviceType === "local-cab" && !rentalPackage) {
-      toast.error("Please select a rental package");
+      setValidation("package");
       trackFunnel("search_blocked", { reason: "no_rental_package" });
       return;
     }
+    if (serviceType === "outstation-roundtrip" && (!endDate || !endTime || `${endDate}T${endTime}` <= `${pickupDate}T${pickupTime}`)) {
+      setValidation("return");
+      return;
+    }
+    setValidation(null);
     trackFunnel("search_clicked", { service_type: serviceType, distance_km: Math.round(distance) });
     setShowQuotationModal(true);
-  }, [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, distance, rentalPackage]);
+  }, [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, distance, rentalPackage, hasValidLocations, endDate, endTime]);
   const handleVehicleSelect = useCallback((vehicle: any, price: number) => {
     trackFunnel("vehicle_selected", { vehicle: vehicle?.name, price });
     setSelectedVehicle(vehicle);
@@ -410,8 +421,11 @@ const HeroBookingPanel = () => {
     duration,
     flightNumber,
     rentalPackage,
+    endDate,
+    endTime,
+    preferredCategory,
     routeId: routeId || undefined
-  }), [routeId, serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration, flightNumber, rentalPackage]);
+  }), [routeId, serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration, flightNumber, rentalPackage, endDate, endTime, preferredCategory]);
   return <>
         {/* Booking Form - Compact Layout */}
         <Card id="booking" className="max-w-4xl mx-auto p-2 sm:p-3 md:p-4 lg:p-6 border-2 border-primary/20 shadow-xl scroll-mt-24 bg-gradient-to-br from-background via-background to-primary/5">
@@ -441,11 +455,16 @@ const HeroBookingPanel = () => {
               value: "luxury",
               label: "Luxury",
               icon: Crown
-            }].map(option => <button key={option.value} type="button" onClick={() => setServiceType(option.value)} className={cn("flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full border-2 text-[11px] sm:text-xs font-medium", "transition-all duration-200 ease-out", serviceType === option.value ? "bg-gradient-to-r from-primary to-secondary text-white border-transparent shadow-lg scale-105" : "bg-background border-border hover:border-primary/50 hover:bg-primary/5")}>
+            }].map(option => <Button key={option.value} type="button" variant={serviceType === option.value || (option.value === "luxury" && preferredCategory === "premium") ? "default" : "outline"} aria-pressed={option.value === "luxury" ? preferredCategory === "premium" : serviceType === option.value} onClick={() => {
+              setValidation(null);
+              if (option.value === "luxury") setPreferredCategory(prev => prev === "premium" ? undefined : "premium");
+              else { setServiceType(option.value); if (option.value === "local-cab" && !rentalPackage) setRentalPackage("8hr-80km"); }
+            }} className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 min-h-12 text-[11px] sm:text-xs font-medium">
                   <option.icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   {option.label}
-                </button>)}
+                </Button>)}
             </div>
+            {validation === "service" && <p role="alert" className="mt-2 text-sm text-destructive">Choose a journey type.</p>}
           </div>
 
           {/* Flight Number for Airport Transfer */}
@@ -503,6 +522,7 @@ const HeroBookingPanel = () => {
                 </Suspense>)}
             </div>
           </div>
+          {(validation === "locations" || validation === "coordinates") && <p role="alert" className="mb-3 text-sm text-destructive">{validation === "locations" ? "Enter each pickup and drop-off location." : "Please select a location from the dropdown suggestions for an instant fare calculation, or request a call-back."}</p>}
 
           {/* Date/Time Row - Compact */}
           <div className={cn("grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mb-3 p-2 rounded-lg transition-all", hasDateTime && "section-filled")}>
@@ -603,14 +623,17 @@ const HeroBookingPanel = () => {
           {/* Map and Route Display - Compact, NO fare display before quotation */}
           {hasValidLocations && <div className="mb-3">
               <Suspense fallback={<div className="h-[200px] bg-muted/50 rounded-lg animate-pulse flex items-center justify-center text-muted-foreground text-sm">Loading map...</div>}>
-                <RouteMap origin={pickupLocations[0].coordinates} destination={dropoffLocations[dropoffLocations.length - 1].coordinates} waypoints={[...pickupLocations.slice(1).filter(l => l.coordinates).map(l => l.coordinates!), ...dropoffLocations.slice(0, -1).filter(l => l.coordinates).map(l => l.coordinates!)]} onDistanceCalculated={handleDistanceCalculated} />
+                <RouteMap origin={pickupLocations[0].coordinates} destination={dropoffLocations[dropoffLocations.length - 1].coordinates} waypoints={routeWaypoints} onDistanceCalculated={handleDistanceCalculated} />
               </Suspense>
             </div>}
 
-          <Button className="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity text-sm sm:text-base h-10 sm:h-11" onClick={handleSearch}>
+          {validation && !["service", "locations", "coordinates"].includes(validation) && <p role="alert" className="mb-3 text-sm text-destructive">{validation === "datetime" ? "Select pickup date and time." : validation === "return" ? "Select a return date and time after pickup." : validation === "package" ? "Select a rental package." : "Route is still calculating. Try again shortly or request a call-back."}</p>}
+          <Button className="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity text-sm sm:text-base min-h-12" onClick={handleSearch}>
             <Search className="mr-2 h-4 w-4" />
             Get Quotation
           </Button>
+          {(validation === "coordinates" || validation === "distance" || showRouteCallback) && <Button variant="outline" className="w-full min-h-12 mt-2" onClick={() => setShowRouteCallback(true)}>Request Call-back with this Route</Button>}
+          {showRouteCallback && <Suspense fallback={null}><RouteCallbackForm details={routeCallbackDetails(tripDetails)} /></Suspense>}
 
           {/* Important Note with Running Border */}
           <div className="running-border mt-3">
@@ -623,7 +646,7 @@ const HeroBookingPanel = () => {
 
         {/* Modals - Only render when needed */}
         {showQuotationModal && <Suspense fallback={null}>
-            <QuotationModal open={showQuotationModal} onClose={() => setShowQuotationModal(false)} onSelectVehicle={handleVehicleSelect} distance={distance} duration={duration} serviceType={serviceType} adults={parseInt(adults)} rentalPackage={rentalPackage} pickup={pickupLocations} dropoff={dropoffLocations} onSwitchToRoundTrip={() => setServiceType("outstation-roundtrip")} />
+            <QuotationModal open={showQuotationModal} onClose={() => setShowQuotationModal(false)} onSelectVehicle={handleVehicleSelect} distance={distance} duration={duration} serviceType={serviceType} adults={parseInt(adults)} rentalPackage={rentalPackage} preferredCategory={preferredCategory} pickup={pickupLocations} dropoff={dropoffLocations} onSwitchToRoundTrip={() => { setServiceType("outstation-roundtrip"); setShowQuotationModal(false); setValidation("return"); }} />
           </Suspense>}
 
         {showBookingForm && <Suspense fallback={null}>
@@ -637,7 +660,10 @@ const HeroBookingPanel = () => {
             <ConfirmationModal open={showConfirmation} onClose={() => {
           setShowConfirmation(false);
           // Reset form
-          setServiceType("");
+          setServiceType(context.serviceType);
+          setPreferredCategory(context.premium ? "premium" : undefined);
+          setValidation(null);
+          setShowRouteCallback(false);
           setPickupDate("");
           setPickupTime("");
           setPickupLocations([{
@@ -651,7 +677,7 @@ const HeroBookingPanel = () => {
           setDistance(0);
           setDuration(0);
           setFlightNumber("");
-          setRentalPackage("");
+          setRentalPackage(context.serviceType === "local-cab" ? "8hr-80km" : "");
         }} bookingReference={bookingReference} bookingDate={bookingDate} bookingTime={bookingTime} quotedPrice={quotedPrice} vehicleType={selectedVehicle?.name} fromLocation={pickupLocations[0]?.value} toLocation={dropoffLocations[dropoffLocations.length - 1]?.value} />
           </Suspense>}
     </>;

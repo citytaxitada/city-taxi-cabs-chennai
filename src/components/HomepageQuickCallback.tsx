@@ -7,6 +7,7 @@ import { Phone, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { trackFunnel } from "@/lib/funnelTelemetry";
 import { submitLead } from "@/lib/leads";
+import { contactPhoneSchema } from "@/lib/contactPhone";
 
 /**
  * Homepage Quick Call-Back strip — 2-field lead capture. Creates a real lead
@@ -14,10 +15,7 @@ import { submitLead } from "@/lib/leads";
  */
 const schema = z.object({
   customer_name: z.string().trim().min(2, "Enter your name").max(80),
-  customer_phone: z
-    .string()
-    .trim()
-    .regex(/^(?:(?:\+?91)?[6-9]\d{9}|\+[1-9][\d\s-]{6,16}\d)$/, "Enter a 10-digit Indian mobile or international number with + country code"),
+  customer_phone: contactPhoneSchema,
 });
 
 const HomepageQuickCallback = () => {

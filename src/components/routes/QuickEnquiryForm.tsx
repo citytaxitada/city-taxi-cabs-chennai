@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { submitLead } from "@/lib/leads";
+import { contactPhoneSchema } from "@/lib/contactPhone";
 
 interface QuickEnquiryFormProps {
   from: string;
@@ -14,10 +15,7 @@ interface QuickEnquiryFormProps {
 
 const enquirySchema = z.object({
   customer_name: z.string().trim().min(2, "Enter your full name").max(80),
-  customer_phone: z
-    .string()
-    .trim()
-    .regex(/^(?:(?:\+?91)?[6-9]\d{9}|\+[1-9][\d\s-]{6,16}\d)$/, "Enter a 10-digit Indian mobile or international number with + country code"),
+  customer_phone: contactPhoneSchema,
 });
 
 /** 2-field quick enquiry — creates a real lead (not a booking) and alerts the team. */

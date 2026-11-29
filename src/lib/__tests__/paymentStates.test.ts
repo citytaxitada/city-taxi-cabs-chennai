@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 
-import { createCheckoutOutcome, toPaymentFailure } from "@/lib/razorpay";
+import { createCheckoutOutcome, toPaymentFailure, isVerifiedCapturedPayment } from "@/lib/razorpay";
 import { paymentIssueFor } from "@/components/booking/BookingForm";
 
 const callbacks = () => ({
@@ -21,6 +21,12 @@ const riskFail = {
 };
 
 describe("payment states", () => {
+  it("a verified signature without a captured payment never reports payment success", () => {
+    expect(isVerifiedCapturedPayment({ verified: true, paid: false })).toBe(false);
+    expect(isVerifiedCapturedPayment({ verified: true })).toBe(false);
+    expect(isVerifiedCapturedPayment({ verified: true, paid: true })).toBe(true);
+    expect(isVerifiedCapturedPayment({ verified: false, paid: true })).toBe(false);
+  });
   it("payment.failed → PAYMENT_FAILED, even when the window is closed afterwards", () => {
     const cb = callbacks();
     const o = createCheckoutOutcome(cb);

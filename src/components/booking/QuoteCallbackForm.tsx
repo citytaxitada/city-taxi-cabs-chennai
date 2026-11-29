@@ -5,10 +5,11 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { submitLead } from "@/lib/leads";
+import { contactPhoneSchema } from "@/lib/contactPhone";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Enter your name").max(80),
-  phone: z.string().trim().regex(/^(?:(?:\+?91)?[6-9]\d{9}|\+[1-9][\d\s-]{6,16}\d)$/, "Enter a 10-digit Indian mobile or international number with + country code"),
+  phone: contactPhoneSchema,
 });
 
 export interface QuoteSnapshot {

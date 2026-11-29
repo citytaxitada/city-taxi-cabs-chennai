@@ -4,6 +4,7 @@ import { MapPin, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useGoogleMaps } from '@/hooks/useGoogleMaps';
+import { validCoordinates } from '@/lib/bookingRecovery';
 
 interface LocationAutocompleteProps {
   value: string;
@@ -22,6 +23,8 @@ export const LocationAutocomplete = ({
 }: LocationAutocompleteProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
   const { loaded, error, loadMaps } = useGoogleMaps();
   const [inputValue, setInputValue] = useState(value);
   const [apiError, setApiError] = useState<string | null>(null);
@@ -46,25 +49,30 @@ export const LocationAutocomplete = ({
         fields: ['place_id', 'formatted_address', 'geometry'],
       });
 
-      autocomplete.addListener('place_changed', () => {
+      const listener = autocomplete.addListener('place_changed', () => {
         const place = autocomplete.getPlace();
         if (place.formatted_address && place.place_id) {
           const lat = place.geometry?.location?.lat();
           const lng = place.geometry?.location?.lng();
-          const coords = lat && lng ? { lat, lng } : undefined;
+          const candidate = typeof lat === 'number' && typeof lng === 'number' ? { lat, lng } : undefined;
+          const coords = validCoordinates(candidate) ? candidate : undefined;
           
           setInputValue(place.formatted_address);
-          onChange(place.formatted_address, place.place_id, coords);
+          onChangeRef.current(place.formatted_address, place.place_id, coords);
           setApiError(null);
         }
       });
 
       autocompleteRef.current = autocomplete;
+      return () => {
+        listener.remove();
+        autocompleteRef.current = null;
+      };
     } catch (err) {
       console.error('Error initializing autocomplete:', err);
       setApiError('Unable to load location search. Please type address manually.');
     }
-  }, [loaded, onChange]);
+  }, [loaded]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;

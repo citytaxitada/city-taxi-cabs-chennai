@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { attributionPayload } from "@/lib/attribution";
 import { trackFunnel, trackEvent } from "@/lib/funnelTelemetry";
+import { contactPhoneSchema } from "@/lib/contactPhone";
 
 /**
  * Real lead capture. A lead is an enquiry/sales object — never a booking.
@@ -45,7 +46,7 @@ export function buildLeadPayload(input: LeadInput) {
   return {
     ...input,
     name: input.name.trim(),
-    phone: input.phone.trim(),
+    phone: contactPhoneSchema.parse(input.phone),
     email: input.email?.trim() || undefined,
     quoted_amount: input.quoted_amount && input.quoted_amount > 0 ? Math.round(input.quoted_amount) : undefined,
     page_path: typeof window !== "undefined" ? window.location.pathname : undefined,

@@ -60,6 +60,7 @@ export const RouteMap = ({ origin, destination, waypoints = [], onDistanceCalcul
     }
 
     setIsCalculating(true);
+    let active = true;
 
     const waypointsFormatted = waypoints.map(wp => ({
       location: new google.maps.LatLng(wp.lat, wp.lng),
@@ -74,6 +75,7 @@ export const RouteMap = ({ origin, destination, waypoints = [], onDistanceCalcul
         travelMode: google.maps.TravelMode.DRIVING,
       },
       (result, status) => {
+        if (!active) return;
         setIsCalculating(false);
         if (status === google.maps.DirectionsStatus.OK && result) {
           directionsRendererRef.current?.setDirections(result);
@@ -94,6 +96,7 @@ export const RouteMap = ({ origin, destination, waypoints = [], onDistanceCalcul
         }
       }
     );
+    return () => { active = false; };
   }, [loaded, origin, destination, waypoints, onDistanceCalculated]);
 
   if (!loaded) {
