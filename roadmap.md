@@ -18,4 +18,4 @@ All other previously discussed priorities remain deferred outside this task.
 - [ ] Verify actual persisted booking/enquiry records — blocked by owner's no-live-test-records restriction.
 - [ ] Guarantee provider-order reuse, pending failure status and concurrent-payment reconciliation — blocked by connector setup and separate payment-service deployment approval.
 - [ ] Verify live Razorpay order/capture and merchant domains — blocked by merchant configuration confirmation and real-payment approval.
-- [ ] Confirm rental enum split (currently ≤6 hours Half Day, 7–12 Full Day) — awaiting owner answer; prices unchanged.
+- [x] Owner confirmed rental split: ≤6 hours Half Day, 7–12 hours Full Day; prices unchanged.
