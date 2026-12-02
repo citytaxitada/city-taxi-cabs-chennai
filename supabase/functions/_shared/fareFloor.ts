@@ -61,6 +61,25 @@ async function roadDistanceKm(from: string, to: string): Promise<number | null> 
   }
 }
 
+// Fallback when Google is unavailable: straight-line distance between the stored
+// Places coordinates × 1.2 (deliberately below typical road factor so the floor
+// stays lenient for genuine bookings).
+function coordsOf(v: unknown, last = false): { lat: number; lng: number } | null {
+  const item = Array.isArray(v) ? v[last ? v.length - 1 : 0] : v;
+  const c = (item as { coordinates?: { lat?: unknown; lng?: unknown } } | null)?.coordinates;
+  const lat = Number(c?.lat), lng = Number(c?.lng);
+  return Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0) ? { lat, lng } : null;
+}
+
+export function coordinateDistanceKm(from: unknown, to: unknown): number | null {
+  const a = coordsOf(from), b = coordsOf(to, true);
+  if (!a || !b) return null;
+  const r = (d: number) => (d * Math.PI) / 180;
+  const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2;
+  const km = 2 * 6371 * Math.asin(Math.sqrt(h)) * 1.2;
+  return km > 0.5 ? km : null;
+}
+
 /** Pure tariff floor for a measured trip (no network). */
 export { matchesPinnedFare };
 
@@ -105,7 +124,8 @@ export async function checkFareFloor(booking: {
     return { ok: total >= floor, floor };
   }
 
-  const km = await roadDistanceKm(placeText(booking.pickup_locations), placeText(booking.dropoff_locations, true));
+  const km = (await roadDistanceKm(placeText(booking.pickup_locations), placeText(booking.dropoff_locations, true)))
+    ?? coordinateDistanceKm(booking.pickup_locations, booking.dropoff_locations);
   if (km == null) return { ok: false, floor: null, reason: 'distance_unavailable' };
 
   const floor = computeFloor(service, v, km);
