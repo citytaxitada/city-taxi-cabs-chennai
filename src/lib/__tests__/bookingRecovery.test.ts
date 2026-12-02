@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { bookingContext, bookingServiceEnum, validCoordinates, preferredVehicles, routeCallbackDetails } from "@/lib/bookingRecovery";
+import { bookingContext, bookingServiceEnum, validCoordinates, preferredVehicles, routeCallbackDetails, TRIP_PLANNER_BOOKING } from "@/lib/bookingRecovery";
 import { contactPhoneSchema, normalizeContactPhone } from "@/lib/contactPhone";
 import { VEHICLE_CATALOGUE } from "@/data/vehicleCatalogue";
 
@@ -21,6 +21,10 @@ describe("approved booking recovery rules", () => {
     expect(bookingServiceEnum("local-cab", "4hr-40km")).toBe("halfday");
     expect(bookingServiceEnum("local-cab", "6hr-60km")).toBe("halfday");
     expect(bookingServiceEnum("local-cab", "7hr-70km")).toBe("fullday");
+  });
+  it("passes the Trip Planner 8hr/80km package as a full-day booking", () => {
+    expect(TRIP_PLANNER_BOOKING).toEqual({ serviceType: "local-cab", rentalPackage: "8hr-80km" });
+    expect(bookingServiceEnum(TRIP_PLANNER_BOOKING.serviceType, TRIP_PLANNER_BOOKING.rentalPackage)).toBe("fullday");
   });
   it("valid URL selections override page context", () => {
     for (const type of ["outstation-oneway", "outstation-roundtrip", "airport-transfer", "local-cab"]) {

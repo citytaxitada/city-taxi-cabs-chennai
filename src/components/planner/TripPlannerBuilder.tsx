@@ -12,6 +12,7 @@ import { trackFunnel } from "@/lib/funnelTelemetry";
 import { TimePicker } from "@/components/booking/TimePicker";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 import { calculateFare, type FareVehicle } from "@/lib/pricing";
+import { TRIP_PLANNER_BOOKING } from "@/lib/bookingRecovery";
 import { categoryForVehicleType } from "@/data/vehicleCapacity";
 import { supabase } from "@/integrations/supabase/client";
 import { TripPlannerMap } from "@/components/planner/TripPlannerMap";
@@ -240,7 +241,7 @@ export const TripPlannerBuilder = () => {
     return sameDay ? t : `${t}, ${d.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`;
   })();
   const tripDetails = route && pickupDate && pickupTime && {
-    serviceType: "local-cab",
+    ...TRIP_PLANNER_BOOKING,
     pickupLocations: [{ value: startLabel }],
     dropoffLocations: [...route.order.map((a) => ({ value: a.name })), { value: endLabel }],
     pickupDate,

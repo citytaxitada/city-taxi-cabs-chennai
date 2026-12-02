@@ -1,5 +1,9 @@
 # Current task
 
+- [x] Restore Trip Planner booking by passing its existing 8hr/80km package into booking validation.
+- [x] Accept only route-matched owner-pinned Gummidipoondi ↔ Chennai fares outside the distance window; retain strict tariff floors elsewhere.
+- [x] Run focused and full regression checks, deploy the two affected payment/notification functions, and resolve only the two claimed findings.
+
 - [x] Make homepage secondary navigation non-sticky while retaining other pages' default.
 - [x] Add accessible header call action using the existing primary contact; preserve navigation and booking.
 - [x] Verify desktop/mobile interaction, P0 truth sync, test suite, and scoped diff.

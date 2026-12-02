@@ -1,5 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
+  checkFareFloor,
   computeFloor,
   isFareConsistent,
   matchesPinnedFare,
@@ -24,6 +25,34 @@ describe("server fare authority", () => {
     expect(matchesPinnedFare("sedan", 60, 1800)).toBe(true);
     expect(passes(1200, computeFloor("outstation_oneway", "sedan", 60))).toBe(false);
     expect(matchesPinnedFare("sedan", 60, 1200)).toBe(false);
+  });
+
+  it("accepts owner-pinned Gummidipoondi ↔ Chennai fares beyond the distance window", () => {
+    expect(matchesPinnedFare("sedan", 40, 1800, "Gummidipoondi", "Red Hills, Chennai")).toBe(true);
+    expect(matchesPinnedFare("sedan", 100, 1800, "Tambaram, Chennai", "Gummidipoondi")).toBe(true);
+    expect(matchesPinnedFare("suv", 100, 2800, "Gummidipoondi", "Tiruvottiyur, Chennai")).toBe(true);
+  });
+
+  it("passes the complete fare-floor check for a longer Gummidipoondi ↔ Chennai trip", async () => {
+    vi.stubGlobal("Deno", { env: { get: () => undefined } });
+    try {
+      const result = await checkFareFloor({
+        service_type: "outstation_oneway",
+        vehicle_type: "sedan",
+        pickup_locations: [{ value: "Gummidipoondi", coordinates: { lat: 13.409, lng: 80.108 } }],
+        dropoff_locations: [{ value: "Tambaram, Chennai", coordinates: { lat: 12.68, lng: 80.0 } }],
+        total_fare: 1800,
+      });
+      expect(result).toEqual({ ok: true, floor: 1950 });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("does not extend the Gummidipoondi exception to other routes or lower fares", () => {
+    expect(matchesPinnedFare("sedan", 100, 1800, "Chennai", "Bengaluru")).toBe(false);
+    expect(matchesPinnedFare("sedan", 100, 1799, "Gummidipoondi", "Tambaram, Chennai")).toBe(false);
+    expect(matchesPinnedFare("suv", 100, 1800, "Gummidipoondi", "Tambaram, Chennai")).toBe(false);
   });
 
   it("rejects an SUV one-way priced at sedan rates on a long trip", () => {

@@ -3,6 +3,8 @@ import type { CatalogueVehicle } from "@/data/vehicleCatalogue";
 export const JOURNEY_TYPES = ["airport-transfer", "outstation-oneway", "outstation-roundtrip", "local-cab"] as const;
 export type JourneyType = typeof JOURNEY_TYPES[number];
 
+export const TRIP_PLANNER_BOOKING = { serviceType: "local-cab", rentalPackage: "8hr-80km" } as const;
+
 export function bookingContext(pathname: string, prefilled?: string) {
   if (JOURNEY_TYPES.includes(prefilled as JourneyType)) return { serviceType: prefilled as JourneyType, premium: false };
   if (prefilled === "luxury-rental") return { serviceType: "local-cab" as const, premium: true };
