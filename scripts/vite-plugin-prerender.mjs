@@ -939,6 +939,15 @@ export function prerenderPlugin() {
    const routeTable = classifyRoutes(projectRoot, sitemapPaths, noindexPaths);
    const redirectPaths = new Set(routeTable.redirects.keys());
    const today = new Date().toISOString().split('T')[0];
+   // Visible static site directory for the homepage's no-JS HTML (inside
+   // #root, replaced by React on mount). Lists every indexable URL so the raw
+   // link graph has no orphans — visible markup, never off-screen.
+   const directoryPaths = Array.from(new Set([
+    ...routeTable.routes.filter(r => r.cls === 'INDEXABLE').map(r => r.path),
+    ...sitemapPaths,
+   ]))
+    .filter(p => p && p !== '/' && !/\.xml$/i.test(p) && !noindexPaths.has(p) && !redirectPaths.has(p) && !isPrivatePath(p) && !UTILITY_ROUTES[p])
+    .sort();
 
    let written = 0, skipped = 0;
    const seenTitles = new Map();
@@ -1332,6 +1341,12 @@ export function prerenderPlugin() {
     const faqHtml = `<section id="static-home-faq" data-prerender="1" itemscope itemtype="https://schema.org/FAQPage"><h2>Frequently Asked Questions</h2>` +
      homepageFaqs.map((f) => `<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">${escH(f.question)}</h3><p itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><span itemprop="text">${escH(f.answer)}</span></p></div>`).join('') + `</section>`;
     rootHtml = rootHtml.replace('<!--PRERENDER_END-->', `<!--PRERENDER_FAQ_START-->${faqHtml}<!--PRERENDER_FAQ_END--><!--PRERENDER_END-->`);
+   }
+   rootHtml = rootHtml.replace(/<!--PRERENDER_DIR_START-->[\s\S]*?<!--PRERENDER_DIR_END-->/g, '');
+   if (directoryPaths.length && rootHtml.includes('<!--PRERENDER_END-->')) {
+    const dirHtml = `<nav id="static-site-directory" data-prerender="1" aria-label="Site directory"><h2>Browse City Cabs Chennai</h2><p>` +
+     directoryPaths.map((p) => `<a href="${p}">${escHtml(labelForPath(p))}</a>`).join(' ') + `</p></nav>`;
+    rootHtml = rootHtml.replace('<!--PRERENDER_END-->', `<!--PRERENDER_DIR_START-->${dirHtml}<!--PRERENDER_DIR_END--><!--PRERENDER_END-->`);
    }
    // Byte budget: drop authoring comments (keeping PRERENDER_* markers) and
    // leading indentation from the served homepage. No rendered change.
