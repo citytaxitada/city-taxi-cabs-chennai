@@ -29,6 +29,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_type: Database["public"]["Enums"]["activity_type"]
           created_at?: string
@@ -68,6 +69,7 @@ export type Database = {
           price: number
           vehicle_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -115,7 +117,7 @@ export type Database = {
           driver_notes: string | null
           driver_phone: string | null
           driver_vehicle_number: string | null
-          dropoff_locations: Json
+          dropoff_locations: NonNullable<Json>
           edit_history: Json | null
           edit_remarks: string | null
           edited_at: string | null
@@ -136,9 +138,9 @@ export type Database = {
           payment_notes: string | null
           payment_status: string | null
           payment_transaction_id: string | null
-          pending_alert_stages: Json
+          pending_alert_stages: NonNullable<Json>
           pickup_date: string
-          pickup_locations: Json
+          pickup_locations: NonNullable<Json>
           pickup_time: string
           refund_amount: number | null
           reminder_sent: boolean | null
@@ -154,6 +156,7 @@ export type Database = {
           vehicle_id: string | null
           waiting_charges: number | null
         }
+        ComputedFields: never
         Insert: {
           adults?: number
           attribution?: Json | null
@@ -182,7 +185,7 @@ export type Database = {
           driver_notes?: string | null
           driver_phone?: string | null
           driver_vehicle_number?: string | null
-          dropoff_locations: Json
+          dropoff_locations: NonNullable<Json>
           edit_history?: Json | null
           edit_remarks?: string | null
           edited_at?: string | null
@@ -203,9 +206,9 @@ export type Database = {
           payment_notes?: string | null
           payment_status?: string | null
           payment_transaction_id?: string | null
-          pending_alert_stages?: Json
+          pending_alert_stages?: NonNullable<Json>
           pickup_date: string
-          pickup_locations: Json
+          pickup_locations: NonNullable<Json>
           pickup_time: string
           refund_amount?: number | null
           reminder_sent?: boolean | null
@@ -249,7 +252,7 @@ export type Database = {
           driver_notes?: string | null
           driver_phone?: string | null
           driver_vehicle_number?: string | null
-          dropoff_locations?: Json
+          dropoff_locations?: NonNullable<Json>
           edit_history?: Json | null
           edit_remarks?: string | null
           edited_at?: string | null
@@ -270,9 +273,9 @@ export type Database = {
           payment_notes?: string | null
           payment_status?: string | null
           payment_transaction_id?: string | null
-          pending_alert_stages?: Json
+          pending_alert_stages?: NonNullable<Json>
           pickup_date?: string
-          pickup_locations?: Json
+          pickup_locations?: NonNullable<Json>
           pickup_time?: string
           refund_amount?: number | null
           reminder_sent?: boolean | null
@@ -310,6 +313,7 @@ export type Database = {
           name: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           attribution?: Json | null
           created_at?: string
@@ -340,6 +344,7 @@ export type Database = {
           visit_count: number
           visit_date: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           visit_count?: number
@@ -364,6 +369,7 @@ export type Database = {
           updated_at: string
           vehicle_number: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -428,6 +434,7 @@ export type Database = {
           whatsapp_error: string | null
           whatsapp_status: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           contact_method: string
@@ -521,6 +528,7 @@ export type Database = {
           sort_order: number | null
           suv_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hours: number
@@ -563,6 +571,7 @@ export type Database = {
           updated_at: string
           vehicle_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           driver_bata: number
@@ -610,6 +619,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           booking_id: string
@@ -657,6 +667,7 @@ export type Database = {
           stage: string
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           error?: string | null
@@ -696,6 +707,7 @@ export type Database = {
           suv_rate: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_distance_km: number
           created_at?: string
@@ -731,6 +743,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name: string
@@ -761,6 +774,7 @@ export type Database = {
           to_path: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           from_path: string
@@ -799,6 +813,7 @@ export type Database = {
           time_of_day: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day_of_month?: number | null
@@ -837,6 +852,7 @@ export type Database = {
           name: string
           start_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date: string
@@ -868,6 +884,7 @@ export type Database = {
           url: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_canonical?: string | null
           created_at?: string
@@ -908,6 +925,7 @@ export type Database = {
           page_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           added_keywords?: string[] | null
           applied_at?: string
@@ -946,15 +964,16 @@ export type Database = {
       }
       seo_health_logs: {
         Row: {
-          checks: Json
+          checks: NonNullable<Json>
           created_at: string
           failed_count: number
           gsc_summary: Json | null
           id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
-          checks?: Json
+          checks?: NonNullable<Json>
           created_at?: string
           failed_count?: number
           gsc_summary?: Json | null
@@ -962,7 +981,7 @@ export type Database = {
           status: string
         }
         Update: {
-          checks?: Json
+          checks?: NonNullable<Json>
           created_at?: string
           failed_count?: number
           gsc_summary?: Json | null
@@ -985,6 +1004,7 @@ export type Database = {
           target_url: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           checked_at?: string
           created_at?: string
@@ -1024,6 +1044,7 @@ export type Database = {
           tool_name: string
           urls_count: number | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -1054,11 +1075,12 @@ export type Database = {
           google_ping_status: number | null
           gsc_api_status: string | null
           id: string
-          inspected_urls: Json
+          inspected_urls: NonNullable<Json>
           notes: string | null
           sitemap_url: string
           submitted_at: string
         }
+        ComputedFields: never
         Insert: {
           bing_ping_status?: number | null
           created_at?: string
@@ -1066,7 +1088,7 @@ export type Database = {
           google_ping_status?: number | null
           gsc_api_status?: string | null
           id?: string
-          inspected_urls?: Json
+          inspected_urls?: NonNullable<Json>
           notes?: string | null
           sitemap_url: string
           submitted_at?: string
@@ -1078,7 +1100,7 @@ export type Database = {
           google_ping_status?: number | null
           gsc_api_status?: string | null
           id?: string
-          inspected_urls?: Json
+          inspected_urls?: NonNullable<Json>
           notes?: string | null
           sitemap_url?: string
           submitted_at?: string
@@ -1095,6 +1117,7 @@ export type Database = {
           is_active: boolean | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           charge_type: string
@@ -1130,6 +1153,7 @@ export type Database = {
           source_url: string | null
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           cab_fare_estimate?: string | null
           content_type: string
@@ -1177,6 +1201,7 @@ export type Database = {
           question: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string | null
@@ -1227,6 +1252,7 @@ export type Database = {
           taluk: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assembly_constituency?: string | null
           city_town?: string | null
@@ -1288,6 +1314,7 @@ export type Database = {
           url: string
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           canonical_url?: string | null
           classification?: string | null
@@ -1321,6 +1348,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1348,6 +1376,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bag_copy: string
           category_label: string
@@ -1385,6 +1414,7 @@ export type Database = {
           rate_per_km: number
           vehicle_type: Database["public"]["Enums"]["vehicle_type"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -1413,6 +1443,7 @@ export type Database = {
           last_updated: string | null
           visit_count: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_updated?: string | null
@@ -1452,9 +1483,15 @@ export type Database = {
           notification_token: string
         }[]
       }
-      generate_booking_reference: { Args: never; Returns: string }
-      get_daily_visitor_count: { Args: never; Returns: number }
-      get_visitor_count: { Args: never; Returns: number }
+      generate_booking_reference: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      get_daily_visitor_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      get_visitor_count: { Args: Record<PropertyKey, never>; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1462,8 +1499,14 @@ export type Database = {
         }
         Returns: boolean
       }
-      increment_daily_visitor_count: { Args: never; Returns: number }
-      increment_visitor_count: { Args: never; Returns: number }
+      increment_daily_visitor_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      increment_visitor_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       activity_type:
