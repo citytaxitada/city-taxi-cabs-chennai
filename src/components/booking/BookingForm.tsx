@@ -18,6 +18,8 @@ import { bookingServiceEnum } from "@/lib/bookingRecovery";
 import {
   startRazorpayPayment,
   advanceAmount,
+  cardFee,
+  type PaymentChannel,
   type PaymentMode,
   type PaymentState,
   type PaymentFailure,
@@ -140,6 +142,7 @@ export const BookingForm = ({
 
   // How the customer wants to pay
   const [paymentChoice, setPaymentChoice] = useState<"cash" | "advance" | "full">("cash");
+  const [paymentChannel, setPaymentChannel] = useState<PaymentChannel>("upi");
   const [whatsappFallback, setWhatsappFallback] = useState<string | null>(null);
 
   // Saved booking + payment issue: lets the customer retry payment on the
@@ -166,6 +169,7 @@ export const BookingForm = ({
         submissionToken: saved.submissionToken,
         customerPhone: normalizeContactPhone(phone),
         mode: paymentChoice as PaymentMode,
+        channel: paymentChannel,
         onSuccess: () => {
           setPaymentIssue(null);
           toast.success("Payment received. Your ride is confirmed!");
@@ -713,7 +717,7 @@ export const BookingForm = ({
                     {
                       key: "full" as const,
                       title: `Pay ₹${finalPrice} now`,
-                      sub: "UPI, cards, netbanking & wallets",
+                      sub: "UPI, net banking or card",
                     },
                   ]).map((option) => (
                     <button
@@ -732,6 +736,38 @@ export const BookingForm = ({
                     </button>
                   ))}
                 </div>
+                {paymentChoice !== "cash" && (() => {
+                  const base = paymentChoice === "advance" ? advanceAmount(finalPrice) : finalPrice;
+                  const fee = paymentChannel === "card" ? cardFee(base) : 0;
+                  return (
+                    <div className="space-y-2" data-testid="online-payment-channel">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {([
+                          { key: "upi" as const, title: "UPI / Net Banking", sub: "No extra charge" },
+                          { key: "card" as const, title: "Credit / Debit / International Card", sub: "+4% card fee" },
+                        ]).map((c) => (
+                          <button
+                            key={c.key}
+                            type="button"
+                            onClick={() => setPaymentChannel(c.key)}
+                            aria-pressed={paymentChannel === c.key}
+                            className={`min-h-12 text-left rounded-lg border px-4 py-3 transition-colors ${
+                              paymentChannel === c.key ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50"
+                            }`}
+                          >
+                            <span className="block font-medium text-sm">{c.title}</span>
+                            <span className="block text-xs text-muted-foreground">{c.sub}</span>
+                          </button>
+                        ))}
+                      </div>
+                      <div className="rounded-lg bg-muted/50 p-3 text-sm space-y-1" data-testid="payment-breakdown">
+                        <div className="flex justify-between"><span>{paymentChoice === "advance" ? "Advance amount" : "Trip fare"}</span><span>₹{base.toLocaleString("en-IN")}</span></div>
+                        <div className="flex justify-between"><span>Card processing fee (4%)</span><span>{fee > 0 ? `+ ₹${fee.toLocaleString("en-IN")}` : "₹0"}</span></div>
+                        <div className="flex justify-between font-semibold border-t pt-1"><span>Total to pay now</span><span>₹{(base + fee).toLocaleString("en-IN")}</span></div>
+                      </div>
+                    </div>
+                  );
+                })()}
                 <p className="text-xs text-muted-foreground">
                   Online payments are processed securely by Razorpay.
                 </p>

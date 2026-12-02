@@ -8,6 +8,7 @@ const BodySchema = z.object({
   submissionToken: z.string().min(16).max(128),
   customerPhone: z.string().min(6).max(32),
   mode: z.enum(['full', 'advance']).default('full'),
+  paymentChannel: z.enum(['upi', 'card']).default('upi'),
 });
 
 const digits = (s: string) => s.replace(/\D/g, '');
@@ -31,7 +32,7 @@ Deno.serve(async (req) => {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
-    const { bookingId, submissionToken, customerPhone, mode } = parsed.data;
+    const { bookingId, submissionToken, customerPhone, mode, paymentChannel } = parsed.data;
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
@@ -117,7 +118,10 @@ Deno.serve(async (req) => {
 
     // Amount is derived server-side — never trusted from the client.
     const advance = Math.min(total, Math.max(500, Math.round((total * 0.2) / 10) * 10));
-    const amount = mode === 'advance' ? advance : total;
+    const baseAmount = mode === 'advance' ? advance : total;
+    // 4% card processing fee, computed here — never trusted from the browser.
+    const cardFee = paymentChannel === 'card' ? Math.round(baseAmount * 0.04) : 0;
+    const amount = baseAmount + cardFee;
     const amountPaise = Math.round(amount * 100);
 
     const auth = btoa(`${keyId}:${keySecret}`);
@@ -128,7 +132,7 @@ Deno.serve(async (req) => {
         amount: amountPaise,
         currency: 'INR',
         receipt: booking.booking_reference,
-        notes: { booking_id: booking.id, booking_reference: booking.booking_reference, mode },
+        notes: { booking_id: booking.id, booking_reference: booking.booking_reference, mode, payment_channel: paymentChannel, base_amount: String(baseAmount), card_fee: String(cardFee) },
       }),
     });
 
@@ -161,7 +165,7 @@ Deno.serve(async (req) => {
 
     await supabase
       .from('bookings')
-      .update({ payment_method: 'online', payment_status: 'pending' })
+      .update({ payment_method: 'online', payment_status: 'pending', payment_notes: cardFee > 0 ? `Card payment: base ₹${baseAmount} + 4% card fee ₹${cardFee} = ₹${amount}` : `UPI/Net Banking payment: ₹${amount}` })
       .eq('id', booking.id);
 
     return new Response(
@@ -171,6 +175,9 @@ Deno.serve(async (req) => {
         currency: 'INR',
         keyId,
         mode,
+        paymentChannel,
+        baseAmount,
+        cardFee,
         bookingReference: booking.booking_reference,
         customerName: booking.customer_name,
         customerEmail: booking.customer_email,

@@ -58,7 +58,10 @@ export function BookingsTable({ statusFilter: parentStatusFilter = 'all', onStat
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [localStatusFilter, setLocalStatusFilter] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  // Email deep link: /admin?ref=CC… pre-fills the search with that booking.
+  const [searchQuery, setSearchQuery] = useState(() =>
+    typeof window === 'undefined' ? '' : (new URLSearchParams(window.location.search).get('ref') || '').slice(0, 40),
+  );
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [dialogMode, setDialogMode] = useState<'view' | 'edit'>('view');
   const [drawerBooking, setDrawerBooking] = useState<Booking | null>(null);

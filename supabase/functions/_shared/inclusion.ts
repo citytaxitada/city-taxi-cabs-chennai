@@ -1,0 +1,43 @@
+// Deno-safe mirror of src/data/inclusionCopy.ts ALL_INCLUSIVE_PAIRS; checked by
+// src/lib/__tests__/edgeInclusionSync.test.ts.
+const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
+  // CHENNAI_TADA
+  [/chennai/i, /\btada\b/i],
+  // CHENNAI_PONDICHERRY
+  [/chennai/i, /pondicherr|puducherr|pondy(?!\s*baz)/i],
+  // PONDICHERRY_CHENNAI and CHENNAI_AIRPORT_PONDICHERRY are matched by the
+  // pair above (both directions; "Chennai Airport" contains "chennai").
+  // CHENNAI_AIRPORT_SRI_CITY
+  [/chennai\s*(international\s*)?airport|\bmaa\b/i, /sri\s*city/i],
+  // CHENNAI_AIRPORT_TIRUPATI
+  [/chennai\s*(international\s*)?airport|\bmaa\b/i, /tirupat[hi]i?/i],
+  // CHENNAI_AIRPORT_TIRUMALA
+  [/chennai\s*(international\s*)?airport|\bmaa\b/i, /tirumala/i],
+  // GUMMIDIPOONDI_TIRUPATI
+  [/gummidi\s*poondi/i, /tirupat[hi]i?/i],
+  // GUMMIDIPOONDI_TIRUMALA
+  [/gummidi\s*poondi/i, /tirumala/i],
+  // MAS_SRI_CITY
+  [/mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i, /sri\s*city/i],
+  // CBMT_SRI_CITY
+  [/koyambedu|\bcmbt\b|\bcmt\b|mofussil\s*bus\s*terminus/i, /sri\s*city/i],
+  // KILAMBAKKAM_SRI_CITY
+  [/kilambakkam|kcbt|kalaignar\s*centenary/i, /sri\s*city/i],
+  // CHENNAI_SRI_CITY
+  [/chennai/i, /sri\s*city/i],
+  // SULLURUPETA_CHENNAI_CENTRAL
+  [/sullur\w*/i, /mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i],
+  // SULLURUPETA_AIRPORT
+  [/sullur\w*/i, /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i],
+  // CHENNAI_BANGALORE
+  [/chennai/i, /bangalore|bengaluru|\bblr\b/i],
+];
+
+export function isAllInclusiveTrip(from?: string, to?: string): boolean {
+  const a = (from || '').trim();
+  const b = (to || '').trim();
+  if (!a || !b) return false;
+  return ALL_INCLUSIVE_PAIRS.some(
+    ([x, y]) => (x.test(a) && y.test(b)) || (x.test(b) && y.test(a)),
+  );
+}

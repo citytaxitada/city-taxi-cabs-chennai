@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
 import { getFrom } from "../_shared/email-sender.ts";
 import { checkFareFloor, isFareConsistent } from "../_shared/fareFloor.ts";
+import { isAllInclusiveTrip } from "../_shared/inclusion.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -237,7 +238,7 @@ serve(async (req) => {
       .join(" → ");
 
     // City Cabs high-resolution PNG logo URL (hosted on live site) - crisp at 80-90px display
-    const logoUrl = "https://cabschennai.in/city-cabs-logo-512.png";
+    const logoUrl = "https://cabschennai.in/city-cabs-logo-512.png?v=2";
     
     // Calculate total fare - use total_fare or fallback to base_fare
     const displayFare = bookingData.total_fare > 0 ? bookingData.total_fare : bookingData.base_fare;
@@ -268,6 +269,13 @@ serve(async (req) => {
       'fullday': 'Full Day Rental',
       'halfday': 'Half Day Rental'
     };
+    const allInclusive = isAllInclusiveTrip(pickupText, dropoffText);
+    const fareNoteHtml = allInclusive
+      ? `✓ All-inclusive fare: toll, interstate permit, parking, GST and driver charges are included.`
+      : `*Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier &amp; Waiting Charges are not included in the estimated fare.`;
+    const adminCrmUrl = `https://cabschennai.in/admin?ref=${encodeURIComponent(bookingData.booking_reference)}`;
+    const returnBookingUrl = "https://cabschennai.in/#booking";
+    const returnWhatsappUrl = `https://wa.me/918428297982?text=${encodeURIComponent(`Hi City Cabs, I would like to book a return ride for booking ${bookingData.booking_reference}.`)}`;
     const serviceTypeName = serviceTypeNames[bookingData.service_type] || bookingData.service_type.replace(/_/g, ' ');
 
     // Professional Admin Email Template
@@ -375,6 +383,9 @@ serve(async (req) => {
           <div style="background: #fef2f2; border: 2px solid #dc2626; margin: 0 25px 25px 25px; border-radius: 8px; padding: 15px; text-align: center;">
             <p style="margin: 0; color: #dc2626; font-weight: bold;">⚡ ACTION REQUIRED: Contact customer within 1 hour!</p>
           </div>
+          <div style="margin: 0 25px 25px 25px; text-align: center;">
+            <a href="${adminCrmUrl}" style="display: inline-block; background: #1e40af; color: #ffffff; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 700;">👉 Open in Admin CRM</a>
+          </div>
           
           <!-- Footer -->
           <div style="background: #1a365d; color: white; padding: 20px; text-align: center;">
@@ -479,7 +490,7 @@ serve(async (req) => {
             <p style="margin: 0 0 6px 0; color: rgba(255,255,255,0.9); font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Estimated Fare</p>
             <p style="margin: 0; color: white; font-size: 42px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">${formattedFare}</p>
             <p style="margin: 6px 0 0 0; color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 500;">${escapeHtml(vehicleTypeName)}</p>
-            <p style="margin: 14px 0 0 0; color: rgba(255,255,255,0.7); font-size: 10px; line-height: 1.5; max-width: 400px; margin-left: auto; margin-right: auto;">*Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier & Waiting Charges are not included in the estimated fare.</p>
+            <p style="margin: 14px 0 0 0; color: rgba(255,255,255,0.85); font-size: 11px; line-height: 1.5; max-width: 400px; margin-left: auto; margin-right: auto;">${fareNoteHtml}</p>
           </div>
           
           <!-- What Happens Next - Enhanced -->
@@ -513,6 +524,13 @@ serve(async (req) => {
             </p>
             <a href="https://wa.me/918428297982?text=Hi!%20I%20have%20a%20booking%20with%20reference%20${encodeURIComponent(bookingData.booking_reference)}.%20I%20need%20assistance." style="display: inline-block; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);">💬 Chat on WhatsApp</a>
             <p style="margin: 12px 0 0 0; font-size: 12px; color: #64748b;">📧 booking@cabschennai.in</p>
+          </div>
+
+          <!-- Return booking CTA -->
+          <div style="margin: 0 24px 24px 24px; background: #f0f9ff; border-radius: 16px; padding: 20px; text-align: center;">
+            <h4 style="margin: 0 0 12px 0; color: #1a365d; font-size: 15px; font-weight: 700;">🔁 Need a return ride?</h4>
+            <a href="${returnBookingUrl}" style="display: inline-block; background: #4285F4; color: #ffffff; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 14px; margin: 4px;">Book Return Ride</a>
+            <a href="${returnWhatsappUrl}" style="display: inline-block; background: #25D366; color: #ffffff; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 14px; margin: 4px;">Book Return on WhatsApp</a>
           </div>
           
           <!-- Compact Professional Footer -->

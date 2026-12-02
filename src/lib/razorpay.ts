@@ -2,6 +2,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { trackVerifiedPurchase, trackEvent } from "@/lib/funnelTelemetry";
 
 export type PaymentMode = "full" | "advance";
+export type PaymentChannel = "upi" | "card";
+
+/** Card processing fee — mirrors supabase/functions/create-razorpay-order. */
+export const CARD_FEE_RATE = 0.04;
+export const cardFee = (amount: number) => Math.round(amount * CARD_FEE_RATE);
+export const payableWithChannel = (amount: number, channel: PaymentChannel) =>
+  channel === "card" ? amount + cardFee(amount) : amount;
 
 export type PaymentState =
   | "PAYMENT_PENDING"
@@ -127,6 +134,7 @@ export interface StartPaymentArgs extends CheckoutCallbacks {
   submissionToken: string;
   customerPhone: string;
   mode: PaymentMode;
+  channel: PaymentChannel;
 }
 
 /**
@@ -139,11 +147,12 @@ export const startRazorpayPayment = async ({
   submissionToken,
   customerPhone,
   mode,
+  channel,
   ...callbacks
 }: StartPaymentArgs): Promise<void> => {
   const [{ data, error }] = await Promise.all([
     supabase.functions.invoke("create-razorpay-order", {
-      body: { bookingId, submissionToken, customerPhone, mode },
+      body: { bookingId, submissionToken, customerPhone, mode, paymentChannel: channel },
     }),
     loadRazorpayScript(),
   ]);
@@ -184,6 +193,19 @@ export const startRazorpayPayment = async ({
     },
     notes: { booking_reference: data.bookingReference },
     theme: { color: "#4285F4" },
+    // Only the method the customer paid the fee for is offered in checkout.
+    config: {
+      display: {
+        blocks: {
+          chosen: {
+            name: channel === "card" ? "Credit / Debit / International Card" : "UPI / Net Banking",
+            instruments: channel === "card" ? [{ method: "card" }] : [{ method: "upi" }, { method: "netbanking" }],
+          },
+        },
+        sequence: ["block.chosen"],
+        preferences: { show_default_blocks: false },
+      },
+    },
     modal: { ondismiss: () => outcome.dismissed() },
     handler: async (response: Record<string, string>) => {
       const { data: verified, error: verifyError } = await supabase.functions.invoke(
