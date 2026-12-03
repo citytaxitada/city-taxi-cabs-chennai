@@ -17,7 +17,7 @@ import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import AICitationStack from "@/components/seo/AICitationStack";
 import PondyAirportConnectivity from "@/components/routes/PondyAirportConnectivity";
-import { PONDY_AI_STACKS, PONDY_DATE_MODIFIED } from "@/data/pondyAiStacks";
+import { PONDY_AI_STACKS, PONDY_BOOKING_PATHS } from "@/data/pondyAiStacks";
 import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
@@ -46,7 +46,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
     "@graph": [
       { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: pageTitle, description: pageDescription, inLanguage: "en-IN",
         isPartOf: { "@id": "https://cabschennai.in/#website" },
-        datePublished: "2024-01-15", dateModified: PONDY_DATE_MODIFIED,
+        datePublished: "2024-01-15",
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-answer"] } },
       { "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [
@@ -83,7 +83,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
     ],
   }), []);
 
-  const scrollToBooking = () => navigate(`/?pickup=Chennai Airport&drop=Pondicherry#booking`);
+  const scrollToBooking = () => navigate(PONDY_BOOKING_PATHS.airport);
 
   return (
     <>

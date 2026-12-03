@@ -21,3 +21,5 @@
 - /tariff local package prices, capacities and progression wording live in src/data/tariffLocalSummary.ts; the React page, JSON-LD offers and the prerendered static section all read from it — why: the no-JavaScript HTML and the hydrated page must publish identical package facts.
 - The 4% card fee is computed server-side in create-razorpay-order and mirrored by cardFee() in src/lib/razorpay.ts; checkout offers only the channel the customer chose — why: the fee must never be typed by the customer or skipped by switching methods inside checkout.
 - Booking emails choose the all-inclusive vs extra-charges note from supabase/functions/_shared/inclusion.ts, kept equal to src/data/inclusionCopy.ts by edgeInclusionSync.test.ts — why: emails must not contradict all-inclusive route fares.
+
+- Pondicherry CTA handoffs share PONDY_BOOKING_PATHS in pondyAiStacks.ts and use serviceType, not type; routeId is attribution only — why: preserve journey selection without changing location-matched pricing.

@@ -23,3 +23,10 @@ All other previously discussed priorities remain deferred outside this task.
 - [ ] Guarantee provider-order reuse, pending failure status and concurrent-payment reconciliation — blocked by connector setup and separate payment-service deployment approval.
 - [ ] Verify live Razorpay order/capture and merchant domains — blocked by merchant configuration confirmation and real-payment approval.
 - [x] Owner confirmed rental split: ≤6 hours Half Day, 7–12 hours Full Day; prices unchanged.
+
+# Approved Pondicherry conversion fixes
+
+- [x] Preserve direction and One Way/Round Trip selection in Pondicherry booking handoffs.
+- [x] Move the existing quick enquiry near the top and connect the mobile CTA and booking anchor.
+- [x] Remove unsupported modification dates and the main page's parameterized alternate; supply schema trip locations.
+- [x] Verify mobile/desktop handoffs, existing regression tests and truth-sync; do not publish or create live records.

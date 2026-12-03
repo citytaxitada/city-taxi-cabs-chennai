@@ -7,7 +7,7 @@ import PageStickyNav from "@/components/PageStickyNav";
 import PondyHubNav from "@/components/routes/PondyHubNav";
 import PondyAirportConnectivity from "@/components/routes/PondyAirportConnectivity";
 import AICitationStack from "@/components/seo/AICitationStack";
-import { PONDY_AI_STACKS, PONDY_DATE_MODIFIED } from "@/data/pondyAiStacks";
+import { PONDY_AI_STACKS, PONDY_BOOKING_PATHS } from "@/data/pondyAiStacks";
 import TrustStrip from "@/components/routes/TrustStrip";
 import MobileStickyCTA from "@/components/routes/MobileStickyCTA";
 import { Button } from "@/components/ui/button";
@@ -92,7 +92,6 @@ const ChennaiToPondicherryTourPackage = () => {
     "@graph": [
       { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: pageTitle, description: pageDescription, inLanguage: "en-IN",
         datePublished: "2024-01-15",
-        dateModified: PONDY_DATE_MODIFIED,
         isPartOf: { "@id": "https://cabschennai.in/#website" },
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
         speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-answer"] } },
@@ -137,7 +136,7 @@ const ChennaiToPondicherryTourPackage = () => {
     ],
   }), []);
 
-  const scrollToBooking = () => navigate(`/?pickup=Chennai&drop=Pondicherry&type=tour#booking`);
+  const scrollToBooking = () => navigate(PONDY_BOOKING_PATHS.roundTrip);
 
   return (
     <>

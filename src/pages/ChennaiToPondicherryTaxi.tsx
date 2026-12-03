@@ -51,7 +51,7 @@ import QuickEnquiryForm from "@/components/routes/QuickEnquiryForm";
 import PondyHubNav from "@/components/routes/PondyHubNav";
 import PondyAirportConnectivity from "@/components/routes/PondyAirportConnectivity";
 import AICitationStack from "@/components/seo/AICitationStack";
-import { PONDY_AI_STACKS } from "@/data/pondyAiStacks";
+import { PONDY_AI_STACKS, PONDY_BOOKING_PATHS } from "@/data/pondyAiStacks";
 import PondyGallery, { POND_PHOTOS } from "@/components/routes/PondyGallery";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { pondicherryForwardCopy } from "@/data/commercialCopy";
@@ -281,7 +281,6 @@ const ChennaiToPondicherryTaxi = () => {
           description: pageDescription,
           isPartOf: { "@id": "https://cabschennai.in/#website" },
           datePublished: "2024-01-15",
-          dateModified: new Date().toISOString().split("T")[0],
           breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
           inLanguage: "en-IN",
           speakable: { "@type": "SpeakableSpecification", cssSelector: [".speakable-answer", "h1"] },
@@ -421,18 +420,17 @@ const ChennaiToPondicherryTaxi = () => {
   );
 
   const scrollToBooking = () => {
-    navigate(`/?pickup=${encodeURIComponent(from)}&drop=${encodeURIComponent(to)}#booking`);
+    navigate(PONDY_BOOKING_PATHS.oneWay);
   };
 
   return (
     <>
-      <SEOHead path={`/${slug}`} />
+      <SEOHead path={`/${slug}`} originCity="Chennai" destination="Pondicherry" />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content={pageKeywords} />
         <link rel="canonical" href={pageUrl} />
-        <link rel="alternate" href="https://cabschennai.in/round-trip-taxi-chennai?from=Chennai&to=Pondicherry" />
 
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
@@ -537,6 +535,15 @@ const ChennaiToPondicherryTaxi = () => {
                     </a>
                   </Button>
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Quick Enquiry Lead Capture */}
+          <section id="booking" className="py-4 bg-muted/20 scroll-mt-48">
+            <div className="container mx-auto px-4">
+              <div className="max-w-3xl mx-auto">
+                <QuickEnquiryForm from="Chennai" to="Pondicherry" />
               </div>
             </div>
           </section>
@@ -1064,15 +1071,6 @@ const ChennaiToPondicherryTaxi = () => {
             </div>
           </section>
 
-          {/* Quick Enquiry Lead Capture */}
-          <section className="py-10 bg-muted/20">
-            <div className="container mx-auto px-4">
-              <div className="max-w-3xl mx-auto">
-                <QuickEnquiryForm from="Chennai" to="Pondicherry" />
-              </div>
-            </div>
-          </section>
-
           <RelatedRoutes currentTo="Pondicherry" currentDistanceKm={150} />
 
           <ServiceAreaDistricts routeKey="pondicherry" destination="Pondicherry" />
@@ -1148,7 +1146,7 @@ const ChennaiToPondicherryTaxi = () => {
         </main>
 
         <MobileStickyCTA
-          onBook={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onBook={() => document.getElementById("booking")?.scrollIntoView({ block: "start" })}
           whatsappMessage="Hi, I want to book a Chennai → Pondicherry drop taxi. Please share fare."
         />
 

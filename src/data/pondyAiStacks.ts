@@ -9,8 +9,13 @@ import type { AICitationStackProps } from "@/components/seo/AICitationStack";
  * one-way) so no page can drift from the canonical fare.
  */
 
-/** Dynamic freshness signal shared by all Pondicherry pages (ISO date). */
-export const PONDY_DATE_MODIFIED = new Date().toISOString().split("T")[0];
+/** Booking handoffs preserve direction and journey type; route IDs are attribution only. */
+export const PONDY_BOOKING_PATHS = {
+  oneWay: "/?pickup=Chennai&drop=Pondicherry&serviceType=outstation-oneway&routeId=CHENNAI_PONDICHERRY#booking",
+  airport: "/?pickup=Chennai%20Airport&drop=Pondicherry&serviceType=outstation-oneway&routeId=CHENNAI_AIRPORT_PONDICHERRY#booking",
+  reverse: "/?pickup=Pondicherry&drop=Chennai&serviceType=outstation-oneway&routeId=PONDICHERRY_CHENNAI#booking",
+  roundTrip: "/?pickup=Chennai&drop=Pondicherry&serviceType=outstation-roundtrip&routeId=CHENNAI_PONDICHERRY#booking",
+} as const;
 
 type Stack = Omit<AICitationStackProps, "pathId">;
 
