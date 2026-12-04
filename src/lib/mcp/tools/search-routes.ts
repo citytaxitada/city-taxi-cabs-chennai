@@ -2,7 +2,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { allRoutes } from "../../../data/allRoutes";
 import { businessFacts } from "../../../data/businessFacts";
-import { fareSummary, resolveCanonicalFact } from "../../../data/canonicalFacts";
+import { agentDistanceText, fareSummary, resolveAgentFact, resolveCanonicalFact } from "../../../data/canonicalFacts";
 import { SOURCES, factResult, withProvenance } from "../provenance";
 
 /** Strip origin phrasing so "Chennai Airport to Sri City" resolves to "sri city". */
@@ -57,19 +57,41 @@ export default defineTool({
         return {
           route: `${r.from} → ${r.to}`,
           routeId: fact?.routeId ?? r.id,
-          distance: fact ? `${fact.distanceKm} km` : r.distanceDisplay,
+          distance: fact ? agentDistanceText(fact) : r.distanceDisplay,
           duration: r.duration,
           destinationType: r.destinationType,
           fares: {
             sedan: fares?.sedan.display ?? null,
             suv: fares?.suv.display ?? null,
+            crysta: fares?.crysta.display ?? null,
             maxiCab: fares?.tempo.display ?? null,
           },
           fareStatus: fares?.sedan.fareStatus ?? null,
+          allInclusive: fact ? fact.inclusions.tollIncluded && fact.inclusions.permitIncluded : null,
           url: fact?.canonicalUrl ?? null,
         };
       })
       .filter((r) => r.url !== null);
+
+    // Origin-aware owner-pinned corridor (airport, Central, CMBT, Gummidipoondi…)
+    // always ranks first so agents never quote an estimate for a fixed fare.
+    const pinned = resolveAgentFact(query);
+    if (pinned) {
+      const f = fareSummary(pinned);
+      const pinnedRow = {
+        route: `${pinned.origin} → ${pinned.destination}`,
+        routeId: pinned.routeId,
+        distance: agentDistanceText(pinned),
+        duration: pinned.duration,
+        destinationType: pinned.destinationType,
+        fares: { sedan: f.sedan.display, suv: f.suv.display, crysta: f.crysta.display, maxiCab: f.tempo.display },
+        fareStatus: f.sedan.fareStatus,
+        allInclusive: pinned.inclusions.tollIncluded && pinned.inclusions.permitIncluded,
+        url: pinned.canonicalUrl,
+      };
+      for (let i = scored.length - 1; i >= 0; i--) if (scored[i].routeId === pinned.routeId) scored.splice(i, 1);
+      scored.unshift(pinnedRow as (typeof scored)[number]);
+    }
 
     const data = {
       query,
@@ -81,7 +103,7 @@ export default defineTool({
             fallback: `No published route matched. A custom quotation is available on ${businessFacts.phone} or ${businessFacts.email}.`,
           }
         : {}),
-      note: "Airport pickups use the same outstation route pricing; the pickup point differs, not the route.",
+      note: "fareStatus PUBLISHED = owner-confirmed fixed fare; quote it exactly. allInclusive true = toll, permit, parking, GST and driver bata included. ESTIMATED = rate-engine estimate, not a fixed fare.",
     };
 
     return factResult(

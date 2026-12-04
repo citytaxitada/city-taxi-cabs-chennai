@@ -88,7 +88,7 @@
             "destination": {
               "type": "string",
               "minLength": 2,
-              "description": "Destination city/town, e.g. 'Pondicherry', 'Tirupati', 'Bangalore'."
+              "description": "Destination, optionally with origin, e.g. 'Pondicherry', 'Chennai Airport to Sri City', 'CMBT to Sri City', 'Gummidipoondi to Tada'."
             }
           },
           "required": [

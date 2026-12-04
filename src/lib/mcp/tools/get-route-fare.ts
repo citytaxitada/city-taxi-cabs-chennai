@@ -1,7 +1,7 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { businessFacts } from "../../../data/businessFacts";
-import { fareSummary, resolveCanonicalFact } from "../../../data/canonicalFacts";
+import { agentDistanceText, fareSummary, resolveAgentFact, resolveCanonicalFact } from "../../../data/canonicalFacts";
 import { SOURCES, provenance } from "../provenance";
 
 export default defineTool({
@@ -9,13 +9,13 @@ export default defineTool({
   title: "Get route fare estimate",
   description: "Get fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai → destination route by destination name.",
   inputSchema: {
-    destination: z.string().min(2).describe("Destination city/town, e.g. 'Pondicherry', 'Tirupati', 'Bangalore'."),
+    destination: z.string().min(2).describe("Destination, optionally with origin, e.g. 'Pondicherry', 'Chennai Airport to Sri City', 'CMBT to Sri City', 'Gummidipoondi to Tada'."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ destination }) => {
     // Canonical commercial fact layer — single authority for identity, URL,
     // distance, fare and inclusions. Never string-build a route URL here.
-    const fact = resolveCanonicalFact(destination);
+    const fact = resolveAgentFact(destination) ?? resolveCanonicalFact(destination);
 
     if (!fact) {
       return {
@@ -32,7 +32,7 @@ export default defineTool({
       factId: fact.factId,
       routeId: fact.routeId,
       route: `${fact.origin} → ${fact.destination}`,
-      distance: `${fact.distanceKm} km`,
+      distance: agentDistanceText(fact),
       distanceKm: fact.distanceKm,
       distanceType: fact.distanceType,
       duration: fact.duration,

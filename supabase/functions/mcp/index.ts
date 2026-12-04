@@ -1441,11 +1441,15 @@ var EXTRA_ALIASES = {
   "chennai-trichy": ["tiruchirappalli", "tiruchirapalli"],
   "chennai-thiruvannamalai": ["tiruvannamalai"]
 };
+var PIN_ALIASES = {
+  CHENNAI_SRICITY: "CHENNAI_SRI_CITY"
+};
 function routeFact(r) {
   const routeId = toRouteId(r.id);
+  const pinId = PIN_ALIASES[routeId] ?? routeId;
   const path = canonicalPathForRouteId(r.id);
   const distanceKm = PUBLISHED_DISTANCES[routeId] ?? r.distance;
-  const published = isPublishedRoute(routeId);
+  const published = isPublishedRoute(pinId);
   return {
     factId: `FACT_${routeId}_ONEWAY`,
     routeId,
@@ -1462,8 +1466,8 @@ function routeFact(r) {
     duration: r.duration,
     destinationType: r.destinationType,
     canonicalUrl: absoluteUrl(path),
-    fares: buildFares(routeId, "outstation_oneway", distanceKm),
-    inclusions: ALL_INCLUSIVE_ROUTES.has(routeId) ? ALL_CHARGES_INCLUDED : OUTSTATION_INCLUSIONS,
+    fares: buildFares(pinId, "outstation_oneway", distanceKm),
+    inclusions: ALL_INCLUSIVE_ROUTES.has(pinId) ? ALL_CHARGES_INCLUDED : OUTSTATION_INCLUSIONS,
     validFrom: published ? OWNER_CONFIRMED_AT : RATE_CARD_VALID_FROM,
     validUntil: null,
     lastVerified: published ? OWNER_CONFIRMED_AT : businessFacts.lastVerified,
@@ -1564,12 +1568,150 @@ var canonicalRouteFacts = [
   ...REVERSE_ROUTE_FACTS.map(reverseFact)
 ];
 var byRouteId = new Map(canonicalRouteFacts.map((f) => [f.routeId, f]));
+var getCanonicalFact = (routeId) => byRouteId.get(routeId);
 function resolveCanonicalFact(query) {
   const q = query.trim().toLowerCase();
   if (!q) return void 0;
   const slug = q.replace(/\s+/g, "-");
   return byRouteId.get(toRouteId(q)) || canonicalRouteFacts.find((f) => f.destination.toLowerCase() === q) || canonicalRouteFacts.find((f) => f.aliases.includes(q) || f.aliases.includes(slug)) || canonicalRouteFacts.find((f) => f.destination.toLowerCase().includes(q)) || canonicalRouteFacts.find((f) => f.aliases.some((a) => a.includes(slug)));
 }
+var PINNED_CORRIDORS = [
+  {
+    routeId: "MAS_SRI_CITY",
+    origin: "Chennai MGR Central Railway Station (MAS)",
+    destination: "Sri City",
+    serviceType: "outstation_oneway",
+    match: [/\b(central|mas|mgr|railway station|chennai central)\b.*sri ?city/, /sri ?city.*\b(central|mas|mgr|railway station)\b/],
+    distanceKm: 90,
+    duration: "2 hours",
+    path: "/sri-city"
+  },
+  {
+    routeId: "CBMT_SRI_CITY",
+    origin: "Chennai CMBT Koyambedu",
+    destination: "Sri City",
+    serviceType: "outstation_oneway",
+    match: [/\b(cmbt|koyambedu|cbmt)\b.*sri ?city/, /sri ?city.*\b(cmbt|koyambedu|cbmt)\b/],
+    distanceKm: 90,
+    duration: "2 hours",
+    path: "/sri-city"
+  },
+  {
+    routeId: "KILAMBAKKAM_SRI_CITY",
+    origin: "Kilambakkam Bus Terminus (KCBT)",
+    destination: "Sri City",
+    serviceType: "outstation_oneway",
+    match: [/\b(kilambakkam|kcbt)\b.*sri ?city/, /sri ?city.*\b(kilambakkam|kcbt)\b/],
+    distanceKm: 0,
+    duration: "Confirmed at enquiry",
+    path: "/sri-city"
+  },
+  {
+    routeId: "CHENNAI_AIRPORT_SRI_CITY",
+    origin: "Chennai International Airport (MAA)",
+    destination: "Sri City",
+    serviceType: "airport_transfer",
+    match: [/\b(airport|maa)\b.*sri ?city/, /sri ?city.*\b(airport|maa)\b/],
+    distanceKm: 90,
+    duration: SRI_CITY_AIRPORT_FACTS.durationText,
+    path: "/chennai-airport-to-sri-city"
+  },
+  {
+    routeId: "CHENNAI_AIRPORT_TIRUMALA",
+    origin: "Chennai International Airport (MAA)",
+    destination: "Tirumala",
+    serviceType: "airport_transfer",
+    match: [/\b(airport|maa)\b.*tirumala/],
+    distanceKm: 180,
+    duration: "4 hours",
+    path: "/chennai-to-tirupati-taxi"
+  },
+  {
+    routeId: "CHENNAI_AIRPORT_TIRUPATI",
+    origin: "Chennai International Airport (MAA)",
+    destination: "Tirupati",
+    serviceType: "airport_transfer",
+    match: [/\b(airport|maa)\b.*tirupat/],
+    distanceKm: 160,
+    duration: "3 hours 30 minutes",
+    path: "/chennai-to-tirupati-taxi"
+  },
+  {
+    routeId: "SULLURUPETA_AIRPORT",
+    origin: "Sullurupeta",
+    destination: "Chennai International Airport (MAA)",
+    serviceType: "airport_transfer",
+    match: [/sullur\w*.*\b(airport|maa)\b/, /\b(airport|maa)\b.*sullur/],
+    distanceKm: SULLURUPETA_AIRPORT.distanceKm,
+    duration: `${Math.round(SULLURUPETA_AIRPORT.durationMinutes / 60 * 10) / 10} hours`,
+    path: "/sullurupeta"
+  },
+  {
+    routeId: "SULLURUPETA_CHENNAI_CENTRAL",
+    origin: "Sullurupeta",
+    destination: "Chennai Central",
+    serviceType: "outstation_oneway",
+    match: [/sullur\w*.*\b(central|mas|chennai)\b/, /\b(central|mas|chennai)\b.*sullur/],
+    distanceKm: SULLURUPETA_CENTRAL.distanceKm,
+    duration: `${Math.round(SULLURUPETA_CENTRAL.durationMinutes / 60 * 10) / 10} hours`,
+    path: "/sullurupeta"
+  },
+  ...[
+    ["GUMMIDIPOONDI_AIRPORT", "Chennai International Airport (MAA)", /\b(airport|maa)\b/],
+    ["GUMMIDIPOONDI_SRI_CITY", "Sri City", /sri ?city/],
+    ["GUMMIDIPOONDI_TADA", "Tada", /\btada\b/],
+    ["GUMMIDIPOONDI_PONNERI", "Ponneri", /ponneri/],
+    ["GUMMIDIPOONDI_NELLORE", "Nellore", /nellore/],
+    ["GUMMIDIPOONDI_SULLURUPETA_SPE", "Sullurupeta Railway Station (SPE)", /sullur\w*.*(station|spe)/],
+    ["GUMMIDIPOONDI_SULLURUPETA", "Sullurupeta", /sullur/],
+    ["GUMMIDIPOONDI_TIRUMALA", "Tirumala", /tirumala/],
+    ["GUMMIDIPOONDI_TIRUPATI", "Tirupati", /tirupat/],
+    ["GUMMIDIPOONDI_CHENNAI", "Chennai", /chennai/]
+  ].map(([routeId, destination, re]) => ({
+    routeId,
+    origin: "Gummidipoondi",
+    destination,
+    serviceType: "outstation_oneway",
+    match: [new RegExp(`gummidipoondi.*${re.source}`), new RegExp(`${re.source}.*gummidipoondi`)],
+    distanceKm: PUBLISHED_DISTANCES[routeId],
+    duration: "Confirmed at enquiry",
+    path: "/gummidipoondi"
+  }))
+];
+var pinnedCorridorFacts = PINNED_CORRIDORS.map((c) => {
+  const pin = PUBLISHED_PINS[c.routeId]?.sedan;
+  return {
+    factId: `FACT_${c.routeId}_PINNED`,
+    routeId: c.routeId,
+    origin: c.origin,
+    destination: c.destination,
+    aliases: [],
+    serviceType: c.serviceType,
+    distanceKm: PUBLISHED_DISTANCES[c.routeId] ?? c.distanceKm,
+    distanceType: PUBLISHED_DISTANCES[c.routeId] ? "PUBLISHED_ROUTE_DISTANCE" : "road_km_one_way",
+    duration: c.duration,
+    destinationType: "city",
+    canonicalUrl: absoluteUrl(c.path),
+    fares: buildFares(c.routeId, c.serviceType, PUBLISHED_DISTANCES[c.routeId] ?? c.distanceKm),
+    inclusions: ALL_INCLUSIVE_ROUTES.has(c.routeId) ? ALL_CHARGES_INCLUDED : OUTSTATION_INCLUSIONS,
+    validFrom: pin?.verifiedAt ?? OWNER_CONFIRMED_AT,
+    validUntil: null,
+    lastVerified: pin?.verifiedAt ?? OWNER_CONFIRMED_AT,
+    status: "ACTIVE",
+    confidence: "high",
+    source: pin?.evidence ?? OWNER_EVIDENCE
+  };
+});
+function resolveAgentFact(query) {
+  const q = query.trim().toLowerCase().replace(/puducherry|pondy\b/g, "pondicherry");
+  if (!q) return void 0;
+  const i = PINNED_CORRIDORS.findIndex((c) => c.match.some((re) => re.test(q)));
+  if (i >= 0) return pinnedCorridorFacts[i];
+  if (/\b(airport|maa)\b.*pondicherry/.test(q)) return getCanonicalFact("CHENNAI_AIRPORT_PONDICHERRY");
+  if (/pondicherry.*\bto\b.*chennai/.test(q)) return getCanonicalFact("PONDICHERRY_CHENNAI");
+  return void 0;
+}
+var agentDistanceText = (f) => f.distanceKm > 0 ? `${f.distanceKm} km` : "Confirmed at enquiry";
 function fareSummary(fact) {
   const label = (v) => {
     const f = fact.fares[v];
@@ -1635,11 +1777,11 @@ var get_route_fare_default = defineTool3({
   title: "Get route fare estimate",
   description: "Get fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai \u2192 destination route by destination name.",
   inputSchema: {
-    destination: z2.string().min(2).describe("Destination city/town, e.g. 'Pondicherry', 'Tirupati', 'Bangalore'.")
+    destination: z2.string().min(2).describe("Destination, optionally with origin, e.g. 'Pondicherry', 'Chennai Airport to Sri City', 'CMBT to Sri City', 'Gummidipoondi to Tada'.")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ destination }) => {
-    const fact = resolveCanonicalFact(destination);
+    const fact = resolveAgentFact(destination) ?? resolveCanonicalFact(destination);
     if (!fact) {
       return {
         content: [{
@@ -1654,7 +1796,7 @@ var get_route_fare_default = defineTool3({
       factId: fact.factId,
       routeId: fact.routeId,
       route: `${fact.origin} \u2192 ${fact.destination}`,
-      distance: `${fact.distanceKm} km`,
+      distance: agentDistanceText(fact),
       distanceKm: fact.distanceKm,
       distanceType: fact.distanceType,
       duration: fact.duration,
@@ -2825,18 +2967,37 @@ var search_routes_default = defineTool13({
       return {
         route: `${r.from} \u2192 ${r.to}`,
         routeId: fact?.routeId ?? r.id,
-        distance: fact ? `${fact.distanceKm} km` : r.distanceDisplay,
+        distance: fact ? agentDistanceText(fact) : r.distanceDisplay,
         duration: r.duration,
         destinationType: r.destinationType,
         fares: {
           sedan: fares?.sedan.display ?? null,
           suv: fares?.suv.display ?? null,
+          crysta: fares?.crysta.display ?? null,
           maxiCab: fares?.tempo.display ?? null
         },
         fareStatus: fares?.sedan.fareStatus ?? null,
+        allInclusive: fact ? fact.inclusions.tollIncluded && fact.inclusions.permitIncluded : null,
         url: fact?.canonicalUrl ?? null
       };
     }).filter((r) => r.url !== null);
+    const pinned = resolveAgentFact(query);
+    if (pinned) {
+      const f = fareSummary(pinned);
+      const pinnedRow = {
+        route: `${pinned.origin} \u2192 ${pinned.destination}`,
+        routeId: pinned.routeId,
+        distance: agentDistanceText(pinned),
+        duration: pinned.duration,
+        destinationType: pinned.destinationType,
+        fares: { sedan: f.sedan.display, suv: f.suv.display, crysta: f.crysta.display, maxiCab: f.tempo.display },
+        fareStatus: f.sedan.fareStatus,
+        allInclusive: pinned.inclusions.tollIncluded && pinned.inclusions.permitIncluded,
+        url: pinned.canonicalUrl
+      };
+      for (let i = scored.length - 1; i >= 0; i--) if (scored[i].routeId === pinned.routeId) scored.splice(i, 1);
+      scored.unshift(pinnedRow);
+    }
     const data = {
       query,
       interpretedDestination: needle || null,
@@ -2845,7 +3006,7 @@ var search_routes_default = defineTool13({
       ...scored.length === 0 ? {
         fallback: `No published route matched. A custom quotation is available on ${businessFacts.phone} or ${businessFacts.email}.`
       } : {},
-      note: "Airport pickups use the same outstation route pricing; the pickup point differs, not the route."
+      note: "fareStatus PUBLISHED = owner-confirmed fixed fare; quote it exactly. allInclusive true = toll, permit, parking, GST and driver bata included. ESTIMATED = rate-engine estimate, not a fixed fare."
     };
     return factResult(
       withProvenance(

@@ -23,3 +23,4 @@
 - Booking emails choose the all-inclusive vs extra-charges note from supabase/functions/_shared/inclusion.ts, kept equal to src/data/inclusionCopy.ts by edgeInclusionSync.test.ts — why: emails must not contradict all-inclusive route fares.
 
 - Pondicherry CTA handoffs share PONDY_BOOKING_PATHS in pondyAiStacks.ts and use serviceType, not type; routeId is attribution only — why: preserve journey selection without changing location-matched pricing.
+- MCP fare lookups resolve origin-aware owner-pinned corridors first via resolveAgentFact() in canonicalFacts.ts (pinnedCorridorFacts stay out of canonicalRouteFacts) — why: AI assistants quoted estimates for fixed all-inclusive fares, and corridor facts must not alter sitemaps or pages.
