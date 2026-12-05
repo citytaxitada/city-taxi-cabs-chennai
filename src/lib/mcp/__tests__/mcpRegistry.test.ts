@@ -34,4 +34,11 @@ describe("MCP Registry metadata safeguards", () => {
     changed.mcp.tools[0].annotations.readOnlyHint = false;
     expect(() => validateRegistryMetadata(registry, changed, configuredOrigin)).toThrow();
   });
+
+  it("rejects icons that are not HTTPS on the verified domain or use unsupported types", async () => {
+    const { registry, manifest, configuredOrigin } = await loadRegistryInputs();
+    expect(() => validateRegistryMetadata({ ...registry, icons: [{ src: "http://cabschennai.in/a.png" }] }, manifest, configuredOrigin)).toThrow();
+    expect(() => validateRegistryMetadata({ ...registry, icons: [{ src: "https://other.example/a.png" }] }, manifest, configuredOrigin)).toThrow();
+    expect(() => validateRegistryMetadata({ ...registry, icons: [{ src: "https://cabschennai.in/a.gif", mimeType: "image/gif" }] }, manifest, configuredOrigin)).toThrow();
+  });
 });

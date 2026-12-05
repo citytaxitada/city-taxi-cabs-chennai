@@ -12,6 +12,12 @@ const registrySchema = z.strictObject({
   description: z.string().min(1).max(100),
   version: z.string().regex(/^\d+\.\d+\.\d+$/),
   websiteUrl: z.literal("https://cabschennai.in"),
+  icons: z.array(z.strictObject({
+    src: z.string().url().max(255).regex(/^https:\/\/cabschennai\.in\/[^\s]+$/),
+    mimeType: z.enum(["image/png", "image/jpeg", "image/jpg", "image/svg+xml", "image/webp"]).optional(),
+    sizes: z.array(z.string().regex(/^(\d+x\d+|any)$/)).optional(),
+    theme: z.enum(["light", "dark"]).optional(),
+  })).min(1).optional(),
   remotes: z.array(z.strictObject({
     type: z.literal("streamable-http"),
     url: z.string().url().regex(/^https:\/\/[^\s{}]+$/),

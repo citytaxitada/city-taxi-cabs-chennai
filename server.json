@@ -3,8 +3,17 @@
   "name": "in.cabschennai/city-cabs",
   "title": "City Cabs",
   "description": "Taxi fares, airport transfers, vehicle specifications and booking policies for City Cabs Chennai.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "websiteUrl": "https://cabschennai.in",
+  "icons": [
+    {
+      "src": "https://cabschennai.in/city-cabs-logo-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
