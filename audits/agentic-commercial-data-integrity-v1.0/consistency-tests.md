@@ -1,8 +1,8 @@
 # Canonical Commercial Fact Consistency — test run
 
-Generated: 2026-11-10T06:56:11.989Z
+Generated: 2026-12-05T02:12:21.590Z
 
-BLOCKING checks: 41/41 passed
+BLOCKING checks: 51/51 passed
 REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
 
 ## Blocking checks
@@ -19,6 +19,16 @@ REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
 | every canonical URL is a registered route (no SPA fallback) | PASS | 0 invalid | 0 invalid |
 | every fact carries validFrom + lastVerified + source + status | PASS | 0 |  |
 | no derived estimate is labelled PUBLISHED | PASS | 0 |  |
+| get_booking_policy: successful sourced policy | PASS | canonical policy | matches |
+| get_booking_policy: cancellation matches canonical | PASS | canonical policy | matches |
+| get_booking_policy: payment terms match checkout | PASS | canonical policy | matches |
+| get_booking_policy: GST is scoped and sourced | PASS | canonical policy | matches |
+| get_fare_policy: successful sourced policy | PASS | canonical policy | matches |
+| get_fare_policy: cancellation matches canonical | PASS | canonical policy | matches |
+| get_fare_policy: payment terms match checkout | PASS | canonical policy | matches |
+| get_fare_policy: GST is scoped and sourced | PASS | canonical policy | matches |
+| fixed fare inclusions take precedence | PASS | canonical policy | matches |
+| card processing rate equals server-side checkout | PASS | canonical policy | matches |
 | MCP still exposes 18 tools | PASS | 18 | 18 |
 | MCP is read-only (no write/mutating tool) | PASS | all readOnlyHint:true | all readOnlyHint:true |
 | MCP canonical URL matches record (CHENNAI_PONDICHERRY) | PASS | https://cabschennai.in/chennai-to-pondicherry-taxi | https://cabschennai.in/chennai-to-pondicherry-taxi |
@@ -35,13 +45,13 @@ REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0
 | MCP labels fare status (CHENNAI_AIRPORT_SRI_CITY) | PASS | PUBLISHED | PUBLISHED |
 | MCP canonical URL matches record (CHENNAI_TIRUPATI) | PASS | https://cabschennai.in/chennai-to-tirupati-taxi | https://cabschennai.in/chennai-to-tirupati-taxi |
 | MCP distance matches record (CHENNAI_TIRUPATI) | PASS | 160 | 160 |
-| MCP sedan fare matches record (CHENNAI_TIRUPATI) | PASS | 3050 | 3050 |
-| MCP labels fare status (CHENNAI_TIRUPATI) | PASS | ESTIMATED | ESTIMATED |
+| MCP sedan fare matches record (CHENNAI_TIRUPATI) | PASS | 3500 | 3500 |
+| MCP labels fare status (CHENNAI_TIRUPATI) | PASS | PUBLISHED | PUBLISHED |
 | MCP canonical URL matches record (CHENNAI_NELLORE) | PASS | https://cabschennai.in/chennai-to-nellore-taxi | https://cabschennai.in/chennai-to-nellore-taxi |
 | MCP distance matches record (CHENNAI_NELLORE) | PASS | 180 | 180 |
 | MCP sedan fare matches record (CHENNAI_NELLORE) | PASS | 3350 | 3350 |
 | MCP labels fare status (CHENNAI_NELLORE) | PASS | ESTIMATED | ESTIMATED |
-| search_routes returns the canonical URL | PASS | https://cabschennai.in/chennai-to-pondicherry-taxi | https://cabschennai.in/chennai-to-pondicherry-taxi |
+| search_routes returns the canonical URL | PASS | https://cabschennai.in/chennai-airport-to-pondicherry-taxi | https://cabschennai.in/chennai-airport-to-pondicherry-taxi |
 | list_routes emits only registered canonical URLs | PASS | 0 |  |
 | no retired Google CID in any MCP response | PASS | absent | absent |
 | no double-origin URL in any MCP response | PASS | absent | absent |

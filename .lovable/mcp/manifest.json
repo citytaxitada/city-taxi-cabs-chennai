@@ -7,9 +7,9 @@
   },
   "mcp": {
     "server": {
-      "name": "cabs-chennai-mcp",
+      "name": "city-cabs",
       "version": "2.0.0",
-      "title": "CabsChennai.in MCP"
+      "title": "City Cabs"
     },
     "tools": [
       {
@@ -325,7 +325,7 @@
       {
         "name": "get_booking_policy",
         "title": "Get booking policy",
-        "description": "Use this tool when the user asks how to book a City Cabs Chennai trip, what information is required at booking, or how a booking is confirmed.",
+        "description": "Use this tool for booking confirmation, cancellation/refunds, payment methods, card surcharges or GST invoice questions.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

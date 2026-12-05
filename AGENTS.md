@@ -24,3 +24,4 @@
 
 - Pondicherry CTA handoffs share PONDY_BOOKING_PATHS in pondyAiStacks.ts and use serviceType, not type; routeId is attribution only — why: preserve journey selection without changing location-matched pricing.
 - MCP fare lookups resolve origin-aware owner-pinned corridors first via resolveAgentFact() in canonicalFacts.ts (pinnedCorridorFacts stay out of canonicalRouteFacts) — why: AI assistants quoted estimates for fixed all-inclusive fares, and corridor facts must not alter sitemaps or pages.
+- Public MCP policies use src/lib/mcp/policies.ts with import-safe payment arithmetic shared by checkout; prebuild checks policy completeness and postbuild compares generated tool outputs — why: policy drift must fail the normal build without importing browser clients or hand-editing SDK output.

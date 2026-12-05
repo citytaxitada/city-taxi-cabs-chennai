@@ -5,8 +5,8 @@ export type PaymentMode = "full" | "advance";
 export type PaymentChannel = "upi" | "card";
 
 /** Card processing fee — mirrors supabase/functions/create-razorpay-order. */
-export const CARD_FEE_RATE = 0.04;
-export const cardFee = (amount: number) => Math.round(amount * CARD_FEE_RATE);
+import { CARD_FEE_RATE, cardFee } from "../data/paymentPolicy";
+export { CARD_FEE_RATE, cardFee };
 export const payableWithChannel = (amount: number, channel: PaymentChannel) =>
   channel === "card" ? amount + cardFee(amount) : amount;
 

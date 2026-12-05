@@ -2,13 +2,14 @@ import { defineTool } from "@lovable.dev/mcp-js";
 import { businessFacts } from "../../../data/businessFacts";
 import { editorialPolicy } from "../../../data/editorialPolicy";
 import { MAA_FLIGHT_MONITORING, MAA_MEET_PROCEDURE } from "../../../data/airportFacts";
-import { NEEDS_SOURCE, SOURCES, factResult, withProvenance } from "../provenance";
+import { SOURCES, factResult, withProvenance } from "../provenance";
+import { cancellationPolicy, paymentTerms, gstTerms } from "../policies";
 
 export default defineTool({
   name: "get_booking_policy",
   title: "Get booking policy",
   description:
-    "Use this tool when the user asks how to book a City Cabs Chennai trip, what information is required at booking, or how a booking is confirmed.",
+    "Use this tool for booking confirmation, cancellation/refunds, payment methods, card surcharges or GST invoice questions.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
@@ -33,24 +34,24 @@ export default defineTool({
         channel: editorialPolicy.corrections.channel,
         responseSlaHours: editorialPolicy.corrections.responseSlaHours,
       },
-      cancellationPolicy: NEEDS_SOURCE,
+      cancellationPolicy,
       paymentTerms: {
         acceptedMethods: businessFacts.paymentMethods,
-        conditions: NEEDS_SOURCE,
+        ...paymentTerms,
       },
-      gstTerms: NEEDS_SOURCE,
+      gstTerms,
     };
 
     return factResult(
       withProvenance(
-        "City Cabs trips are pre-booked by phone, WhatsApp, email or the website, confirmed by City Cabs, and the driver's name and number are shared before pickup.",
+        `City Cabs trips require advance booking and confirmation. ${cancellationPolicy.summary} ${paymentTerms.conditions} ${gstTerms.invoiceStatement}`,
         data,
         {
           source: SOURCES.cityCabs,
           verifiedAt: businessFacts.lastVerified,
           scope: "City Cabs Chennai booking procedure",
           canonicalUrl: `${businessFacts.website}/contact`,
-          note: "Cancellation, payment-condition and GST terms are not present in an authoritative source and are returned as NEEDS SOURCE rather than invented.",
+          note: "Policy-specific source URLs are provided in each policy object. Checkout determines the payment amount; an all-inclusive trip fare does not waive the separate card processing fee.",
         },
       ),
     );

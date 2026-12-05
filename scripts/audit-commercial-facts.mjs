@@ -33,6 +33,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { callTool, loadMcp } from "./lib/load-mcp.mjs";
+import { policyChecks } from "./lib/mcp-policy-gate.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(projectRoot, "audits/agentic-commercial-data-integrity-v1.0");
@@ -128,6 +129,7 @@ async function main() {
 
   // ── 4. MCP ⇄ canonical ───────────────────────────────────────────────────
   const mcp = await loadMcp();
+  blocking.push(...await policyChecks(mcp));
   rec(blocking, "MCP still exposes 18 tools", mcp.tools.length === 18, 18, mcp.tools.length);
   rec(
     blocking,
@@ -192,8 +194,8 @@ async function main() {
   rec(
     blocking,
     "search_routes returns the canonical URL",
-    search?.data?.routes?.[0]?.url === canonical.getCanonicalFact("CHENNAI_PONDICHERRY").canonicalUrl,
-    canonical.getCanonicalFact("CHENNAI_PONDICHERRY").canonicalUrl,
+    search?.data?.routes?.[0]?.url === canonical.resolveAgentFact("Chennai Airport to Pondicherry").canonicalUrl,
+    canonical.resolveAgentFact("Chennai Airport to Pondicherry").canonicalUrl,
     search?.data?.routes?.[0]?.url,
   );
   const list = (await callTool(mcp, "list_routes", { limit: 50 })).structured;

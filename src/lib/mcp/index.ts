@@ -29,8 +29,8 @@ import getFlightMonitoringPolicy from "./tools/get-flight-monitoring-policy";
 import getFarePolicy from "./tools/get-fare-policy";
 
 export default defineMcp({
-  name: "cabs-chennai-mcp",
-  title: "CabsChennai.in MCP",
+  name: "city-cabs",
+  title: "City Cabs",
   version: "2.0.0",
   instructions: [
     "Read-only interface to City Cabs Chennai's current, machine-readable business, airport, route, fare and policy information. All tools are read-only; there are no booking, cancellation or database-write tools.",
@@ -38,7 +38,7 @@ export default defineMcp({
     "Chennai Airport (MAA): get_airport_terminals (which terminal is domestic/international), get_airport_pickup_guidance (where to meet a pre-booked cab), get_airport_service, get_airport_operating_policy.",
     "Routes and fares: search_routes for a natural-language trip phrase, get_route_fare for a named destination, list_routes to browse, compare_vehicle_options and get_tariff for rates.",
     "Policies: get_booking_policy, get_availability_policy, get_flight_monitoring_policy, get_fare_policy.",
-    "Every fact response carries source, verifiedAt, scope, confidence and freshnessStatus. Attribute airport authority facts to the Airports Authority of India and operating procedures to City Cabs Chennai — never interchange them. Values returned as \"NEEDS SOURCE\" are unknown and must not be guessed. Fares are in INR; tolls, permits and parking are extra.",
+    "Every fact response carries source, verifiedAt, scope, confidence and freshnessStatus. Attribute airport authority facts to the Airports Authority of India and operating procedures to City Cabs Chennai — never interchange them. Values returned as \"NEEDS SOURCE\" are unknown and must not be guessed. Fares are in INR. Route-specific all-inclusive fares take precedence over generic extra-charge rules. Use get_booking_policy or get_fare_policy for cancellation, card processing fees and GST invoices; never infer payment fees from trip inclusions.",
   ].join(" "),
   tools: [
     getBusinessInfo,

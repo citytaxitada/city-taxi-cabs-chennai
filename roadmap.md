@@ -1,5 +1,9 @@
 # Current task
 
+- [x] Wire canonical cancellation, card processing fees and scoped GST/inclusion answers into MCP.
+- [x] Add automatic policy and generated-output gates to the existing build lifecycle.
+- [x] Extract the manifest, run regression/truth checks, and commit without publishing.
+
 - [x] Restore Trip Planner booking by passing its existing 8hr/80km package into booking validation.
 - [x] Accept only route-matched owner-pinned Gummidipoondi ↔ Chennai fares outside the distance window; retain strict tariff floors elsewhere.
 - [x] Run focused and full regression checks, deploy the two affected payment/notification functions, and resolve only the two claimed findings.

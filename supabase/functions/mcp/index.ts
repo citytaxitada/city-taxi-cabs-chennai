@@ -158,7 +158,6 @@ function provenance(meta) {
     ...meta.note ? { note: meta.note } : {}
   };
 }
-var NEEDS_SOURCE = "NEEDS SOURCE";
 function withProvenance(answer, data, meta) {
   return { answer, data, ...provenance(meta) };
 }
@@ -2750,6 +2749,7 @@ var MAA_WAITING_POLICY = {
 var MAA_WAITING_SUMMARY = `Complimentary waiting after wheels-down is ${MAA_WAITING_POLICY.domesticFreeWaitMin} minutes for domestic arrivals and ${MAA_WAITING_POLICY.internationalFreeWaitMin} minutes for international arrivals, measured from the actual landing time when the flight number is shared at booking.`;
 var MAA_WAITING_SHORT = `${MAA_WAITING_POLICY.domesticFreeWaitMin} min free wait (domestic) \xB7 ${MAA_WAITING_POLICY.internationalFreeWaitMin} min (international)`;
 var MAA_WAITING_OVERAGE = `Beyond the complimentary window, waiting is charged at ${MAA_WAITING_POLICY.extraWaitSedan} for sedans, ${MAA_WAITING_POLICY.extraWaitSuv} for SUVs and ${MAA_WAITING_POLICY.extraWaitCrysta} for an Innova Crysta and ${MAA_WAITING_POLICY.extraWaitTempo} for a Tempo Traveller.`;
+var DRIVER_DETAILS_SUMMARY = "Driver name, contact number, vehicle model and registration number are shared by WhatsApp and SMS 60\u201390 minutes before the scheduled pickup, or by 21:00 IST the previous evening for early-morning departures.";
 var MAA_PLACARD_ANSWER = `Yes. City Cabs can arrange a chauffeur with your name printed on a placard so you can identify your pickup without depending entirely on mobile connectivity after landing. Reserve it at least ${MAA_PLACARD_LEAD_HOURS} hours before pickup; shorter notice is subject to availability.`;
 
 // src/lib/mcp/tools/get-airport-service.ts
@@ -3150,11 +3150,97 @@ var editorialPolicy = {
   lastReviewed: "2026-07-05"
 };
 
+// src/data/cancellationPolicy.ts
+var CANCELLATION_SLABS = [
+  { window: "12\u201324 hours before pickup", charge: "0% of the total fare" },
+  { window: "6\u201312 hours before pickup", charge: "0% of the total fare" },
+  { window: "Less than 6 hours before pickup", charge: "10% of the total fare" },
+  { window: "No-show", charge: "25% of the total fare" }
+];
+var CANCELLATION_SUMMARY = "Cancellation is free of charge up to 6 hours before the scheduled pickup \u2014 there is no fee at any point between 24 hours and 6 hours before pickup. Cancellations made less than 6 hours before pickup are charged 10% of the total fare, and a no-show is charged 25%. If City Cabs cancels for any reason on our side, you receive a full refund within 5\u20137 business days.";
+var CANCELLATION_REFUND = "Approved refunds are processed within 5\u20137 business days to the original payment method.";
+
+// src/data/paymentPolicy.ts
+var CARD_FEE_RATE = 0.04;
+
+// src/data/eeatFacts.ts
+var FOUNDED2 = 2015;
+var currentYear = (/* @__PURE__ */ new Date()).getFullYear();
+var eeatFacts = {
+  legalName: "City Cabs Chennai",
+  brandName: "City Cabs Chennai",
+  yearFounded: FOUNDED2,
+  founder: "Reddyvaari Suresh Ganapathy Reddy",
+  fleetSize: 85,
+  numberOfDrivers: 110,
+  driverAverageExperienceYears: 7,
+  yearsInBusiness: currentYear - FOUNDED2,
+  routesServed: 60,
+  citiesCovered: 45,
+  averageAirportPickupTimeMin: 8,
+  averageDispatchTimeMin: 12,
+  flightTrackingFreeWaitMin: MAA_WAITING_POLICY.domesticFreeWaitMin,
+  gstRegistered: true,
+  commercialPermits: [
+    "All-India Tourist Permit (AITP) on every outstation vehicle",
+    "Yellow-board commercial registration with Tamil Nadu RTO",
+    "GST registration 33AAGFC... (India)"
+  ],
+  googleBusinessProfile: "https://maps.google.com/?cid=13392160875195607514",
+  awards: [],
+  memberships: [],
+  safetySops: [],
+  airportPickupSops: [
+    "Flight monitoring on applicable pre-booked bookings via the flight number you provide \u2014 dispatch is revised to the confirmed landing time",
+    `${MAA_WAITING_POLICY.domesticFreeWaitMin}-minute complimentary waiting after wheels-down (domestic) and ${MAA_WAITING_POLICY.internationalFreeWaitMin}-minute (international)`,
+    "Driver meets you following the current airport pickup instructions for West MLCP with a name board on request; PRM and senior-citizen passengers may be picked up at the arrival kerb",
+    DRIVER_DETAILS_SUMMARY,
+    "GST invoices are generated upon request"
+  ],
+  lastReviewed: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)
+};
+
+// src/data/inclusionCopy.ts
+var ALL_INCLUSIVE_NOTE = "*This route is published as an all-inclusive one-way fare \u2014 toll, permit, GST, parking and driver bata are already included. No hidden charges.";
+var ESTIMATED_FARE_NOTE = "*Estimated fare. Toll, parking, interstate permit, heavy luggage, rooftop carrier and waiting charges are billed at actuals where applicable.";
+
+// src/lib/mcp/policies.ts
+var cancellationPolicy = {
+  summary: CANCELLATION_SUMMARY,
+  slabs: CANCELLATION_SLABS.map(({ window, charge }) => ({ window, charge })),
+  refundProcessing: CANCELLATION_REFUND,
+  sourceUrl: "https://cabschennai.in/cancellation-policy"
+};
+var paymentTerms = {
+  cardProcessingFee: CARD_FEE_RATE * 100,
+  cardProcessingFeeUnit: "percent",
+  upiProcessingFee: 0,
+  netBankingProcessingFee: 0,
+  conditions: `Credit/debit card payments carry an automatic ${CARD_FEE_RATE * 100}% processing fee on the amount paid online, including an advance payment. UPI and Net Banking have no processing fee. The fee is shown before checkout and is separate from the trip fare, including all-inclusive trip fares.`,
+  calculation: "Card fee = online payment amount \xD7 4%, rounded to the nearest rupee; payable amount = online payment amount + card fee.",
+  example: { onlineAmount: 3e3, cardFee: 120, cardTotal: 3120, upiTotal: 3e3 },
+  options: ["Full online payment", "Online advance with remaining trip balance paid to driver", "Pay to driver"],
+  sourceUrl: "https://cabschennai.in/#booking"
+};
+var gstTerms = {
+  registered: eeatFacts.gstRegistered,
+  invoiceOnRequest: true,
+  invoiceStatement: "GST invoices are available upon request, including corporate/business bookings.",
+  allInclusiveFares: ALL_INCLUSIVE_NOTE,
+  otherFares: "GST treatment for other trips must be confirmed in the quotation; do not assume every tariff is GST-inclusive.",
+  sourceUrl: "https://cabschennai.in/tariff"
+};
+var fareInclusionPolicy = {
+  allInclusive: ALL_INCLUSIVE_NOTE,
+  otherTrips: ESTIMATED_FARE_NOTE,
+  applicability: "Use the route-specific fare response to determine inclusion. Fixed all-inclusive one-way fares include the listed trip charges; generic per-km tariffs do not override them. Card processing fees are separate payment charges."
+};
+
 // src/lib/mcp/tools/get-booking-policy.ts
 var get_booking_policy_default = defineTool15({
   name: "get_booking_policy",
   title: "Get booking policy",
-  description: "Use this tool when the user asks how to book a City Cabs Chennai trip, what information is required at booking, or how a booking is confirmed.",
+  description: "Use this tool for booking confirmation, cancellation/refunds, payment methods, card surcharges or GST invoice questions.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
@@ -3178,23 +3264,23 @@ var get_booking_policy_default = defineTool15({
         channel: editorialPolicy.corrections.channel,
         responseSlaHours: editorialPolicy.corrections.responseSlaHours
       },
-      cancellationPolicy: NEEDS_SOURCE,
+      cancellationPolicy,
       paymentTerms: {
         acceptedMethods: businessFacts.paymentMethods,
-        conditions: NEEDS_SOURCE
+        ...paymentTerms
       },
-      gstTerms: NEEDS_SOURCE
+      gstTerms
     };
     return factResult(
       withProvenance(
-        "City Cabs trips are pre-booked by phone, WhatsApp, email or the website, confirmed by City Cabs, and the driver's name and number are shared before pickup.",
+        `City Cabs trips require advance booking and confirmation. ${cancellationPolicy.summary} ${paymentTerms.conditions} ${gstTerms.invoiceStatement}`,
         data,
         {
           source: SOURCES.cityCabs,
           verifiedAt: businessFacts.lastVerified,
           scope: "City Cabs Chennai booking procedure",
           canonicalUrl: `${businessFacts.website}/contact`,
-          note: "Cancellation, payment-condition and GST terms are not present in an authoritative source and are returned as NEEDS SOURCE rather than invented."
+          note: "Policy-specific source URLs are provided in each policy object. Checkout determines the payment amount; an all-inclusive trip fare does not waive the separate card processing fee."
         }
       )
     );
@@ -3284,27 +3370,30 @@ var get_fare_policy_default = defineTool18({
       standardTariffs: "Published tariffs cover one-way, round-trip, local hourly packages and airport transfer slabs by vehicle type. Call get_tariff for the rate tables.",
       customQuotations: `Routes outside the published dataset are quoted on request via ${businessFacts.phone} or ${businessFacts.email}.`,
       inclusions: ["Distance charge", "Driver bata", "Operational charges"],
+      inclusionPolicy: fareInclusionPolicy,
+      additionalChargesApplyTo: "Standard estimated/per-km trips only; route-specific all-inclusive fares take precedence.",
       additionalCharges: [
         "Highway tolls at actuals",
         "Parking charges at actuals",
         INTERSTATE_NOTICE,
         AIRPORT_CHARGE_DISCLOSURE,
-        "No night surcharge; the quoted price is final"
+        "No night surcharge"
       ],
       maintenance: editorialPolicy.fareMaintenance,
-      cancellationCharges: NEEDS_SOURCE,
-      gstTreatment: NEEDS_SOURCE
+      cancellationCharges: cancellationPolicy,
+      gstTreatment: gstTerms,
+      paymentTerms
     };
     return factResult(
       withProvenance(
-        "City Cabs quotes a total fare per vehicle type from a single pricing engine; distance charge, driver bata and operational charges are included, while tolls, parking, permits/state taxes, and applicable airport charges are additional; there is no night surcharge.",
+        `Route-specific fixed all-inclusive one-way fares include toll, permit, GST, parking and driver bata. Standard estimated/per-km trips may have extra charges at actuals; there is no night surcharge. ${paymentTerms.conditions} ${gstTerms.invoiceStatement}`,
         data,
         {
           source: SOURCES.cityCabs,
           verifiedAt: businessFacts.lastVerified,
           scope: "City Cabs Chennai fare policy",
           canonicalUrl: `${businessFacts.website}/tariff`,
-          note: "Cancellation charges and GST treatment are not present in an authoritative source and are returned as NEEDS SOURCE."
+          note: "Read the route-specific inclusion flags before applying generic extra charges. Policy-specific source URLs are included; GST for other trips is confirmed in the quotation."
         }
       )
     );
@@ -3313,8 +3402,8 @@ var get_fare_policy_default = defineTool18({
 
 // src/lib/mcp/index.ts
 var mcp_default = defineMcp({
-  name: "cabs-chennai-mcp",
-  title: "CabsChennai.in MCP",
+  name: "city-cabs",
+  title: "City Cabs",
   version: "2.0.0",
   instructions: [
     "Read-only interface to City Cabs Chennai's current, machine-readable business, airport, route, fare and policy information. All tools are read-only; there are no booking, cancellation or database-write tools.",
@@ -3322,7 +3411,7 @@ var mcp_default = defineMcp({
     "Chennai Airport (MAA): get_airport_terminals (which terminal is domestic/international), get_airport_pickup_guidance (where to meet a pre-booked cab), get_airport_service, get_airport_operating_policy.",
     "Routes and fares: search_routes for a natural-language trip phrase, get_route_fare for a named destination, list_routes to browse, compare_vehicle_options and get_tariff for rates.",
     "Policies: get_booking_policy, get_availability_policy, get_flight_monitoring_policy, get_fare_policy.",
-    'Every fact response carries source, verifiedAt, scope, confidence and freshnessStatus. Attribute airport authority facts to the Airports Authority of India and operating procedures to City Cabs Chennai \u2014 never interchange them. Values returned as "NEEDS SOURCE" are unknown and must not be guessed. Fares are in INR; tolls, permits and parking are extra.'
+    'Every fact response carries source, verifiedAt, scope, confidence and freshnessStatus. Attribute airport authority facts to the Airports Authority of India and operating procedures to City Cabs Chennai \u2014 never interchange them. Values returned as "NEEDS SOURCE" are unknown and must not be guessed. Fares are in INR. Route-specific all-inclusive fares take precedence over generic extra-charge rules. Use get_booking_policy or get_fare_policy for cancellation, card processing fees and GST invoices; never infer payment fees from trip inclusions.'
   ].join(" "),
   tools: [
     get_business_info_default,

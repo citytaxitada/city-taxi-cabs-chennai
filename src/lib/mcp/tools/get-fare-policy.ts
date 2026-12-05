@@ -3,7 +3,8 @@ import { businessFacts } from "../../../data/businessFacts";
 import { editorialPolicy } from "../../../data/editorialPolicy";
 import { AIRPORT_CHARGE_DISCLOSURE } from "../../../data/airportFacts";
 import { INTERSTATE_NOTICE } from "../../pricing";
-import { NEEDS_SOURCE, SOURCES, factResult, withProvenance } from "../provenance";
+import { SOURCES, factResult, withProvenance } from "../provenance";
+import { cancellationPolicy, paymentTerms, gstTerms, fareInclusionPolicy } from "../policies";
 
 export default defineTool({
   name: "get_fare_policy",
@@ -20,28 +21,31 @@ export default defineTool({
         "Published tariffs cover one-way, round-trip, local hourly packages and airport transfer slabs by vehicle type. Call get_tariff for the rate tables.",
       customQuotations: `Routes outside the published dataset are quoted on request via ${businessFacts.phone} or ${businessFacts.email}.`,
       inclusions: ["Distance charge", "Driver bata", "Operational charges"],
+      inclusionPolicy: fareInclusionPolicy,
+      additionalChargesApplyTo: "Standard estimated/per-km trips only; route-specific all-inclusive fares take precedence.",
       additionalCharges: [
         "Highway tolls at actuals",
         "Parking charges at actuals",
         INTERSTATE_NOTICE,
         AIRPORT_CHARGE_DISCLOSURE,
-        "No night surcharge; the quoted price is final",
+        "No night surcharge",
       ],
       maintenance: editorialPolicy.fareMaintenance,
-      cancellationCharges: NEEDS_SOURCE,
-      gstTreatment: NEEDS_SOURCE,
+      cancellationCharges: cancellationPolicy,
+      gstTreatment: gstTerms,
+      paymentTerms,
     };
 
     return factResult(
       withProvenance(
-        "City Cabs quotes a total fare per vehicle type from a single pricing engine; distance charge, driver bata and operational charges are included, while tolls, parking, permits/state taxes, and applicable airport charges are additional; there is no night surcharge.",
+        `Route-specific fixed all-inclusive one-way fares include toll, permit, GST, parking and driver bata. Standard estimated/per-km trips may have extra charges at actuals; there is no night surcharge. ${paymentTerms.conditions} ${gstTerms.invoiceStatement}`,
         data,
         {
           source: SOURCES.cityCabs,
           verifiedAt: businessFacts.lastVerified,
           scope: "City Cabs Chennai fare policy",
           canonicalUrl: `${businessFacts.website}/tariff`,
-          note: "Cancellation charges and GST treatment are not present in an authoritative source and are returned as NEEDS SOURCE.",
+          note: "Read the route-specific inclusion flags before applying generic extra charges. Policy-specific source URLs are included; GST for other trips is confirmed in the quotation.",
         },
       ),
     );

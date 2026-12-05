@@ -24,7 +24,8 @@ const ctx = {
 async function call(name: string, input: Record<string, unknown> = {}) {
   const tool = tools.find((t) => t.name === name);
   expect(tool, `tool ${name} must exist`).toBeTruthy();
-  const res = (await tool!.handler(input, ctx)) as {
+  if (!tool) throw new Error(`Missing tool: ${name}`);
+  const res = (await tool.handler(input, ctx)) as {
     content: { type: string; text: string }[];
     structuredContent?: Record<string, unknown>;
     isError?: boolean;
@@ -199,11 +200,11 @@ describe("MCP v2 — policy tools", () => {
     expect(structured.data.statement).toContain("pre-booked");
   });
 
-  it("unsupported terms are marked NEEDS SOURCE, not invented", async () => {
+  it("published policy terms are available in both tools", async () => {
     const booking = await call("get_booking_policy");
     const fare = await call("get_fare_policy");
-    expect(booking.structured.data.cancellationPolicy).toBe("NEEDS SOURCE");
-    expect(fare.structured.data.gstTreatment).toBe("NEEDS SOURCE");
+    expect(booking.structured.data.cancellationPolicy.slabs[2].charge).toBe("10% of the total fare");
+    expect(fare.structured.data.gstTreatment.registered).toBe(true);
   });
 });
 
