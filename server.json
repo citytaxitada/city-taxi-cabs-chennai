@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "in.cabschennai/city-cabs",
+  "title": "City Cabs",
+  "description": "Taxi fares, airport transfers, vehicle specifications and booking policies for City Cabs Chennai.",
+  "version": "2.0.0",
+  "websiteUrl": "https://cabschennai.in",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ihgybpoknhzdaqcbaytl.supabase.co/functions/v1/mcp"
+    }
+  ]
+}

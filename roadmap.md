@@ -1,5 +1,10 @@
 # Current task
 
+- [x] Prepare remote-only MCP Registry metadata and offline prebuild safeguards without runtime changes.
+- [x] Run official publisher validation, existing MCP/truth regressions and manifest extraction; commit without publishing.
+- [ ] Publish and check the live MCP revision before registry submission — blocked by separate publication authorization.
+- [ ] Authenticate the registry namespace and submit — blocked by owner DNS signing setup/authorization.
+
 - [x] Wire canonical cancellation, card processing fees and scoped GST/inclusion answers into MCP.
 - [x] Add automatic policy and generated-output gates to the existing build lifecycle.
 - [x] Extract the manifest, run regression/truth checks, and commit without publishing.
