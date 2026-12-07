@@ -31,6 +31,7 @@ import {
   TravelTimelineModule,
   TravellerChainModule,
 } from "@/components/knowledge/KnowledgeModules";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -67,7 +68,7 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
   const pageDescription = data.metaDescription ??
     `Book ${data.from} to Chennai cab from ₹${data.sedanFare}. ${data.distance}, ${data.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160);
 
-  const dateModified = data.dateModified || new Date().toISOString().split("T")[0];
+  const dateModified = data.dateModified || SITE_CONTENT_REVISED;
 
   const schema = useMemo(() => {
     const airportFaqs = data.airportSection?.faqs ?? [];

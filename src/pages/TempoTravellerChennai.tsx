@@ -11,11 +11,12 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, Users, Briefcase, Shield, Clock, MapPin, CheckCircle } from "lucide-react";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
 const TempoTravellerChennai = () => {
-  const currentDate = new Date().toISOString().split("T")[0];
+  const currentDate = SITE_CONTENT_REVISED;
   const pageUrl = "https://cabschennai.in/tempo-traveller-chennai";
   const pageTitle = "Tempo Traveller Chennai ₹24/km | 12+1 Seater AC 24/7";
   const pageDescription = "Tempo Traveller hire in Chennai — 12+1 AC, ₹24/km round trip, ₹1,000/day driver bata. 18+1 and 24+1 on demand, subject to availability.";

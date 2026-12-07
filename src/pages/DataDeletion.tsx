@@ -227,7 +227,7 @@ const DataDeletion = () => {
             </section>
 
             <p className="text-xs text-muted-foreground">
-              Last updated: {new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}
+              Last updated: 18 December 2025
             </p>
           </article>
         </div>

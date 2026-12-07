@@ -25,6 +25,7 @@ import { isIndexableTnDistrict, isForceIndexTnDistrict } from "@/data/tnIndexabl
 import DistrictKnowledgeBlock from "@/components/district/DistrictKnowledgeBlock";
 import { getDistrictKnowledge } from "@/data/districtKnowledge";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
@@ -458,7 +459,7 @@ const TNLocationPage = () => {
         "description": pageDescription,
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "about": { "@id": `${canonicalUrl}#localbusiness` },
-        "dateModified": new Date().toISOString().split('T')[0],
+        "dateModified": SITE_CONTENT_REVISED,
         "inLanguage": "en-IN",
         "breadcrumb": { "@id": `${canonicalUrl}#breadcrumb` }
       },

@@ -26,6 +26,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -115,7 +116,7 @@ const ChennaiToTrichyLanding = () => {
         inLanguage: "en-IN",
         isPartOf: { "@id": "https://cabschennai.in/#website" },
         breadcrumb: { "@id": `${CANONICAL}#breadcrumb` },
-        dateModified: new Date().toISOString().split("T")[0],
+        dateModified: SITE_CONTENT_REVISED,
       },
       {
         "@type": "BreadcrumbList",

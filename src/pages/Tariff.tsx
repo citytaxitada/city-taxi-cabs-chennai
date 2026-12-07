@@ -42,6 +42,7 @@ import {
   Info,
   CheckCircle,
 } from "lucide-react";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 // ─── SINGLE SOURCE OF TRUTH — every ₹ derived from `src/lib/pricing.ts` ───
 // Editing SUV from 22 → 23 requires ONE change in pricing.ts; every number
@@ -447,7 +448,7 @@ const Tariff = () => {
           `Chennai outstation cab tariff: Sedan ${inr(ONEWAY_RATES.sedan.perKm)}/km, SUV ${inr(ONEWAY_RATES.suv.perKm)}/km, Premium SUV ${inr(ONEWAY_RATES.crysta.perKm)}/km. Airport transfer from ${airportMin}. Book 24/7 at +91 84282 97982.`,
         isPartOf: { "@id": "https://cabschennai.in#website" },
         datePublished: "2024-01-15",
-        dateModified: new Date().toISOString().split('T')[0],
+        dateModified: SITE_CONTENT_REVISED,
       },
       {
         "@type": "WebSite",

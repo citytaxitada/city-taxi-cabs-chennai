@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { chennaiLocalities, zoneLabels } from "@/data/chennaiLocalities";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { LOCATIONS_HERO_INTRO } from "@/data/staticPageHeroes";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 const Footer = lazy(() => import("@/components/Footer"));
 
 type ZoneFilter = 'all' | 'north' | 'south' | 'central' | 'west';
@@ -55,7 +56,7 @@ const Locations = () => {
         "name": "Chennai Cab Service Locations | City Cabs Coverage Areas",
         "description": "Explore all Chennai localities served by City Cabs. Find cab services in Anna Nagar, T. Nagar, Adyar, Velachery, OMR, and 50+ neighborhoods.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
-        "dateModified": new Date().toISOString().split('T')[0]
+        "dateModified": SITE_CONTENT_REVISED
       },
       {
         "@type": "BreadcrumbList",

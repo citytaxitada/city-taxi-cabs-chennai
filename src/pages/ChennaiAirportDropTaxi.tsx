@@ -12,11 +12,12 @@ import { Plane, Phone, Shield, Clock, MapPin, CheckCircle, Star, Car } from "luc
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { MAA_DROP_ACCESS_CHARGE, MAA_FREE_ACCESS_RULE, MAA_RESERVATION_CHECKLIST, MAA_VEHICLE_FIT_RULE } from "@/data/airportFacts";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
 const ChennaiAirportDropTaxi = () => {
-  const currentDate = new Date().toISOString().split("T")[0];
+  const currentDate = SITE_CONTENT_REVISED;
   const pageUrl = "https://cabschennai.in/chennai-airport-drop-taxi";
   const pageTitle = "Chennai Airport Drop Taxi ₹800 | MAA Terminal 1/2/4 · 24/7";
   const pageDescription =

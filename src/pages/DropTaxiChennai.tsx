@@ -10,11 +10,12 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, Route, Shield, Clock, MapPin, CheckCircle, Star, IndianRupee } from "lucide-react";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
 const DropTaxiChennai = () => {
-  const currentDate = new Date().toISOString().split("T")[0];
+  const currentDate = SITE_CONTENT_REVISED;
   const pageUrl = "https://cabschennai.in/drop-taxi-chennai";
   const pageTitle = "Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare";
   const pageDescription =

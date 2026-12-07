@@ -10,11 +10,12 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, Briefcase, Shield, Clock, CheckCircle, Building2, Users } from "lucide-react";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
 const CorporateCabChennai = () => {
-  const currentDate = new Date().toISOString().split("T")[0];
+  const currentDate = SITE_CONTENT_REVISED;
   const pageUrl = "https://cabschennai.in/corporate-cab-chennai";
   const pageTitle = "Corporate Cab Chennai | Employee Transport · GST Invoice";
   const pageDescription = "Corporate cab service in Chennai — GST invoice on request, IT-park pickups. Employee transport & executive travel. 24/7.";

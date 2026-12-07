@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const faqCategories = [
   {
@@ -182,7 +183,7 @@ const FAQPage = () => {
         "description": "Find answers to frequently asked questions about City Cabs Chennai services, booking, pricing, cancellation, and more.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "datePublished": "2024-01-15",
-        "dateModified": new Date().toISOString().split('T')[0]
+        "dateModified": SITE_CONTENT_REVISED
       },
       {
         "@type": "BreadcrumbList",

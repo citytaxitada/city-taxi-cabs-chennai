@@ -10,11 +10,12 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, Heart, Star, CheckCircle, Users, Sparkles } from "lucide-react";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
 const WeddingCarHireChennai = () => {
-  const currentDate = new Date().toISOString().split("T")[0];
+  const currentDate = SITE_CONTENT_REVISED;
   const pageUrl = "https://cabschennai.in/wedding-car-hire-chennai";
   const pageTitle = "Wedding Car Hire Chennai | Marriage Car | From ₹5,000";
   const pageDescription = "Wedding car hire in Chennai — decorated Innova Crysta, Fortuner, Mercedes for marriage. Guest transport with tempo traveller. Book wedding cab now!";

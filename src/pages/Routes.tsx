@@ -31,6 +31,7 @@ import {
   distanceRangeLabels,
   fareRangeLabels,
 } from "@/data/allRoutes";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Routes = () => {
   const navigate = useNavigate();
@@ -85,7 +86,7 @@ const Routes = () => {
         "description": "Explore 30+ popular outstation cab routes from Chennai. Book reliable taxi service to Pondicherry, Tirupati, Bangalore, Ooty, Kodaikanal & more destinations.",
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "datePublished": "2024-01-15",
-        "dateModified": new Date().toISOString().split('T')[0]
+        "dateModified": SITE_CONTENT_REVISED
       },
       {
         "@type": "BreadcrumbList",

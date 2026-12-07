@@ -1,3 +1,4 @@
+import { SITE_CONTENT_REVISED } from "./contentRevision";
 /**
  * District Knowledge — Phase 1 SEO/AEO v3 (Section H).
  *
@@ -40,7 +41,7 @@ export interface DistrictKnowledge {
   travelTips?: string[];
 }
 
-const today = new Date().toISOString().slice(0, 10);
+const today = SITE_CONTENT_REVISED;
 
 export const districtKnowledge: Record<string, DistrictKnowledge> = {
   madurai: {

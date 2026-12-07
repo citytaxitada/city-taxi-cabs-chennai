@@ -60,7 +60,7 @@ const faqs = [
 ];
 
 const Gummidipoondi = () => {
-  const today = new Date().toISOString().split("T")[0];
+  const today = "2026-09-25";
   const title = "Gummidipoondi Taxi & Cab | SIPCOT & Airport Cabs";
   const description =
     "Gummidipoondi cab service for Chennai, MAA Airport, Sri City, Tada and Tirupati. One-way fares from ₹1,000 on selected routes. Call +91 84282 97982.";

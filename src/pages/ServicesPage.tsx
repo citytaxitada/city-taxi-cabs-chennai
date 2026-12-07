@@ -8,6 +8,7 @@ import SEOHead from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Services = lazy(() => import("@/components/Services"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -47,7 +48,7 @@ const ServicesPage = () => {
         "name": pageTitle,
         "description": "Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages. 24/7 availability with transparent pricing.",
         "datePublished": "2024-01-15",
-        "dateModified": new Date().toISOString().split('T')[0],
+        "dateModified": SITE_CONTENT_REVISED,
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "primaryImageOfPage": {
           "@type": "ImageObject",

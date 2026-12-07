@@ -28,3 +28,4 @@
 - Registry metadata stays in root server.json, outside frontend imports; its offline prebuild gate checks the configured endpoint and extracted manifest, while official publisher validation and live protocol checks remain separate — why: registry preparation must not alter runtime tools or imply publication/certification.
 
 - Forward route return-trip cards link to dedicated reverse pages via src/data/reverseRouteLinks.ts (synced by test) — why: importing reverseRouteContent.ts would bloat every route bundle.
+- Page dates (dateModified, sitemap lastmod, "Last updated") use fixed documented dates, e.g. SITE_CONTENT_REVISED in src/data/contentRevision.ts, never the current date — why: daily date churn signalled artificial freshness.

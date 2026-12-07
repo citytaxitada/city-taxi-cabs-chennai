@@ -56,7 +56,7 @@ const PHONE_DISPLAY = "+91 84282 97982";
 const WHATSAPP = "https://wa.me/918428297982?text=Hi,%20I%20need%20a%20cab%20from%20Sullurupeta";
 
 const Sullurupeta = () => {
-  const today = new Date().toISOString().split("T")[0];
+  const today = "2026-10-01";
 
   // Canonical corridor FAQs first (src/data/sullurupetaFacts.ts) — the
   // visible accordion and FAQPage JSON-LD both read this one array.

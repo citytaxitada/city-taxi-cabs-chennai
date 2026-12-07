@@ -3163,6 +3163,9 @@ var CANCELLATION_REFUND = "Approved refunds are processed within 5\u20137 busine
 // src/data/paymentPolicy.ts
 var CARD_FEE_RATE = 0.04;
 
+// src/data/contentRevision.ts
+var SITE_CONTENT_REVISED = "2026-12-07";
+
 // src/data/eeatFacts.ts
 var FOUNDED2 = 2015;
 var currentYear = (/* @__PURE__ */ new Date()).getFullYear();
@@ -3197,7 +3200,7 @@ var eeatFacts = {
     DRIVER_DETAILS_SUMMARY,
     "GST invoices are generated upon request"
   ],
-  lastReviewed: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)
+  lastReviewed: SITE_CONTENT_REVISED
 };
 
 // src/data/inclusionCopy.ts

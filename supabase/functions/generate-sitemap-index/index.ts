@@ -100,7 +100,8 @@ serve(async (req) => {
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const today = new Date().toISOString().split('T')[0];
+    // Documented content revision date, not the request date.
+    const today = '2026-12-07';
 
     // If requesting a specific category sitemap
     if (category) {

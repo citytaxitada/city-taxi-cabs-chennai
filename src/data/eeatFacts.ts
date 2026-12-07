@@ -1,3 +1,4 @@
+import { SITE_CONTENT_REVISED } from "./contentRevision";
 /**
  * EEAT facts — Phase 1 SEO/AEO v3 (Section L).
  *
@@ -79,5 +80,5 @@ export const eeatFacts: EEATFacts = {
     DRIVER_DETAILS_SUMMARY,
     "GST invoices are generated upon request",
   ],
-  lastReviewed: new Date().toISOString().slice(0, 10),
+  lastReviewed: SITE_CONTENT_REVISED,
 };

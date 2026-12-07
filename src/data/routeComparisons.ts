@@ -1,3 +1,4 @@
+import { SITE_CONTENT_REVISED } from "./contentRevision";
 /**
  * Route Comparison Data — Phase 1 SEO/AEO v3 (Section F).
  *
@@ -29,7 +30,7 @@ export interface RouteComparisonSet {
   lastReviewed: string;
 }
 
-const today = new Date().toISOString().slice(0, 10);
+const today = SITE_CONTENT_REVISED;
 
 export const routeComparisons: Record<string, RouteComparisonSet> = {
   "pilgrimage-north": {

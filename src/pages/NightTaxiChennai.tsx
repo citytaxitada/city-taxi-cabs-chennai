@@ -10,11 +10,12 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Car, Phone, Moon, Shield, Clock, MapPin, CheckCircle, Star } from "lucide-react";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
 const NightTaxiChennai = () => {
-  const currentDate = new Date().toISOString().split("T")[0];
+  const currentDate = SITE_CONTENT_REVISED;
   const pageUrl = "https://cabschennai.in/night-taxi-chennai";
   const pageTitle = "24 Hour Taxi Chennai | Late-Night & Early Morning Cab";
   const pageDescription = "Late-night Chennai cab for early-morning airport runs, red-eye flights and outstation trips. 24/7 service on advance booking.";

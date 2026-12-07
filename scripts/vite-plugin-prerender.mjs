@@ -655,7 +655,6 @@ function renderHtml(template, url, meta, today, opts = {}) {
      <span style="font-size:1.125rem;font-weight:700;color:#1e3a5f">City Cabs Chennai</span>
     </div>
     <h1${meta.heroStyle === 'contact' ? ' class="prerender-contact-h1"' : ''} style="${h1Style}">${escHtml(meta.h1)}</h1>
-    <p style="color:#6b7280;font-size:0.875rem;margin:0 0 1rem">Last updated: <time datetime="${today}">${today}</time></p>
     ${introMdCss}<p class="prerender-hero-intro" style="${introStyle}">${escHtml(meta.intro)}</p>
     ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
     ${answersList}
@@ -938,7 +937,7 @@ export function prerenderPlugin() {
    // Authoritative route classification for redirects and coverage validation.
    const routeTable = classifyRoutes(projectRoot, sitemapPaths, noindexPaths);
    const redirectPaths = new Set(routeTable.redirects.keys());
-   const today = new Date().toISOString().split('T')[0];
+   const today = '2026-12-07'; // documented revision date; unused in output
    // Visible static site directory for the homepage's no-JS HTML (inside
    // #root, replaced by React on mount). Lists every indexable URL so the raw
    // link graph has no orphans — visible markup, never off-screen.

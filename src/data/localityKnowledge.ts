@@ -1,3 +1,4 @@
+import { SITE_CONTENT_REVISED } from "./contentRevision";
 /**
  * Locality Knowledge — Phase 1 SEO/AEO v3 (Section G).
  *
@@ -33,7 +34,7 @@ export interface LocalityKnowledge {
   lastReviewed: string;
 }
 
-const today = new Date().toISOString().slice(0, 10);
+const today = SITE_CONTENT_REVISED;
 
 export const localityKnowledge: Record<string, LocalityKnowledge> = {
   adyar: {

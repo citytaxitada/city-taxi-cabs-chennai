@@ -45,6 +45,7 @@ import { getDestinationKnowledge } from "@/data/destinationKnowledge";
 import { getComparisonForDestination } from "@/data/routeComparisons";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { REVERSE_PAGE_BY_FORWARD } from "@/data/reverseRouteLinks";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 const ForwardRouteKnowledgeLayer = lazy(
@@ -150,7 +151,7 @@ const RoutePageTemplate = ({
         "description": pageDescription,
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
         "datePublished": "2024-01-15",
-        "dateModified": new Date().toISOString().split('T')[0],
+        "dateModified": SITE_CONTENT_REVISED,
         "breadcrumb": { "@id": `${pageUrl}#breadcrumb` }
       },
       {

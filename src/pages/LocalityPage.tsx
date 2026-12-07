@@ -21,6 +21,7 @@ import LocalityKnowledgeBlock from "@/components/locality/LocalityKnowledgeBlock
 import { getLocalityKnowledge } from "@/data/localityKnowledge";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { getLocalityAirportFacts, resolveLocalityTokens } from "@/data/localityAirportFacts";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
@@ -56,7 +57,7 @@ const LocalityPage = () => {
         "name": `Cab Service in ${locality.name}, Chennai | City Cabs`,
         "description": locality.description.slice(0, 160),
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
-        "dateModified": new Date().toISOString().split('T')[0]
+        "dateModified": SITE_CONTENT_REVISED
       },
       {
         "@type": "BreadcrumbList",

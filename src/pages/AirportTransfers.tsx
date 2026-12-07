@@ -22,6 +22,7 @@ import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE, MAA_PAYMENT_TRUST, MAA_PLACAR
 import { AIRPORT_SLABS } from "@/lib/pricing";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { HotelTransferPanel } from "@/components/airport/HotelTransferPanel";
+import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface District {
@@ -162,7 +163,7 @@ const AirportTransfers = () => {
   ];
 
   // Current date for freshness signals
-  const currentDate = new Date().toISOString().split('T')[0];
+  const currentDate = SITE_CONTENT_REVISED;
 
   const jsonLd = {
     "@context": "https://schema.org",
