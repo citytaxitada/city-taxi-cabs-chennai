@@ -26,3 +26,5 @@
 - MCP fare lookups resolve origin-aware owner-pinned corridors first via resolveAgentFact() in canonicalFacts.ts (pinnedCorridorFacts stay out of canonicalRouteFacts) — why: AI assistants quoted estimates for fixed all-inclusive fares, and corridor facts must not alter sitemaps or pages.
 - Public MCP policies use src/lib/mcp/policies.ts with import-safe payment arithmetic shared by checkout; prebuild checks policy completeness and postbuild compares generated tool outputs — why: policy drift must fail the normal build without importing browser clients or hand-editing SDK output.
 - Registry metadata stays in root server.json, outside frontend imports; its offline prebuild gate checks the configured endpoint and extracted manifest, while official publisher validation and live protocol checks remain separate — why: registry preparation must not alter runtime tools or imply publication/certification.
+
+- Forward route return-trip cards link to dedicated reverse pages via src/data/reverseRouteLinks.ts (synced by test) — why: importing reverseRouteContent.ts would bloat every route bundle.

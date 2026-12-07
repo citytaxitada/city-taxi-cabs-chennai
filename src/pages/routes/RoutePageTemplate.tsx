@@ -44,6 +44,7 @@ import EEATBlock from "@/components/seo/EEATBlock";
 import { getDestinationKnowledge } from "@/data/destinationKnowledge";
 import { getComparisonForDestination } from "@/data/routeComparisons";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { REVERSE_PAGE_BY_FORWARD } from "@/data/reverseRouteLinks";
 
 const Footer = lazy(() => import("@/components/Footer"));
 const ForwardRouteKnowledgeLayer = lazy(
@@ -556,7 +557,7 @@ const RoutePageTemplate = ({
                       </div>
                     </div>
                     <Button asChild size="sm" className="flex-shrink-0">
-                      <Link to={`/?pickup=${encodeURIComponent(to)}&drop=${encodeURIComponent(from)}#booking`} rel="nofollow" onClick={() => trackEvent("funnel_cta_clicked", { source_page: `/${slug}`, cta_type: "reverse_route", route_id: slug, destination: from })}>
+                      <Link to={REVERSE_PAGE_BY_FORWARD[slug] ? `/${REVERSE_PAGE_BY_FORWARD[slug]}` : `/?pickup=${encodeURIComponent(to)}&drop=${encodeURIComponent(from)}#booking`} rel={REVERSE_PAGE_BY_FORWARD[slug] ? undefined : "nofollow"} onClick={() => trackEvent("funnel_cta_clicked", { source_page: `/${slug}`, cta_type: "reverse_route", route_id: slug, destination: from })}>
                         Book {to} → {from}
                       </Link>
                     </Button>
