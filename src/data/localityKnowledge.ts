@@ -766,6 +766,45 @@ export const localityKnowledge: Record<string, LocalityKnowledge> = {
     lastReviewed: today,
   },
 
+  ennore: {
+    slug: "ennore",
+    name: "Ennore",
+    pincode: "600057",
+    intro:
+      "Ennore is North Chennai's port and power belt on the Coromandel coast, where Ennore Creek meets the Bay of Bengal. Kamarajar Port, the North Chennai and Vallur thermal power stations and the Ennore LNG terminal make it a working industrial suburb rather than a residential one, with Kattupalli Port and the Pulicat lagoon further north on the same coastal road.",
+    residentialProfile:
+      "Fishing hamlets such as Ennore Kuppam and Kathivakkam, staff quarters around the power stations, and a growing belt of independent houses toward Tiruvottiyur and Manali New Town.",
+    commercialProfile:
+      "Port, power and petrochemical work dominates: Kamarajar Port berths and coal and container terminals, NCTPS and Vallur thermal stations, the Ennore LNG terminal, and Manali petrochemical and container-freight-station clusters along the Ponneri High Road and Ennore Expressway.",
+    itParks: [],
+    hospitals: ["Government Hospital, Tiruvottiyur", "Stanley Medical College Hospital, Royapuram (~15 km)"],
+    schools: [],
+    malls: [],
+    railwayStation: "Ennore (Chennai suburban line, Chennai Central – Gummidipoondi)",
+    busStand: "Ennore MTC bus terminus",
+    airportDistanceKm: 32,
+    airportDriveMin: 75,
+    peakHours: "Port-truck queues on the Ennore Expressway and Tiruvottiyur High Road build up through the day; shift-change windows around the power stations (about 6-8 AM and 6-8 PM) are the slowest times to cross Ennore Creek bridge.",
+    recommendedPickupPoints: [
+      "Kamarajar Port main gate (Vallur side)",
+      "Ennore railway station forecourt",
+      "Ennore MTC bus terminus",
+      "Kathivakkam junction, Tiruvottiyur High Road",
+      "Vallur / NCTPS township gate",
+    ],
+    parking: "Port and power-station gates allow only brief stops; share the exact gate and your pass status at booking so the driver waits outside the security line.",
+    popularRoutes: [
+      { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
+      { to: "Gummidipoondi", slug: "chennai-to-gummidipoondi-taxi", demand: "high" },
+      { to: "Sri City", slug: "chennai-to-sri-city-taxi", demand: "high" },
+      { to: "Tirupati", slug: "chennai-to-tirupati-taxi", demand: "medium" },
+      { to: "Nellore", slug: "chennai-to-nellore-taxi", demand: "medium" },
+    ],
+    businessTravelNote:
+      "Seafarers signing on or off at Kamarajar or Kattupalli, marine surveyors, shipping-agency staff and power-plant contractors make up most bookings. Large crew luggage fits better in an SUV; share the vessel or gate name and the flight number for airport transfers, and allow extra time for port-truck traffic before morning flights.",
+    lastReviewed: today,
+  },
+
   mogappair: {
     slug: "mogappair",
     name: "Mogappair",

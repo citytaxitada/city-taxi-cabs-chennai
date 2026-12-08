@@ -98,17 +98,17 @@ export default function LocalityKnowledgeBlock({ data }: { data: LocalityKnowled
           <CardHeader className="pb-2"><CardTitle className="text-base flex items-center gap-2"><Hospital className="w-4 h-4" aria-hidden />Hospitals</CardTitle></CardHeader>
           <CardContent className="text-sm"><ul className="list-disc pl-5 space-y-0.5">{data.hospitals.map((h) => <li key={h}>{h}</li>)}</ul></CardContent>
         </Card>
-        <Card>
+        {data.schools.length > 0 && <Card>
           <CardHeader className="pb-2"><CardTitle className="text-base flex items-center gap-2"><GraduationCap className="w-4 h-4" aria-hidden />Schools &amp; Colleges</CardTitle></CardHeader>
           <CardContent className="text-sm"><ul className="list-disc pl-5 space-y-0.5">{data.schools.map((s) => <li key={s}>{s}</li>)}</ul></CardContent>
-        </Card>
-        <Card>
+        </Card>}
+        {(data.malls.length > 0 || data.itParks.length > 0) && <Card>
           <CardHeader className="pb-2"><CardTitle className="text-base flex items-center gap-2"><ShoppingBag className="w-4 h-4" aria-hidden />Malls &amp; IT Parks</CardTitle></CardHeader>
           <CardContent className="text-sm">
             <ul className="list-disc pl-5 space-y-0.5">{data.malls.map((m) => <li key={m}>{m}</li>)}</ul>
             <p className="mt-2 text-xs text-muted-foreground"><strong>IT parks:</strong> {data.itParks.join("; ")}</p>
           </CardContent>
-        </Card>
+        </Card>}
       </div>
 
       <Card className="mb-4">

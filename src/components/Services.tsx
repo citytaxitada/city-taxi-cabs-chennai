@@ -6,63 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { SERVICES_SECTION_INTRO } from "@/data/staticPageHeroes";
-const services = [{
-  icon: Car,
-  title: "Outstation Cab Services Chennai",
-  slug: "outstation-cabs",
-  shortDescription: "Premium inter-city cab services connecting Chennai to major destinations across South India with sedan, SUV and group vehicle options.",
-  fullDescription: "Experience comfortable and safe outstation cab travel from Chennai with City Cabs. Our outstation taxi service covers popular routes including Chennai to Pondicherry, Chennai to Tirupati, Chennai to Bangalore, Chennai to Coimbatore, and many more destinations across Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry (Kerala is served as a one-way drop-off destination only). Whether you're planning a family vacation, business trip, or pilgrimage, our fleet of sedan, SUV, and maxi cab options ensures you travel in comfort and style. Pickup, vehicle and route details are confirmed before travel. We offer flexible booking options with both round-trip and one-way cab services, competitive pricing with no hidden charges, and 24/7 service on advance booking.",
-  features: ["24/7 Service on Advance Booking", "Booking Details Before Pickup", "Route Details Confirmed", "Well-Maintained Fleet (Sedan/SUV/Maxi Cab)", "Flexible Payment Options", "Transparent Pricing Structure"],
-  keywords: "outstation cabs Chennai, inter-city taxi Chennai, Chennai to Bangalore cab, Chennai to Pondicherry taxi"
-}, {
-  icon: Plane,
-  title: "Chennai Airport Taxi Service (MAA)",
-  slug: "airport-transfer",
-  shortDescription: "Reliable pre-booked 24/7 airport cab service for Chennai International Airport with flight monitoring on applicable pre-booked bookings, meet & greet service, and punctual pickups for domestic and international terminals.",
-  fullDescription: "Book hassle-free Chennai Airport cab services with City Cabs for seamless transfers to and from Chennai International Airport (MAA). Our dedicated airport taxi service operates round-the-clock on pre-booked trips, serving both domestic and international terminals with flight monitoring on applicable pre-booked bookings. Whether you're arriving at Chennai Airport or need a reliable pickup for your departure, our chauffeurs provide name-board meet-and-greet at the current airport pickup point, assist with luggage handling, and ensure comfortable transportation to any destination within Chennai or outstation locations. We understand the importance of punctuality for airport transfers, which is why our drivers arrive ahead of schedule and, where flight details are provided on a pre-booked trip, pickup times are revised for confirmed delays or early arrivals. Our airport transfer service includes complimentary waiting time, clean and air-conditioned vehicles, and fixed pricing with no surge charges during peak hours or late-night travel.",
-  features: ["Flight Monitoring on Pre-Booked Airport Trips", "Meet & Greet at Arrivals", "Complimentary 30-Minute Waiting", "Fixed Rates - No Surge Pricing", "24/7 Pre-Booked Airport Pickup & Drop", "Multiple Vehicle Options Available"],
-  keywords: "Chennai airport taxi, MAA airport cab, Chennai airport pickup, airport transfer Chennai"
-}, {
-  icon: ArrowRight,
-  title: "One Way Cab Booking Chennai",
-  slug: "one-way-cabs",
-  shortDescription: "Cost-effective one-way taxi service from Chennai without return charges. Pay only for your actual travel distance with transparent pricing and no hidden costs.",
-  fullDescription: "Save money with our affordable one-way cab service from Chennai to any destination across South India. Unlike traditional cab services that charge return fare, City Cabs offers genuine one-way taxi booking where you pay only for the distance you travel. This service is perfect for single-trip requirements such as relocation, business visits, or one-time travel needs to cities like Bangalore, Pondicherry, Tirupati, Coimbatore, or Madurai. Our one-way cab pricing is transparent with per-kilometer rates clearly mentioned, eliminating the burden of paying for empty return journeys. Choose from our diverse fleet including economical sedans for solo travelers or small groups, spacious SUVs for families, or maxi cabs for larger groups with luggage. All vehicles come with driver and vehicle details shared before pickup who support comfortable travel throughout your journey. We also offer flexible pickup locations anywhere in Chennai and drop-off at your exact destination address, making door-to-door travel convenient and hassle-free.",
-  features: ["No Return Fare Charges", "Pay Only for Distance Traveled", "Transparent Per-KM Pricing", "All Vehicle Types Available", "Door-to-Door Service", "Flexible Pickup Locations"],
-  keywords: "one way cab Chennai, one way taxi booking, Chennai to Bangalore one way, affordable cab service"
-}, {
-  icon: Clock,
-  title: "Full Day Cab Rental Chennai",
-  slug: "full-day-rental",
-  shortDescription: "Hire full day cabs in Chennai for 8-12 hours with unlimited stops. Ideal for local sightseeing, business meetings, shopping trips, and family outings across the city.",
-  fullDescription: "Make the most of your day in Chennai with our comprehensive full day cab rental service designed for local travel, sightseeing tours, business meetings, or shopping expeditions. Our full day package typically covers 8 to 12 hours with a generous distance limit of 80-120 kilometers, providing you the flexibility to plan multiple stops without worrying about additional charges. This service is ideal for tourists wanting to explore Chennai's rich cultural heritage including Marina Beach, Kapaleeshwarar Temple, Fort St. George, and Government Museum, or for business professionals attending multiple meetings across different parts of the city. Families can use our full day rental for shopping at T Nagar, visiting amusement parks, or attending social events with the convenience of having a dedicated vehicle and driver at their disposal throughout the day.",
-  features: ["8-12 Hour Flexible Packages", "80-120 KM Distance Included", "Unlimited Stops Within City", "Experienced Local Drivers", "AC Vehicles with Fuel", "Customizable Itinerary"],
-  keywords: "full day cab Chennai, Chennai local taxi, city tour cab, full day rental Chennai"
-}, {
-  icon: Clock,
-  title: "Hourly Cab Rental Chennai",
-  slug: "hourly-rental",
-  shortDescription: "Flexible hourly cab rental starting from 4 hours for short-duration local trips. Perfect for business meetings, medical appointments, or quick city errands.",
-  fullDescription: "Enjoy maximum flexibility with our hourly cab rental service in Chennai, starting from a minimum of 4 hours and extending as per your requirements. This service is specifically designed for travelers who need a cab for short durations but require the convenience of having a vehicle readily available for multiple destinations. Our hourly rental is perfect for various scenarios including business executives attending back-to-back meetings across different office locations, individuals with medical appointments at multiple hospitals or diagnostic centers, shoppers visiting various markets and malls, or anyone running multiple errands across Chennai. The transparent hourly pricing structure ensures you know exactly what you're paying, with clearly defined per-hour rates and reasonable per-kilometer charges. Unlike metered taxis where rates can vary unpredictably, our fixed hourly rates provide cost certainty. You have the freedom to direct the driver to any location within Chennai city limits, make as many stops as needed, and extend your rental duration if required with advance notice. Each rental includes a well-maintained air-conditioned vehicle, driver, fuel charges, and all applicable taxes.",
-  features: ["Minimum 4 Hour Booking", "Pay Per Hour Usage", "Transparent Pricing Model", "Multiple Stops Allowed", "Extend Hours if Needed", "Suitable for Local Chennai Travel"],
-  keywords: "hourly cab rental Chennai, rent car by hour, Chennai taxi hourly basis, short term cab hire"
-}, {
-  icon: Package,
-  title: "Customized Tour Packages from Chennai",
-  slug: "tour-packages",
-  shortDescription: "Multi-day tour packages from Chennai to popular hill stations, pilgrimage sites, and tourist destinations with customizable itinerary planning.",
-  fullDescription: "Discover the beauty of South India with our meticulously crafted multi-day tour packages starting from Chennai. City Cabs offers customized tour cab packages to popular destinations including the hill stations of Ooty, Kodaikanal, Munnar, and Coorg, spiritual centers like Tirupati, Rameshwaram, and Madurai, beach destinations such as Pondicherry and Kanyakumari, and wildlife sanctuaries like Mudumalai and Bandipur. Our tour packages are fully customizable based on your interests, budget, and duration preferences, ranging from 2-day weekend getaways to extensive 7-10 day exploration trips. Each package includes a dedicated vehicle for your entire journey, comfortable accommodation suggestions (booking assistance available), and detailed itinerary planning that covers major attractions, optimal travel times, and recommended dining spots. Our tour cab service allows you to travel at your own pace without the constraints of group tours or public transportation schedules. We offer various vehicle options depending on group size, ensuring everyone travels comfortably with adequate luggage space.",
-  features: ["Fully Customizable Itineraries", "2-10 Day Package Options", "Route Planning", "Accommodation Assistance", "Hill Station & Pilgrimage Tours", "All-Inclusive Transparent Pricing"],
-  keywords: "Chennai tour packages, Ooty tour from Chennai, Kodaikanal cab package, multi-day taxi tour"
-}, {
-  icon: Crown,
-  title: "Luxury Car Rental Chennai",
-  slug: "luxury-car-rental",
-  shortDescription: "Premium chauffeur-driven luxury vehicles including Toyota Innova Crysta, Hycross, Fortuner, Mercedes-Benz C-Class and E-Class, Vellfire, and Luxury Tempo Traveller for discerning travelers.",
-  fullDescription: "Elevate your travel experience with City Cabs Chennai's premium luxury car rental service. Our handpicked fleet features the Toyota Innova Crysta and Innova Hycross for spacious family comfort, the commanding Toyota Fortuner for VIP travel and hill station tours, the elegant Mercedes-Benz C-Class and E-Class for corporate executives and wedding car hire, the ultra-premium Toyota Vellfire with Ottoman executive seats, and the Luxury Tempo Traveller for group pilgrimages, weddings, and corporate outings. Every vehicle is supplied as a chauffeur-driven service. Whether you need a luxury drop taxi service from Chennai airport, a one way cab booking to Bangalore or Tirupati in a premium vehicle, or a multi-day outstation tour across Tamil Nadu in style, the service is available on advance booking. International travelers and NRIs can pre-book via WhatsApp with flight tracking, meet-and-greet service, and multilingual driver support. For corporate clients, GST invoices are available on request.",
-  features: ["Innova Crysta & Hycross", "Toyota Fortuner & Vellfire", "Mercedes C-Class & E-Class", "Luxury Tempo Traveller", "Chauffeur-Driven Service", "Corporate & Wedding Bookings"],
-  keywords: "luxury car rental Chennai, Innova Crysta hire, premium cab booking, Mercedes rental Chennai, Toyota Vellfire booking"
-}];
+import { SERVICES_CATALOG } from "@/data/servicesCatalog";
+const SERVICE_ICONS = [Car, Plane, ArrowRight, Clock, Clock, Package, Crown];
+const services = SERVICES_CATALOG.map((svc, i) => ({ icon: SERVICE_ICONS[i], ...svc }));
 const Services = () => {
   const servicesRef = useRef<HTMLDivElement>(null);
 

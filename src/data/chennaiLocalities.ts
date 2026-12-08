@@ -414,15 +414,15 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Vallur"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "120 km", fare: "₹3,000" },
-      { destination: "Pulicat Lake", distance: "25 km", fare: "₹700" },
+      { destination: "Tirupati", distance: "Via Ponneri", fare: "₹3,500" },
+      { destination: "Pulicat Lake", distance: "25 km", fare: "Quoted at booking" },
       { destination: "Chennai Airport", distance: "30 km", fare: "₹1,100" },
-      { destination: "Tada (Sri City)", distance: "50 km", fare: "₹1,500" }
+      { destination: "Tada", distance: "Via NH-16", fare: "₹3,000" }
     ],
     faqs: [
       { question: "Are cabs available from Ennore Port area?", answer: "Yes, City Cabs serves Ennore Port, thermal plants, and industrial areas 24/7. Shift drop and pickup available." },
-      { question: "What is the taxi fare from Ennore to Tirupati?", answer: "Sedan one-way fare ₹3,500. Ennore has excellent highway access to Tirupati via Ponneri." },
-      { question: "Can I book a cab from Ennore to Pulicat Lake?", answer: "Yes, day trip to Pulicat Lake starts at ₹1,500. Perfect for bird watching and boating." }
+      { question: "What is the taxi fare from Ennore to Tirupati?", answer: "The published Chennai to Tirupati sedan one-way fare is ₹3,500; Ennore pickups use the Ponneri – NH-16 access toward Tirupati." },
+      { question: "Can I book a cab from Ennore to Pulicat Lake?", answer: "Yes. Pulicat Lake day trips from Ennore are quoted at booking based on hours and kilometres; it is popular for bird watching and boating." }
     ],
     latitude: 13.2142,
     longitude: 80.3189,

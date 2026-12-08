@@ -761,7 +761,7 @@ export function prerenderPlugin() {
 
 
    // Use Vite's own ssr loader to import .ts data sources without a separate bundler
-   let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {};
+   let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {};
    let localityAirportFacts = null;
    let bangaloreFacts = null;
    let homepageFaqs = [];
@@ -792,6 +792,7 @@ export function prerenderPlugin() {
      keepTnSlugs = Array.from(tn.KEEP_TN_SLUGS ?? []);
      const dk = await ssrServer.ssrLoadModule('/src/data/districtKnowledge.ts');
      districtKnowledge = dk.districtKnowledge ?? {};
+     localityKnowledge = (await ssrServer.ssrLoadModule('/src/data/localityKnowledge.ts')).localityKnowledge ?? {};
      const th = await ssrServer.ssrLoadModule('/src/data/tariffHero.ts');
      if (th.TARIFF_HERO) {
       const T = th.TARIFF_HERO;
@@ -860,6 +861,7 @@ export function prerenderPlugin() {
       STATIC_PAGE_META['/resources'] = { ...STATIC_PAGE_META['/resources'], h1: sph.RESOURCES_HERO.h1, intro: sph.RESOURCES_HERO_INTRO, heroStyle: 'resources' };
       STATIC_PAGE_META['/luxury-car-rental-chennai'] = { ...STATIC_PAGE_META['/luxury-car-rental-chennai'], h1: sph.LUXURY_HERO.h1, intro: sph.LUXURY_HERO.intro, heroStyle: 'luxury' };
       STATIC_PAGE_META['/services'] = { ...STATIC_PAGE_META['/services'], intro: sph.SERVICES_SECTION_INTRO, heroStyle: 'servicesSection' };
+      try { const sc = (await ssrServer.ssrLoadModule('/src/data/servicesCatalog.ts')).SERVICES_CATALOG ?? []; STATIC_PAGE_META['/services'].answers = sc.map(x => ({ heading: x.title, answer: x.fullDescription, points: x.features })); } catch (e) { console.warn('[prerender] services catalog load failed', e?.message); }
       STATIC_PAGE_META['/routes'] = { ...STATIC_PAGE_META['/routes'], intro: sph.ROUTES_INTRO, heroStyle: 'routesIntro' };
       STATIC_PAGE_META['/locations'] = { ...STATIC_PAGE_META['/locations'], intro: sph.LOCATIONS_HERO_INTRO, heroStyle: 'locationsHero' };
       STATIC_PAGE_META['/cab-booking-chennai'] = { ...STATIC_PAGE_META['/cab-booking-chennai'], intro: sph.CAB_BOOKING_HERO_INTRO, heroStyle: 'cabBookingHero',
@@ -900,7 +902,13 @@ export function prerenderPlugin() {
       const k = `/fare-from-chennai-to-${d.slug}`;
       if (!STATIC_PAGE_META[k]) continue;
       const m = fd.fareClusterMeta(d);
-      STATIC_PAGE_META[k] = { ...STATIC_PAGE_META[k], title: m.title, description: m.description, intro: m.intro };
+      const rcf = routeContent[`chennai-${d.slug}`];
+      const fareAnswers = rcf ? [
+       rcf.bestTimeToTravel && { heading: `Best time to travel from Chennai to ${d.destination}`, answer: rcf.bestTimeToTravel },
+       rcf.tollCharges && { heading: `Tolls on the Chennai to ${d.destination} route`, answer: `Tolls: ${rcf.tollCharges}.${rcf.permitCharges ? ` Inter-state permit: ${rcf.permitCharges}.` : ''}` },
+       rcf.popularStops?.length && { heading: `Popular stops on the way`, answer: `Stops travellers commonly request on this drive:`, points: rcf.popularStops },
+      ].filter(Boolean) : [];
+      STATIC_PAGE_META[k] = { ...STATIC_PAGE_META[k], title: m.title, description: m.description, intro: m.intro, answers: fareAnswers };
      }
     } finally {
      await ssrServer.close();
@@ -1006,6 +1014,14 @@ export function prerenderPlugin() {
        intro: c?.routeDescription || `Book a Chennai to ${route.to} cab for the ${route.distanceDisplay} journey (approximately ${route.duration}). City Cabs offers sedans (Swift Dzire, Etios) from ₹${sedan}, SUVs (Innova, Ertiga) from ₹${suv}, and Tempo Travellers for groups. Choose one-way drop, round trip, or multi-day packages with chauffeurs, trip coordination, transparent toll-included fares, and 24/7 booking confirmation.`,
        highlights: c?.highlights || [`${route.distanceDisplay} from Chennai`, `~${route.duration} drive`, 'Booking details before pickup', 'Sedan, SUV & Tempo Traveller', 'One-way & round-trip', '24/7 booking'],
        faqs: c?.faqs || [],
+       // Soft-404 depth: route-specific facts already shown on the hydrated
+       // page (routeContent.ts) — no new fares, distances or durations.
+       answers: c ? [
+        c.bestTimeToTravel && { heading: `Best time to travel from Chennai to ${route.to}`, answer: c.bestTimeToTravel },
+        (c.tollCharges || c.permitCharges) && { heading: `Tolls and permits on the Chennai to ${route.to} route`, answer: [c.tollCharges && `Tolls: ${c.tollCharges}.`, c.permitCharges && `Inter-state permit: ${c.permitCharges}.`].filter(Boolean).join(' ') },
+        c.popularStops?.length && { heading: `Popular stops between Chennai and ${route.to}`, answer: `Stops travellers commonly request on this drive:`, points: c.popularStops },
+        c.faqs?.length > 6 && { heading: `More Chennai to ${route.to} questions`, answer: c.faqs.slice(6).map(f => `${f.question} ${f.answer}`).join(' ') },
+       ].filter(Boolean) : [],
       };
       if (slug === 'bangalore' && bangaloreFacts) {
        // Mirror ChennaiToBangaloreTaxi.tsx (RoutePageTemplate) verbatim.
@@ -1048,7 +1064,19 @@ export function prerenderPlugin() {
        answers: [{
         heading: `${loc.name} to Chennai Airport (MAA) — distance, time and fare`,
         answer: af.answer,
-       }],
+       }, ...(() => {
+        // Soft-404 depth: verbatim facts from src/data/localityKnowledge.ts
+        // (no fares), so raw HTML matches what the hydrated page shows.
+        const k = localityKnowledge[slug];
+        if (!k) return [];
+        const out = [{ heading: `Living and working in ${k.name}`, answer: `${k.intro} ${k.residentialProfile}`, points: [k.commercialProfile] }];
+        const near = [...(k.hospitals || []).map(h => `Hospital: ${h}`), ...(k.schools || []).map(x => `School / college: ${x}`), ...(k.itParks || []).map(x => `IT park: ${x}`), ...(k.malls || []).map(x => `Shopping: ${x}`)];
+        if (near.length) out.push({ heading: `Hospitals, schools and work hubs near ${k.name}`, answer: `Common pickup and drop points for ${k.name} residents, students, patients and office travellers:`, points: near });
+        const transit = [k.metroStation && `Metro: ${k.metroStation}`, k.railwayStation && `Railway: ${k.railwayStation}`, k.busStand && `Bus: ${k.busStand}`, `Chennai Airport (MAA): about ${k.airportDistanceKm} km, roughly ${k.airportDriveMin} minutes off-peak`].filter(Boolean);
+        out.push({ heading: `Best pickup points, traffic and parking in ${k.name}`, answer: `${k.peakHours} ${k.parking}`, points: [...k.recommendedPickupPoints, ...transit] });
+        out.push({ heading: `Business and outstation travel from ${k.name}`, answer: k.businessTravelNote, points: (k.popularRoutes || []).map(r => `${k.name} to ${r.to}`) });
+        return out;
+       })()],
        highlights: loc.pickupPoints,
        faqs: loc.faqs.map(f => ({
         question: f.question,
@@ -1087,6 +1115,18 @@ export function prerenderPlugin() {
         if (k.nearbyDistricts?.length) facts.push(`Neighbouring districts: ${k.nearbyDistricts.slice(0, 4).join(', ')}`);
         return facts;
        })()),
+      answers: (() => {
+       // Soft-404 depth: verbatim district facts from districtKnowledge.ts (no fares).
+       const k = districtKnowledge[slug];
+       if (!k) return [];
+       const out = [{ heading: `About ${k.name}: geography and economy`, answer: `${k.introduction} ${k.geography}`, points: [k.economy, ...(k.industries || []).map(i => `Industry: ${i}`)] }];
+       out.push({ heading: `Airports, railway stations and highways for ${k.name}`, answer: k.outstationNote, points: [...(k.airports || []).map(x => `Airport: ${x}`), ...(k.railwayStations || []).map(x => `Railway: ${x}`), ...(k.busTerminals || []).map(x => `Bus: ${x}`), ...(k.nationalHighways || []).map(x => `Highway: ${x}`)] });
+       const why = [k.businessTravel && `Business travellers and vendors: ${k.businessTravel}`, k.pilgrimageTravel && `Pilgrims and families: ${k.pilgrimageTravel}`, k.medicalTravel && `Medical visitors: ${k.medicalTravel}`, k.recommendedVehicles && `Which car to choose: ${k.recommendedVehicles}`].filter(Boolean);
+       if (why.length) out.push({ heading: `Who travels to ${k.name} and which car fits`, answer: `Trip purposes we plan most often for ${k.name}:`, points: why });
+       const sights = [...(k.tourism || []), ...(k.famousTemples || [])];
+       if (sights.length || k.travelTips?.length) out.push({ heading: `Places to visit and travel tips in ${k.name}`, answer: `Popular stops for visitors and family trips, with practical timing tips:`, points: [...new Set(sights)].concat(k.travelTips || []) });
+       return out;
+      })(),
       faqs: [
        { question: `How long does it take to drive from Chennai to ${name}?`, answer: route ? `Approximately ${route.duration} for the ${route.distanceDisplay} journey, depending on traffic and route.` : `Drive time from Chennai to ${name} district varies by exact destination — typically between 3 and 8 hours.` },
        { question: `What is the cab fare from Chennai to ${name}?`, answer: route ? `Sedan starts at ₹${route.sedanFare.min.toLocaleString('en-IN')}, SUV at ₹${route.suvFare.min.toLocaleString('en-IN')} for one-way. Round trip is calculated at ₹14/km (sedan) with a 250 km/day minimum.` : `Sedan one-way is ₹14/km, SUV ₹18/km, plus driver bata of ₹400/day on round trips.` },
