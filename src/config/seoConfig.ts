@@ -59,12 +59,12 @@ export const companyNAP = {
     postalCode: "600101",
     addressCountry: "IN"
   },
-  openingHours: "Mo-Su 00:00-23:59",
+  openingHours: "Mo-Su 05:00-22:00",
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification" as const,
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: "00:00",
-    closes: "23:59"
+    opens: "05:00",
+    closes: "22:00"
   },
   responseTime: "Within 5 minutes"
 };

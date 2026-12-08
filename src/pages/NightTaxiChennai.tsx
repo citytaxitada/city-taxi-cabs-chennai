@@ -38,7 +38,7 @@ const NightTaxiChennai = () => {
         { "@type": "ListItem", position: 2, name: "Services", item: "https://cabschennai.in/services" },
         { "@type": "ListItem", position: 3, name: "Night Taxi", item: pageUrl }
       ]},
-      { "@type": "TaxiService", name: "Night Taxi Service Chennai - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Night Taxi Service", hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" }, areaServed: { "@type": "City", name: "Chennai" } },
+      { "@type": "TaxiService", name: "Night Taxi Service Chennai - City Cabs", provider: { "@id": "https://cabschennai.in/#organization" }, serviceType: "Night Taxi Service", hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "05:00", closes: "22:00" }, areaServed: { "@type": "City", name: "Chennai" } },
       { "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },
       { "@type": "LocalBusiness", name: "City Cabs Chennai", telephone: "+918428297982", priceRange: "₹₹",   }
     ]
