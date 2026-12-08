@@ -27,7 +27,7 @@ const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination 
     "@type": "TaxiReservation",
     "reservationStatus": "https://schema.org/ReservationPending",
     "provider": { "@id": "https://cabschennai.in/#localbusiness" },
-    "reservationFor": { "@id": "https://cabschennai.in/#taxiservice" },
+    "reservationFor": { "@id": "https://cabschennai.in/#localbusiness" },
     "pickupLocation": {
       "@type": "Place",
       "name": originCity || "Chennai",

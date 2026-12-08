@@ -67,6 +67,7 @@ const SITEWIDE_IDS = new Set(
 /** `#localbusiness-hq` is the sitewide business under a second name. */
 const ALIAS_IDS: Record<string, string> = {
   [`${SCHEMA_ORIGIN}/#localbusiness-hq`]: `${SCHEMA_ORIGIN}/#localbusiness`,
+  [`${SCHEMA_ORIGIN}/#taxiservice`]: `${SCHEMA_ORIGIN}/#localbusiness`,
 };
 
 const SITEWIDE_TYPES = new Set(["LocalBusiness", "Organization", "WebSite"]);

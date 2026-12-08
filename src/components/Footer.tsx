@@ -255,12 +255,11 @@ const Footer = () => {
         {/* Contact Info - Enhanced NAP */}
         <div className="py-4 border-b">
           <p className="font-semibold text-xs mb-2">Contact Us</p>
-          <address className="not-italic space-y-3 text-xs" itemScope itemType="https://schema.org/LocalBusiness">
-            <meta itemProp="name" content="City Cabs Chennai" />
+          <address className="not-italic space-y-3 text-xs">
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1.5">
                 <Phone className="h-3 w-3 text-primary" aria-hidden="true" />
-                <a href="tel:+918428297982" className="text-muted-foreground hover:text-primary transition-colors font-medium" itemProp="telephone">
+                <a href="tel:+918428297982" className="text-muted-foreground hover:text-primary transition-colors font-medium">
                   +91 8428297982
                 </a>
               </div>
@@ -268,18 +267,18 @@ const Footer = () => {
               <div className="flex items-center gap-1.5">
                 <Mail className="h-3 w-3 text-primary" aria-hidden="true" />
                 <a href="mailto:booking@cabschennai.in" className="text-muted-foreground hover:text-primary transition-colors">
-                  <span itemProp="email">booking@cabschennai.in</span>
+                  <span>booking@cabschennai.in</span>
                 </a>
               </div>
             </div>
-            <div className="flex items-start gap-1.5" itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+            <div className="flex items-start gap-1.5">
               <MapPin className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
               <span className="text-muted-foreground">
-                <span itemProp="streetAddress">#W 303, 20th St, C-Sector, Anna Nagar West Extension</span>,{" "}
-                <span itemProp="addressLocality">Chennai</span>,{" "}
-                <span itemProp="addressRegion">Tamil Nadu</span>{" "}
-                <span itemProp="postalCode">600101</span>,{" "}
-                <span itemProp="addressCountry">India</span>
+                <span>#W 303, 20th St, C-Sector, Anna Nagar West Extension</span>,{" "}
+                <span>Chennai</span>,{" "}
+                <span>Tamil Nadu</span>{" "}
+                <span>600101</span>,{" "}
+                <span>India</span>
               </span>
             </div>
             <div className="flex items-center gap-1.5">

@@ -29,3 +29,4 @@
 
 - Forward route return-trip cards link to dedicated reverse pages via src/data/reverseRouteLinks.ts (synced by test) — why: importing reverseRouteContent.ts would bloat every route bundle.
 - Page dates (dateModified, sitemap lastmod, "Last updated") use fixed documented dates, e.g. SITE_CONTENT_REVISED in src/data/contentRevision.ts, never the current date — why: daily date churn signalled artificial freshness.
+- Footer contact markup stays semantic HTML without business microdata; booking schema references #localbusiness and the serializer aliases #taxiservice to it — why: the shell declares the complete business and duplicate partial entities trigger rich-result warnings.

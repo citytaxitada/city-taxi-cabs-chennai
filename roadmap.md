@@ -1,5 +1,9 @@
 # Current task
 
+- [x] Apply option 1's four targeted rich-result schema corrections without visual or commercial changes.
+- [x] Verify rendered homepage and Contact schema and run regression tests (441 passed, 1 skipped); platform build passed.
+- [ ] Confirm the corrected live URLs in Google's Rich Results Test after owner publication.
+
 - [x] Prepare remote-only MCP Registry metadata and offline prebuild safeguards without runtime changes.
 - [x] Run official publisher validation, existing MCP/truth regressions and manifest extraction; commit without publishing.
 - [ ] Publish and check the live MCP revision before registry submission — blocked by separate publication authorization.
