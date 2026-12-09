@@ -1,6 +1,7 @@
 import { Menu, LogIn, ChevronDown, Phone } from "lucide-react";
 import { companyNAP } from "@/config/seoConfig";
 import { Button } from "@/components/ui/button";
+import SiteSearchButton from "@/components/search/SiteSearchButton";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
   DropdownMenu,
@@ -188,6 +189,7 @@ const Header = () => {
 
         {/* CTA Buttons */}
         <div className="flex shrink-0 items-center gap-2">
+          <SiteSearchButton />
           <Button asChild size="icon" className="h-12 w-12 xl:w-auto xl:px-3">
             <a href={`tel:${companyNAP.telephone}`} aria-label="Call City Cabs Chennai">
               <Phone className="h-4 w-4" aria-hidden="true" />
