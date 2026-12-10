@@ -163,7 +163,7 @@ export default function BookReliableCab() {
       <SEOHead path="/cab-booking-chennai" />
       <Helmet>
         <title>Cab Booking Chennai ₹15/km | 24/7 Advance Booking</title>
-        <meta name="description" content="Book Chennai cabs online 24/7: airport from ₹800, one-way drop from ₹15/km, 8hr local ₹2,800, Crysta & Tempo round trips. Driver details before pickup." />
+        <meta name="description" content="Book Chennai cabs online 24/7: airport from ₹800, one-way drop from ₹15/km, 8hr local ₹2,300, Crysta & Tempo round trips. Driver details before pickup." />
         <meta name="keywords" content="book cab Chennai, reliable taxi Chennai, Chennai airport cab booking, outstation cab Chennai, Chennai to Bangalore cab, Chennai taxi service, cab booking near me, airport transfer Chennai, one way cab Chennai" />
         <meta name="author" content="City Cabs Chennai" />
         

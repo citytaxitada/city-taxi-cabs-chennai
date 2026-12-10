@@ -9,9 +9,10 @@ export interface Faq { q: string; a: string }
 
 export const CAB_BOOKING_TARIFF: TariffRow[] = [
   { service: "Chennai Airport Transfer", vehicle: "Sedan", fare: "From ₹800", note: "Pickup and drop at MAA T1/T4 (Domestic) and T2 (International); pickup from West MLCP" },
-  { service: "Chennai Airport Transfer", vehicle: "SUV", fare: "From ₹1,400", note: "For families and international travellers with extra luggage" },
+  { service: "Chennai Airport Transfer", vehicle: "SUV", fare: "From ₹1,500", note: "For families and international travellers with extra luggage" },
   { service: "Local Rental", vehicle: "Sedan · 4 hr / 40 km", fare: "₹1,300", note: "Hospital visits, shopping and short errands" },
-  { service: "Local Rental", vehicle: "Sedan · 8 hr / 80 km", fare: "₹2,800", note: "Full-day meetings and multi-stop city trips" },
+  { service: "Local Rental", vehicle: "Sedan · 8 hr / 80 km", fare: "₹2,300", note: "Full-day meetings and multi-stop city trips" },
+  { service: "Local Rental", vehicle: "Sedan · 10 hr / 100 km", fare: "₹2,800", note: "Long city days and hospital or wedding schedules" },
   { service: "Outstation One-Way (Drop Taxi)", vehicle: "Sedan", fare: "From ₹15/km", note: "Pay for the one-way distance only" },
   { service: "Outstation One-Way (Drop Taxi)", vehicle: "SUV", fare: "₹22/km", note: "One-way drop with room for family luggage" },
   { service: "Outstation", vehicle: "Toyota Innova Crysta (6+1)", fare: "₹21/km", note: "Round trip only" },
@@ -57,5 +58,5 @@ export const CAB_BOOKING_FAQS: Faq[] = [
   { q: "Where is the taxi pickup point at Chennai Airport?", a: "Pickups are from the West Multi-Level Car Park (West MLCP), a short walk from the arrival exits of T1, T2 and T4." },
   { q: "Can I book an Innova Crysta or Tempo Traveller for a one-way trip?", a: "No. Innova Crysta (₹21/km) and Tempo Traveller (₹24/km) are offered as round trips only. For one-way drops, choose a sedan (from ₹15/km) or an SUV (₹22/km)." },
   { q: "Is a cab suitable for elderly parents or a pregnant passenger?", a: "Yes. You can ask for gentle driving, extra waiting time and rest stops when you book. Full-day packages keep the car with you through long hospital visits." },
-  { q: "How much is a full day cab in Chennai?", a: "A sedan local rental is ₹1,300 for 4 hours / 40 km and ₹2,800 for 8 hours / 80 km." },
+  { q: "How much is a full day cab in Chennai?", a: "A sedan local rental is ₹1,300 for 4 hours / 40 km, ₹2,300 for 8 hours / 80 km and ₹2,800 for 10 hours / 100 km." },
 ];

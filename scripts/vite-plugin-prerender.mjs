@@ -182,7 +182,7 @@ const STATIC_PAGE_META = {
    },
   ],
  },
- '/cab-booking-chennai': { title: 'Cab Booking Chennai ₹15/km | 24/7 Advance Booking', description: 'Book Chennai cabs online 24/7: airport from ₹800, one-way drop from ₹15/km, 8hr local ₹2,800, Crysta & Tempo round trips. Driver details before pickup.', h1: 'Cab Booking in Chennai' },
+ '/cab-booking-chennai': { title: 'Cab Booking Chennai ₹15/km | 24/7 Advance Booking', description: 'Book Chennai cabs online 24/7: airport from ₹800, one-way drop from ₹15/km, 8hr local ₹2,300, Crysta & Tempo round trips. Driver details before pickup.', h1: 'Cab Booking in Chennai' },
  '/round-trip-taxi-chennai': { title: 'Round Trip Taxi Chennai ₹14/km | 250km/day All-Inclusive', description: 'Round trip cab from Chennai — sedan ₹14/km, SUV ₹18/km, 250km/day included, driver bata covered. Temple tours, weekend trips. WhatsApp book 24/7.', h1: 'Round Trip Taxi from Chennai' },
  '/services': { title: 'Taxi Services in Chennai ₹15/km | Airport, Outstation, Local', description: 'All Chennai taxi services — airport ₹800, outstation ₹15/km, local ₹1,800/8hr, tempo, wedding. WhatsApp booking, GST invoice, advance booking.', h1: 'Our Taxi Services' },
  '/routes': { title: '30+ Outstation Cab Routes from Chennai ₹15/km | Fare Guide', description: 'Chennai outstation drop fares: Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan/SUV/Tempo. WhatsApp instant confirm.', h1: 'Popular Routes from Chennai' },
