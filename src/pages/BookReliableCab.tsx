@@ -9,6 +9,7 @@ import { Car, Clock, Shield, DollarSign, Users, MapPin, Phone, Calendar } from '
 import { Button } from '@/components/ui/button';
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { CAB_BOOKING_HERO_INTRO } from "@/data/staticPageHeroes";
+import { CAB_BOOKING_TARIFF, CAB_BOOKING_STORIES, CAB_BOOKING_FAQS } from "@/data/cabBookingContent";
 const Footer = lazy(() => import("@/components/Footer"));
 
 export default function BookReliableCab() {
@@ -162,7 +163,7 @@ export default function BookReliableCab() {
       <SEOHead path="/cab-booking-chennai" />
       <Helmet>
         <title>Cab Booking Chennai ₹15/km | 24/7 Advance Booking</title>
-        <meta name="description" content="Book reliable cabs in Chennai for airport transfers, outstation trips & local rentals. Driver and vehicle details before pickup, clean vehicles, transparent pricing. Call +91 8428297982 for instant booking. Available 24/7." />
+        <meta name="description" content="Book Chennai cabs online 24/7: airport from ₹800, one-way drop from ₹15/km, 8hr local ₹2,800, Crysta & Tempo round trips. Driver details before pickup." />
         <meta name="keywords" content="book cab Chennai, reliable taxi Chennai, Chennai airport cab booking, outstation cab Chennai, Chennai to Bangalore cab, Chennai taxi service, cab booking near me, airport transfer Chennai, one way cab Chennai" />
         <meta name="author" content="City Cabs Chennai" />
         
@@ -212,6 +213,34 @@ export default function BookReliableCab() {
                     Book via WhatsApp
                   </a>
                 </Button>
+              </div>
+            </div>
+          </section>
+
+          {/* Tariff + traveller stories + FAQs (shared with prerender) */}
+          <section className="py-10 bg-background">
+            <div className="container mx-auto px-4">
+              <h2 className="text-3xl font-bold mb-4">Chennai Cab Fares at a Glance</h2>
+              <div className="overflow-x-auto speakable-fare-table">
+                <table className="w-full text-sm border-collapse">
+                  <thead><tr className="border-b text-left"><th className="py-2 pr-3">Service</th><th className="py-2 pr-3">Vehicle / Package</th><th className="py-2 pr-3">Fare</th><th className="py-2">Details</th></tr></thead>
+                  <tbody>
+                    {CAB_BOOKING_TARIFF.map((r) => (
+                      <tr key={r.service + r.vehicle} className="border-b"><td className="py-2 pr-3">{r.service}</td><td className="py-2 pr-3">{r.vehicle}</td><td className="py-2 pr-3 font-semibold">{r.fare}</td><td className="py-2 text-muted-foreground">{r.note}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <h2 className="text-3xl font-bold mt-10 mb-4">Who Books With Us — Real Journeys</h2>
+              <div className="grid gap-4 md:grid-cols-2">
+                {CAB_BOOKING_STORIES.map((st) => (
+                  <Card key={st.heading}><CardHeader><CardTitle className="text-lg">{st.heading}</CardTitle></CardHeader>
+                    <CardContent><p className="font-medium mb-2">{st.hook}</p><p className="text-muted-foreground text-justify">{st.body}</p></CardContent></Card>
+                ))}
+              </div>
+              <h2 className="text-3xl font-bold mt-10 mb-4">Cab Booking Questions</h2>
+              <div className="space-y-4">
+                {CAB_BOOKING_FAQS.map((f) => (<div key={f.q}><h3 className="font-semibold">{f.q}</h3><p className="text-muted-foreground">{f.a}</p></div>))}
               </div>
             </div>
           </section>

@@ -182,7 +182,7 @@ const STATIC_PAGE_META = {
    },
   ],
  },
- '/cab-booking-chennai': { title: 'Cab Booking Chennai ₹15/km | 24/7 Advance Booking', description: 'Book Chennai cabs online in 30 sec. Airport ₹800, outstation ₹15/km, local 8hr ₹1,800., drivers, instant WhatsApp confirmation.', h1: 'Cab Booking in Chennai' },
+ '/cab-booking-chennai': { title: 'Cab Booking Chennai ₹15/km | 24/7 Advance Booking', description: 'Book Chennai cabs online 24/7: airport from ₹800, one-way drop from ₹15/km, 8hr local ₹2,800, Crysta & Tempo round trips. Driver details before pickup.', h1: 'Cab Booking in Chennai' },
  '/round-trip-taxi-chennai': { title: 'Round Trip Taxi Chennai ₹14/km | 250km/day All-Inclusive', description: 'Round trip cab from Chennai — sedan ₹14/km, SUV ₹18/km, 250km/day included, driver bata covered. Temple tours, weekend trips. WhatsApp book 24/7.', h1: 'Round Trip Taxi from Chennai' },
  '/services': { title: 'Taxi Services in Chennai ₹15/km | Airport, Outstation, Local', description: 'All Chennai taxi services — airport ₹800, outstation ₹15/km, local ₹1,800/8hr, tempo, wedding. WhatsApp booking, GST invoice, advance booking.', h1: 'Our Taxi Services' },
  '/routes': { title: '30+ Outstation Cab Routes from Chennai ₹15/km | Fare Guide', description: 'Chennai outstation drop fares: Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Madurai from ₹8,500. Sedan/SUV/Tempo. WhatsApp instant confirm.', h1: 'Popular Routes from Chennai' },
@@ -865,12 +865,12 @@ export function prerenderPlugin() {
       STATIC_PAGE_META['/routes'] = { ...STATIC_PAGE_META['/routes'], intro: sph.ROUTES_INTRO, heroStyle: 'routesIntro' };
       STATIC_PAGE_META['/locations'] = { ...STATIC_PAGE_META['/locations'], intro: sph.LOCATIONS_HERO_INTRO, heroStyle: 'locationsHero' };
       STATIC_PAGE_META['/cab-booking-chennai'] = { ...STATIC_PAGE_META['/cab-booking-chennai'], intro: sph.CAB_BOOKING_HERO_INTRO, heroStyle: 'cabBookingHero',
-       // Soft-404 fix (GSC Nov 2026): give crawlers substantive first-pass HTML using facts already published on the page/metadata.
-       answers: [
-        { heading: 'Cab services you can book in Chennai', answer: 'City Cabs Chennai books three main trip types, available 24/7:', points: ['Chennai Airport (MAA) pickup and drop — sedan from ₹800', 'Outstation one-way and round-trip cabs from Chennai — from ₹15/km', 'Full-day local rental in Chennai — 8 hr / 80 km from ₹1,800'] },
-        { heading: 'Vehicles and passenger capacity', answer: 'Choose the vehicle that fits your group and luggage:', points: ['Sedan (Hyundai Aura or similar) — 4+1 passengers', 'SUV (Toyota Innova Crysta) — 6+1 passengers', 'Maxi Cab (Tempo Traveller) — 12+1 passengers'] },
-        { heading: 'How booking works', answer: 'Book online, by phone or on WhatsApp. You get booking confirmation, and driver and vehicle details are shared before pickup. Pricing is transparent and quoted before you travel.' },
-       ] };
+       answers: [] };
+      try { const cb = await ssrServer.ssrLoadModule('/src/data/cabBookingContent.ts'); STATIC_PAGE_META['/cab-booking-chennai'].answers = [
+        { heading: 'Chennai Cab Fares at a Glance', answer: 'Published City Cabs Chennai fares:', points: cb.CAB_BOOKING_TARIFF.map(r => `${r.service} — ${r.vehicle}: ${r.fare} (${r.note})`) },
+        ...cb.CAB_BOOKING_STORIES.map(x => ({ heading: x.heading, answer: `${x.hook} ${x.body}` })),
+        ...cb.CAB_BOOKING_FAQS.map(f => ({ heading: f.q, answer: f.a })),
+      ]; } catch (e) { console.warn('[prerender] cab booking content load failed', e?.message); }
      }
      const gs = await ssrServer.ssrLoadModule('/src/data/gummidipoondiSchema.ts');
      if (gs.buildGummidipoondiServiceNodes) {
