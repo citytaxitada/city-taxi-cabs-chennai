@@ -1,13 +1,13 @@
 # Performance Budget Report
 
-_Generated: 2026-11-10T06:57:09.463Z_
+_Generated: 2026-12-11T17:49:04.014Z_
 
 | Artifact | Current | Baseline | Ceiling | Mode | Status |
 |---|---:|---:|---:|:---:|:---:|
-| index.html | 44.9 KB | 31.0 KB | 45.0 KB | raw | **DRIFT** |
+| index.html | 44.6 KB | 31.0 KB | 45.0 KB | raw | **DRIFT** |
 | initial-js | 109.4 KB | 141.5 KB | 170.0 KB | gzip | **OK** |
 | react-vendor | 57.8 KB | 57.5 KB | 120.0 KB | gzip | **OK** |
-| initial-css | 17.8 KB | 17.8 KB | 40.0 KB | gzip | **OK** |
+| initial-css | 18.1 KB | 17.8 KB | 40.0 KB | gzip | **OK** |
 | route-html-p95 | 0.7 KB | 40.2 KB | 60.0 KB | raw | **OK** |
 
 ## Rules
@@ -22,9 +22,9 @@ Baseline updates require manual approval:
 APPROVE_BASELINE=1 node scripts/audit-perf-budget.mjs
 ```
 
-Top 5 largest per-route HTML files (of 513):
-- `airport-transfers/index.html` — 71.5 KB
-- `gummidipoondi/index.html` — 64.4 KB
-- `sullurupeta/index.html` — 51.0 KB
-- `chennai-to-tirupati-taxi/index.html` — 50.9 KB
-- `tariff/index.html` — 50.6 KB
+Top 5 largest per-route HTML files (of 514):
+- `airport-transfers/index.html` — 58.7 KB
+- `gummidipoondi/index.html` — 50.4 KB
+- `chennai-to-tada-taxi/index.html` — 42.7 KB
+- `services/index.html` — 41.3 KB
+- `tamil-nadu/nagapattinam/index.html` — 38.9 KB
