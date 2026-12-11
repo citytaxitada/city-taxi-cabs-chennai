@@ -19,6 +19,21 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     mcpPlugin(),
+    // Minify inline JSON-LD in index.html (identical data, ~5 KB smaller shell
+    // so the 45 KB perf budget holds and every prerendered page inherits it).
+    {
+      name: "minify-inline-jsonld",
+      transformIndexHtml: {
+        order: "pre" as const,
+        handler: (html: string) =>
+          html.replace(
+            /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,
+            (m, a, body, c) => {
+              try { return a + JSON.stringify(JSON.parse(body)) + c; } catch { return m; }
+            },
+          ),
+      },
+    },
     mode === "development" && componentTagger(),
     // Perf (FCP/LCP): the app stylesheet stays render-blocking (making it
     // async cost CLS 1.16 — the whole document restyles after paint), but the
