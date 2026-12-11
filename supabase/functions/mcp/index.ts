@@ -53,6 +53,18 @@ var businessFacts = {
       pincode: "601201",
       country: "IN",
       role: "branch"
+    },
+    {
+      // Owner-confirmed 2026-12-11. Google Business Profile "Sri City Cabs Chennai"
+      // (verification pending). Street/locality copied exactly from the GBP listing.
+      name: "Sri City Cabs Chennai",
+      street: "NH16 - Tada, Sullurupeta, Near ILRA Hotels & Spa, Tada.",
+      locality: "Tada",
+      city: "Sri City",
+      state: "Andhra Pradesh",
+      pincode: "524401",
+      country: "IN",
+      role: "branch"
     }
   ],
   phone: "+91 84282 97982",

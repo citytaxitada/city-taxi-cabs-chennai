@@ -83,7 +83,7 @@ banned('2. Driver details SLA must be 60–90 min before pickup (or 21:00 IST)',
 banned('3. No multi-branch network claims (3 physical offices only)', [
   /\b(6|six|5|five|4|four|3|three)[\s-]?branch(es)?\s+(network|across|in)/i,
   /\bbranch\s+network\s+(of|covering)\s+(3|4|5|6|three|four|five|six)/i,
-  /(Tada|Ponneri|Sullurupeta|Naidupeta|Gudur|Nellore)\s+Branch\b/,
+  /(Ponneri|Sullurupeta|Naidupeta|Gudur|Nellore)\s+Branch\b/,
   /MAA\s+Chennai\s+Airport\s+Branch/i,
 ]);
 
@@ -91,7 +91,7 @@ banned('3. No multi-branch network claims (3 physical offices only)', [
   const contact = read('src/pages/Contact.tsx');
   const ids = contact.match(/#localbusiness[a-z-]*/g) || [];
   const uniq = [...new Set(ids)];
-  const allowed = ['#localbusiness-hq', '#localbusiness-sricity', '#localbusiness-gummidipoondi', '#localbusiness'];
+  const allowed = ['#localbusiness-hq', '#localbusiness-sricity', '#localbusiness-gummidipoondi', '#localbusiness-tada', '#localbusiness'];
   const extra = uniq.filter((id) => !allowed.includes(id));
   if (extra.length) failures.push(`3b. Contact page declares non-verified LocalBusiness entities: ${extra.join(', ')}`);
   else notes.push('OK  3b. Contact page LocalBusiness nodes limited to HQ + Sri City');

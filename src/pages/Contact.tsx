@@ -82,6 +82,11 @@ const physicalOffices = [
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d79.9895!3d13.5560!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
  },
  {
+  name: "Sri City Cabs Chennai — Tada office",
+  address: "NH16 - Tada, Sullurupeta, Near ILRA Hotels & Spa, Tada., Sri City, Andhra Pradesh 524401",
+  mapEmbed: "https://www.google.com/maps?q=ILRA+Hotels+%26+Spa,+NH16,+Tada,+Andhra+Pradesh+524401&output=embed"
+ },
+ {
   name: "City Cabs Gummidipoondi Branch",
   address: "KAT Complex, 221, GNT Rd, Gummidipoondi, Tamil Nadu 601201",
   mapEmbed: "https://www.google.com/maps?q=KAT+Complex,+221+GNT+Rd,+Gummidipoondi,+Tamil+Nadu+601201&output=embed"
@@ -95,7 +100,7 @@ const physicalOffices = [
 const operatingHubs = [
  { name: "Gummidipoondi", note: "Branch office at KAT Complex, GNT Rd, plus stationed fleet for SIPCOT and the GNT Road corridor" },
  { name: "Ponneri", note: "Stationed fleet — Ponneri taluk and Minjur–Kattupalli belt" },
- { name: "Tada", note: "Stationed fleet — Tada and Sri City north gates" },
+ { name: "Tada", note: "Branch office (Sri City Cabs Chennai, NH16 near ILRA Hotels & Spa) plus stationed fleet for Tada and Sri City north gates" },
  { name: "Sullurupeta", note: "Stationed fleet — Sullurupeta and Sriharikota road" },
  { name: "Naidupeta", note: "Stationed fleet — NH-16 Naidupeta junction" },
  { name: "Gudur", note: "Stationed fleet — Gudur town and rail head" },
@@ -215,6 +220,28 @@ export default function Contact() {
      "latitude": "13.5567",
      "longitude": "79.9895"
     }
+   },
+   {
+    "@type": "TaxiService",
+    "@id": "https://cabschennai.in/#localbusiness-tada",
+    "name": "Sri City Cabs Chennai",
+    "telephone": "+918428297982",
+    "url": "https://cabschennai.in/",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "NH16 - Tada, Sullurupeta, Near ILRA Hotels & Spa, Tada.",
+     "addressLocality": "Sri City",
+     "addressRegion": "Andhra Pradesh",
+     "postalCode": "524401",
+     "addressCountry": "IN"
+    },
+    "openingHoursSpecification": [{
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+     "opens": "05:00",
+     "closes": "22:00"
+    }],
+    "parentOrganization": { "@id": "https://cabschennai.in/#organization" }
    },
    {
     "@type": "LocalBusiness",
@@ -649,7 +676,7 @@ export default function Contact() {
         City Cabs Chennai Offices
        </h2>
        <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
-        We have three physical offices — the Anna Nagar head office in Chennai, the Sri City branch in Andhra Pradesh and the Gummidipoondi branch at KAT Complex, GNT Rd. Visit any of them for in-person assistance with your travel needs.
+        We have four physical offices — the Anna Nagar head office in Chennai, the Sri City branch and the Tada branch (Sri City Cabs Chennai, NH16 near ILRA Hotels & Spa) in Andhra Pradesh, and the Gummidipoondi branch at KAT Complex, GNT Rd. Visit any of them for in-person assistance with your travel needs.
        </p>
 
        <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
@@ -707,7 +734,7 @@ export default function Contact() {
         Reliable, Safe & Affordable Cab Service Across Chennai, Tamil Nadu & Andhra Pradesh
        </h2>
        <p className="text-center text-muted-foreground mb-10 max-w-3xl mx-auto text-justify">
-        City Cabs Chennai runs three offices — the Anna Nagar head office in Chennai, the Sri City branch in Andhra Pradesh and the Gummidipoondi branch at KAT Complex, GNT Rd — supported by stationed-fleet operating hubs at Ponneri, Tada, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our drivers, fleet and transparent fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
+        City Cabs Chennai runs four offices — the Anna Nagar head office in Chennai, the Sri City and Tada branches in Andhra Pradesh, and the Gummidipoondi branch at KAT Complex, GNT Rd — supported by stationed-fleet operating hubs at Ponneri, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our drivers, fleet and transparent fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
        </p>
 
        <Card className="brand-border-card rounded-lg mb-8 max-w-5xl mx-auto bg-gradient-to-br from-primary/5 to-secondary/5">
