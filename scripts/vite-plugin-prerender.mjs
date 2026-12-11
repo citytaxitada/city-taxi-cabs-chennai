@@ -761,7 +761,7 @@ export function prerenderPlugin() {
 
 
    // Use Vite's own ssr loader to import .ts data sources without a separate bundler
-   let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {};
+   let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {}, tadaHub = null;
    let localityAirportFacts = null;
    let bangaloreFacts = null;
    let homepageFaqs = [];
@@ -793,6 +793,7 @@ export function prerenderPlugin() {
      const dk = await ssrServer.ssrLoadModule('/src/data/districtKnowledge.ts');
      districtKnowledge = dk.districtKnowledge ?? {};
      localityKnowledge = (await ssrServer.ssrLoadModule('/src/data/localityKnowledge.ts')).localityKnowledge ?? {};
+     try { tadaHub = await ssrServer.ssrLoadModule('/src/data/tadaHubContent.ts'); } catch (e) { console.warn('[prerender] tada hub load failed', e?.message); }
      const th = await ssrServer.ssrLoadModule('/src/data/tariffHero.ts');
      if (th.TARIFF_HERO) {
       const T = th.TARIFF_HERO;
@@ -1023,6 +1024,10 @@ export function prerenderPlugin() {
         c.faqs?.length > 6 && { heading: `More Chennai to ${route.to} questions`, answer: c.faqs.slice(6).map(f => `${f.question} ${f.answer}`).join(' ') },
        ].filter(Boolean) : [],
       };
+      if (slug === 'tada' && tadaHub) {
+       const th = tadaHub;
+       meta.answers = [...(meta.answers || []), { heading: 'Tada Taxi Hub: Ekam, Sri City, Stations and Temple Trips', answer: th.TADA_HUB_INTRO }, ...th.TADA_HUB_GROUPS.map(g => ({ heading: g.heading, answer: g.answer, points: g.points })), { heading: 'Tada hub questions', answer: th.TADA_HUB_FAQS.map(f => `${f.question} ${f.answer}`).join(' ') }];
+      }
       if (slug === 'bangalore' && bangaloreFacts) {
        // Mirror ChennaiToBangaloreTaxi.tsx (RoutePageTemplate) verbatim.
        const B = bangaloreFacts;

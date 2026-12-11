@@ -43,3 +43,10 @@ All other previously discussed priorities remain deferred outside this task.
 - [x] Move the existing quick enquiry near the top and connect the mobile CTA and booking anchor.
 - [x] Remove unsupported modification dates and the main page's parameterized alternate; supply schema trip locations.
 - [x] Verify mobile/desktop handoffs, existing regression tests and truth-sync; do not publish or create live records.
+
+# Tada regional hub and batch 2 enrichment
+
+- [x] Tada page hub: Ekam station transfers, transit hubs, outstation/temple trips, Sri City companies/campuses/residences, hotels, APIIC estates, ISRO SHAR, birding and temples (React + prebuilt page).
+- [ ] Batch 2 enrichment: Madurai fare page, Bangalore, Pondicherry round trip, Kanchipuram.
+- [ ] Airport hotel ↔ airport transfer matrix on /airport-transfers.
+- [ ] MCP tool description keyword enrichment (needs republish).

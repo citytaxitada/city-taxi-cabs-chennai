@@ -48,6 +48,7 @@ import { REVERSE_PAGE_BY_FORWARD } from "@/data/reverseRouteLinks";
 import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
+const TadaHubBlock = lazy(() => import("@/components/routes/TadaHubBlock"));
 const ForwardRouteKnowledgeLayer = lazy(
   () => import("@/components/knowledge/ForwardRouteKnowledgeLayer"),
 );
@@ -599,6 +600,12 @@ const RoutePageTemplate = ({
             </Suspense>
           )}
 
+
+          {slug === "chennai-to-tada-taxi" && (
+            <Suspense fallback={<div className="h-64" aria-hidden />}>
+              <TadaHubBlock />
+            </Suspense>
+          )}
 
           {/* Phase 1 SEO/AEO v3: sibling-route comparison (only renders for
               hub-cluster destinations defined in routeComparisons.ts). */}
