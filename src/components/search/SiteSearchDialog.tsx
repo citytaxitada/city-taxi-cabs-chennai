@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, X, MapPin, Route as RouteIcon, Sparkles, IndianRupee, Hotel, Map, BookOpen, Clock, CornerDownLeft } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { searchSite, type SearchGroup, type SearchItem } from "@/lib/search/siteSearchIndex";
+import { SEARCH_INDEX, searchSite, type SearchGroup, type SearchItem } from "@/lib/search/siteSearchIndex";
 
 const PILLS = ["Airport", "Bangalore", "Pondicherry", "Tirupati", "Tariff", "Sri City", "Tempo Traveller", "One Way"];
 const ORDER: SearchGroup[] = ["Pages", "Routes", "Fares", "Hotels", "Areas", "Districts", "Guides"];
@@ -25,22 +25,31 @@ export default function SiteSearchDialog({ open, onOpenChange }: { open: boolean
   const [active, setActive] = useState(0);
   const [recent, setRecent] = useState<string[]>([]);
   const listRef = useRef<HTMLUListElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const keyboardMove = useRef(false);
 
   useEffect(() => { if (open) setRecent(readRecent()); }, [open]);
 
-  const results = useMemo(() => searchSite(q, 40), [q]);
+  const results = useMemo(() => searchSite(q, SEARCH_INDEX.length), [q]);
   const grouped = useMemo(() => {
     const out: { group: SearchGroup; items: SearchItem[] }[] = [];
     for (const g of ORDER) {
-      const items = results.filter((r) => r.group === g).slice(0, g === "Pages" ? 6 : 5);
+      const items = results.filter((r) => r.group === g);
       if (items.length) out.push({ group: g, items });
     }
     return out;
   }, [results]);
   const flat = useMemo(() => grouped.flatMap((g) => g.items), [grouped]);
-  useEffect(() => setActive(0), [q]);
   useEffect(() => {
-    listRef.current?.querySelector<HTMLElement>(`[data-idx="${active}"]`)?.scrollIntoView({ block: "nearest" });
+    setActive(0);
+    keyboardMove.current = false;
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [q]);
+  useEffect(() => {
+    if (keyboardMove.current) {
+      listRef.current?.querySelector<HTMLElement>(`[data-idx="${active}"]`)?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      keyboardMove.current = false;
+    }
   }, [active]);
 
   const go = (href: string) => {
@@ -55,30 +64,37 @@ export default function SiteSearchDialog({ open, onOpenChange }: { open: boolean
   };
 
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, flat.length - 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
-    else if (e.key === "Enter" && flat[active]) { e.preventDefault(); go(flat[active].href); }
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && flat.length) {
+      e.preventDefault();
+      keyboardMove.current = true;
+      inputRef.current?.focus({ preventScroll: true });
+      const direction = e.key === "ArrowDown" ? 1 : -1;
+      setActive((a) => (a + direction + flat.length) % flat.length);
+    } else if (e.key === "Enter" && e.target === inputRef.current && flat[active]) {
+      e.preventDefault(); go(flat[active].href);
+    }
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="top-[18%] translate-y-0 max-w-[calc(100%-2rem)] sm:max-w-lg rounded-2xl bg-background border-border/60 p-0 gap-0 shadow-xl shadow-primary/10 overflow-hidden [&>button]:hidden">
+      <DialogContent onKeyDown={onKey} className="!flex flex-col max-h-[calc(82dvh-1rem)] top-[18%] translate-y-0 max-w-[calc(100%-2rem)] sm:max-w-lg rounded-2xl bg-background border-border/60 p-0 gap-0 shadow-xl shadow-primary/10 overflow-hidden [&>button]:hidden">
         <DialogTitle className="sr-only">Search City Cabs Chennai</DialogTitle>
         <DialogDescription className="sr-only">Find routes, fares, areas and services</DialogDescription>
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-border/60">
+        <div className="flex shrink-0 items-center gap-2 px-4 py-3 border-b border-border/60">
           <Search className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
           <input
+            ref={inputRef}
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            onKeyDown={onKey}
             role="combobox"
+            aria-autocomplete="list"
             aria-expanded={flat.length > 0}
             aria-controls="site-search-results"
             aria-activedescendant={flat[active] ? `ss-opt-${active}` : undefined}
             placeholder="Search routes, fares, areas, hotels, services…"
             aria-label="Search the website"
-            className="flex-1 bg-transparent text-base border-0 outline-none shadow-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/70"
+            className="min-w-0 flex-1 bg-transparent text-base border-0 outline-none shadow-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/70"
           />
           <button
             type="button"
@@ -91,7 +107,7 @@ export default function SiteSearchDialog({ open, onOpenChange }: { open: boolean
         </div>
 
         {flat.length === 0 ? (
-          <div className="px-4 py-4 space-y-3">
+          <div className="min-h-0 overflow-y-auto px-4 py-4 space-y-3">
             {q.trim().length >= 2 && (
               <p className="text-sm text-muted-foreground">No results for “{q.trim()}”. Try a city, area or service:</p>
             )}
@@ -120,7 +136,7 @@ export default function SiteSearchDialog({ open, onOpenChange }: { open: boolean
           </div>
         ) : (
           <>
-            <ul ref={listRef} id="site-search-results" className="max-h-[60vh] overflow-y-auto py-1" role="listbox" aria-label="Search results">
+            <ul ref={listRef} id="site-search-results" className="min-h-0 max-h-[60dvh] overflow-y-auto overscroll-contain py-1" role="listbox" aria-label="Search results">
               {(() => {
                 let idx = -1;
                 return grouped.map(({ group, items }) => {
@@ -155,9 +171,9 @@ export default function SiteSearchDialog({ open, onOpenChange }: { open: boolean
                 });
               })()}
             </ul>
-            <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-border/60 text-[11px] text-muted-foreground">
-              <span>{results.length} result{results.length === 1 ? "" : "s"}</span>
-              <span>↑↓ to move · Enter to open · Esc to close</span>
+            <div className="flex shrink-0 items-center justify-between px-4 py-2 border-t border-border/60 text-[11px] text-muted-foreground">
+              <span role="status">{flat.length} result{flat.length === 1 ? "" : "s"}</span>
+              <span className="hidden sm:inline">↑↓ to move · Enter to open · Esc to close</span>
             </div>
           </>
         )}

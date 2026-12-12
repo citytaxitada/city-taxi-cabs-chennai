@@ -1,5 +1,7 @@
 # Current task
 
+- [x] Fix full search results and bounded scrolling with wrapping keyboard navigation; desktop/mobile browser checks, 446 passing tests and production performance gates passed.
+
 - [x] Apply option 1's four targeted rich-result schema corrections without visual or commercial changes.
 - [x] Verify rendered homepage and Contact schema and run regression tests (441 passed, 1 skipped); platform build passed.
 - [ ] Confirm the corrected live URLs in Google's Rich Results Test after owner publication.
