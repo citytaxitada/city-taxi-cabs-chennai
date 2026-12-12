@@ -34,3 +34,4 @@
 - Branch offices on /contact mirror businessFacts.branches and each branch's address text is copied byte-for-byte from its Google Business Profile (Tada: "Sri City Cabs Chennai", #localbusiness-tada) — why: NAP differences delay or fail GBP verification.
 - Header site search reads its index only from src/lib/search/siteSearchIndex.ts, built from existing data modules and loaded with the lazy dialog — why: search must cover every page without adding weight to first load.
 - Search renders every matched result inside a viewport-bounded scroll area; keyboard selection wraps and scrolls only for keyboard moves — why: counts must match accessible results and pointer movement must not fight wheel scrolling.
+- The header uses separate brand and action rows below sm, with 48px utility targets and unwrapped brand text — why: compact phones must not squeeze the name or clip the tagline.

@@ -27,7 +27,7 @@ export default function SiteSearchButton() {
         onClick={() => { setLoaded(true); setOpen(true); }}
         aria-label="Search the website"
         title="Search (Ctrl+K)"
-        className="group h-12 w-12 inline-flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors"
+        className="group h-12 w-12 shrink-0 inline-flex items-center justify-center rounded-full border border-border/60 bg-muted/40 hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" aria-hidden="true">
           <circle cx="10.5" cy="10.5" r="6.5" stroke="#4285F4" strokeWidth="2.4" />

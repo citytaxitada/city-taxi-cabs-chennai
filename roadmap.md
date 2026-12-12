@@ -1,5 +1,7 @@
 # Current task
 
+- [x] Harmonize the mobile header with readable branding and matching 48px controls; six screen sizes, search/menu interaction, 447 tests and production performance safeguards passed.
+
 - [x] Fix full search results and bounded scrolling with wrapping keyboard navigation; desktop/mobile browser checks, 446 passing tests and production performance gates passed.
 
 - [x] Apply option 1's four targeted rich-result schema corrections without visual or commercial changes.
