@@ -43,7 +43,8 @@
       @media (max-width:768px){#static-home-hero{min-height:640px}}
       .container{width:100%;max-width:1280px;margin:0 auto;padding:0 1rem}
       #site-header,header.site-header{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid hsl(0 0% 89.8%);background:hsla(0,0%,100%,0.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-      #site-header .container{display:flex;height:4rem;align-items:center;justify-content:space-between}
+      #site-header .container{display:flex;min-height:3rem;align-items:center;justify-content:space-between}
+      @media (min-width:640px){#site-header .container{min-height:5rem}}
       .hero-section,section[id="home"]{min-height:600px;background:linear-gradient(135deg,hsla(221,83%,53%,0.1),hsl(0 0% 100%),hsla(0,84%,60%,0.1));padding-top:2rem;padding-bottom:4rem}
       .booking-card,[id="booking"]{background:hsl(0 0% 100%);border:2px solid hsla(221,83%,53%,0.2);border-radius:0.75rem;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);padding:1.5rem}
       .btn-primary{background:linear-gradient(to right,hsl(221.2 83.2% 53.3%),hsl(0 72.2% 50.6%));color:white;font-weight:600;padding:0.75rem 1.5rem;border-radius:0.5rem;cursor:pointer;transition:opacity 0.2s}

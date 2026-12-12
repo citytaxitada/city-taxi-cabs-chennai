@@ -12,6 +12,13 @@ import {
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 
+// Compact utility controls: 24px visual circle on phones, 36px from sm up.
+// The after:* pseudo-element widens the tap area to 44px without growing the
+// visible circle, and stops at the button's bottom edge so it never overlaps
+// the page content under the sticky header.
+const UTILITY_HIT =
+  "relative shrink-0 inline-flex items-center justify-center rounded-full after:absolute after:inset-[-10px_-10px_0px] after:content-[''] sm:after:hidden";
+
 const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -125,24 +132,28 @@ const Header = () => {
           : 'bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60'
       }`}
     >
-      <div style={{ height: "auto" }} className="container flex min-h-16 flex-wrap gap-y-1 py-2 items-center justify-between px-3 sm:flex-nowrap sm:px-4">
+      <div style={{ height: "auto" }} className="container flex min-h-12 items-center justify-between gap-x-2 px-3 py-1.5 sm:min-h-16 sm:gap-x-3 sm:px-4 sm:py-2">
         {/* Logo */}
-        <Link to="/" className="flex w-full min-w-0 items-center justify-center gap-2 sm:w-auto sm:justify-start sm:gap-3" aria-label="City Cabs Chennai - Go to homepage">
-          <img 
-            src="/city-cabs-logo-64.webp" 
-            alt="City Cabs Chennai Logo" 
-            className="w-12 h-12 sm:w-16 sm:h-16 object-contain flex-shrink-0"
-            width="64"
-            height="64"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-          />
-          <div className="flex flex-col justify-center min-w-0">
-            <div className="whitespace-nowrap text-lg sm:text-xl md:text-2xl font-bold leading-tight">
+        <Link to="/" className="flex min-w-0 flex-1 items-center gap-2 sm:w-auto sm:flex-none sm:gap-3" aria-label="City Cabs Chennai - Go to homepage">
+          {/* Circular mark: the 64px artwork has ~19% black margin, so a 10% zoom
+              fills the circle while keeping 98.8% of the drawing inside it. */}
+          <span className="inline-flex h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-border/50 sm:h-16 sm:w-16">
+            <img 
+              src="/city-cabs-logo-64.webp" 
+              alt="City Cabs Chennai Logo" 
+              className="h-full w-full scale-110 object-cover"
+              width="64"
+              height="64"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </span>
+          <div className="flex min-w-0 flex-col justify-center">
+            <div className="truncate text-[13px] font-bold leading-tight max-[359px]:text-[12px] sm:text-xl md:text-2xl">
               <span className="text-primary">City Cabs Chennai</span>
             </div>
-            <p className="whitespace-nowrap text-[10px] sm:text-xs md:text-sm text-secondary font-medium leading-tight italic">Urban Rides, Seamless Journeys</p>
+            <p className="truncate text-[9px] font-medium italic leading-tight text-secondary max-[339px]:hidden sm:whitespace-nowrap sm:text-xs md:text-sm">Urban Rides, Seamless Journeys</p>
           </div>
         </Link>
 
@@ -188,16 +199,16 @@ const Header = () => {
         </nav>
 
         {/* CTA Buttons */}
-        <div className="flex w-full shrink-0 items-center justify-center gap-2 sm:w-auto">
+        <div className="flex shrink-0 items-center justify-center gap-2.5 sm:w-auto sm:gap-2">
           <SiteSearchButton />
-          <Button asChild size="icon" className="h-12 w-12 shrink-0 rounded-full shadow-sm xl:w-auto xl:rounded-md xl:px-3">
+          <Button asChild size="icon" className={`${UTILITY_HIT} h-6 w-6 shadow-sm sm:h-9 sm:w-9 xl:w-auto xl:rounded-md xl:px-3`}>
             <a href={`tel:${companyNAP.telephone}`} aria-label="Call City Cabs Chennai">
-              <Phone className="h-5 w-5" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               <span className="hidden xl:inline">Call Now</span>
             </a>
           </Button>
-          <Link to="/auth" rel="nofollow" aria-label="Admin login page">
-            <Button variant="ghost" size="sm" className="hidden lg:flex items-center gap-2">
+          <Link to="/auth" rel="nofollow" aria-label="Admin login page" className="hidden lg:flex">
+            <Button variant="ghost" size="sm" className="flex items-center gap-2">
               <LogIn className="h-4 w-4" aria-hidden="true" />
               Admin
             </Button>
@@ -207,10 +218,10 @@ const Header = () => {
             href="https://maps.google.com/?cid=13392160875195607514"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex shrink-0 items-center justify-center w-12 h-12 rounded-full border border-border/60 bg-muted/40 hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className={`${UTILITY_HIT} h-6 w-6 border border-border/60 bg-muted/40 hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-9 sm:w-9`}
             aria-label="View our Google Business Profile"
           >
-            <svg className="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <svg className="h-[15px] w-[15px] sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
               <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
               <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
@@ -221,8 +232,8 @@ const Header = () => {
           {/* Mobile Menu */}
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild className="lg:hidden">
-              <Button variant="ghost" size="icon" className="h-12 w-12 shrink-0 rounded-full border border-border/60 bg-muted/40 hover:bg-muted" aria-label="Open navigation menu">
-                <Menu className="h-5 w-5" />
+              <Button variant="ghost" size="icon" className={`${UTILITY_HIT} h-6 w-6 border border-border/60 bg-muted/40 hover:bg-muted sm:h-9 sm:w-9`} aria-label="Open navigation menu">
+                <Menu className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] bg-background/95 backdrop-blur-md border-l"
