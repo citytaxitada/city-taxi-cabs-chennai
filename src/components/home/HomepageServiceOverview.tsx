@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { businessFacts } from "@/data/businessFacts";
 import { FLEET_CATEGORIES } from "@/data/vehicleCapacity";
-import { ONEWAY_RATES, ROUNDTRIP_RATES } from "@/lib/pricing";
+import { ONEWAY_RATES, ROUNDTRIP_RATES, LOCAL_PACKAGES } from "@/lib/pricing";
 import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/data/canonicalFacts";
 import {
   MAA_TERMINAL_SUMMARY,
@@ -40,6 +40,21 @@ const RATE_ROWS: Array<{ key: keyof typeof ONEWAY_RATES; label: string; oneWay: 
   { key: "suv", label: "SUV", oneWay: `${inr(ONEWAY_RATES.suv.perKm)}/km`, roundTrip: `${inr(ROUNDTRIP_RATES.suv.perKm)}/km` },
   { key: "crysta", label: "Innova Crysta", oneWay: "Round trip only", roundTrip: `${inr(ROUNDTRIP_RATES.crysta.perKm)}/km (${ROUNDTRIP_RATES.crysta.minKmPerDay} km min)` },
   { key: "tempo", label: "Tempo Traveller", oneWay: "Billed as round trip", roundTrip: `${inr(ROUNDTRIP_RATES.tempo.perKm)}/km` },
+];
+
+const LOCAL_ROWS = [
+  { key: "4hr-40km", label: "4 hr / 40 km" },
+  { key: "8hr-80km", label: "8 hr / 80 km" },
+  { key: "10hr-100km", label: "10 hr / 100 km" },
+].flatMap((r) => (LOCAL_PACKAGES[r.key] ? [{ ...r, ...LOCAL_PACKAGES[r.key] }] : []));
+
+const RETURN_LINKS = [
+  { to: "/pondicherry-to-chennai-taxi", label: "Pondicherry to Chennai" },
+  { to: "/sricity-to-chennai-taxi", label: "Sri City to Chennai" },
+  { to: "/tada-to-chennai-taxi", label: "Tada to Chennai" },
+  { to: "/sullurupeta-to-chennai-taxi", label: "Sullurupeta to Chennai" },
+  { to: "/gummidipoondi-to-chennai-taxi", label: "Gummidipoondi to Chennai" },
+  { to: "/nellore-to-chennai-taxi", label: "Nellore to Chennai" },
 ];
 
 const HomepageServiceOverview = () => (
@@ -214,7 +229,61 @@ const HomepageServiceOverview = () => (
             Tempo Traveller hire
           </Link>
         </article>
+        <article>
+          <p className="text-lg font-semibold mb-2">Hospital and medical travel</p>
+          <p className="text-sm text-muted-foreground">
+            Pre-booked drops to Apollo Hospitals (Greams Road and Vanagaram), MIOT International
+            (Manapakkam), MGM Healthcare, Kauvery Hospital and outstation trips to CMC Vellore.
+            Tell us when booking if you travel with senior parents, an expecting mother, an infant
+            or a wheelchair, so we can plan boot space, rest stops and the hospital entrance drop point.
+          </p>
+        </article>
+
+        <article>
+          <p className="text-lg font-semibold mb-2">Industrial belts and SEZ travel</p>
+          <p className="text-sm text-muted-foreground">
+            Employee, vendor and visitor cabs for Sriperumbudur, Oragadam, Irungattukottai,
+            Maraimalai Nagar and Sri City SEZ, with GST invoices for business bookings. Share the
+            plant gate and reporting time when booking.
+          </p>
+        </article>
+
+        <article>
+          <p className="text-lg font-semibold mb-2">Local hourly rental packages</p>
+          <table className="w-full text-sm">
+            <caption className="sr-only">Local Chennai rental package fares</caption>
+            <thead>
+              <tr className="text-left border-b">
+                <th scope="col" className="py-1 font-medium">Package</th>
+                <th scope="col" className="py-1 font-medium">Sedan</th>
+                <th scope="col" className="py-1 font-medium">SUV</th>
+              </tr>
+            </thead>
+            <tbody className="text-muted-foreground">
+              {LOCAL_ROWS.map((r) => (
+                <tr key={r.key} className="border-b border-border/50">
+                  <th scope="row" className="py-1 font-normal text-foreground">{r.label}</th>
+                  <td className="py-1">{inr(r.sedan)}</td>
+                  <td className="py-1">{inr(r.suv)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <Link to="/tariff" className="text-sm font-semibold text-primary hover:underline inline-flex items-center min-h-12 mt-1">
+            All local packages
+          </Link>
+        </article>
       </div>
+      <nav aria-label="Return trips to Chennai" className="mt-4 border-t border-border pt-3">
+        <h3 className="text-lg font-semibold">Return trips to Chennai</h3>
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+          {RETURN_LINKS.map((l) => (
+            <Link key={l.to} to={l.to} className="inline-flex items-center min-h-12 text-primary hover:underline">
+              {l.label} taxi
+            </Link>
+          ))}
+        </div>
+      </nav>
       <nav aria-label="Chennai destination fare guides" className="mt-4 border-t border-border pt-3">
         <h3 className="text-lg font-semibold">Chennai destination fare guides</h3>
         <p className="text-sm text-muted-foreground mt-1">
