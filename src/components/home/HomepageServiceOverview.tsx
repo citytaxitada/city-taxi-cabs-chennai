@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { businessFacts } from "@/data/businessFacts";
-import { VEHICLE_CATALOGUE } from "@/data/vehicleCatalogue";
+import { FLEET_CATEGORIES } from "@/data/vehicleCapacity";
 import { ONEWAY_RATES, ROUNDTRIP_RATES } from "@/lib/pricing";
 import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/data/canonicalFacts";
 import {
@@ -81,13 +81,30 @@ const HomepageServiceOverview = () => (
             <div>
               <dt className="font-medium">Major pickup points</dt>
               <dd className="text-muted-foreground">
-                Pre-booked cab pickups can be arranged at major Chennai railway stations, bus terminals, airport and business locations, including Chennai Central (MAS), Chennai Egmore, Koyambedu CMBT, Kilambakkam KCBT, Chennai Airport (MAA), Chennai Trade Centre, DLF IT Park, Manapakkam and the OMR IT Corridor, subject to pickup-zone access, vehicle availability and booking confirmation.
+                Chennai Central (MAS), Chennai Egmore (MS), Tambaram (TBM) and Chennai Airport (MAA).
+                Bus connections include Kilambakkam (KCBT) for southern routes, Koyambedu (CMBT)
+                and Madhavaram (MMBT) for northern routes. Confirm the exact station entrance,
+                terminal and permitted meeting point when booking.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium">Port and business transfers</dt>
+              <dd className="text-muted-foreground">
+                Pre-book transfers to and from Chennai Port, Kamarajar Port (Ennore) and
+                Kattupalli Port and shipyard, as well as Chennai Trade Centre, DLF IT Park,
+                Manapakkam and the OMR IT Corridor. Port entry is controlled: share your gate,
+                visitor authorization and reporting time. Pickups depend on permitted access,
+                vehicle availability and booking confirmation; a taxi booking does not grant port entry.
               </dd>
             </div>
           </dl>
           <Link to="/service-network" className="text-sm font-semibold text-primary hover:underline inline-flex items-center min-h-12 mt-1">
             View service network
           </Link>
+          <p className="text-sm text-muted-foreground mt-2">
+            <strong className="text-foreground">Service and support hours:</strong>{" "}
+            {businessFacts.hoursOfOperation}
+          </p>
         </article>
 
         <article>
@@ -182,11 +199,13 @@ const HomepageServiceOverview = () => (
         <article>
           <p className="text-lg font-semibold mb-2">Vehicle categories</p>
           <ul className="text-sm space-y-1.5">
-            {VEHICLE_CATALOGUE.map((v) => (
+            {[FLEET_CATEGORIES.sedan, FLEET_CATEGORIES.suv, FLEET_CATEGORIES.crysta, FLEET_CATEGORIES.tempo].map((v) => (
               <li key={v.id}>
-                <span className="font-medium">{v.name}</span>{" "}
+                <span className="font-medium">{v.displayName}</span>{" "}
                 <span className="text-muted-foreground">
-                  — {v.models}; up to {v.pax} passengers, excluding the driver{v.roundTripOnly ? "; round trip only" : ""}.
+                  — recommended booking capacity: {v.recommendedPassengers} passengers, excluding the driver.
+                  {" "}{v.configurationNote}
+                  {v.id === "crysta" || v.id === "tempo" ? " Outstation bookings are billed as round trips." : ""}
                 </span>
               </li>
             ))}
@@ -196,6 +215,20 @@ const HomepageServiceOverview = () => (
           </Link>
         </article>
       </div>
+      <nav aria-label="Chennai destination fare guides" className="mt-4 border-t border-border pt-3">
+        <h3 className="text-lg font-semibold">Chennai destination fare guides</h3>
+        <p className="text-sm text-muted-foreground mt-1">
+          Compare one-way and return-trip options, published fares and route details before booking.
+          Check each guide for inclusions; not every route has an all-inclusive fare.
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+          {["Bangalore", "Pondicherry", "Tirupati", "Vellore", "Madurai", "Coimbatore", "Trichy"].map((destination) => (
+            <Link key={destination} to={`/fare-from-chennai-to-${destination.toLowerCase()}`} className="inline-flex items-center min-h-12 text-primary hover:underline">
+              Chennai to {destination} fares
+            </Link>
+          ))}
+        </div>
+      </nav>
     </div>
   </section>
 );

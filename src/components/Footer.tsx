@@ -29,13 +29,13 @@ const Footer = () => {
     path: "/chennai-to-bangalore-taxi"
   }, {
     name: "Chennai to Nellore",
-    path: "/routes"
+    path: "/chennai-to-nellore-taxi"
   }, {
     name: "Chennai to Vellore",
-    path: "/routes"
+    path: "/chennai-to-vellore-taxi"
   }, {
     name: "Chennai to Coimbatore",
-    path: "/routes"
+    path: "/chennai-to-coimbatore-taxi"
   }];
   const servicePages = [{
     name: "Outstation Taxi",

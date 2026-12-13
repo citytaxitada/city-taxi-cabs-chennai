@@ -1,5 +1,10 @@
 # Current task
 
+- [x] Homepage Phase 1: repaired three footer destination links, preserving all other links; desktop/mobile destination navigation verified.
+- [x] Homepage Phase 2: added transit/port answers, canonical fleet configurations and support hours, and seven fare-guide links in the existing lazy overview; desktop/mobile content and fare navigation verified.
+- [x] Regression suite: 446 passed, 1 skipped; production build, truth sync, prerender validation and unchanged performance limits passed (homepage 44.7 KB / 45 KB).
+- [ ] Publish these homepage changes and remeasure Google PageSpeed; AI citation/indexing is not guaranteed, and new overview content requires JavaScript rendering rather than appearing in initial raw HTML.
+
 - [x] Apply the header's circular logo to site-wide favicons; six PNG sizes, multi-size ICO, Apple touch icon, four browser routes and 347 generated indexable documents verified; production performance gates passed unchanged.
 
 - [x] Harmonize the mobile header with readable branding and matching 48px controls; six screen sizes, search/menu interaction, 447 tests and production performance safeguards passed.
