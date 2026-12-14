@@ -32,6 +32,7 @@ import {
   TravellerChainModule,
 } from "@/components/knowledge/KnowledgeModules";
 import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
+import SriCityAuthorityBlock from "@/components/sricity/SriCityAuthorityBlock";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -793,6 +794,8 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
               </Card>
             </div>
           </section>
+
+          {data.slug === "sricity-to-chennai-taxi" && <SriCityAuthorityBlock currentPath="/sricity-to-chennai-taxi" />}
 
           {getCorridorPlace(data.from) && (
             <CorridorLinkMesh place={data.from} anchorId="corridor-network" />

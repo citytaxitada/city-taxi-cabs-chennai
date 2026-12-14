@@ -761,7 +761,7 @@ export function prerenderPlugin() {
 
 
    // Use Vite's own ssr loader to import .ts data sources without a separate bundler
-   let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {}, tadaHub = null;
+   let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {}, tadaHub = null, sriCityAuth = null;
    let localityAirportFacts = null;
    let bangaloreFacts = null;
    let homepageFaqs = [];
@@ -793,6 +793,7 @@ export function prerenderPlugin() {
      const dk = await ssrServer.ssrLoadModule('/src/data/districtKnowledge.ts');
      districtKnowledge = dk.districtKnowledge ?? {};
      localityKnowledge = (await ssrServer.ssrLoadModule('/src/data/localityKnowledge.ts')).localityKnowledge ?? {};
+     try { sriCityAuth = await ssrServer.ssrLoadModule('/src/data/sriCityAuthority.ts'); } catch (e) { console.warn('[prerender] sri city authority load failed', e?.message); }
      try { tadaHub = await ssrServer.ssrLoadModule('/src/data/tadaHubContent.ts'); } catch (e) { console.warn('[prerender] tada hub load failed', e?.message); }
      const th = await ssrServer.ssrLoadModule('/src/data/tariffHero.ts');
      if (th.TARIFF_HERO) {
@@ -998,6 +999,14 @@ export function prerenderPlugin() {
       ],
       faqs: (d.faqs || []).slice(0, 6),
      };
+     if (d.slug === 'sricity-to-chennai-taxi') {
+      meta.answers = [
+       ...(d.knowledgeSections || []).map((k) => ({ heading: k.heading, answer: k.answer, ...(k.details?.length ? { points: k.details } : {}) })),
+       ...(d.airportSection ? [{ heading: 'Sri City to Chennai Airport (MAA) transfer', answer: d.airportSection.passage }] : []),
+       ...(sriCityAuth?.SRI_CITY_AUTHORITY_ANSWERS || []),
+      ];
+      if (sriCityAuth) meta.staticSectionHtml = `<nav aria-label="Sri City pages"><h2>Sri City pages, tariff and guides</h2><ul>${sriCityAuth.SRI_CITY_HUB_LINKS.filter(l => l.href !== pathname).map(l => `<li><a href="https://cabschennai.in${l.href}">${escHtml(l.label)}</a></li>`).join('')}</ul></nav>`;
+     }
     } else if (pathname.startsWith('/chennai-to-') && pathname.endsWith('-taxi')) {
 
      const slug = pathname.replace('/chennai-to-', '').replace('-taxi', '');

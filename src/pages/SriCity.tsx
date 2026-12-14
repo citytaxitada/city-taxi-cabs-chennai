@@ -39,6 +39,7 @@ import CorridorLinkMesh from "@/components/seo/CorridorLinkMesh";
 import { sriCityIntent } from "@/data/clusterQueryIntent";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { toAreaServedNode } from "@/data/areaEntities";
+import SriCityAuthorityBlock from "@/components/sricity/SriCityAuthorityBlock";
 const Footer = lazy(() => import("@/components/Footer"));
 
 
@@ -895,6 +896,7 @@ const SriCity = () => {
             </ul>
           </section>
 
+          <SriCityAuthorityBlock currentPath="/sri-city" />
           <CorridorLinkMesh place="Sri City" anchorId="sri-city-corridor-network" />
           <QueryIntentBlock cluster={sriCityIntent} anchorId="sri-city-distance-fare" />
         </main>

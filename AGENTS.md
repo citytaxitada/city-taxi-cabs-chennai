@@ -38,3 +38,4 @@
 - Favicons use the header's circular logo crop on square canvases and shared index.html links; keep favicon outputs separate from business-logo assets — why: all pages need consistent tab branding without changing schema logos or app icons.
 
 - Sri City employee hub content and quote links come from sriCityEmployeeContent.ts for React and prerender; employee schema uses the same builder, and owner-confirmed Hyderabad connections stay corridor-scoped in regionalAuthority.ts — why: price-free quote requests and coverage must not contradict existing commercial facts or imply statewide dispatch.
+- Sri City hub fares, local packages, Tada office and cross-page links live in src/data/sriCityAuthority.ts (fares read from PUBLISHED_PINS/LOCAL_PACKAGES); /sri-city, /sricity-to-chennai-taxi and the prerender read from it, and unpinned Chennai drops stay quote-only — why: Sri City pages must never publish competing or invented fares.
