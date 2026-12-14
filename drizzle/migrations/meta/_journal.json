@@ -64,6 +64,13 @@
       "when": 1797234238144,
       "tag": "0008_harden_has_role_and_lead_duplicates",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797239187847,
+      "tag": "0009_restrict_visitor_increment",
+      "breakpoints": true
     }
   ]
 }
