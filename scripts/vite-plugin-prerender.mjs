@@ -655,7 +655,7 @@ function renderHtml(template, url, meta, today, opts = {}) {
      <span style="font-size:1.125rem;font-weight:700;color:#1e3a5f">City Cabs Chennai</span>
     </div>
     <h1${meta.heroStyle === 'contact' ? ' class="prerender-contact-h1"' : ''} style="${h1Style}">${escHtml(meta.h1)}</h1>
-    ${introMdCss}<p class="prerender-hero-intro" style="${introStyle}">${escHtml(meta.intro)}</p>
+    ${introMdCss}<p${meta.introId ? ` id="${escHtml(meta.introId)}"` : ''} class="prerender-hero-intro" style="${introStyle}">${escHtml(meta.intro)}</p>
     ${highlightsList ? `<ul style="color:#374151;line-height:1.8;padding-left:1.25rem;margin:0 0 1.5rem">${highlightsList}</ul>` : ''}
     ${answersList}
     ${meta.staticSectionHtml || ''}
@@ -882,6 +882,7 @@ export function prerenderPlugin() {
       const H = snc.serviceNetworkContent.hero;
       STATIC_PAGE_META['/service-network'] = { ...STATIC_PAGE_META['/service-network'], h1: H.h1, intro: H.lede, heroStyle: 'serviceNetwork' };
      }
+     const employee = await ssrServer.ssrLoadModule('/src/data/sriCityEmployeeContent.ts');
      const hp = await ssrServer.ssrLoadModule('/src/data/sriCityHubPages.ts');
      for (const [slug, d] of Object.entries(hp.sriCityHubPages ?? {})) {
       const k = `/${slug}`;
@@ -894,6 +895,12 @@ export function prerenderPlugin() {
         intro: d.intro,
         highlights: d.highlights?.map(h => `${h.label}: ${h.value}`) || [],
         faqs: d.faqs?.map(f => ({ question: f.q, answer: f.a })) || [],
+        ...(slug === 'sri-city-employee-transport' ? {
+         answers: d.sections.map(section => ({ heading: section.heading, answer: section.body })),
+         staticSectionHtml: `<section><h2>Request your trip quote on WhatsApp</h2>${d.sections.filter(section => section.quoteTopic).map(section => `<p><a href="${escHtml(employee.sriCityEmployeeQuoteUrl(section.quoteTopic))}" target="_blank" rel="noopener noreferrer">WhatsApp quote: ${escHtml(section.heading)}</a></p>`).join('')}<p><a href="https://cabschennai.in/sri-city">Sri City cab hub</a> · <a href="https://cabschennai.in/sricity-to-chennai-taxi">Sri City to Chennai</a> · <a href="https://cabschennai.in/sri-city-corporate-cab">Corporate cabs</a> · <a href="https://chennaimetrorail.org/station-information/wimco-nagar-depot-metro/">Official Chennai Metro station information</a></p></section>`,
+         schemaNodes: employee.sriCityEmployeeSchemaNodes(),
+         introId: 'sri-city-employee-answer',
+        } : {}),
        };
       }
      }

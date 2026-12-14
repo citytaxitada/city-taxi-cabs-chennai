@@ -1,6 +1,7 @@
 // Patch 3: Sri City authority hub data
 // 6 new pages that interlink with /sri-city (parent) and /sri-city-corporate-cab.
 
+import { SRI_CITY_EMPLOYEE_CONTENT } from "./sriCityEmployeeContent";
 import { SRI_CITY_AIRPORT_FACTS, SRI_CITY_AIRPORT_TIME_ANSWER } from "./sriCityAirportFacts";
 
 export interface SriCityHubPage {
@@ -11,7 +12,7 @@ export interface SriCityHubPage {
   badges: string[];
   intro: string;           // hero paragraph
   highlights: { label: string; value: string }[];
-  sections: { heading: string; body: string }[];
+  sections: { heading: string; body: string; quoteTopic?: string }[];
   fares: { vehicle: string; route: string; price: string }[];
   faqs: { q: string; a: string }[];
   ctaLabel: string;
@@ -103,44 +104,7 @@ export const sriCityHubPages: Record<string, SriCityHubPage> = {
     ],
     ctaLabel: "Book Sri City → MAA Airport Cab",
   },
-  "sri-city-employee-transport": {
-    slug: "sri-city-employee-transport",
-    title: "Sri City Employee Transport | SEZ Shift Cabs",
-    description:
-      "Plan Sri City SEZ employee transport for general, rotating and night shifts across Sri City, Tada and nearby areas. GST invoices available on request.",
-    h1: "Sri City SEZ Employee Transport",
-    badges: ["Shift Logistics", "Advance Booking", "GST Billed"],
-    // Named companies describe the SEZ campuses we drive employees and
-    // visitors to — they are location context, not client contracts.
-    intro:
-      "We run employee shift transport for staff and visitors travelling to and from the Sri City SEZ, including the campuses of tenants such as Kimberly-Clark, Daikin, Isuzu, Kellogg's, Mondelez, Colgate-Palmolive and Krea University (named here as destinations within the SEZ, not as contracted clients). Sedans, SUVs and 12-seater Tempo Travellers run general and night shifts across Tada, Naidupet, Sullurupeta and Sri City housing. GST invoices available on request.",
-    highlights: [
-      { label: "Shift Types", value: "General / 2-shift / 3-shift / Night" },
-      { label: "GST invoice", value: "On request" },
-    ],
-    sections: [
-      {
-        heading: "Shift transport packages",
-        body: "Day-shift (8 AM–8 PM), night-shift (8 PM–8 AM), and rotating 3-shift schedules supported. Per-seat pricing for batches of 6+ in SUVs, per-vehicle pricing for full Tempo Traveller buyouts. Dedicated vehicle deployment available for senior leadership.",
-      },
-      {
-        heading: "Shift booking details",
-        body: "Pickup rosters, passenger contacts and vehicle requirements are confirmed with the designated company contact before travel.",
-      },
-      {
-        heading: "How to onboard",
-        body: "Send an RFP or sample roster to booking@cabschennai.in. Vehicle requirements, trip schedule, applicable charges and billing terms are confirmed before service begins.",
-      },
-    ],
-    fares: [
-      { vehicle: "Sedan / SUV / Tempo Traveller", route: "Shift schedule shared with your roster", price: "Quoted on request" },
-    ],
-    faqs: [
-      { q: "Do you support 3-shift rotating schedules?", a: "Yes — including 3×8 rotating schedules common at Sri City SEZ plants. Drivers are rotated to comply with statutory rest hours." },
-      { q: "Is GST invoicing included?", a: "GST invoices available on request." },
-    ],
-    ctaLabel: "Request Employee Transport Quote",
-  },
+  "sri-city-employee-transport": SRI_CITY_EMPLOYEE_CONTENT,
   "sri-city-vendor-transport": {
     slug: "sri-city-vendor-transport",
     title: "Sri City Vendor Cab | Supplier & Factory Visits",

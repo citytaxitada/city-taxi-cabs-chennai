@@ -2417,13 +2417,26 @@ var REGIONAL_STATE_SEEDS = [
   { id: "region:andhra-pradesh", name: "Andhra Pradesh", type: "state" },
   { id: "region:puducherry", name: "Puducherry", type: "union_territory" },
   { id: "region:karnataka", name: "Karnataka", type: "state" }
-  // Telangana intentionally omitted (owner decision, v1.1, 2026-08-23): the
-  // single Hyderabad canonical route is claimed as a SUPPORTED_DESTINATION
-  // only. No state-level Telangana coverage is asserted.
+  // Telangana is not a blanket REGIONAL service area. Owner-confirmed
+  // Sri City/Tada ↔ Hyderabad pickups and drops are corridor-scoped below;
+  // no Hyderabad local service or Telangana-wide coverage is inferred.
   // Kerala intentionally omitted (owner decision, 2026-08-23): drop-off-only
   // destination scope, never an operating region. See destinationScopes.
 ];
 var NON_OPERATING_STATES = ["Kerala", "Telangana"];
+var ownerConfirmedTransferConnections = [{
+  id: "connection:sri-city-tada-hyderabad",
+  originPlaces: ["Sri City", "Tada"],
+  destination: "Hyderabad",
+  destinationState: "Telangana",
+  directionality: "BIDIRECTIONAL",
+  pickupAndDropSupported: true,
+  localServiceSupported: false,
+  confirmedOn: "2026-12-14",
+  evidenceSources: ["owner confirmation 2026-12-14: both pickup and drop-off from Hyderabad"],
+  quotePage: "/sri-city-employee-transport",
+  note: "Sri City/Tada \u2194 Hyderabad transfers on advance confirmation. No blanket Telangana coverage, Hyderabad local dispatch, new branch or published fare is asserted."
+}];
 var REGIONAL_SCOPE_DISCLAIMER = "Regional coverage is destination-scoped: a listed state indicates verified City Cabs Chennai outstation service to the specific destinations enumerated in supportedDestinations, not blanket coverage of every city in that state.";
 var regionalStates = REGIONAL_STATE_SEEDS.filter(
   (seed) => !NON_OPERATING_STATES.includes(seed.name)
@@ -2538,6 +2551,7 @@ function regionalAuthoritySummary() {
   });
   return {
     hierarchy: AUTHORITY_HIERARCHY,
+    ownerConfirmedTransferConnections,
     coreServiceAreas: coreServiceAreas.map(strip),
     coreCorridors: coreCorridors.map(strip),
     regionalStates: regionalStates.map(strip),

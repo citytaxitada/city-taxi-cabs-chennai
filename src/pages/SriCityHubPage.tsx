@@ -12,6 +12,8 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
 import { sriCityHubPages, sriCityHubPagesList } from "@/data/sriCityHubPages";
+import { sriCityEmployeeQuoteUrl, sriCityEmployeeSchemaNodes } from "@/data/sriCityEmployeeContent";
+import { companyNAP } from "@/config/seoConfig";
 import { serializeGraph } from "@/lib/schemaSerializer";
 
 const Footer = lazy(() => import("@/components/Footer"));
@@ -27,6 +29,8 @@ const SriCityHubPage = () => {
 
   if (!data) return <Navigate to="/sri-city" replace />;
 
+  const isEmployee = data.slug === "sri-city-employee-transport";
+  const quoteUrl = sriCityEmployeeQuoteUrl();
   const canonical = `https://cabschennai.in/${data.slug}`;
 
   const schema = {
@@ -74,26 +78,13 @@ const SriCityHubPage = () => {
         target: "https://cabschennai.in/#booking",
         result: { "@type": "Reservation", name: data.h1 },
       },
-      // Corporate employee transport is a distinct service offering; added
-      // only on that spoke so no other hub duplicates the node.
-      ...(data.slug === "sri-city-employee-transport"
-        ? [{
-            "@type": "Service",
-            "@id": `${canonical}#service`,
-            serviceType: "Corporate Employee Transport",
-            name: "Sri City SEZ Corporate Employee Transport",
-            description:
-              "Shift transport on advance booking for employees and visitors travelling to and from Sri City SEZ plants, in sedans, SUVs and 12-seater Tempo Travellers.",
-            provider: { "@id": "https://cabschennai.in/#organization" },
-            areaServed: [
-              { "@type": "City", name: "Sri City" },
-              { "@type": "Place", name: "Tada, Naidupet, Sullurupeta" },
-            ],
-            url: canonical,
-          }]
-        : []),
     ],
   };
+
+  if (isEmployee) {
+    schema["@graph"] = schema["@graph"].filter(n => !["WebPage", "TaxiService", "ReserveAction"].includes(n["@type"])) as typeof schema["@graph"];
+    schema["@graph"].push(...sriCityEmployeeSchemaNodes() as unknown as typeof schema["@graph"]);
+  }
 
   const otherHubs = sriCityHubPagesList.filter((p) => p.slug !== data.slug);
 
@@ -137,17 +128,21 @@ const SriCityHubPage = () => {
                 ))}
               </div>
               <h1 className="text-3xl md:text-4xl font-bold mb-3">{data.h1}</h1>
-              <p className="text-lg text-muted-foreground mb-6">{data.intro}</p>
+              <p id={isEmployee ? "sri-city-employee-answer" : undefined} className="text-lg text-muted-foreground mb-6">{data.intro}</p>
               <div className="flex flex-wrap gap-3">
+                {isEmployee ? (
+                  <Button size="lg" asChild><a href={quoteUrl} target="_blank" rel="noopener noreferrer">{data.ctaLabel}</a></Button>
+                ) : (
                 <Button size="lg" onClick={() => navigate("/?service=outstation&drop=Sri%20City#booking")}>
                   <Briefcase className="w-4 h-4 mr-2" /> {data.ctaLabel}
                 </Button>
-                <a href="tel:+918428297982">
+                )}
+                <a href={`tel:${companyNAP.telephone}`}>
                   <Button size="lg" variant="outline">
                     <Phone className="w-4 h-4 mr-2" /> Call 84282 97982
                   </Button>
                 </a>
-                <a href="https://wa.me/918428297982" target="_blank" rel="noopener noreferrer">
+                <a href={isEmployee ? quoteUrl : "https://wa.me/918428297982"} target="_blank" rel="noopener noreferrer">
                   <Button size="lg" variant="outline">WhatsApp Quote</Button>
                 </a>
               </div>
@@ -177,13 +172,24 @@ const SriCityHubPage = () => {
                 <div key={s.heading}>
                   <h2 className="text-xl md:text-2xl font-bold mb-2">{s.heading}</h2>
                   <p className="text-muted-foreground leading-relaxed">{s.body}</p>
+                  {isEmployee && s.quoteTopic && (
+                    <a href={sriCityEmployeeQuoteUrl(s.quoteTopic)} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center min-h-12 text-primary underline text-sm"
+                      aria-label={`WhatsApp quote: ${s.heading}`}>
+                      Check this trip’s instant quote on WhatsApp
+                    </a>
+                  )}
+                  {isEmployee && s.heading === "Wimco Nagar railway and Blue Line Metro connections" && (
+                    <a href="https://chennaimetrorail.org/station-information/wimco-nagar-depot-metro/" target="_blank" rel="noopener noreferrer"
+                      className="flex items-center min-h-12 text-primary underline text-sm">Official Chennai Metro station information</a>
+                  )}
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Fare Table */}
-          <section className="py-8 bg-muted/30 border-y">
+          {/* Fare Table: employee transport is quote-only. */}
+          {!isEmployee && <section className="py-8 bg-muted/30 border-y">
             <div className="container px-4 max-w-4xl mx-auto">
               <h2 className="text-2xl font-bold mb-4">Fare & Package Summary</h2>
               <div className="overflow-x-auto rounded-lg border bg-card">
@@ -210,7 +216,7 @@ const SriCityHubPage = () => {
                 Fixed airport and Chennai-terminal fares shown as all-inclusive remain all-inclusive. Other charges are stated with the relevant package before booking.
               </p>
             </div>
-          </section>
+          </section>}
 
           {/* FAQs */}
           <section className="py-8">
@@ -309,7 +315,7 @@ const SriCityHubPage = () => {
               <div className="p-3 rounded-lg border">
                 <Building2 className="w-5 h-5 mx-auto text-primary mb-1" />
                 <p className="font-medium">Corporate Billing</p>
-                <p className="text-xs text-muted-foreground">Kimberly-Clark, Daikin, LG, Krea</p>
+                <p className="text-xs text-muted-foreground">{isEmployee ? "Terms confirmed before service" : "Kimberly-Clark, Daikin, LG, Krea"}</p>
               </div>
               <div className="p-3 rounded-lg border">
                 <Phone className="w-5 h-5 mx-auto text-primary mb-1" />
@@ -327,10 +333,12 @@ const SriCityHubPage = () => {
                 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. GST invoicing is available.
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
-                <Button size="lg" onClick={() => navigate("/?service=outstation&drop=Sri%20City#booking")}>
-                  Book Online
-                </Button>
-                <a href="tel:+918428297982">
+                {isEmployee ? (
+                  <Button size="lg" asChild><a href={quoteUrl} target="_blank" rel="noopener noreferrer">WhatsApp Quote</a></Button>
+                ) : (
+                  <Button size="lg" onClick={() => navigate("/?service=outstation&drop=Sri%20City#booking")}>Book Online</Button>
+                )}
+                <a href={`tel:${companyNAP.telephone}`}>
                   <Button size="lg" variant="outline">
                     <Phone className="w-4 h-4 mr-2" /> +91 84282 97982
                   </Button>

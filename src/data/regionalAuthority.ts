@@ -546,18 +546,34 @@ const REGIONAL_STATE_SEEDS: { id: string; name: string; type: AuthorityNodeType 
   { id: "region:andhra-pradesh", name: "Andhra Pradesh", type: "state" },
   { id: "region:puducherry", name: "Puducherry", type: "union_territory" },
   { id: "region:karnataka", name: "Karnataka", type: "state" },
-  // Telangana intentionally omitted (owner decision, v1.1, 2026-08-23): the
-  // single Hyderabad canonical route is claimed as a SUPPORTED_DESTINATION
-  // only. No state-level Telangana coverage is asserted.
+  // Telangana is not a blanket REGIONAL service area. Owner-confirmed
+  // Sri City/Tada ↔ Hyderabad pickups and drops are corridor-scoped below;
+  // no Hyderabad local service or Telangana-wide coverage is inferred.
   // Kerala intentionally omitted (owner decision, 2026-08-23): drop-off-only
   // destination scope, never an operating region. See destinationScopes.
 ];
 
 /**
- * Hard block. A state listed here can NEVER become REGIONAL, whatever a seed
+ * Blocks blanket REGIONAL status, not explicitly confirmed city corridors.
+ * A state listed here can NEVER become REGIONAL, whatever a seed
  * or a future edit says. Enforced again in scripts/audit-regional-authority.mjs.
  */
 export const NON_OPERATING_STATES: string[] = ["Kerala", "Telangana"];
+
+/** Owner-confirmed quote-only corridor; no invented canonical route or fare. */
+export const ownerConfirmedTransferConnections = [{
+  id: "connection:sri-city-tada-hyderabad",
+  originPlaces: ["Sri City", "Tada"],
+  destination: "Hyderabad",
+  destinationState: "Telangana",
+  directionality: "BIDIRECTIONAL",
+  pickupAndDropSupported: true,
+  localServiceSupported: false,
+  confirmedOn: "2026-12-14",
+  evidenceSources: ["owner confirmation 2026-12-14: both pickup and drop-off from Hyderabad"],
+  quotePage: "/sri-city-employee-transport",
+  note: "Sri City/Tada ↔ Hyderabad transfers on advance confirmation. No blanket Telangana coverage, Hyderabad local dispatch, new branch or published fare is asserted.",
+}] as const;
 
 export const REGIONAL_SCOPE_DISCLAIMER =
   "Regional coverage is destination-scoped: a listed state indicates verified City Cabs Chennai outstation service to the specific destinations enumerated in supportedDestinations, not blanket coverage of every city in that state.";
@@ -711,6 +727,7 @@ export function regionalAuthoritySummary() {
   });
   return {
     hierarchy: AUTHORITY_HIERARCHY,
+    ownerConfirmedTransferConnections,
     coreServiceAreas: coreServiceAreas.map(strip),
     coreCorridors: coreCorridors.map(strip),
     regionalStates: regionalStates.map(strip),

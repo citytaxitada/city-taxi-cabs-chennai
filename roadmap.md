@@ -1,3 +1,12 @@
+# Sri City employee transport Phase 1
+
+- [x] Enrich only the employee page with quote-only bidirectional hubs and shared static content/schema.
+- [x] Verify desktop/mobile WhatsApp handoffs and sibling page, 451 regression tests, production truth/static checks and unchanged budgets (homepage 44.7 KB / 45 KB).
+- [x] Align owner-confirmed Sri City/Tada ↔ Hyderabad pickups and drops in the coverage authority without blanket Telangana or local Hyderabad claims; no fare changes.
+
+- [ ] Publish the employee page and inspect the deployed clean URL in GSC; exact PageSpeed scores and indexing require post-publication measurement.
+- [ ] Deploy the generated MCP coverage update only with separate owner authorization; runtime MCP remains unchanged until then.
+
 # Current task
 
 - [x] Homepage Phase 1: repaired three footer destination links, preserving all other links; desktop/mobile destination navigation verified.
