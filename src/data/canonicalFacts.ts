@@ -830,7 +830,7 @@ export const pinnedCorridorFacts: CanonicalRouteFact[] = PINNED_CORRIDORS.map((c
  * Gummidipoondi, Sullurupeta) so owner-pinned corridors win over estimates.
  */
 export function resolveAgentFact(query: string): CanonicalRouteFact | undefined {
-  const q = query.trim().toLowerCase().replace(/puducherry|pondy\b/g, "pondicherry");
+  const q = query.slice(0, 120).trim().toLowerCase().replace(/puducherry|pondy\b/g, "pondicherry");
   if (!q) return undefined;
   const i = PINNED_CORRIDORS.findIndex((c) => c.match.some((re) => re.test(q)));
   if (i >= 0) return pinnedCorridorFacts[i];

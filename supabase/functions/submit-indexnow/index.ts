@@ -95,9 +95,19 @@ serve(async (req) => {
 
     if (urls && Array.isArray(urls) && urls.length > 0) {
       // Submit specific URLs provided
-      urlList = urls.map((url: string) => 
-        url.startsWith('http') ? url : `https://${HOST}${url}`
-      );
+      // Only this site's own pages may be submitted.
+      urlList = urls
+        .filter((url: unknown): url is string => typeof url === 'string' && url.length <= 2048)
+        .map((url: string) => (url.startsWith('/') ? `https://${HOST}${url}` : url))
+        .filter((url: string) => {
+          try { const u = new URL(url); return u.protocol === 'https:' && u.hostname === HOST; } catch { return false; }
+        })
+        .slice(0, 10000);
+      if (urlList.length === 0) {
+        return new Response(JSON.stringify({ success: false, error: 'No valid site URLs' }), {
+          status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
     } else if (submitAll) {
       // Fetch all TN locations from database and combine with static URLs
       const supabaseUrl = Deno.env.get("SUPABASE_URL")!;

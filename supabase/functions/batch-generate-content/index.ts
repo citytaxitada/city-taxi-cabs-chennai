@@ -37,7 +37,7 @@ serve(async (req) => {
     }
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const { data: roleRow } = await supabase.from('user_roles').select('role').eq('user_id', user.id).maybeSingle();
-    if (!roleRow || !['admin','manager'].includes(roleRow.role)) {
+    if (!roleRow || !roleRow.role === 'admin') {
       return new Response(JSON.stringify({ success: false, error: 'Forbidden' }), {
         status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });

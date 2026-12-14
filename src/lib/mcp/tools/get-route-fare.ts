@@ -9,7 +9,7 @@ export default defineTool({
   title: "Get route fare estimate",
   description: "Get fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai → destination route by destination name.",
   inputSchema: {
-    destination: z.string().min(2).describe("Destination, optionally with origin, e.g. 'Pondicherry', 'Chennai Airport to Sri City', 'CMBT to Sri City', 'Gummidipoondi to Tada'."),
+    destination: z.string().min(2).max(120).describe("Destination, optionally with origin, e.g. 'Pondicherry', 'Chennai Airport to Sri City', 'CMBT to Sri City', 'Gummidipoondi to Tada'."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ destination }) => {

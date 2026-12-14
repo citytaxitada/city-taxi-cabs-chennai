@@ -1714,7 +1714,7 @@ var pinnedCorridorFacts = PINNED_CORRIDORS.map((c) => {
   };
 });
 function resolveAgentFact(query) {
-  const q = query.trim().toLowerCase().replace(/puducherry|pondy\b/g, "pondicherry");
+  const q = query.slice(0, 120).trim().toLowerCase().replace(/puducherry|pondy\b/g, "pondicherry");
   if (!q) return void 0;
   const i = PINNED_CORRIDORS.findIndex((c) => c.match.some((re) => re.test(q)));
   if (i >= 0) return pinnedCorridorFacts[i];
@@ -1788,7 +1788,7 @@ var get_route_fare_default = defineTool3({
   title: "Get route fare estimate",
   description: "Get fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai \u2192 destination route by destination name.",
   inputSchema: {
-    destination: z2.string().min(2).describe("Destination, optionally with origin, e.g. 'Pondicherry', 'Chennai Airport to Sri City', 'CMBT to Sri City', 'Gummidipoondi to Tada'.")
+    destination: z2.string().min(2).max(120).describe("Destination, optionally with origin, e.g. 'Pondicherry', 'Chennai Airport to Sri City', 'CMBT to Sri City', 'Gummidipoondi to Tada'.")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ destination }) => {

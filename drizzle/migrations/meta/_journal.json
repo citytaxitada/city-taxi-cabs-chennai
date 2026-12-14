@@ -57,6 +57,13 @@
       "when": 1794540909276,
       "tag": "0007_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797234238144,
+      "tag": "0008_harden_has_role_and_lead_duplicates",
+      "breakpoints": true
     }
   ]
 }
