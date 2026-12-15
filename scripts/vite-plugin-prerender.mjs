@@ -764,6 +764,8 @@ export function prerenderPlugin() {
    let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {}, tadaHub = null, sriCityAuth = null;
    let localityAirportFacts = null;
    let bangaloreFacts = null;
+   const routeHubs = new Map();
+   let hubRenderer = null;
    let homepageFaqs = [];
    try {
     const ssrServer = await createServer({
@@ -795,6 +797,11 @@ export function prerenderPlugin() {
      localityKnowledge = (await ssrServer.ssrLoadModule('/src/data/localityKnowledge.ts')).localityKnowledge ?? {};
      try { sriCityAuth = await ssrServer.ssrLoadModule('/src/data/sriCityAuthority.ts'); } catch (e) { console.warn('[prerender] sri city authority load failed', e?.message); }
      try { tadaHub = await ssrServer.ssrLoadModule('/src/data/tadaHubContent.ts'); } catch (e) { console.warn('[prerender] tada hub load failed', e?.message); }
+     hubRenderer = await ssrServer.ssrLoadModule('/src/data/routeHubContent.ts');
+     for (const module of ['bangaloreHubContent', 'kanchipuramHubContent', 'pondyRoundTripContent']) {
+      const hub = (await ssrServer.ssrLoadModule(`/src/data/${module}.ts`)).default;
+      routeHubs.set(hub.path, hub);
+     }
      const th = await ssrServer.ssrLoadModule('/src/data/tariffHero.ts');
      if (th.TARIFF_HERO) {
       const T = th.TARIFF_HERO;
@@ -1192,6 +1199,11 @@ export function prerenderPlugin() {
     }
 
     if (!meta) { skipped++; continue; }
+
+    const hub = routeHubs.get(pathname);
+    if (hub && hubRenderer) {
+     meta = { ...meta, staticSectionHtml: (meta.staticSectionHtml || '') + hubRenderer.renderRouteHubHtml(hub), schemaNodes: [...(meta.schemaNodes || []), hubRenderer.routeHubPlaceSchema(hub)] };
+    }
 
     // Record in manifest for the inline injector. Includes h1 + intro so
     // the SPA shell (which Lovable serves for every extension-less URL)

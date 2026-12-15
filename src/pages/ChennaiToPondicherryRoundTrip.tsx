@@ -19,20 +19,17 @@ import { RotateCw, Phone, MessageCircle, Clock, IndianRupee, CheckCircle, Users,
 import { buildBrand, SITE_IMAGE } from "@/data/pondySchemaHelpers";
 import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { serializeGraph } from "@/lib/schemaSerializer";
+import { PONDY_ROUND_TRIP_PRICING } from "@/data/pondyRoundTripContent";
 
 const Footer = lazy(() => import("@/components/Footer"));
+const RouteHubBlock = lazy(() => import("@/components/routes/RouteHubBlock"));
 
 const slug = "chennai-to-pondicherry-round-trip-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan";
 const pageDescription = "Chennai to Pondicherry round trip: 1-day Sedan ₹5,680 all-inclusive, up to 300 km, extra km ₹14/km. 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. 1D SUV ₹8,000, 300 km.";
 
-const sedanPricing = [
-  { days: "1 Day Round Trip", fare: "₹5,680", suv: "₹8,000", note: "Same-day return · ideal for day trip with sightseeing" },
-  { days: "2 Days Round Trip", fare: "₹8,900", suv: "₹11,900", note: "1 night Pondicherry + Auroville + Paradise Beach" },
-  { days: "3 Days Round Trip", fare: "₹12,400", suv: "₹17,300", note: "Pondicherry + Pichavaram + Chidambaram" },
-  { days: "4 Days Round Trip", fare: "₹16,200", suv: "₹22,600", note: "Extended tour — Tranquebar, Karaikal, Velankanni" },
-];
+const sedanPricing = PONDY_ROUND_TRIP_PRICING;
 
 const faqs = [
   { q: "What does the Chennai to Pondicherry round-trip fare include?", a: "The 1-day Sedan round trip (₹5,680) is inclusive of all charges and includes up to 300 km; extra kilometres beyond 300 km are ₹14/km. The 1-day SUV ₹8,000 includes up to 300 km, all charges included, extra km ₹18/km. The 1-day Innova Crysta ₹9,000 includes up to 300 km, all charges included, extra km ₹21/km. Multi-day packages cover the vehicle, fuel, driver bata for the entire duration, tolls on ECR/NH-32 and GST; their kilometre allowance and any extra-km rate are confirmed in your written quote before booking." },
@@ -218,6 +215,10 @@ const ChennaiToPondicherryRoundTrip = () => {
           <PondyAirportConnectivity />
 
           <PondyHubNav />
+
+          <Suspense fallback={<div className="min-h-64" aria-hidden="true" />}>
+            <RouteHubBlock slug={slug} />
+          </Suspense>
 
           <section className="py-12 bg-background">
             <div className="container mx-auto px-4">

@@ -47,7 +47,7 @@ const PAGES: SearchItem[] = [
   P("Sullurupeta", "/sullurupeta", "Sullurupeta cab hub", "sullurpet"),
   P("Sullurupeta to Chennai", "/sullurupeta-to-chennai-taxi", "Return cab from Sullurupeta", "sullurpet reverse"),
   P("Nellore to Chennai", "/nellore-to-chennai-taxi", "Return cab from Nellore", "reverse"),
-  P("Gummidipoondi", "/gummidipoondi", "Gummidipoondi cab hub", "sipcot"),
+  P("Gummidipoondi", "/gummidipoondi", "Gummidipoondi cab hub", "sipcot manallur manellore industrial"),
   P("Gummidipoondi to Chennai", "/gummidipoondi-to-chennai-taxi", "Return cab from Gummidipoondi", "reverse"),
   P("Locations", "/locations", "All pickup areas"),
   P("Tamil Nadu Districts", "/tamil-nadu", "Cabs across Tamil Nadu"),
@@ -110,6 +110,7 @@ export const SEARCH_INDEX: SearchItem[] = [...PAGES, ...ROUTES, ...FARES, ...ARE
 const ALIASES: Record<string, string> = {
   bengaluru: "bangalore", pondy: "pondicherry", puducherry: "pondicherry", trichy: "tiruchirappalli",
   maa: "airport", sricity: "sri city", price: "fare", rate: "fare",
+  gummidipundi: "gummidipoondi", kancheepuram: "kanchipuram", kanchi: "kanchipuram",
 };
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}₹ ]+/gu, " ").replace(/\s+/g, " ").trim();

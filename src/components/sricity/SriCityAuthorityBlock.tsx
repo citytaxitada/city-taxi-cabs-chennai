@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import {
-  SRI_CITY_BRANCH, SRI_CITY_FIXED_DROPS, SRI_CITY_HUB_LINKS, SRI_CITY_LOCAL_PACKAGES, SRI_CITY_QUOTE_DROPS, sriCityQuoteUrl,
+  SRI_CITY_BRANCH, SRI_CITY_FIXED_DROPS, SRI_CITY_HUB_LINKS, SRI_CITY_LOCAL_PACKAGES, SRI_CITY_QUOTE_DROPS, SRI_CITY_CHENNAI_DROP_ANSWER, sriCityQuoteUrl,
 } from "@/data/sriCityAuthority";
 
 /** Shared Sri City trust + fare + link block for the hub and the reverse route. */
@@ -38,7 +38,8 @@ const SriCityAuthorityBlock = ({ currentPath }: { currentPath: string }) => (
     </div>
 
     <div className="rounded-lg border bg-card p-4 space-y-2">
-      <h3 className="font-semibold">Other Chennai drop points — instant quote</h3>
+      <h3 className="font-semibold">Chennai city sedan drops — 90 km radius</h3>
+      <p className="text-sm text-muted-foreground">{SRI_CITY_CHENNAI_DROP_ANSWER}</p>
       <p className="text-sm text-muted-foreground">{SRI_CITY_QUOTE_DROPS.join(" · ")}</p>
       <a href={sriCityQuoteUrl("Sri City to Chennai drop")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">
         <MessageCircle className="h-4 w-4" /> Get a WhatsApp quote

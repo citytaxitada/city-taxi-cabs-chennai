@@ -22,7 +22,14 @@ export const SRI_CITY_FIXED_DROPS = [
   { place: 'Kilambakkam bus terminus (KCBT)', fares: pin('KILAMBAKKAM_SRI_CITY') },
 ];
 
-/** Other Chennai drops — quoted on WhatsApp, no fare published here. */
+/** Owner-confirmed sedan policy; category fares above remain corridor-specific. */
+export const SRI_CITY_CHENNAI_DROP_POLICY = {
+  sedanFare: (PUBLISHED_PINS.CHENNAI_SRI_CITY as Record<string, { fare: number }>).sedan.fare,
+  radiusKm: 90,
+};
+export const SRI_CITY_CHENNAI_DROP_ANSWER = `Sri City to Chennai city sedan drops are a flat ${inr(SRI_CITY_CHENNAI_DROP_POLICY.sedanFare)} up to a ${SRI_CITY_CHENNAI_DROP_POLICY.radiusKm} km radius, including Egmore, Guindy, Tambaram and OMR. Check the exact drop location before booking; trips beyond the radius require confirmation and a quote. Other vehicle categories require a destination-specific quote unless a fixed fare is listed above.`;
+
+/** Supported drop names, not separate published SUV/Crysta/Tempo fares. */
 export const SRI_CITY_QUOTE_DROPS = [
   'Chennai Egmore (MS)', 'Tambaram', 'OMR / Sholinganallur / Siruseri IT corridor', 'Guindy / DLF IT Park Manapakkam / Porur',
   'Anna Nagar', 'T. Nagar / Alwarpet (Krea Chennai office)', 'Madhavaram bus terminus', 'Wimco Nagar metro (Blue Line)',
@@ -63,6 +70,6 @@ export const SRI_CITY_HUB_LINKS = [
 export const SRI_CITY_AUTHORITY_ANSWERS = [
   { heading: 'Local taxi service in Sri City', answer: `Hourly local cabs inside Sri City, Tada and Sullurupeta for plant visits, gate-to-gate moves, Krea University events and temple trips: ${SRI_CITY_LOCAL_PACKAGES.map((p) => `${p.label} sedan ${p.sedan} / SUV ${p.suv}`).join('; ')}.` },
   { heading: 'Sri City to Chennai fixed fares by drop point', answer: SRI_CITY_FIXED_DROPS.map((d) => `${d.place}: sedan ${d.fares.sedan}, SUV ${d.fares.suv}, Innova Crysta ${d.fares.crysta}, Tempo Traveller ${d.fares.tempo}`).join('. ') + '. All-inclusive of toll, permit, GST, parking and driver bata; same fares in both directions.' },
-  { heading: 'Other Chennai drop points', answer: `For ${SRI_CITY_QUOTE_DROPS.join(', ')} ask for an instant quote on WhatsApp before you book.` },
+  { heading: 'Chennai city sedan drops — 90 km radius', answer: `${SRI_CITY_CHENNAI_DROP_ANSWER} Drop locations include ${SRI_CITY_QUOTE_DROPS.join(', ')}.` },
   { heading: 'Local Sri City office', answer: `${SRI_CITY_BRANCH.name}, ${SRI_CITY_BRANCH.address}. Call or WhatsApp ${SRI_CITY_BRANCH.phone}.` },
 ];

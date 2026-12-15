@@ -49,6 +49,7 @@ import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 
 const Footer = lazy(() => import("@/components/Footer"));
 const TadaHubBlock = lazy(() => import("@/components/routes/TadaHubBlock"));
+const RouteHubBlock = lazy(() => import("@/components/routes/RouteHubBlock"));
 const ForwardRouteKnowledgeLayer = lazy(
   () => import("@/components/knowledge/ForwardRouteKnowledgeLayer"),
 );
@@ -604,6 +605,12 @@ const RoutePageTemplate = ({
           {slug === "chennai-to-tada-taxi" && (
             <Suspense fallback={<div className="h-64" aria-hidden />}>
               <TadaHubBlock />
+            </Suspense>
+          )}
+
+          {["chennai-to-bangalore-taxi", "chennai-to-kanchipuram-taxi"].includes(slug) && (
+            <Suspense fallback={<div className="min-h-64" aria-hidden="true" />}>
+              <RouteHubBlock slug={slug} />
             </Suspense>
           )}
 

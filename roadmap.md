@@ -67,6 +67,14 @@ All other previously discussed priorities remain deferred outside this task.
 # Tada regional hub and batch 2 enrichment
 
 - [x] Tada page hub: Ekam station transfers, transit hubs, outstation/temple trips, Sri City companies/campuses/residences, hotels, APIIC estates, ISRO SHAR, birding and temples (React + prebuilt page).
-- [ ] Batch 2 enrichment: Madurai fare page, Bangalore, Pondicherry round trip, Kanchipuram.
+- [ ] Batch 2 enrichment: Madurai fare page (not included in the current three-hub request).
 - [ ] Airport hotel ↔ airport transfer matrix on /airport-transfers.
 - [ ] MCP tool description keyword enrichment (needs republish).
+
+# Current three-hub and spelling request
+
+- [x] Add destination-specific Bengaluru, Kanchipuram and Pondicherry round-trip answers, official links and bidirectional booking connections using existing fares and URLs.
+- [x] Share new content with prerender and expand safe search variants without adding duplicate pages.
+- [x] Apply the confirmed Sri City Chennai sedan drop wording and 90 km review limit; preserve other category fares.
+- [ ] Check search variants, fare-source consistency, browser navigation and production budgets; record exact changed line ranges.
+- [ ] Publish and measure live PageSpeed/indexing, pending owner publication.
