@@ -24,6 +24,7 @@ import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { HotelTransferPanel } from "@/components/airport/HotelTransferPanel";
 import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
 const Footer = lazy(() => import("@/components/Footer"));
+const AirportCorridorExplorer = lazy(() => import("@/components/airport/AirportCorridorExplorer"));
 
 interface District {
   district: string;
@@ -382,6 +383,8 @@ const AirportTransfers = () => {
         </section>
 
         <HotelTransferPanel />
+
+        <Suspense fallback={<div className="min-h-[36rem]" aria-hidden="true" />}><AirportCorridorExplorer /></Suspense>
 
         {/* Answer-first airport questions (crawler-visible, no accordion) */}
         <section id="airport-answers" className="py-10 md:py-12" aria-labelledby="airport-answers-heading">

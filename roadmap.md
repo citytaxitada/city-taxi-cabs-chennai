@@ -1,3 +1,8 @@
+# Airport corridor hub
+
+- [x] Add the eight two-way MAA corridors to /airport-transfers from canonical fares, with matching raw HTML.
+- [ ] Add Booking.com stay links to corridor hotels — waiting on CJ approval and the owner's tracking link.
+
 # Sri City employee transport Phase 1
 
 - [x] Enrich only the employee page with quote-only bidirectional hubs and shared static content/schema.

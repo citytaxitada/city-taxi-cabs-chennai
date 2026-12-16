@@ -860,6 +860,12 @@ export function prerenderPlugin() {
        ],
       };
      }
+     // Airport corridor web — same module the React explorer renders.
+     const ac = await ssrServer.ssrLoadModule('/src/data/airportCorridors.ts');
+     if (ac.renderAirportCorridorsHtml) {
+      const m = STATIC_PAGE_META['/airport-transfers'];
+      STATIC_PAGE_META['/airport-transfers'] = { ...m, staticSectionHtml: (m.staticSectionHtml || '') + ac.renderAirportCorridorsHtml(), schemaNodes: [...(m.schemaNodes || []), ac.airportCorridorSchema()] };
+     }
      const tgh = await ssrServer.ssrLoadModule('/src/data/travelGuideHero.ts');
      if (tgh.TRAVEL_GUIDE_HERO_INTRO) {
       STATIC_PAGE_META['/travel-guide'] = { ...STATIC_PAGE_META['/travel-guide'], intro: tgh.TRAVEL_GUIDE_HERO_INTRO, heroStyle: 'travelGuide' };
