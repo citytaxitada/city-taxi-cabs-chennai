@@ -143,7 +143,7 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
         icaoCode: "VOMM",
         sameAs: [
           "https://en.wikipedia.org/wiki/Chennai_International_Airport",
-          "https://www.wikidata.org/wiki/Q503667",
+          "https://www.wikidata.org/wiki/Q502670",
         ],
         address: { "@type": "PostalAddress", streetAddress: "GST Road, Meenambakkam", addressLocality: "Chennai", addressRegion: "Tamil Nadu", postalCode: "600027", addressCountry: "IN" },
         containsPlace: data.airportSection.terminals.map((t) => ({

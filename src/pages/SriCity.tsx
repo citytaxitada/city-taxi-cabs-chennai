@@ -126,7 +126,7 @@ const SriCity = () => {
           addressCountry: "IN",
         },
         geo: { "@type": "GeoCoordinates", latitude: 13.5527, longitude: 80.0254 },
-        sameAs: ["https://en.wikipedia.org/wiki/Sri_City", "https://www.wikidata.org/wiki/Q7585107"],
+        sameAs: ["https://en.wikipedia.org/wiki/Sri_City", "https://www.wikidata.org/wiki/Q7586353"],
       },
       {
         "@type": "EducationalOrganization",

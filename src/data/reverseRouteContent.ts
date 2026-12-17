@@ -379,7 +379,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Tada',
         wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
-        wikidata: 'https://www.wikidata.org/wiki/Q3982577',
         distanceToChennai: '85 km',
         distanceToMAA: '95 km',
         driveToMAA: '2 hr',
@@ -391,7 +390,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Sullurupeta',
         wikipedia: 'https://en.wikipedia.org/wiki/Sullurpeta',
-        wikidata: 'https://www.wikidata.org/wiki/Q3528006',
+        wikidata: 'https://www.wikidata.org/wiki/Q3316919',
         distanceToChennai: '80 km',
         distanceToMAA: '90 km',
         driveToMAA: '1 hr 55 min',
@@ -702,7 +701,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         district: 'Tirupati district',
         state: 'Andhra Pradesh',
         wikipedia: 'https://en.wikipedia.org/wiki/Sri_City',
-        wikidata: 'https://www.wikidata.org/wiki/Q7586094',
       },
     },
     entityDefinitions: [
@@ -1121,7 +1119,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Kavaraipettai',
         wikipedia: 'https://en.wikipedia.org/wiki/Kavaraipettai',
-        wikidata: 'https://www.wikidata.org/wiki/Q6379929',
+        wikidata: 'https://www.wikidata.org/wiki/Q6379117',
         distanceToChennai: '55 km',
         distanceToMAA: '58 km',
         driveToMAA: '1 hr 20 min',
@@ -1141,7 +1139,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Ponneri',
         wikipedia: 'https://en.wikipedia.org/wiki/Ponneri',
-        wikidata: 'https://www.wikidata.org/wiki/Q1473015',
+        wikidata: 'https://www.wikidata.org/wiki/Q2715009',
         distanceToChennai: '45 km',
         distanceToMAA: '52 km',
         driveToMAA: '1 hr 10 min',
@@ -1429,7 +1427,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         district: 'Tiruvallur district',
         state: 'Tamil Nadu',
         wikipedia: 'https://en.wikipedia.org/wiki/Gummidipoondi',
-        wikidata: 'https://www.wikidata.org/wiki/Q3437452',
       },
     },
     // ---- Knowledge Asset Engineering v3.1 — Gummidipoondi content pack ----
@@ -1833,7 +1830,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Tada',
         wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
-        wikidata: 'https://www.wikidata.org/wiki/Q7673519',
         distanceToChennai: '85 km',
         distanceToMAA: '90 km',
         driveToMAA: '2 hr 00 min',
@@ -1845,7 +1841,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Sri City',
         wikipedia: 'https://en.wikipedia.org/wiki/Sri_City',
-        wikidata: 'https://www.wikidata.org/wiki/Q7581224',
         distanceToChennai: '90 km',
         distanceToMAA: '90 km',
         driveToMAA: SRI_CITY_AIRPORT_FACTS.durationText,
@@ -2116,7 +2111,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         district: 'Tirupati',
         state: 'Andhra Pradesh',
         wikipedia: 'https://en.wikipedia.org/wiki/Sullurpeta',
-        wikidata: 'https://www.wikidata.org/wiki/Q2372350',
       },
     },
     entityDefinitions: [
@@ -2480,7 +2474,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Naidupeta',
         wikipedia: 'https://en.wikipedia.org/wiki/Naidupeta',
-        wikidata: 'https://www.wikidata.org/wiki/Q6960546',
         distanceToChennai: '150 km',
         distanceToMAA: '155 km',
         driveToMAA: '3 hr 00 min',
@@ -2492,7 +2485,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Krishnapatnam Port',
         wikipedia: 'https://en.wikipedia.org/wiki/Krishnapatnam_Port',
-        wikidata: 'https://www.wikidata.org/wiki/Q6440713',
         distanceToChennai: '220 km',
         distanceToMAA: '225 km',
         driveToMAA: '4 hr 30 min',
@@ -2691,7 +2683,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         district: 'SPSR Nellore district',
         state: 'Andhra Pradesh',
         wikipedia: 'https://en.wikipedia.org/wiki/Nellore',
-        wikidata: 'https://www.wikidata.org/wiki/Q1026779',
       },
     },
     entityDefinitions: [
@@ -3044,7 +3035,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Sri City',
         wikipedia: 'https://en.wikipedia.org/wiki/Sri_City',
-        wikidata: 'https://www.wikidata.org/wiki/Q7585107',
+        wikidata: 'https://www.wikidata.org/wiki/Q7586353',
         distanceToChennai: '100 km',
         distanceToMAA: '110 km',
         driveToMAA: '2 hr 10 min',
@@ -3056,7 +3047,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       {
         name: 'Sullurupeta',
         wikipedia: 'https://en.wikipedia.org/wiki/Sullurpeta',
-        wikidata: 'https://www.wikidata.org/wiki/Q3528006',
+        wikidata: 'https://www.wikidata.org/wiki/Q3316919',
         distanceToChennai: '80 km',
         distanceToMAA: '90 km',
         driveToMAA: '1 hr 55 min',
@@ -3265,7 +3256,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         district: 'Tirupati district',
         state: 'Andhra Pradesh',
         wikipedia: 'https://en.wikipedia.org/wiki/Tada,_Andhra_Pradesh',
-        wikidata: 'https://www.wikidata.org/wiki/Q3020440',
       },
     },
     entityDefinitions: [

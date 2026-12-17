@@ -201,7 +201,7 @@ const Sullurupeta = () => {
           "addressCountry": "IN",
         },
         "geo": { "@type": "GeoCoordinates", "latitude": 13.7270, "longitude": 80.0240 },
-        "sameAs": ["https://en.wikipedia.org/wiki/Sullurpeta", "https://www.wikidata.org/wiki/Q3528006"],
+        "sameAs": ["https://en.wikipedia.org/wiki/Sullurpeta", "https://www.wikidata.org/wiki/Q3316919"],
         "containedInPlace": {
           "@type": "AdministrativeArea",
           "name": "Tirupati District, Andhra Pradesh",
