@@ -432,7 +432,6 @@
           "founder": {"@type": "Person", "name": "Reddyvaari Suresh Ganapathy Reddy"},
           "email": "booking@cabschennai.in",
           "telephone": "+918428297982",
-          "priceRange": "₹₹",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "#W 303, 20th St, C-Sector, Anna Nagar West Extension",
@@ -440,18 +439,6 @@
             "addressRegion": "Tamil Nadu",
             "postalCode": "600101",
             "addressCountry": "IN"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 13.0827,
-            "longitude": 80.2707
-          },
-          "hasMap": "https://maps.google.com/?cid=13392160875195607514",
-          "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-            "opens": "05:00",
-            "closes": "22:00"
           },
           "areaServed": [
             {"@type": "City", "name": "Chennai", "sameAs": ["https://en.wikipedia.org/wiki/Chennai", "https://www.wikidata.org/wiki/Q1352"]},
@@ -556,7 +543,18 @@
               }
             ]
           },
-          "potentialAction": {"@id": "https://cabschennai.in/#reserveaction"}
+          "potentialAction": [
+            {"@id": "https://cabschennai.in/#reserveaction"},
+            {
+              "@type": "CommunicateAction",
+              "name": "Contact City Cabs Chennai on WhatsApp",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://wa.me/918428297982?text=Hi%2C%20I%20need%20a%20cab%20booking",
+                "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"]
+              }
+            }
+          ]
         }
       ]
     }
