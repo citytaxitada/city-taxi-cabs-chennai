@@ -210,7 +210,7 @@ const STATIC_PAGE_META = {
   ],
  },
  '/luxury-car-rental-chennai': { title: 'Luxury Car Rental Chennai | Crysta, Carnival, Fortuner', description: 'Chauffeur-driven premium cars in Chennai — Innova Crysta, Kia Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers 24/7.', h1: 'Luxury Car Rental Chennai' },
- '/tempo-traveller-chennai': { title: 'Tempo Traveller Chennai ₹24/km | 12+1 Seater AC 24/7', description: 'Tempo Traveller hire in Chennai — 12+1 AC, ₹24/km round trip, ₹1,000/day driver bata. 18+1 and 24+1 on demand, subject to availability.', h1: 'Tempo Traveller Rental Chennai' },
+ '/tempo-traveller-chennai': { title: 'Tempo Traveller Chennai ₹24/km | 12+1 Seater AC 24/7', description: 'Tempo Traveller hire in Chennai — 12+1 AC, ₹24/km round trip, ₹1,000/day driver bata. 18+1, 21+1 and 24+1 on demand, subject to availability.', h1: 'Tempo Traveller Rental Chennai' },
  '/corporate-cab-chennai': { title: 'Corporate Cab Chennai | Employee Transport · GST Invoice', description: 'Corporate cab service in Chennai — GST invoice on request, IT-park pickups. Employee transport & executive travel. 24/7.', h1: 'Corporate Cab Service Chennai' },
  '/night-taxi-chennai': { title: '24 Hour Taxi Chennai | Late-Night & Early Morning Cab', description: 'Late-night Chennai cab for early-morning airport runs, red-eye flights and outstation trips. 24/7 service on advance booking.', h1: 'Night Taxi Service Chennai' },
  '/wedding-car-hire-chennai': { title: 'Wedding Car Hire Chennai ₹5,000 | Decorated Bridal Car', description: 'Wedding car hire in Chennai — decorated Innova Crysta, Fortuner, Mercedes-Benz C-Class and E-Class for bride/groom. Guest transport with tempo. Book wedding cab 24/7.', h1: 'Wedding Car Hire Chennai' },

@@ -8,7 +8,7 @@ const VEHICLES: { key: FareVehicle; label: string; seats: string }[] = [
   { key: "sedan", label: "Sedan / passenger car (Swift Dzire / Aura / Etios or similar)", seats: "City Cabs recommended booking capacity: 4 passengers (manufacturer seating varies by model)" },
   { key: "suv", label: "SUV / MPV (Ertiga / Rumion / Innova or similar)", seats: "6+1 and 7+1 options, subject to availability" },
   { key: "crysta", label: "Toyota Innova Crysta", seats: "6+1 standard; 7+1 subject to availability" },
-  { key: "tempo", label: "Tempo Traveller (12+1)", seats: "12+1 standard; 18+1 and 24+1 on demand, subject to availability" },
+  { key: "tempo", label: "Tempo Traveller (12+1)", seats: "12+1 standard; 18+1, 21+1 and 24+1 on demand, subject to availability" },
 ];
 
 export default defineTool({

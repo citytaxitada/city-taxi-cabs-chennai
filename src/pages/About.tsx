@@ -182,7 +182,7 @@ export default function About() {
             "name": "What types of vehicles do you offer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sedans (Swift Dzire, Aura, Amaze, Etios and similar; City Cabs recommended booking capacity 4 passengers), SUV/MPVs (Innova, Ertiga, Rumion, Carens, Marazzo; 6+1 and 7+1 subject to availability), Toyota Innova Crysta as its own class (6+1 standard, 7+1 subject to availability), Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand) and premium vehicles. All vehicles are air-conditioned."
+              "text": "Sedans (Swift Dzire, Aura, Amaze, Etios and similar; City Cabs recommended booking capacity 4 passengers), SUV/MPVs (Innova, Ertiga, Rumion, Carens, Marazzo; 6+1 and 7+1 subject to availability), Toyota Innova Crysta as its own class (6+1 standard, 7+1 subject to availability), Tempo Travellers (12+1 standard; 18+1, 21+1 and 24+1 on demand) and premium vehicles. All vehicles are air-conditioned."
             }
           },
           {
@@ -213,7 +213,7 @@ export default function About() {
     },
     {
       question: "What types of vehicles do you offer?",
-      answer: "Sedans (Swift Dzire, Aura, Amaze, Etios and similar; City Cabs recommended booking capacity 4 passengers), SUV/MPVs (Innova, Ertiga, Rumion, Carens, Marazzo; 6+1 and 7+1 subject to availability), Toyota Innova Crysta as its own class (6+1 standard, 7+1 subject to availability), Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand) and premium vehicles. All vehicles are air-conditioned."
+      answer: "Sedans (Swift Dzire, Aura, Amaze, Etios and similar; City Cabs recommended booking capacity 4 passengers), SUV/MPVs (Innova, Ertiga, Rumion, Carens, Marazzo; 6+1 and 7+1 subject to availability), Toyota Innova Crysta as its own class (6+1 standard, 7+1 subject to availability), Tempo Travellers (12+1 standard; 18+1, 21+1 and 24+1 on demand) and premium vehicles. All vehicles are air-conditioned."
     },
     {
       question: "Is City Cabs Outstation available 24/7?",
@@ -327,7 +327,7 @@ export default function About() {
                   <ul className="space-y-2 text-sm">
                     <li><span className="font-semibold text-foreground">Founded:</span> 2015 in Chennai, Tamil Nadu</li>
                     <li><span className="font-semibold text-foreground">Headquarters:</span> Anna Nagar West Extension, Chennai 600101</li>
-                    <li><span className="font-semibold text-foreground">Fleet:</span> Sedans, SUV/MPVs, Toyota Innova Crysta, Tempo Travellers (12+1 standard; 18+1 and 24+1 on demand), premium vehicles</li>
+                    <li><span className="font-semibold text-foreground">Fleet:</span> Sedans, SUV/MPVs, Toyota Innova Crysta, Tempo Travellers (12+1 standard; 18+1, 21+1 and 24+1 on demand), premium vehicles</li>
                     <li><span className="font-semibold text-foreground">Coverage:</span> Chennai + Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry (Kerala: drop-off only)</li>
                     <li><span className="font-semibold text-foreground">Rating:</span> 4.8 / 5 on Google · 76 Google reviews</li>
                     <li><span className="font-semibold text-foreground">Availability:</span> 24×7 booking by phone, WhatsApp and web</li>

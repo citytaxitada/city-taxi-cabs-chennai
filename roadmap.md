@@ -89,7 +89,7 @@ All other previously discussed priorities remain deferred outside this task.
 - [x] Add fleet cards, one-way vs round-trip billing and fare-inclusion table from canonical modules (loaded page only; prebuilt homepage HTML is at its size limit).
 - [x] Correct or remove wrong Wikidata place IDs in sitewide and page schema.
 - [ ] Travel-mode comparison with trains and app cabs — not built; needs owner-supplied, verifiable claims.
-- [ ] Owner to confirm Tempo Traveller sizes: capacity data says 18+1 and 24+1, booking step says 18 and 21-seater.
+- [x] Tempo Traveller sizes standardised to 12+1 standard; 18+1, 21+1 and 24+1 on demand (owner-confirmed) across pages, booking step, schema, llms.txt and MCP answers.
 
 # Verified Tada NAP update
 

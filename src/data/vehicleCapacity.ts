@@ -61,7 +61,7 @@ export const FLEET_CATEGORIES: Record<CommercialCategory, CategoryCapacity> = {
     displayName: "Tempo Traveller (12+1)",
     models: ["Force Tempo Traveller"],
     recommendedPassengers: 12,
-    configurationNote: "12+1 standard; 18+1 and 24+1 on demand, subject to availability.",
+    configurationNote: "12+1 standard; 18+1, 21+1 and 24+1 on demand, subject to availability.",
   },
 };
 

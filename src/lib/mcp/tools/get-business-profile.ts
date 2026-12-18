@@ -38,7 +38,7 @@ export default defineTool({
         "Pre-booked Chennai airport transfers",
         "Outstation one-way and round-trip cabs",
         "Local half-day and full-day packages",
-        "Tempo Traveller (12+1; 18+1 and 24+1 on demand) and premium fleet on request",
+        "Tempo Traveller (12+1; 18+1, 21+1 and 24+1 on demand) and premium fleet on request",
       ],
       hoursOfOperation: businessFacts.hoursOfOperation,
       languages: businessFacts.languages,

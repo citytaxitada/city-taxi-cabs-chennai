@@ -602,7 +602,7 @@ const AirportTransfers = () => {
               <Card className="border-2 hover:border-primary transition-colors">
                 <CardHeader className="text-center pb-2">
                   <CardTitle className="text-lg">Tempo Traveller</CardTitle>
-                  <p className="text-sm text-muted-foreground">12+1 standard · 18+1 / 24+1 on demand</p>
+                  <p className="text-sm text-muted-foreground">12+1 standard · 18+1 / 21+1 / 24+1 on demand</p>
                 </CardHeader>
                 <CardContent className="text-center">
                   <p className="text-3xl font-bold text-primary">₹{AIRPORT_SLABS.tempo[0].price.toLocaleString("en-IN")}</p>

@@ -101,7 +101,7 @@ var businessFacts = {
     "Sedan / passenger car (Swift Dzire, Aura, Amaze, Sunny, Zest, Tigor, Urban Cruiser Taisor, Fronx, Ciaz, Glanza, Baleno, Etios)",
     "SUV / MPV (Innova, Xylo, Lodgy, Carens, Ertiga, Rumion, Marazzo)",
     "Toyota Innova Crysta (6+1 standard; 7+1 subject to availability)",
-    "Tempo Traveller 12+1 (18+1 and 24+1 on demand)",
+    "Tempo Traveller 12+1 (18+1, 21+1 and 24+1 on demand)",
     "Premium / Luxury (Toyota Innova Crysta, Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner, Toyota Vellfire)"
   ],
   paymentMethods: ["UPI", "Card", "Net Banking", "Cash", "Corporate Invoice", "Advance Bank Transfer"],
@@ -209,7 +209,7 @@ var get_business_info_default = defineTool({
         "Outstation one-way & round-trip cabs",
         "Local half-day / full-day packages",
         "Luxury car rental",
-        "Tempo Traveller (12+1; 18+1 and 24+1 on demand)",
+        "Tempo Traveller (12+1; 18+1, 21+1 and 24+1 on demand)",
         "Corporate, night, and wedding cabs"
       ],
       lastVerified: businessFacts.lastVerified,
@@ -1940,7 +1940,7 @@ var get_business_profile_default = defineTool5({
         "Pre-booked Chennai airport transfers",
         "Outstation one-way and round-trip cabs",
         "Local half-day and full-day packages",
-        "Tempo Traveller (12+1; 18+1 and 24+1 on demand) and premium fleet on request"
+        "Tempo Traveller (12+1; 18+1, 21+1 and 24+1 on demand) and premium fleet on request"
       ],
       hoursOfOperation: businessFacts.hoursOfOperation,
       languages: businessFacts.languages,
@@ -3056,7 +3056,7 @@ var VEHICLES2 = [
   { key: "sedan", label: "Sedan / passenger car (Swift Dzire / Aura / Etios or similar)", seats: "City Cabs recommended booking capacity: 4 passengers (manufacturer seating varies by model)" },
   { key: "suv", label: "SUV / MPV (Ertiga / Rumion / Innova or similar)", seats: "6+1 and 7+1 options, subject to availability" },
   { key: "crysta", label: "Toyota Innova Crysta", seats: "6+1 standard; 7+1 subject to availability" },
-  { key: "tempo", label: "Tempo Traveller (12+1)", seats: "12+1 standard; 18+1 and 24+1 on demand, subject to availability" }
+  { key: "tempo", label: "Tempo Traveller (12+1)", seats: "12+1 standard; 18+1, 21+1 and 24+1 on demand, subject to availability" }
 ];
 var compare_vehicle_options_default = defineTool14({
   name: "compare_vehicle_options",

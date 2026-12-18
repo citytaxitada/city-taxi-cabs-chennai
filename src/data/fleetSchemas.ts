@@ -103,7 +103,7 @@ const FLEET: FleetEntry[] = [
     pricePerKm: rate("tempo"),
     image: "https://cabschennai.in/city-cabs-logo-new.webp",
     description:
-      "12+1 AC Tempo Traveller (18+1 and 24+1 on demand, subject to availability) with push-back seats and roof carrier — built for group tours, pilgrimages and corporate outings. All Tempo trips are billed at round-trip rates.",
+      "12+1 AC Tempo Traveller (18+1, 21+1 and 24+1 on demand, subject to availability) with push-back seats and roof carrier — built for group tours, pilgrimages and corporate outings. All Tempo trips are billed at round-trip rates.",
   },
 ];
 

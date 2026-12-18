@@ -67,7 +67,7 @@ const fleet = [
   {
     name: "Luxury Tempo Traveller",
     tagline: "Group Travel in Grand Style",
-    seats: "12+1 standard (18+1 / 24+1 on demand)",
+    seats: "12+1 standard (18+1 / 21+1 / 24+1 on demand)",
     luggage: "8+ Large bags",
     features: ["Push-back recliner seats", "Individual AC vents", "LED entertainment system", "Ample standing height"],
     ideal: "Large groups, pilgrimages, corporate outings, weddings",
@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     q: "Can I book a luxury Tempo Traveller for a group pilgrimage or wedding?",
-    a: "Yes, our Tempo Traveller (12+1 standard; 18+1 and 24+1 on demand, subject to availability) with push-back recliner seats and individual AC vents is perfect for group pilgrimages to Tirupati, Rameshwaram, or Madurai, as well as wedding guest transportation across Chennai and Tamil Nadu. Book via WhatsApp for customised group packages.",
+    a: "Yes, our Tempo Traveller (12+1 standard; 18+1, 21+1 and 24+1 on demand, subject to availability) with push-back recliner seats and individual AC vents is perfect for group pilgrimages to Tirupati, Rameshwaram, or Madurai, as well as wedding guest transportation across Chennai and Tamil Nadu. Book via WhatsApp for customised group packages.",
   },
   {
     q: "Is corporate billing and GST invoicing available for luxury car rentals?",

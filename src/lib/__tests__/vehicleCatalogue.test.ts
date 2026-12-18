@@ -15,7 +15,7 @@ describe("booking vehicle catalogue", () => {
     expect(m["Sedan"]).toBe("Maruti Suzuki Dzire / Hyundai Aura / Toyota Etios");
     expect(m["SUV"]).toBe("Ertiga / Innova / Kia Carens");
     expect(m["Premium SUV"]).toBe("Innova Crysta / Innova Hycross");
-    expect(m["Maxi Cab"]).toBe("12 / 18 / 21-seater Tempo Traveller");
+    expect(m["Maxi Cab"]).toBe("12 / 18 / 21 / 24-seater Tempo Traveller");
   });
 
   it("Premium SUV and Maxi Cab on One Way require a Round Trip switch", () => {

@@ -80,7 +80,7 @@ const Sullurupeta = () => {
     },
     {
       q: "Which cab models are available for Sullurupeta to Chennai Airport transfers?",
-      a: "Sedans (recommended booking capacity 4 passengers + 2 bags): Swift Dzire, Etios, Aura, Ciaz, Zest and similar. SUVs (Ertiga, Rumion, Innova, Xylo, Marazzo — 6+1 and 7+1 options subject to availability). Toyota Innova Crysta: 6+1 standard, 7+1 subject to availability. Tempo Traveller: 12+1 standard; 18+1 and 24+1 on demand, subject to availability.",
+      a: "Sedans (recommended booking capacity 4 passengers + 2 bags): Swift Dzire, Etios, Aura, Ciaz, Zest and similar. SUVs (Ertiga, Rumion, Innova, Xylo, Marazzo — 6+1 and 7+1 options subject to availability). Toyota Innova Crysta: 6+1 standard, 7+1 subject to availability. Tempo Traveller: 12+1 standard; 18+1, 21+1 and 24+1 on demand, subject to availability.",
     },
     {
       q: "Do you offer outstation cabs from Sullurupeta to Bangalore, Vellore or Pondicherry?",
