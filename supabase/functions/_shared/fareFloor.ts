@@ -1,7 +1,7 @@
 // Server-side fare authority for online payments.
 // The browser-submitted total_fare is never trusted: before a Razorpay order is
 // created we re-measure the road distance with Google and compute the lowest
-// fare our published tariff could produce for that trip. Rates mirror
+// and highest fare our published tariff could produce for that trip. Rates mirror
 // src/lib/pricing.ts (sedan ₹15/₹14, SUV ₹22/₹18, Crysta ₹21, Tempo ₹24; airport
 // minimum ₹800). Owner-pinned corridor fares can sit below the per-km formula
 // (e.g. Gummidipoondi ₹1,800), so exact owner-pinned corridors are handled separately.
@@ -102,6 +102,70 @@ export function computeFloor(service: string, vehicle: string, km: number): numb
   return Math.round(billable * ONEWAY_PER_KM[v]);
 }
 
+// ─── Fare ceiling ──────────────────────────────────────────────────────────
+// The stored fare is also checked from above, so an inflated amount can never
+// be charged online. The ceiling is the highest total the published tariff
+// (src/lib/pricing.ts) can produce for the measured trip plus 50% headroom, and
+// never below the highest owner-pinned short-corridor fare for the vehicle
+// (pinned fares sit above the per-km formula). fareTamper.test.ts fails if any
+// engine or pinned fare ever exceeds it.
+const CEILING_HEADROOM = 1.5;
+const ONEWAY_EXTRA: Record<Vehicle, { fixed: number; bufferKm: number; minKm: number }> = {
+  sedan: { fixed: 650, bufferKm: 0, minKm: 130 },
+  suv: { fixed: 820, bufferKm: 0, minKm: 130 },
+  crysta: { fixed: 800, bufferKm: 10, minKm: 250 },
+  tempo: { fixed: 1400, bufferKm: 30, minKm: 0 },
+};
+const ROUND_EXTRA: Record<Vehicle, { bataPerDay: number; margin: number; bufferKm: number; minKmPerDay: number }> = {
+  sedan: { bataPerDay: 500, margin: 200, bufferKm: 8, minKmPerDay: 250 },
+  suv: { bataPerDay: 700, margin: 300, bufferKm: 10, minKmPerDay: 250 },
+  crysta: { bataPerDay: 600, margin: 300, bufferKm: 20, minKmPerDay: 250 },
+  tempo: { bataPerDay: 1000, margin: 500, bufferKm: 15, minKmPerDay: 250 },
+};
+const AIRPORT_MAX: Record<Vehicle, number> = { sedan: 2300, suv: 5100, crysta: 6300, tempo: 7700 };
+const LOCAL_MAX: Record<Vehicle, number> = { sedan: 3300, suv: 4700, crysta: 8300, tempo: 7500 };
+// Highest owner-pinned one-way fare on corridors under 200 km (PUBLISHED_PINS).
+const SHORT_PIN_MAX: Record<Vehicle, number> = { sedan: 4200, suv: 6600, crysta: 9520, tempo: 15550 };
+const SHORT_PIN_KM = 250; // 200 km corridor + the 25% distance allowance
+const ALL_VEHICLES: Vehicle[] = ['sedan', 'suv', 'crysta', 'tempo'];
+
+function engineMax(service: string, v: Vehicle, km: number, days: number): number {
+  const ow = ONEWAY_EXTRA[v];
+  const oneWay = (v === 'tempo' ? km * 2 + ow.bufferKm : Math.max(km + ow.bufferKm, ow.minKm)) * ONEWAY_PER_KM[v] + ow.fixed;
+  const rt = ROUND_EXTRA[v];
+  const round = Math.max((km + rt.bufferKm) * 2, days * rt.minKmPerDay) * ROUND_PER_KM[v] + rt.bataPerDay * days + rt.margin;
+  if (service === 'halfday') return LOCAL_MAX[v];
+  // Airport pins (e.g. MAA → Tirupati) sit above the slab table, so allow the one-way fare too.
+  if (service === 'airport_transfer') return Math.max(AIRPORT_MAX[v], oneWay);
+  if (service === 'outstation_oneway') return oneWay;
+  if (service === 'outstation_roundtrip') return round;
+  if (service === 'fullday') return Math.max(LOCAL_MAX[v], round);
+  return Math.max(LOCAL_MAX[v], AIRPORT_MAX[v], oneWay, round);
+}
+
+/**
+ * Highest fare accepted for a trip (no network). An unknown vehicle uses the
+ * highest category so a genuine booking is never refused for a missing label.
+ */
+export function computeCeiling(service: string, vehicle: string | null | undefined, km: number, days = 1): number {
+  const s = (service || '').toLowerCase();
+  const d = Math.min(30, Math.max(1, Math.floor(days) || 1));
+  const vs = vehicle ? [vehicleOf(vehicle)] : ALL_VEHICLES;
+  const pinnable = s !== 'halfday' && s !== 'fullday' && s !== 'outstation_roundtrip' && km <= SHORT_PIN_KM;
+  return Math.max(...vs.map((v) => Math.max(
+    Math.round(engineMax(s, v, Math.max(0, km), d) * CEILING_HEADROOM),
+    pinnable ? SHORT_PIN_MAX[v] : 0,
+  )));
+}
+
+/** Trip days from the saved pickup date and the "Return: YYYY-MM-DD" booking note. */
+export function tripDays(pickupDate?: string | null, notes?: string | null): number {
+  const ret = /Return:\s*(\d{4}-\d{2}-\d{2})/.exec(notes || '')?.[1];
+  if (!ret || !pickupDate) return 1;
+  const diff = Math.round((Date.parse(`${ret}T00:00:00Z`) - Date.parse(`${String(pickupDate).slice(0, 10)}T00:00:00Z`)) / 86400000);
+  return Number.isFinite(diff) ? Math.min(30, Math.max(1, diff + 1)) : 1;
+}
+
 /** Rejects internally inconsistent fare breakdowns (tampered components). */
 export function isFareConsistent(b: {
   total_fare: number; base_fare?: number | null; night_surcharge?: number | null;
@@ -113,31 +177,41 @@ export function isFareConsistent(b: {
   return n(b.total_fare) >= n(b.base_fare);
 }
 
-export interface FloorResult { ok: boolean; floor: number | null; reason?: string }
+export interface FloorResult { ok: boolean; floor: number | null; ceiling?: number | null; reason?: string }
 
-/** Returns ok=false when the stored fare is below what our tariff allows. */
+/** Returns ok=false when the stored fare is below or above what our tariff allows. */
 export async function checkFareFloor(booking: {
   service_type: string | null;
   vehicle_type?: string | null;
   pickup_locations: unknown;
   dropoff_locations: unknown;
   total_fare: number;
+  pickup_date?: string | null;
+  special_notes?: string | null;
 }): Promise<FloorResult> {
   const service = (booking.service_type || '').toLowerCase();
   const v = vehicleOf(booking.vehicle_type || '');
   const total = Number(booking.total_fare) || 0;
+  const days = tripDays(booking.pickup_date, booking.special_notes);
 
   if (service === 'halfday' || service === 'fullday' && !placeText(booking.dropoff_locations)) {
     const floor = LOCAL_MIN[v];
-    return { ok: total >= floor, floor };
+    const ceiling = computeCeiling('halfday', booking.vehicle_type, 0);
+    if (total > ceiling) return { ok: false, floor, ceiling, reason: 'above_tariff' };
+    return { ok: total >= floor, floor, ceiling };
   }
 
   const from = placeText(booking.pickup_locations);
   const to = placeText(booking.dropoff_locations, true);
-  const km = (await roadDistanceKm(from, to))
-    ?? coordinateDistanceKm(booking.pickup_locations, booking.dropoff_locations);
+  const roadKm = await roadDistanceKm(from, to);
+  const km = roadKm ?? coordinateDistanceKm(booking.pickup_locations, booking.dropoff_locations);
   if (km == null) return { ok: false, floor: null, reason: 'distance_unavailable' };
 
+  // Upper distance: 25% over the measured road route, or twice the straight
+  // line when only coordinates are available (km is straight line × 1.2).
+  const ceiling = computeCeiling(service, booking.vehicle_type, roadKm != null ? roadKm * 1.25 : (km / 1.2) * 2, days);
+  if (total > ceiling) return { ok: false, floor: null, ceiling, reason: 'above_tariff' };
+
   const floor = computeFloor(service, v, km);
-  return { ok: total >= floor || matchesPinnedFare(v, km, total, from, to), floor };
+  return { ok: total >= floor || matchesPinnedFare(v, km, total, from, to), floor, ceiling };
 }

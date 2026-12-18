@@ -255,6 +255,8 @@ serve(async (req) => {
           pickup_locations: b.pickup_locations,
           dropoff_locations: b.dropoff_locations,
           total_fare: displayFare,
+          pickup_date: b.pickup_date,
+          special_notes: b.special_notes,
         });
         fareVerified = res.ok;
       }

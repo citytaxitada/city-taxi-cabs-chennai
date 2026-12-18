@@ -1,10 +1,17 @@
 import { describe, it, expect, vi } from "vitest";
 import {
   checkFareFloor,
+  computeCeiling,
   computeFloor,
   isFareConsistent,
   matchesPinnedFare,
+  tripDays,
 } from "../../../supabase/functions/_shared/fareFloor";
+import { EDGE_CORRIDORS } from "../../../supabase/functions/_shared/canonicalRates";
+import { calculateFare, LOCAL_PACKAGES } from "@/lib/pricing";
+import { PUBLISHED_PINS, PUBLISHED_DISTANCES } from "@/data/canonicalFacts";
+import { SULLURUPETA_LEGS } from "@/data/sullurupetaFacts";
+import { CRYSTA_TARIFF_2026 } from "@/data/premiumVehicleTariff2026";
 
 const passes = (total: number, floor: number) => total >= floor;
 
@@ -43,7 +50,7 @@ describe("server fare authority", () => {
         dropoff_locations: [{ value: "Tambaram, Chennai", coordinates: { lat: 12.68, lng: 80.0 } }],
         total_fare: 1800,
       });
-      expect(result).toEqual({ ok: true, floor: 1950 });
+      expect(result).toMatchObject({ ok: true, floor: 1950 });
     } finally {
       vi.unstubAllGlobals();
     }
@@ -71,5 +78,59 @@ describe("server fare authority", () => {
     const floor = computeFloor("outstation_oneway", "sedan", 100);
     expect(floor).toBe(1950);
     expect(passes(1850, floor) || matchesPinnedFare("sedan", 100, 1850)).toBe(false);
+  });
+
+  it("never sets the ceiling below a fare the published tariff can produce", () => {
+    const services = ["outstation_oneway", "outstation_roundtrip", "airport_transfer"];
+    for (const vehicle of ["sedan", "suv", "crysta", "tempo"]) {
+      for (const service of services) for (const km of [5, 40, 90, 160, 330, 600]) for (const days of [1, 2, 5]) {
+        const fare = calculateFare({ serviceType: service, vehicleType: vehicle, distanceKm: km, days }).total;
+        expect(computeCeiling(service, vehicle, km, days), `${vehicle} ${service} ${km}km ${days}d`).toBeGreaterThanOrEqual(fare);
+      }
+    }
+    for (const pkg of Object.values(LOCAL_PACKAGES)) for (const [vehicle, price] of Object.entries(pkg)) {
+      expect(computeCeiling("halfday", vehicle, 0)).toBeGreaterThanOrEqual(price);
+    }
+    for (const p of CRYSTA_TARIFF_2026.packages) expect(computeCeiling("fullday", "crysta", 0)).toBeGreaterThanOrEqual(p.price);
+  });
+
+  it("keeps every owner-pinned corridor fare under the ceiling", () => {
+    for (const c of EDGE_CORRIDORS) {
+      if (c.sedan) expect(computeCeiling("outstation_oneway", "sedan", c.km), c.id).toBeGreaterThanOrEqual(c.sedan);
+      if (c.suv) expect(computeCeiling("outstation_oneway", "suv", c.km), c.id).toBeGreaterThanOrEqual(c.suv);
+    }
+    // Every published pin, at its published distance (or a short trip when none is published).
+    for (const [id, pins] of Object.entries(PUBLISHED_PINS)) for (const [vehicle, pin] of Object.entries(pins)) {
+      const km = PUBLISHED_DISTANCES[id] ?? 30;
+      for (const service of ["outstation_oneway", "airport_transfer"]) {
+        expect(computeCeiling(service, vehicle, km), `${id} ${vehicle}`).toBeGreaterThanOrEqual(pin!.fare);
+      }
+    }
+    for (const leg of SULLURUPETA_LEGS) for (const [vehicle, fare] of Object.entries(leg.fares)) {
+      expect(computeCeiling("outstation_oneway", vehicle, leg.distanceKm), `${leg.routeId} ${vehicle}`).toBeGreaterThanOrEqual(fare);
+    }
+  });
+
+  it("reads trip days from the saved return date", () => {
+    expect(tripDays("2026-12-20", "Vehicle chosen: Sedan | Return: 2026-12-22 18:00")).toBe(3);
+    expect(tripDays("2026-12-20", "no return")).toBe(1);
+  });
+
+  it("refuses an inflated fare instead of charging it", async () => {
+    vi.stubGlobal("Deno", { env: { get: () => undefined } });
+    try {
+      const trip = {
+        service_type: "outstation_oneway",
+        vehicle_type: "sedan",
+        pickup_locations: [{ value: "Chennai", coordinates: { lat: 13.0827, lng: 80.2707 } }],
+        dropoff_locations: [{ value: "Tirupati", coordinates: { lat: 13.6288, lng: 79.4192 } }],
+      };
+      expect(await checkFareFloor({ ...trip, total_fare: 50000 })).toMatchObject({ ok: false, reason: "above_tariff" });
+      expect((await checkFareFloor({ ...trip, total_fare: 3500 })).ok).toBe(true);
+      expect(await checkFareFloor({ service_type: "halfday", vehicle_type: "sedan", pickup_locations: [], dropoff_locations: [], total_fare: 90000 }))
+        .toMatchObject({ ok: false, reason: "above_tariff" });
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

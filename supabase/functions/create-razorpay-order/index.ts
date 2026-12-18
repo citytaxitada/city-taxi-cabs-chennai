@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
 
     const { data: booking, error } = await supabase
       .from('bookings')
-      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, base_fare, night_surcharge, extra_baggage_charge, child_seat_charge, payment_status, status, deleted_at, client_submission_token, service_type, special_notes, pickup_locations, dropoff_locations, vehicles(vehicle_type)')
+      .select('id, booking_reference, customer_phone, customer_name, customer_email, total_fare, base_fare, night_surcharge, extra_baggage_charge, child_seat_charge, payment_status, status, deleted_at, client_submission_token, service_type, special_notes, pickup_date, pickup_locations, dropoff_locations, vehicles(vehicle_type)')
       .eq('id', bookingId)
       .maybeSingle();
 
@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
     }
 
     // Server-side fare authority: the stored fare came from the browser, so
-    // re-measure the trip and refuse online payment for under-priced bookings.
+    // re-measure the trip and refuse online payment for under- or over-priced bookings.
     // deno-lint-ignore no-explicit-any
     const veh = (booking as any).vehicles;
     const fareCheck = await checkFareFloor({
@@ -105,11 +105,18 @@ Deno.serve(async (req) => {
       pickup_locations: booking.pickup_locations,
       dropoff_locations: booking.dropoff_locations,
       total_fare: total,
+      pickup_date: booking.pickup_date as string | null,
+      special_notes: booking.special_notes as string | null,
     });
     if (!fareCheck.ok) {
-      console.warn(`Fare check failed for ${booking.booking_reference}: stored=${total} floor=${fareCheck.floor} ${fareCheck.reason ?? ''}`);
-      await supabase.from('bookings')
-        .update({ special_notes: `${booking.special_notes ? booking.special_notes + '\n' : ''}[FARE CHECK] Submitted ₹${total} is below the tariff estimate${fareCheck.floor ? ` (~₹${fareCheck.floor})` : ''}. Confirm fare with customer.` })
+      const tooHigh = fareCheck.reason === 'above_tariff';
+      console.warn(`Fare check failed for ${booking.booking_reference}: stored=${total} floor=${fareCheck.floor} ceiling=${fareCheck.ceiling} ${fareCheck.reason ?? ''}`);
+      const fareNote = tooHigh
+        ? `[FARE CHECK] Submitted ₹${total} is above the tariff limit for this trip${fareCheck.ceiling ? ` (~₹${fareCheck.ceiling})` : ''}. Nothing was charged online. Confirm fare with customer.`
+        : `[FARE CHECK] Submitted ₹${total} is below the tariff estimate${fareCheck.floor ? ` (~₹${fareCheck.floor})` : ''}. Confirm fare with customer.`;
+      // Written once: a retry must not grow the note or hide the "Return:" date.
+      if (!String(booking.special_notes ?? '').includes('[FARE CHECK]')) await supabase.from('bookings')
+        .update({ special_notes: `${booking.special_notes ? booking.special_notes + '\n' : ''}${fareNote}` })
         .eq('id', booking.id);
       return new Response(JSON.stringify({ error: 'We need to confirm the fare for this trip before online payment. Your booking is saved and our team will call you shortly.' }), {
         status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
