@@ -181,6 +181,15 @@ export const gummidipoondiBranchProfile = {
   category: "Transportation service",
 } as const;
 
+/** Owner-confirmed verified Tada branch; never substitute this ID for a Maps CID. */
+export const tadaBranchProfile = {
+  businessProfileId: "18227082280845206455",
+  brand: "Sri City Cabs Chennai",
+  url: "https://share.google/hylIFpCnFhCgeMayP",
+  knowledgeGraphUrl: "https://www.google.com/search?kgmid=/g/11_2b3qts1",
+  verified: true,
+} as const;
+
 /** The single profile that represents the canonical cabschennai.in entity. */
 export const canonicalGoogleProfile: GoogleBusinessProfileRecord =
   googleProfiles.find((p) => p.isCanonicalWebsiteEntity) ?? googleProfiles[0];

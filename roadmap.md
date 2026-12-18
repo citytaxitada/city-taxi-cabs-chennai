@@ -90,3 +90,10 @@ All other previously discussed priorities remain deferred outside this task.
 - [x] Correct or remove wrong Wikidata place IDs in sitewide and page schema.
 - [ ] Travel-mode comparison with trains and app cabs — not built; needs owner-supplied, verifiable claims.
 - [ ] Owner to confirm Tempo Traveller sizes: capacity data says 18+1 and 24+1, booking step says 18 and 21-seater.
+
+# Verified Tada NAP update
+
+- [x] Share owner-confirmed ILARA address across Contact, branch schema and central facts; keep primary Chennai identity unchanged.
+- [x] Verify exact Contact address, visible Google profile link and branch schema on desktop/mobile; 475 tests passed, 1 skipped; build OK.
+- [x] Stage the synchronized MCP address; deployment tool confirmed it is published automatically, not deployed to preview.
+- [ ] Confirm the live MCP address after publication — waiting on owner publication.
