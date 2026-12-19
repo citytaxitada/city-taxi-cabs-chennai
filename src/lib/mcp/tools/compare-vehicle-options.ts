@@ -15,7 +15,7 @@ export default defineTool({
   name: "compare_vehicle_options",
   title: "Compare vehicle options",
   description:
-    "Use this tool when the user asks which vehicle types City Cabs offers, how many passengers each seats, or wants the fare for the same trip across vehicle types. Supply distanceKm and serviceType to get computed fares for each vehicle.",
+    "Use this tool when the user asks which taxi and cab vehicle types City Cabs offers, how many passengers each seats, or wants the fare for the same trip across vehicle types. Supply distanceKm and serviceType to get computed fares for each vehicle.",
   inputSchema: {
     distanceKm: z
       .number()

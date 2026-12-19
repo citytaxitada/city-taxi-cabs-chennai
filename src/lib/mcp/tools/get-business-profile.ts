@@ -6,7 +6,7 @@ export default defineTool({
   name: "get_business_profile",
   title: "Get business profile",
   description:
-    "Use this tool when the user asks who City Cabs Chennai is, what the company does, where its head office is, or how to contact it (phone, email, website, category, service region, years operating).",
+    "Use this tool when the user asks who City Cabs Chennai (a Chennai taxi and outstation cab service) is, what the company does, where its head office is, or how to contact it (phone, email, website, category, service region, years operating).",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {

@@ -1,6 +1,6 @@
 # MCP v2 — Website ⇄ MCP Fact Consistency
 
-Generated: 2026-08-25
+Generated: 2026-12-19
 Checks: 76 · Passed: 76 · Failed: 0
 
 | Check | Status | Expected | MCP value |
@@ -15,12 +15,12 @@ Checks: 76 · Passed: 76 · Failed: 0
 | google review count | PASS | 76 | 76 |
 | rating platform is Google | PASS | Google | Google |
 | rating not airport-specific | PASS | false | false |
-| location present: anna nagar west | PASS | anna nagar west | anna nagar west | gummidipoondi | sri city | tada | ponneri | chennai international airpor |
-| location present: gummidipoondi | PASS | gummidipoondi | anna nagar west | gummidipoondi | sri city | tada | ponneri | chennai international airpor |
-| location present: sri city | PASS | sri city | anna nagar west | gummidipoondi | sri city | tada | ponneri | chennai international airpor |
-| location present: tada | PASS | tada | anna nagar west | gummidipoondi | sri city | tada | ponneri | chennai international airpor |
-| location present: ponneri | PASS | ponneri | anna nagar west | gummidipoondi | sri city | tada | ponneri | chennai international airpor |
-| location present: chennai international airport (maa), meenambakkam | PASS | chennai international airport (maa), meenambakkam | anna nagar west | gummidipoondi | sri city | tada | ponneri | chennai international airpor |
+| location present: anna nagar west | PASS | anna nagar west | anna nagar west | gummidipoondi | sri city | tada | ponneri | kavaraipettai | sullurupeta  |
+| location present: gummidipoondi | PASS | gummidipoondi | anna nagar west | gummidipoondi | sri city | tada | ponneri | kavaraipettai | sullurupeta  |
+| location present: sri city | PASS | sri city | anna nagar west | gummidipoondi | sri city | tada | ponneri | kavaraipettai | sullurupeta  |
+| location present: tada | PASS | tada | anna nagar west | gummidipoondi | sri city | tada | ponneri | kavaraipettai | sullurupeta  |
+| location present: ponneri | PASS | ponneri | anna nagar west | gummidipoondi | sri city | tada | ponneri | kavaraipettai | sullurupeta  |
+| location present: chennai international airport (maa), meenambakkam | PASS | chennai international airport (maa), meenambakkam | anna nagar west | gummidipoondi | sri city | tada | ponneri | kavaraipettai | sullurupeta  |
 | no unproven legal-branch claim | PASS | scoped location types only | head office,service location,operations point,service location,service location,service lo |
 | T1 domestic | PASS | Domestic | Domestic |
 | T2 international | PASS | International | International |
@@ -45,7 +45,7 @@ Checks: 76 · Passed: 76 · Failed: 0
 | sedan one-way per-km matches pricing engine | PASS | 15 | 15 |
 | compare_vehicle_options uses the pricing engine | PASS | computed fare | 3050 |
 | provenance on get_business_profile | PASS | source + scope + verifiedAt + freshnessStatus | answer,data,source,verifiedAt,lastUpdated,scope,confidence,freshnessStatus,canonicalUrl |
-| non-promotional description: get_business_profile | PASS | neutral | Use this tool when the user asks who City Cabs Chennai is, w |
+| non-promotional description: get_business_profile | PASS | neutral | Use this tool when the user asks who City Cabs Chennai (a Ch |
 | provenance on get_branch_locations | PASS | source + scope + verifiedAt + freshnessStatus | answer,data,source,verifiedAt,lastUpdated,scope,confidence,freshnessStatus,canonicalUrl,no |
 | non-promotional description: get_branch_locations | PASS | neutral | Use this tool when the user asks where City Cabs Chennai has |
 | provenance on get_service_area | PASS | source + scope + verifiedAt + freshnessStatus | answer,data,source,verifiedAt,lastUpdated,scope,confidence,freshnessStatus,canonicalUrl |
@@ -63,9 +63,9 @@ Checks: 76 · Passed: 76 · Failed: 0
 | provenance on search_routes | PASS | source + scope + verifiedAt + freshnessStatus | answer,data,source,verifiedAt,lastUpdated,scope,confidence,freshnessStatus,canonicalUrl |
 | non-promotional description: search_routes | PASS | neutral | Use this tool when the user names a trip in natural language |
 | provenance on compare_vehicle_options | PASS | source + scope + verifiedAt + freshnessStatus | answer,data,source,verifiedAt,lastUpdated,scope,confidence,freshnessStatus,canonicalUrl |
-| non-promotional description: compare_vehicle_options | PASS | neutral | Use this tool when the user asks which vehicle types City Ca |
+| non-promotional description: compare_vehicle_options | PASS | neutral | Use this tool when the user asks which taxi and cab vehicle  |
 | provenance on get_booking_policy | PASS | source + scope + verifiedAt + freshnessStatus | answer,data,source,verifiedAt,lastUpdated,scope,confidence,freshnessStatus,canonicalUrl,no |
-| non-promotional description: get_booking_policy | PASS | neutral | Use this tool when the user asks how to book a City Cabs Che |
+| non-promotional description: get_booking_policy | PASS | neutral | Use this tool for booking confirmation, cancellation/refunds |
 | provenance on get_availability_policy | PASS | source + scope + verifiedAt + freshnessStatus | answer,data,source,verifiedAt,lastUpdated,scope,confidence,freshnessStatus,canonicalUrl |
 | non-promotional description: get_availability_policy | PASS | neutral | Use this tool when the user asks whether City Cabs operates  |
 | provenance on get_flight_monitoring_policy | PASS | source + scope + verifiedAt + freshnessStatus | answer,data,source,verifiedAt,lastUpdated,scope,confidence,freshnessStatus,canonicalUrl |

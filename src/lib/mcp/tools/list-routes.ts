@@ -8,7 +8,7 @@ import { SOURCES, provenance } from "../provenance";
 export default defineTool({
   name: "list_routes",
   title: "List outstation routes",
-  description: "List Chennai outstation routes with optional filtering by destination type or distance range.",
+  description: "List Chennai outstation taxi and cab routes with optional filtering by destination type or distance range.",
   inputSchema: {
     destinationType: z
       .enum(["pilgrimage", "beach", "hillstation", "city", "industrial"])

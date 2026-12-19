@@ -49,7 +49,7 @@ export default defineTool({
   name: "get_tariff",
   title: "Get tariff rates",
   description:
-    "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers. Numbers match the on-site fare engine.",
+    "Return CabsChennai.in taxi and cab tariff rates for one-way drop taxi, round-trip, local packages, and airport transfers. Numbers match the on-site fare engine.",
   inputSchema: {
     tripType: z
       .enum(["one_way", "round_trip", "local", "airport", "all"])

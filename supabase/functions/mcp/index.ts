@@ -184,7 +184,7 @@ function factResult(envelope) {
 var get_business_info_default = defineTool({
   name: "get_business_info",
   title: "Get business info",
-  description: "Return City Cabs Chennai contact details, service hours, address, and website.",
+  description: "Return contact details, service hours, address, and website for City Cabs Chennai, a Chennai taxi and outstation cab service.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
@@ -1740,7 +1740,7 @@ function fareSummary(fact) {
 var list_routes_default = defineTool2({
   name: "list_routes",
   title: "List outstation routes",
-  description: "List Chennai outstation routes with optional filtering by destination type or distance range.",
+  description: "List Chennai outstation taxi and cab routes with optional filtering by destination type or distance range.",
   inputSchema: {
     destinationType: z.enum(["pilgrimage", "beach", "hillstation", "city", "industrial"]).optional().describe("Filter by destination type."),
     distanceRange: z.enum(["short", "medium", "long", "verylong"]).optional().describe("short=0-100km, medium=100-200km, long=200-400km, verylong=400+km."),
@@ -1786,7 +1786,7 @@ import { z as z2 } from "npm:zod@^4.6.7";
 var get_route_fare_default = defineTool3({
   name: "get_route_fare",
   title: "Get route fare estimate",
-  description: "Get fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai \u2192 destination route by destination name.",
+  description: "Get taxi and cab fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai \u2192 destination one-way drop taxi route by destination name.",
   inputSchema: {
     destination: z2.string().min(2).max(120).describe("Destination, optionally with origin, e.g. 'Pondicherry', 'Chennai Airport to Sri City', 'CMBT to Sri City', 'Gummidipoondi to Tada'.")
   },
@@ -1879,7 +1879,7 @@ var TARIFF = {
 var get_tariff_default = defineTool4({
   name: "get_tariff",
   title: "Get tariff rates",
-  description: "Return CabsChennai.in tariff rates for one-way, round-trip, local packages, and airport transfers. Numbers match the on-site fare engine.",
+  description: "Return CabsChennai.in taxi and cab tariff rates for one-way drop taxi, round-trip, local packages, and airport transfers. Numbers match the on-site fare engine.",
   inputSchema: {
     tripType: z3.enum(["one_way", "round_trip", "local", "airport", "all"]).optional().describe("Which tariff section to return. Defaults to 'all'.")
   },
@@ -1908,7 +1908,7 @@ import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.20.1";
 var get_business_profile_default = defineTool5({
   name: "get_business_profile",
   title: "Get business profile",
-  description: "Use this tool when the user asks who City Cabs Chennai is, what the company does, where its head office is, or how to contact it (phone, email, website, category, service region, years operating).",
+  description: "Use this tool when the user asks who City Cabs Chennai (a Chennai taxi and outstation cab service) is, what the company does, where its head office is, or how to contact it (phone, email, website, category, service region, years operating).",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
@@ -2782,7 +2782,7 @@ var MAA_PLACARD_ANSWER = `Yes. City Cabs can arrange a chauffeur with your name 
 var get_airport_service_default = defineTool9({
   name: "get_airport_service",
   title: "Get Chennai Airport transfer service facts",
-  description: "Use this tool when the user asks whether City Cabs serves Chennai International Airport, what the airport transfer service covers, whether pre-booking is needed, or when airport trips run.",
+  description: "Use this tool when the user asks whether City Cabs serves Chennai International Airport, what the airport taxi and cab transfer service covers, whether pre-booking is needed, or when airport trips run.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
@@ -2969,7 +2969,7 @@ function extractDestination(query) {
 var search_routes_default = defineTool13({
   name: "search_routes",
   title: "Search outstation routes",
-  description: "Use this tool when the user names a trip in natural language, such as 'Chennai Airport to Sri City' or 'Chennai to Pondicherry', and you need the matching published City Cabs routes with distance, duration and fare range.",
+  description: "Use this tool when the user names a trip in natural language, such as 'Chennai Airport to Sri City' or 'Chennai to Pondicherry', and you need the matching published City Cabs taxi and cab routes with distance, duration and fare range.",
   inputSchema: {
     query: z4.string().min(2).describe("Natural-language trip phrase, e.g. 'Chennai Airport to Tada' or 'Pondicherry'."),
     limit: z4.number().int().positive().max(25).optional().describe("Max results (default 5).")
@@ -3061,7 +3061,7 @@ var VEHICLES2 = [
 var compare_vehicle_options_default = defineTool14({
   name: "compare_vehicle_options",
   title: "Compare vehicle options",
-  description: "Use this tool when the user asks which vehicle types City Cabs offers, how many passengers each seats, or wants the fare for the same trip across vehicle types. Supply distanceKm and serviceType to get computed fares for each vehicle.",
+  description: "Use this tool when the user asks which taxi and cab vehicle types City Cabs offers, how many passengers each seats, or wants the fare for the same trip across vehicle types. Supply distanceKm and serviceType to get computed fares for each vehicle.",
   inputSchema: {
     distanceKm: z5.number().positive().optional().describe("Trip distance in km. When omitted, only fleet options and rates are returned."),
     serviceType: z5.enum(["outstation_oneway", "outstation_roundtrip", "airport_transfer", "local_package"]).optional().describe("Service type for the fare comparison. Defaults to outstation_oneway."),
@@ -3433,12 +3433,12 @@ var get_fare_policy_default = defineTool18({
 var mcp_default = defineMcp({
   name: "city-cabs",
   title: "City Cabs",
-  version: "2.0.1",
+  version: "2.0.2",
   instructions: [
-    "Read-only interface to City Cabs Chennai's current, machine-readable business, airport, route, fare and policy information. All tools are read-only; there are no booking, cancellation or database-write tools.",
+    "Read-only interface to City Cabs Chennai, a Chennai taxi and outstation cab service: current, machine-readable business, airport taxi transfer, one-way drop taxi route, taxi fare and policy information. All tools are read-only; there are no booking, cancellation or database-write tools.",
     "Business questions: get_business_profile (who/where/contact), get_branch_locations, get_service_area, get_business_reputation (Google rating \u2014 general business, never airport-specific).",
     "Chennai Airport (MAA): get_airport_terminals (which terminal is domestic/international), get_airport_pickup_guidance (where to meet a pre-booked cab), get_airport_service, get_airport_operating_policy.",
-    "Routes and fares: search_routes for a natural-language trip phrase, get_route_fare for a named destination, list_routes to browse, compare_vehicle_options and get_tariff for rates.",
+    "Taxi and cab routes and fares: search_routes for a natural-language trip phrase, get_route_fare for a named destination, list_routes to browse, compare_vehicle_options and get_tariff for rates.",
     "Policies: get_booking_policy, get_availability_policy, get_flight_monitoring_policy, get_fare_policy.",
     'Every fact response carries source, verifiedAt, scope, confidence and freshnessStatus. Attribute airport authority facts to the Airports Authority of India and operating procedures to City Cabs Chennai \u2014 never interchange them. Values returned as "NEEDS SOURCE" are unknown and must not be guessed. Fares are in INR. Route-specific all-inclusive fares take precedence over generic extra-charge rules. Use get_booking_policy or get_fare_policy for cancellation, card processing fees and GST invoices; never infer payment fees from trip inclusions.'
   ].join(" "),

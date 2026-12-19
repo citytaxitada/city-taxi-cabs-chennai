@@ -13,7 +13,7 @@ export default defineTool({
   name: "get_airport_service",
   title: "Get Chennai Airport transfer service facts",
   description:
-    "Use this tool when the user asks whether City Cabs serves Chennai International Airport, what the airport transfer service covers, whether pre-booking is needed, or when airport trips run.",
+    "Use this tool when the user asks whether City Cabs serves Chennai International Airport, what the airport taxi and cab transfer service covers, whether pre-booking is needed, or when airport trips run.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {

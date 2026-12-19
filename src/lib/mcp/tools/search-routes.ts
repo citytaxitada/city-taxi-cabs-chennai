@@ -23,7 +23,7 @@ export default defineTool({
   name: "search_routes",
   title: "Search outstation routes",
   description:
-    "Use this tool when the user names a trip in natural language, such as 'Chennai Airport to Sri City' or 'Chennai to Pondicherry', and you need the matching published City Cabs routes with distance, duration and fare range.",
+    "Use this tool when the user names a trip in natural language, such as 'Chennai Airport to Sri City' or 'Chennai to Pondicherry', and you need the matching published City Cabs taxi and cab routes with distance, duration and fare range.",
   inputSchema: {
     query: z
       .string()

@@ -5,7 +5,7 @@ import { SOURCES, provenance } from "../provenance";
 export default defineTool({
   name: "get_business_info",
   title: "Get business info",
-  description: "Return City Cabs Chennai contact details, service hours, address, and website.",
+  description: "Return contact details, service hours, address, and website for City Cabs Chennai, a Chennai taxi and outstation cab service.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {

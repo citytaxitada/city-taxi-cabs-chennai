@@ -7,7 +7,7 @@ import { SOURCES, provenance } from "../provenance";
 export default defineTool({
   name: "get_route_fare",
   title: "Get route fare estimate",
-  description: "Get fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai → destination route by destination name.",
+  description: "Get taxi and cab fare estimates (sedan, SUV, Innova Crysta, tempo/maxi cab) for a Chennai → destination one-way drop taxi route by destination name.",
   inputSchema: {
     destination: z.string().min(2).max(120).describe("Destination, optionally with origin, e.g. 'Pondicherry', 'Chennai Airport to Sri City', 'CMBT to Sri City', 'Gummidipoondi to Tada'."),
   },
