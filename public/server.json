@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "in.cabschennai/city-cabs",
+  "title": "City Taxi & Cabs Chennai",
+  "description": "Chennai taxi and cab fares, airport taxi transfers, outstation drop taxi routes, booking policies.",
+  "version": "2.0.3",
+  "websiteUrl": "https://cabschennai.in",
+  "icons": [
+    {
+      "src": "https://cabschennai.in/city-cabs-logo-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ihgybpoknhzdaqcbaytl.supabase.co/functions/v1/mcp"
+    }
+  ]
+}

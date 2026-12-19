@@ -9,6 +9,7 @@ const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
+import { buildReservationMarkup } from "./reservationMarkup.ts";
 
 interface BookingData {
   id: string;
@@ -415,6 +416,17 @@ serve(async (req) => {
     // Get vehicle type display name
     const vehicleTypeName = bookingData.vehicles?.name || 'Vehicle will be assigned';
 
+    // Machine-readable summary of this booking for mail clients that read it.
+    const reservationMarkup = buildReservationMarkup({
+      reference: bookingData.booking_reference,
+      customerName: bookingData.customer_name,
+      pickupDate: bookingData.pickup_date,
+      pickupTime: bookingData.pickup_time,
+      pickup: pickupText,
+      dropoff: dropoffText,
+      fare: fareVerified ? displayFare : null,
+    });
+
     // Professional Customer Confirmation Email - Enhanced Design
     const customerEmailHtml = `
       <!DOCTYPE html>
@@ -423,6 +435,7 @@ serve(async (req) => {
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Booking Confirmed - City Cabs Chennai</title>
+        ${reservationMarkup}
       </head>
       <body style="margin: 0; padding: 0; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; background-color: #f8fafc;">
         <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">

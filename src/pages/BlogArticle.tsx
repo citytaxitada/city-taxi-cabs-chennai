@@ -237,7 +237,7 @@ const BlogArticle = () => {
                 className="w-full h-64 md:h-96 object-cover rounded-lg"
                 loading="eager"
                 decoding="async"
-                fetchPriority="high"
+                {...{ fetchpriority: "high" }}
               />
             </header>
 

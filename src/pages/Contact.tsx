@@ -795,7 +795,7 @@ export default function Contact() {
           <CardTitle className="text-base text-primary">Wide Coverage</CardTitle>
          </CardHeader>
          <CardContent className="p-6 pt-0 text-sm text-muted-foreground text-justify">
-          3 physical offices plus 350+ Tamil Nadu locations served. Outstation reach across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry — round-trip or one-way, plus one-way drops into Kerala.
+          4 physical offices plus 350+ Tamil Nadu locations served. Outstation reach across Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry — round-trip or one-way, plus one-way drops into Kerala.
          </CardContent>
         </Card>
        </div>

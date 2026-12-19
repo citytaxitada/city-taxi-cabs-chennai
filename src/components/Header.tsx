@@ -146,7 +146,7 @@ const Header = () => {
               height="64"
               loading="eager"
               decoding="async"
-              fetchPriority="high"
+              {...{ fetchpriority: "high" }}
             />
           </span>
           <div className="flex min-w-0 flex-col justify-center">

@@ -80,7 +80,7 @@ banned('2. Driver details SLA must be 60–90 min before pickup (or 21:00 IST)',
 ]);
 
 // 3. Physical branches vs service hubs ------------------------------------
-banned('3. No multi-branch network claims (3 physical offices only)', [
+banned('3. No multi-branch network claims (4 physical offices only)', [
   /\b(6|six|5|five|4|four|3|three)[\s-]?branch(es)?\s+(network|across|in)/i,
   /\bbranch\s+network\s+(of|covering)\s+(3|4|5|6|three|four|five|six)/i,
   /(Ponneri|Sullurupeta|Naidupeta|Gudur|Nellore)\s+Branch\b/,
@@ -183,7 +183,8 @@ requires('8. llms.txt states the verified operating facts', 'public/llms.txt', [
   /30 minutes of complimentary waiting/,
   /60 minutes for international/,
   /60–90 minutes before the scheduled pickup/,
-  /Physical offices \(3\)/,
+  /Physical offices \(4\)/,
+  /NH16, near ILARA Hotels & Spa, Sullurupeta, Tada, Sri City, Andhra Pradesh 524401/,
   /KAT Complex, 221, GNT Rd, Gummidipoondi/,
   /NOT branch offices/,
   /Sedan ₹15\/km, SUV ₹22\/km/,

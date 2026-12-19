@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet";
-import { siteConfig } from "@/config/seoConfig";
+import { siteConfig, companyNAP } from "@/config/seoConfig";
 import { HREFLANG_LOCALES, buildHreflangUrl } from "@/config/hreflangLocales";
 import { serializeGraph } from "@/lib/schemaSerializer";
 
@@ -69,6 +69,26 @@ const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination 
     "result": taxiReservation,
   };
 
+  // Route pages only: a WhatsApp enquiry pre-filled with this page's trip.
+  // The homepage action lives in index.html; no fare is stated here.
+  const whatsappAction = destination
+    ? {
+        "@context": "https://schema.org",
+        "@type": "CommunicateAction",
+        "name": `Ask about a ${originCity || "Chennai"} to ${destination} cab on WhatsApp`,
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": `https://wa.me/${companyNAP.telephone.replace(/\D/g, "")}?text=${encodeURIComponent(
+            `Hi City Cabs, I need a cab from ${originCity || "Chennai"} to ${destination}.`,
+          )}`,
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform",
+          ],
+        },
+      }
+    : null;
+
 
   return (
     <Helmet>
@@ -108,6 +128,7 @@ const SEOHead = ({ path, dateModified, noIndex = false, originCity, destination 
 
       {/* Per-route booking-intent schema. Unique per URL when destination is set. */}
       <script type="application/ld+json">{serializeGraph(reserveAction)}</script>
+      {whatsappAction && <script type="application/ld+json">{serializeGraph(whatsappAction)}</script>}
     </Helmet>
   );
 };

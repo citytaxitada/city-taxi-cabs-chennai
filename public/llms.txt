@@ -7,8 +7,8 @@ Founded 2015. 24/7 service on advance booking. 05:00–22:00 human dispatch/supp
 ## Operating facts (authoritative)
 These values mirror the project's canonical fact sources and the published policy pages. Where a page and this file appear to differ, the published policy page governs.
 
-- Physical offices (3): Anna Nagar head office — #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101; Sri City branch — near Krea University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646; Gummidipoondi branch — KAT Complex, 221, GNT Rd, Gummidipoondi, Tamil Nadu 601201.
-- Service and stationed-fleet operating hubs (NOT branch offices, no separate premises): Gummidipoondi, Ponneri, Tada, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA).
+- Physical offices (4): Anna Nagar head office — #W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101; Sri City branch — near Krea University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646; Gummidipoondi branch — KAT Complex, 221, GNT Rd, Gummidipoondi, Tamil Nadu 601201; Tada branch (Google Business Profile name "Sri City Cabs Chennai") — NH16, near ILARA Hotels & Spa, Sullurupeta, Tada, Sri City, Andhra Pradesh 524401.
+- Service and stationed-fleet operating hubs (NOT branch offices, no separate premises): Ponneri, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA).
 - Service boundary: Tamil Nadu, Andhra Pradesh, Karnataka and Puducherry. Kerala is drop-off only — no Kerala-origin pickup and no Kerala local service.
 - Chennai Airport (MAA) terminals: Terminal 1 and Terminal 4 handle domestic flights; Terminal 2 (Anna International Terminal) handles international flights.
 - Chennai Airport pickup: follow the current airport pickup instructions for West MLCP. The terminals are connected to West MLCP and cab/taxi service counters are near the West MLCP ground-floor entrance. PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. There is no fixed pillar or bay number.
@@ -108,7 +108,11 @@ These values mirror the project's canonical fact sources and the published polic
 
 ## About & Contact
 - [About City Cabs](/about): Company background, founder, fleet, trust signals and E-E-A-T credentials.
-- [Contact](/contact): Two physical offices (Anna Nagar HQ, Sri City branch), stationed-fleet operating hubs, phone, WhatsApp, email, 24/7 booking number.
+- [Contact](/contact): Four physical offices (Anna Nagar HQ, Sri City branch, Gummidipoondi branch, Tada branch), stationed-fleet operating hubs, phone, WhatsApp, email, 24/7 booking number.
+
+## AI assistant access (MCP)
+- [City Taxi & Cabs Chennai MCP server](https://ihgybpoknhzdaqcbaytl.supabase.co/functions/v1/mcp): Public read-only Model Context Protocol endpoint (streamable HTTP, no sign-in) for Chennai taxi and cab fares, airport taxi transfers, outstation drop taxi routes, tariff, branches and booking policies. It has no booking, cancellation or payment tools.
+- [MCP registry manifest](https://cabschennai.in/server.json): Server name, version and endpoint in the MCP registry format.
 
 ## Optional
 - [Privacy Policy](/privacy-policy): How we handle and protect customer data.
