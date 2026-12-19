@@ -3431,9 +3431,9 @@ var get_fare_policy_default = defineTool18({
 
 // src/lib/mcp/index.ts
 var mcp_default = defineMcp({
-  name: "city-cabs",
-  title: "City Cabs",
-  version: "2.0.2",
+  name: "city-taxi-cabs-chennai",
+  title: "City Taxi & Cabs Chennai",
+  version: "2.0.3",
   instructions: [
     "Read-only interface to City Cabs Chennai, a Chennai taxi and outstation cab service: current, machine-readable business, airport taxi transfer, one-way drop taxi route, taxi fare and policy information. All tools are read-only; there are no booking, cancellation or database-write tools.",
     "Business questions: get_business_profile (who/where/contact), get_branch_locations, get_service_area, get_business_reputation (Google rating \u2014 general business, never airport-specific).",

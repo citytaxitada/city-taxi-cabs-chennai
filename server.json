@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "in.cabschennai/city-cabs",
-  "title": "City Cabs",
+  "title": "City Taxi & Cabs Chennai",
   "description": "Chennai taxi and cab fares, airport taxi transfers, outstation drop taxi routes, booking policies.",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "websiteUrl": "https://cabschennai.in",
   "icons": [
     {

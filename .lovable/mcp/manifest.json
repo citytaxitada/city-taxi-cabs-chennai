@@ -7,9 +7,9 @@
   },
   "mcp": {
     "server": {
-      "name": "city-cabs",
-      "version": "2.0.2",
-      "title": "City Cabs"
+      "name": "city-taxi-cabs-chennai",
+      "version": "2.0.3",
+      "title": "City Taxi & Cabs Chennai"
     },
     "tools": [
       {
