@@ -1,5 +1,12 @@
 # Airport corridor hub
 
+# FGAIR identity integration
+
+- [x] Add the unchanged official badge below the fold with a safe link to the verified public registration record.
+- [x] Share accurate Blue registration details across MCP instructions, business profile and llms.txt; preserve read-only tools.
+- [x] Extract 18-tool manifest; final suite 485 tests passed, desktop/mobile badge and safe verification link checked, production performance gates passed unchanged. Local asset rendering used the verified CDN response because localhost does not proxy image delivery.
+- [ ] Republish to activate MCP 2.0.4 and homepage badge; exact field Core Web Vitals require post-publication measurement.
+
 - [x] Add the eight two-way MAA corridors to /airport-transfers from canonical fares, with matching raw HTML.
 - [ ] Add Booking.com stay links to corridor hotels — waiting on CJ approval and the owner's tracking link.
 

@@ -1,4 +1,5 @@
 import { defineMcp } from "@lovable.dev/mcp-js";
+import { aiRegistration } from "../../data/aiRegistration";
 
 // v1 tools — names and input schemas preserved for backward compatibility.
 import getBusinessInfo from "./tools/get-business-info";
@@ -31,8 +32,9 @@ import getFarePolicy from "./tools/get-fare-policy";
 export default defineMcp({
   name: "city-taxi-cabs-chennai",
   title: "City Taxi & Cabs Chennai",
-  version: "2.0.3",
+  version: "2.0.4",
   instructions: [
+    `AI assistant identity record: ${aiRegistration.registry}, registration ${aiRegistration.registrationNumber}, ${aiRegistration.level}. Verify at ${aiRegistration.verificationUrl}. ${aiRegistration.assuranceNote} Registry record version ${aiRegistration.registryRecordVersion} is separate from the MCP software version.`,
     "Read-only interface to City Cabs Chennai, a Chennai taxi and outstation cab service: current, machine-readable business, airport taxi transfer, one-way drop taxi route, taxi fare and policy information. All tools are read-only; there are no booking, cancellation or database-write tools.",
     "Business questions: get_business_profile (who/where/contact), get_branch_locations, get_service_area, get_business_reputation (Google rating — general business, never airport-specific).",
     "Chennai Airport (MAA): get_airport_terminals (which terminal is domestic/international), get_airport_pickup_guidance (where to meet a pre-booked cab), get_airport_service, get_airport_operating_policy.",

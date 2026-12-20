@@ -1,5 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { businessFacts, yearsInBusiness } from "../../../data/businessFacts";
+import { aiRegistration } from "../../../data/aiRegistration";
 import { SOURCES, factResult, withProvenance } from "../provenance";
 
 export default defineTool({
@@ -16,6 +17,7 @@ export default defineTool({
       legalName: businessFacts.legalName,
       officialWebsite: businessFacts.website,
       businessCategory: "Taxi and outstation cab service (TaxiService / LocalBusiness)",
+      aiRegistration: { ...aiRegistration },
       headOffice: {
         name: hq.name,
         street: hq.street,

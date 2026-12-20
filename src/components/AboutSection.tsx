@@ -1,5 +1,7 @@
 import { Car, Shield, Clock, Award } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { aiRegistration } from "@/data/aiRegistration";
+import registrationBadge from "@/assets/fgair-registration-badge.svg.asset.json";
 const AboutSection = () => {
   return <section id="about" className="py-16 bg-background">
       <div className="container px-4">
@@ -7,6 +9,32 @@ const AboutSection = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-6">
             About City Cabs Chennai
           </h2>
+          <div className="not-prose flex flex-col sm:flex-row items-center gap-4 rounded-lg border bg-card p-4 mb-4">
+            <img
+              src={registrationBadge.url}
+              width={150}
+              height={150}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="w-[150px] h-[150px] shrink-0"
+              alt={`${aiRegistration.agentName}, Blue level on First Global AI Registry`}
+            />
+            <div className="min-w-0 text-center sm:text-left">
+              <h3 className="text-lg font-semibold">AI-connected taxi information</h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                Our public, read-only MCP service shares taxi fares, airport guidance and booking policies with compatible AI assistants.
+              </p>
+              <p className="text-sm mt-2">FGAIR registration: {aiRegistration.registrationNumber} · {aiRegistration.level}</p>
+              <p className="text-xs text-muted-foreground mt-1">{aiRegistration.assuranceNote}</p>
+              <a
+                href={aiRegistration.verificationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center text-sm font-medium text-primary underline underline-offset-4"
+              >Verify FGAIR registration (opens in a new tab)</a>
+            </div>
+          </div>
           <div className="prose prose-lg max-w-none mb-12">
             <p className="text-muted-foreground text-justify mb-8">Welcome to City Cabs Chennai, your trusted partner for reliable and comfortable outstation cab services in Chennai. With years of experience in the transportation industry, we have established ourselves as one of the most dependable cab service providers in Tamil Nadu. Our Sri City branch serves the Sri City industrial area, and our Gummidipoondi branch (KAT Complex, GNT Rd) with its stationed fleet covers the northern corridor.</p>
             

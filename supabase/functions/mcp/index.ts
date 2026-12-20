@@ -5,6 +5,20 @@
 // src/lib/mcp/index.ts
 import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.1";
 
+// src/data/aiRegistration.ts
+var aiRegistration = {
+  registry: "First Global AI Registry",
+  agentName: "City Taxi & Cabs Chennai AI Assistant",
+  registrationNumber: "0091-10116-012-1002",
+  level: "Blue \xB7 Basic Registration",
+  status: "Registered",
+  category: "Transportation & Fleet Management",
+  registeredOn: "2026-12-20",
+  registryRecordVersion: "1",
+  verificationUrl: "https://firstglobalairegistry.org/agent/0091-10116-012-1002",
+  assuranceNote: "Basic registration is an identity record, not an endorsement or technical certification."
+};
+
 // src/lib/mcp/tools/get-business-info.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.1";
 
@@ -1918,6 +1932,7 @@ var get_business_profile_default = defineTool5({
       legalName: businessFacts.legalName,
       officialWebsite: businessFacts.website,
       businessCategory: "Taxi and outstation cab service (TaxiService / LocalBusiness)",
+      aiRegistration: { ...aiRegistration },
       headOffice: {
         name: hq2.name,
         street: hq2.street,
@@ -3433,8 +3448,9 @@ var get_fare_policy_default = defineTool18({
 var mcp_default = defineMcp({
   name: "city-taxi-cabs-chennai",
   title: "City Taxi & Cabs Chennai",
-  version: "2.0.3",
+  version: "2.0.4",
   instructions: [
+    `AI assistant identity record: ${aiRegistration.registry}, registration ${aiRegistration.registrationNumber}, ${aiRegistration.level}. Verify at ${aiRegistration.verificationUrl}. ${aiRegistration.assuranceNote} Registry record version ${aiRegistration.registryRecordVersion} is separate from the MCP software version.`,
     "Read-only interface to City Cabs Chennai, a Chennai taxi and outstation cab service: current, machine-readable business, airport taxi transfer, one-way drop taxi route, taxi fare and policy information. All tools are read-only; there are no booking, cancellation or database-write tools.",
     "Business questions: get_business_profile (who/where/contact), get_branch_locations, get_service_area, get_business_reputation (Google rating \u2014 general business, never airport-specific).",
     "Chennai Airport (MAA): get_airport_terminals (which terminal is domestic/international), get_airport_pickup_guidance (where to meet a pre-booked cab), get_airport_service, get_airport_operating_policy.",
