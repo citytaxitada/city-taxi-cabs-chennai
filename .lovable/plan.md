@@ -1,90 +1,63 @@
-# Truth Reconciliation Report — read-only audit (nothing changed)
+# Apply two owner-confirmed facts: Rameswaram routes and Sri City airport parking
 
-Verdict: the 14-description plan must not be built as written. Its target pages are either redirected or hidden from search, and several planned figures conflict with published facts.
+Both answers are saved to project memory. Nothing else from the audit is included here; the other blockers stay open until you decide them.
 
-## 1. Canonical mapping of the 14 stored descriptions (BLOCKER)
+## Fact 1 — Chennai / Chennai Airport ↔ Rameswaram (both directions)
 
-Live check of cabschennai.in, `src/data/keepTnSlugs.ts`, `TNLocationPage.tsx` L625-635, `scripts/lib/tn-retired-slugs.mjs`.
+- Via Pudukkottai and Karaikudi: 540 km, 10 hours.
+- Via Madurai: 610 km, 11 hours.
 
-| DB slug (`tn_locations`) | Live result at /tamil-nadu/{slug} | Real public page | Status |
-| --- | --- | --- | --- |
-| chennai/t-nagar, anna-nagar, guindy, mylapore, velachery | Redirect stub, noindex | /chennai/{same} (indexed, in sitemap) | CONFLICT: stored text never shown |
-| chennai/fort-tondiarpet | Redirect, noindex | /tamil-nadu/chennai (noindex); a separate /chennai/tondiarpet exists | CONFLICT |
-| cuddalore/virudhachalam | Redirect | /tamil-nadu/cuddalore (indexed) | CONFLICT |
-| dindigul/palani | Redirect | /tamil-nadu/dindigul (indexed) | CONFLICT |
-| mayiladuthurai/kuthalam | Redirect | /tamil-nadu/mayiladuthurai (noindex) | CONFLICT |
-| nagapattinam/thirukkuvalai | Redirect | /tamil-nadu/nagapattinam (indexed) | CONFLICT |
-| kanchipuram/sriperumbudur, madurai/madurai-west, ramanathapuram/rameswaram | 200, self-canonical, noindex,follow, not in sitemap | same | Stored text only after page loads; raw HTML uses a build formula |
-| mayiladuthurai (district) | 200, noindex,follow | same | same |
+Where a page can show only one figure (page heading, route card, tariff table, schema distance), it will show the shorter option, "540 km, about 10 hours", and the text beside it will name both options. Say so if you prefer 610 km as the headline.
 
-No homepage fallback was found on any of the 14. None is indexable, so rewriting these 14 descriptions cannot change a search snippet. The stored titles also say "Chennai Airport to X", while the pages are headed "Chennai to X" (intent mismatch).
+### Old figures found this turn, all to be replaced
 
-## 2. Distance and time
-
-| Place | Planned | Published now | Source key | Status |
-| --- | --- | --- | --- | --- |
-| T. Nagar ↔ MAA | 14 km | 11 km, 28/39 min | `localityAirportFacts.ts` (centroid model, /chennai/t-nagar); DB FAQ 12-15 | CONFLICT |
-| Anna Nagar ↔ MAA | 18 km | 14 km, 35/49 min | same; DB FAQ 17-20 | CONFLICT |
-| Velachery ↔ MAA | 10.5 km | 8 km (locality page) vs 14 km (`vite-plugin-prerender.mjs` L94, L108, /airport-transfers) vs DB 10-12 | — | CONFLICT, two indexed pages disagree |
-| Mylapore ↔ MAA | 16 km | 14 km (model) vs 15 km (`chennaiLocalities.ts` L684) vs DB 14-18 | — | CONFLICT |
-| Guindy ↔ MAA | 7.5 km | 8 km (model and L268); DB FAQ 5-7 | — | CONFLICT |
-| Fort Tondiarpet ↔ MAA | 22 km | Tondiarpet 24 km (model); DB 25-30 | — | UNVERIFIED (different place name) |
-| Egmore ↔ MAA | 18 km | 16 km, sedan ₹1,000 / SUV ₹1,700 | model, `chennaiLocalities.ts` L718 | CONFLICT |
-| Rameswaram | 560 km | 580 km / 9.5 h (`allRoutes.ts` chennai-rameswaram, route page, llms.txt L81) vs 560 km / 9 h (`destinationKnowledge.ts` L920, L957) | — | CONFLICT inside the site |
-| Madurai West | — | Madurai 460 km / 7.5 h (`allRoutes.ts`); DB FAQ 455 km from MAA | no Madurai West endpoint source | UNVERIFIED |
-| Palani 485, Virudhachalam 230, Kuthalam 290, Thirukkuvalai 320 | as listed | Only AI-written DB FAQs (Palani 485, Virudhachalam 215); Thirukkuvalai 320 equals the Nagapattinam town figure | none | UNVERIFIED |
-| Mayiladuthurai | 280 km | DB 285 km, "ECR or NH36" | none in code | UNVERIFIED |
-| Sriperumbudur | 45 km | City origin 45 km / 1 h (`allRoutes.ts`); from MAA 35 km (DB FAQ only) | — | PASS for city; MAA UNVERIFIED |
-
-The locality airport distances are a straight-line model x 1.25, not measured road distance. No planned locality figure can be called exact.
-
-## 3. Fares and inclusions
-
-| Item | Values found | Status |
+| Place | Now | Becomes |
 | --- | --- | --- |
-| Rameswaram one-way sedan | Page ₹10,500-12,000 "Fixed fare" (`allRoutes.ts`); booking engine 580 x ₹15 + ₹500 + ₹150 = ₹9,350 (`pricing.ts` L53); FAQ "toll ₹800-1,000 and bata extra" (`routeContent.ts` L106); packages ₹22,000 "inclusive" (`destinationKnowledge.ts` L542, L963) vs ₹22,500 (`routeContent.ts` L108) vs ₹18,500 (L74) | CONFLICT |
-| Madurai | Route and fare page agree on ₹8,500 / ₹12,000; engine ₹7,550; toll ₹600-800 (`routeContent.ts` L73) vs ~₹820 (`fareDestinations.ts` L269); route description says "Fixed fare", fare page says "Toll & bata extra"; night bata ₹400 (L75) vs ₹500/day | CONFLICT |
-| Sriperumbudur from city | Page ₹1,500 "Fixed"; engine applies 130 km minimum = ₹2,600; payment floor ₹1,950 (`fareFloor.ts` L101); taluk page shows ₹2,200 (Kanchipuram fare) | CONFLICT, online payment at ₹1,500 would be refused |
-| Sriperumbudur from MAA | Slab up to 35 km: sedan ₹1,500, SUV ₹1,800, only if 35 km is true | UNVERIFIED |
-| Chennai → Sri City | ₹3,000 / 4,500 / 5,500 / 10,500, toll, permit, GST, parking, bata included (`canonicalFacts.ts` CHENNAI_SRI_CITY) | PASS |
-| Sri City → Chennai | Same inclusions but parking not named (`reverseRouteContent.ts` L243) | Minor gap |
-| MAA → Sri City | All-inclusive pin, 90 km, 2 h 30; general rule says airport pickup parking is extra (`airportFacts.ts` MAA_PICKUP_ACCESS_CHARGE) | CONFLICT, owner to confirm |
-| MAA → Pondicherry | ₹3,200 / 4,800 / 5,500, airport parking, toll, permit included, owner-confirmed 6 Nov | PASS; general rule needs a stated exception |
-| Airport floor | ₹800 sedan up to 15 km, ₹1,500 SUV up to 15 km (`pricing.ts` L68-82, `fareFloor.ts` L15) | PASS |
-| Stored tariff rows | Sedan 10 km ₹700 (below floor); Crysta ₹27/km one-way vs ₹21 and 250 km minimum in code; Tempo ₹23 vs ₹24; waiting ₹100/h vs Pondicherry ₹150/h | CONFLICT; rows look unused by the site (UNVERIFIED) |
-| Stored descriptions | "from ₹14/km" on one-way trips; one-way is ₹15, ₹14 is round trip | CONFLICT |
-| Area route cards | Tirupati ₹3,400 (`chennaiLocalities.ts` L68, L682) vs owner ₹3,500; Tondiarpet airport "₹800-1,000" (L366) vs ₹1,200 | CONFLICT |
+| `src/data/allRoutes.ts` chennai-rameswaram | 580 km, 9.5 hours | 540 km, 10 hours |
+| `src/data/routeContent.ts` L103, L106 | "580 km drive takes around 9.5 hours" | both options stated |
+| `src/data/destinationKnowledge.ts` L910, L920, L957 | 560 km, 9 hours via Trichy and Madurai | both options stated; via Madurai is 610 km, 11 hours |
+| `src/pages/Tariff.tsx` L255 | km: 580 | 540 |
+| `src/data/chennaiLocalities.ts` L772 | 550 km | 540 km |
+| `public/llms.txt` L81 | 580 km | 540 km via Pudukkottai–Karaikudi, 610 km via Madurai |
+| Stored location text, `ramanathapuram/kadaladi` content row | "550km journey" | 540 km |
 
-## 4. Airport policy
+Route page title, description, heading and prebuilt HTML read from `allRoutes.ts`, so they follow automatically and stay identical between the raw page and the loaded page.
 
-| Rule | Source | Finding | Status |
-| --- | --- | --- | --- |
-| "24/7 metered airport transfers" | `vite-plugin-prerender.mjs` L92 | Live in /airport-transfers raw HTML, once | CONFLICT |
-| Flight monitoring, eligible pre-booked only | `airportFacts.ts` L64 | 13 of 14 stored rows promise "flight tracking" and "meet & greet" without condition; `routeContent.ts` L71 "Free flight tracking" | CONFLICT |
-| Placard 6 hours ahead | `airportFacts.ts` L93 | Code pages correct; stored rows unconditional | CONFLICT (stored) |
-| Waiting 30 / 60 min, West MLCP, T1/T4/T2 | `airportFacts.ts`, `airportAnswers.ts` | Consistent | PASS |
-| Desk 05:00-22:00 | memory, `businessFacts` | Route descriptions say "Instant 24/7 confirm"; taluk formula "24/7 booking with drivers" | CONFLICT |
+### How it is kept from drifting again
 
-## 5. Heading, answer, FAQ, schema
+- New small module `src/data/rameswaramFacts.ts` holding the two options (distance, hours, via) for Chennai city, Chennai Airport and the reverse direction. `allRoutes.ts`, `routeContent.ts`, `destinationKnowledge.ts` and the Tariff row read from it, following the same pattern as `bangaloreFacts.ts`.
+- One test: the registry, route FAQ text and destination guide all carry 540/10 and 610/11, and no public source file contains 560 km or 580 km next to Rameswaram.
+- One rule added to the project rules for this module.
 
-- /tamil-nadu/chennai: title and heading read "Chennai to Chennai"; description ends "drivers, ." (broken formula, several district pages).
-- Stored FAQs on the 4 live TN pages call a within-city airport ride an "outstation one-way cab".
-- `TNLocationPage.tsx` L475-510 emits a LocalBusiness per location with the Anna Nagar office address and the town's coordinates; L578 emits FAQPage from stored AI-written FAQs. Both only on noindex pages. CONFLICT with the "no locality branches" rule.
-- Not checked this turn: sitewide @id uniqueness and JSON validity. UNVERIFIED.
+### Deliberately not changed
 
-## 6. Metadata duplication and Search Console
+- Fares. The page shows ₹10,500 sedan and ₹15,000 SUV; you have not confirmed a new fare, and online quotes are calculated from the measured road distance, not from this figure. The fare-versus-quote gap and the three package prices (₹22,000, ₹22,500, ₹18,500) remain open blockers.
+- Madurai → Rameswaram "170 km" and other local distances around Rameswaram.
+- No new Rameswaram → Chennai page is created; none exists today. The reverse figures are stored so any future page or assistant answer uses them.
 
-- The five retired Chennai stubs carry the same title and description as their /chennai pages, correctly canonicalised and noindex. PASS.
-- All /chennai/* descriptions share one template differing only by place name. Near-duplicate, out of scope.
-- Full sitewide duplicate scan was not run (it needs a build). UNVERIFIED.
-- Search Console, 21 Nov-18 Dec: 359 clicks, 36,312 impressions; AI Overviews and AI Mode combined 127 clicks, 7,391 impressions (already inside the totals). Top pages are /tariff, home, Kanchipuram route. None of the 14 URLs appears. No report was attached and no query-by-page data exists for these URLs, so no query-to-URL claim can be made.
+## Fact 2 — Chennai Airport → Sri City fixed fare includes airport parking
 
-## Corrected recommendation (for approval, not applied)
+Sri City pages already say parking is included (`src/pages/SriCity.tsx` L198, L403; `src/data/sriCityHubPages.ts` L102). The contradiction is the general airport sentence "airport pickup parking and toll are extra at actuals" (`src/data/airportFacts.ts`, shown in the airport explorer via `src/data/airportCorridors.ts` L252).
 
-1. Drop the rewrite of the 10 redirected rows. Rewrite only the 4 live rows, with no distances, no ₹14/km, conditional flight monitoring and placard wording, outbound "Chennai to X" intent.
-2. Fix indexed pages first: remove "metered" (prerender L92); settle Velachery 8 vs 14 km; settle Rameswaram 560 vs 580 km; replace "Fixed fare" and "Instant 24/7 confirm" in the route description formula in React and prerender together.
-3. Owner decisions needed: Rameswaram and Madurai fare basis (page fare vs engine); Sriperumbudur ₹1,500 vs 130 km minimum; whether MAA → Sri City includes airport parking; Rameswaram package price.
-4. Repair the "Chennai to Chennai" and "drivers, ." formula output.
-5. Remove per-location LocalBusiness and stored-FAQ schema from `TNLocationPage.tsx`.
-6. Align or retire the stored tariff rows after confirming they are unused.
-7. Tests for each fix, `bun run test`, build. No publish.
+- Add one exception sentence to `airportFacts.ts`: owner-published all-inclusive airport fares (Sri City, Pondicherry, Tirupati, Tirumala) already include airport parking.
+- Show it wherever the general pickup rule is shown, in the page and in the prebuilt HTML together.
+- Add "parking" to the Sri City → Chennai inclusion line in `src/data/reverseRouteContent.ts` L243 so both directions read the same.
+- Check the AI assistant airport policy answer and mirror the sentence there if the general rule appears; bump the assistant version only if its output changes.
+
+## Order and checks
+
+1. Rameswaram facts module, source edits, test.
+2. Airport parking exception, test that the sentence appears with the general rule.
+3. One stored-text update (kadaladi row), after showing you the before and after.
+4. `bun run test`, the existing prebuild audits, production build; confirm the homepage HTML stays under its 45 KB budget and raw/loaded titles and descriptions still match.
+5. Spot-check `/chennai-to-rameswaram-taxi`, `/tariff`, `/airport-transfers`, `/chennai-airport-to-sri-city` in the running site and in the prebuilt HTML.
+
+No publishing. The live site changes only when you publish afterwards.
+
+## Still open from the audit (not in this plan)
+
+- Rameswaram and Madurai page fare versus booking quote; "Fixed fare" versus "toll and bata extra".
+- Sriperumbudur ₹1,500 versus the 130 km minimum.
+- Velachery airport distance, 8 km versus 14 km.
+- The 14 stored descriptions (10 redirected, 4 hidden from search).
+- "metered" wording on `/airport-transfers`, "Chennai to Chennai" heading, per-location business schema, stored tariff rows.
