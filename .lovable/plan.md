@@ -1,88 +1,90 @@
-# Availability wording alignment: remove every "24/7" contradiction
+# Truth Reconciliation Report — read-only audit (nothing changed)
 
-## Goal
+Verdict: the 14-description plan must not be built as written. Its target pages are either redirected or hidden from search, and several planned figures conflict with published facts.
 
-Every surface states the same four facts, and nothing else changes (no fares, distances, travel times, URLs, schema types or layouts).
+## 1. Canonical mapping of the 14 stored descriptions (BLOCKER)
 
-1. Trips run 24/7 on advance booking.
-2. Immediate / app-style dispatch is not offered.
-3. Human desk and phone: 05:00–22:00 IST daily.
-4. 22:01–04:59 IST: online, WhatsApp and AI assistant booking only.
+Live check of cabschennai.in, `src/data/keepTnSlugs.ts`, `TNLocationPage.tsx` L625-635, `scripts/lib/tn-retired-slugs.mjs`.
 
-## What the scan found (confirmed this turn)
+| DB slug (`tn_locations`) | Live result at /tamil-nadu/{slug} | Real public page | Status |
+| --- | --- | --- | --- |
+| chennai/t-nagar, anna-nagar, guindy, mylapore, velachery | Redirect stub, noindex | /chennai/{same} (indexed, in sitemap) | CONFLICT: stored text never shown |
+| chennai/fort-tondiarpet | Redirect, noindex | /tamil-nadu/chennai (noindex); a separate /chennai/tondiarpet exists | CONFLICT |
+| cuddalore/virudhachalam | Redirect | /tamil-nadu/cuddalore (indexed) | CONFLICT |
+| dindigul/palani | Redirect | /tamil-nadu/dindigul (indexed) | CONFLICT |
+| mayiladuthurai/kuthalam | Redirect | /tamil-nadu/mayiladuthurai (noindex) | CONFLICT |
+| nagapattinam/thirukkuvalai | Redirect | /tamil-nadu/nagapattinam (indexed) | CONFLICT |
+| kanchipuram/sriperumbudur, madurai/madurai-west, ramanathapuram/rameswaram | 200, self-canonical, noindex,follow, not in sitemap | same | Stored text only after page loads; raw HTML uses a build formula |
+| mayiladuthurai (district) | 200, noindex,follow | same | same |
 
-- 234 lines in 78 files mention "24/7" with no advance-booking qualifier on the same line. Many are safe (approved title hook, or the qualifier sits on the next line); each is reviewed, not blindly replaced.
-- Already correct and left untouched: homepage metadata and opening hours 05:00–22:00 in `index.html`, the assistant instructions in `supabase/functions/chatbot/index.ts`, the MCP availability and airport policy tools, `businessFacts.ts`.
-- The "on demand" wording for 18+1 / 21+1 / 24+1 Tempo Travellers and the roof carrier means "on request", is owner-confirmed, and stays.
+No homepage fallback was found on any of the 14. None is indexable, so rewriting these 14 descriptions cannot change a search snippet. The stored titles also say "Chennai Airport to X", while the pages are headed "Chennai to X" (intent mismatch).
 
-## Phase 1 — Real contradictions (highest risk, 9 files)
+## 2. Distance and time
 
-| File | Now | Becomes |
+| Place | Planned | Published now | Source key | Status |
+| --- | --- | --- | --- | --- |
+| T. Nagar ↔ MAA | 14 km | 11 km, 28/39 min | `localityAirportFacts.ts` (centroid model, /chennai/t-nagar); DB FAQ 12-15 | CONFLICT |
+| Anna Nagar ↔ MAA | 18 km | 14 km, 35/49 min | same; DB FAQ 17-20 | CONFLICT |
+| Velachery ↔ MAA | 10.5 km | 8 km (locality page) vs 14 km (`vite-plugin-prerender.mjs` L94, L108, /airport-transfers) vs DB 10-12 | — | CONFLICT, two indexed pages disagree |
+| Mylapore ↔ MAA | 16 km | 14 km (model) vs 15 km (`chennaiLocalities.ts` L684) vs DB 14-18 | — | CONFLICT |
+| Guindy ↔ MAA | 7.5 km | 8 km (model and L268); DB FAQ 5-7 | — | CONFLICT |
+| Fort Tondiarpet ↔ MAA | 22 km | Tondiarpet 24 km (model); DB 25-30 | — | UNVERIFIED (different place name) |
+| Egmore ↔ MAA | 18 km | 16 km, sedan ₹1,000 / SUV ₹1,700 | model, `chennaiLocalities.ts` L718 | CONFLICT |
+| Rameswaram | 560 km | 580 km / 9.5 h (`allRoutes.ts` chennai-rameswaram, route page, llms.txt L81) vs 560 km / 9 h (`destinationKnowledge.ts` L920, L957) | — | CONFLICT inside the site |
+| Madurai West | — | Madurai 460 km / 7.5 h (`allRoutes.ts`); DB FAQ 455 km from MAA | no Madurai West endpoint source | UNVERIFIED |
+| Palani 485, Virudhachalam 230, Kuthalam 290, Thirukkuvalai 320 | as listed | Only AI-written DB FAQs (Palani 485, Virudhachalam 215); Thirukkuvalai 320 equals the Nagapattinam town figure | none | UNVERIFIED |
+| Mayiladuthurai | 280 km | DB 285 km, "ECR or NH36" | none in code | UNVERIFIED |
+| Sriperumbudur | 45 km | City origin 45 km / 1 h (`allRoutes.ts`); from MAA 35 km (DB FAQ only) | — | PASS for city; MAA UNVERIFIED |
+
+The locality airport distances are a straight-line model x 1.25, not measured road distance. No planned locality figure can be called exact.
+
+## 3. Fares and inclusions
+
+| Item | Values found | Status |
 | --- | --- | --- |
-| `src/pages/BestPractices.tsx` L268 | "24/7 Helpline" | Phone 05:00–22:00 IST; online and WhatsApp booking 24/7 |
-| `src/data/blogPosts.ts` L235 | "Call our 24/7 helpline" | Call the desk 05:00–22:00 IST or WhatsApp any time |
-| `src/data/blogPosts.ts` L314 | "Driver is positioned 15 minutes before landing" | Pre-booked airport trips are serviced 24/7, subject to booking confirmation; pickup follows the current West MLCP instructions |
-| `src/pages/Sullurupeta.tsx` L457 | "needs an immediate cab" | "needs a cab", followed by the existing pre-booked sentence |
-| `src/pages/CorporateCabChennai.tsx` L80 (spoken intro) | "24/7 availability" | "24/7 service on advance booking" |
-| `src/pages/ServicesPage.tsx`, `src/pages/TNLocationsIndex.tsx` (spoken intro) | "24/7 availability" | same phrase |
-| `src/components/HomepageQuickCallback.tsx` L70, `src/components/routes/QuickEnquiryForm.tsx` L106, `src/pages/Contact.tsx` L599, `src/pages/FareClusterPage.tsx` L350, `src/config/seoConfig.ts` L69 | call back "within 5 minutes" at any hour | "within 5 minutes during desk hours (05:00–22:00 IST); overnight requests are answered from 05:00" |
-| `src/pages/ChennaiToPondicherryOneWay.tsx` L100, `src/data/blogPosts.ts` L786 | driver details "within 2 / 5 minutes" | "after the booking is confirmed" |
+| Rameswaram one-way sedan | Page ₹10,500-12,000 "Fixed fare" (`allRoutes.ts`); booking engine 580 x ₹15 + ₹500 + ₹150 = ₹9,350 (`pricing.ts` L53); FAQ "toll ₹800-1,000 and bata extra" (`routeContent.ts` L106); packages ₹22,000 "inclusive" (`destinationKnowledge.ts` L542, L963) vs ₹22,500 (`routeContent.ts` L108) vs ₹18,500 (L74) | CONFLICT |
+| Madurai | Route and fare page agree on ₹8,500 / ₹12,000; engine ₹7,550; toll ₹600-800 (`routeContent.ts` L73) vs ~₹820 (`fareDestinations.ts` L269); route description says "Fixed fare", fare page says "Toll & bata extra"; night bata ₹400 (L75) vs ₹500/day | CONFLICT |
+| Sriperumbudur from city | Page ₹1,500 "Fixed"; engine applies 130 km minimum = ₹2,600; payment floor ₹1,950 (`fareFloor.ts` L101); taluk page shows ₹2,200 (Kanchipuram fare) | CONFLICT, online payment at ₹1,500 would be refused |
+| Sriperumbudur from MAA | Slab up to 35 km: sedan ₹1,500, SUV ₹1,800, only if 35 km is true | UNVERIFIED |
+| Chennai → Sri City | ₹3,000 / 4,500 / 5,500 / 10,500, toll, permit, GST, parking, bata included (`canonicalFacts.ts` CHENNAI_SRI_CITY) | PASS |
+| Sri City → Chennai | Same inclusions but parking not named (`reverseRouteContent.ts` L243) | Minor gap |
+| MAA → Sri City | All-inclusive pin, 90 km, 2 h 30; general rule says airport pickup parking is extra (`airportFacts.ts` MAA_PICKUP_ACCESS_CHARGE) | CONFLICT, owner to confirm |
+| MAA → Pondicherry | ₹3,200 / 4,800 / 5,500, airport parking, toll, permit included, owner-confirmed 6 Nov | PASS; general rule needs a stated exception |
+| Airport floor | ₹800 sedan up to 15 km, ₹1,500 SUV up to 15 km (`pricing.ts` L68-82, `fareFloor.ts` L15) | PASS |
+| Stored tariff rows | Sedan 10 km ₹700 (below floor); Crysta ₹27/km one-way vs ₹21 and 250 km minimum in code; Tempo ₹23 vs ₹24; waiting ₹100/h vs Pondicherry ₹150/h | CONFLICT; rows look unused by the site (UNVERIFIED) |
+| Stored descriptions | "from ₹14/km" on one-way trips; one-way is ₹15, ₹14 is round trip | CONFLICT |
+| Area route cards | Tirupati ₹3,400 (`chennaiLocalities.ts` L68, L682) vs owner ₹3,500; Tondiarpet airport "₹800-1,000" (L366) vs ₹1,200 | CONFLICT |
 
-The callback wording above is my default. If your team really does call back within 5 minutes overnight, tell me and that row is dropped.
+## 4. Airport policy
 
-## Phase 2 — Locality, district and destination answers (data files)
+| Rule | Source | Finding | Status |
+| --- | --- | --- | --- |
+| "24/7 metered airport transfers" | `vite-plugin-prerender.mjs` L92 | Live in /airport-transfers raw HTML, once | CONFLICT |
+| Flight monitoring, eligible pre-booked only | `airportFacts.ts` L64 | 13 of 14 stored rows promise "flight tracking" and "meet & greet" without condition; `routeContent.ts` L71 "Free flight tracking" | CONFLICT |
+| Placard 6 hours ahead | `airportFacts.ts` L93 | Code pages correct; stored rows unconditional | CONFLICT (stored) |
+| Waiting 30 / 60 min, West MLCP, T1/T4/T2 | `airportFacts.ts`, `airportAnswers.ts` | Consistent | PASS |
+| Desk 05:00-22:00 | memory, `businessFacts` | Route descriptions say "Instant 24/7 confirm"; taluk formula "24/7 booking with drivers" | CONFLICT |
 
-Add the advance-booking qualifier to FAQ answers and descriptions that say "operates 24/7" / "serves … 24/7":
+## 5. Heading, answer, FAQ, schema
 
-- `src/data/chennaiLocalities.ts` (24 lines)
-- `src/data/destinationKnowledge.ts` (6), `src/data/districtKnowledge.ts` (2), `src/data/serviceNetworkContent.ts` (2), `src/data/clusterQueryIntent.ts` (2), `src/data/fareDestinations.ts` (2), `src/data/cancellationPolicy.ts` (2)
-- one line each: `homepageFaqFacts.ts`, `internalLinksMap.ts`, `localityAirportFacts.ts`, `pondyAiStacks.ts`, `reverseRouteContent.ts`, `routeContent.ts`, `sriCityHubPages.ts`
+- /tamil-nadu/chennai: title and heading read "Chennai to Chennai"; description ends "drivers, ." (broken formula, several district pages).
+- Stored FAQs on the 4 live TN pages call a within-city airport ride an "outstation one-way cab".
+- `TNLocationPage.tsx` L475-510 emits a LocalBusiness per location with the Anna Nagar office address and the town's coordinates; L578 emits FAQPage from stored AI-written FAQs. Both only on noindex pages. CONFLICT with the "no locality branches" rule.
+- Not checked this turn: sitewide @id uniqueness and JSON validity. UNVERIFIED.
 
-Wording pattern: "Yes, City Cabs serves <place> 24/7 on advance booking …". Sentence length stays close to the original so page word counts do not drop.
+## 6. Metadata duplication and Search Console
 
-## Phase 3 — Page copy and metadata (React and prebuilt HTML together)
+- The five retired Chennai stubs carry the same title and description as their /chennai pages, correctly canonicalised and noindex. PASS.
+- All /chennai/* descriptions share one template differing only by place name. Near-duplicate, out of scope.
+- Full sitewide duplicate scan was not run (it needs a build). UNVERIFIED.
+- Search Console, 21 Nov-18 Dec: 359 clicks, 36,312 impressions; AI Overviews and AI Mode combined 127 clicks, 7,391 impressions (already inside the totals). Top pages are /tariff, home, Kanchipuram route. None of the 14 URLs appears. No report was attached and no query-by-page data exists for these URLs, so no query-to-URL claim can be made.
 
-- Pages: `HotelComparison.tsx` (9), `ChennaiToPondicherryTaxi.tsx` (6), `Contact.tsx` (6), `ServicesPage.tsx` (6), `BookReliableCab.tsx` (5), `About.tsx`, `ChennaiToTirupatiCab.tsx`, `Locations.tsx`, `NightTaxiChennai.tsx` (3 each), and the one- or two-line pages listed by the scan (Tariff, FAQPage, DropTaxiChennai, OneWayCabChennai, OutstationTaxiChennai, RoundTripTaxiChennai, ChennaiAirportDropTaxi, CancellationPolicy, DeliveryPolicy, Resources, Routes, NotFound, TNLocationPage, the two alias pages, the Pondicherry and Trichy landing pages).
-- Components: `Services.tsx`, `PopularRoutes.tsx`, `CorridorLinkMesh.tsx`, `LocalityAirportDistance.tsx`, `Chatbot.tsx`, `VoiceAssistant.tsx` (greeting / spoken lines only).
-- Metadata: `src/config/seoConfig.ts` (12) and the matching entries in `scripts/vite-plugin-prerender.mjs` (46), edited as pairs.
+## Corrected recommendation (for approval, not applied)
 
-Rules for this phase:
-
-- Titles keep the approved "24/7" hook (route title formula) and are not changed.
-- Descriptions get the qualifier only when the result stays at or under 160 characters; otherwise an equally short rewording is used.
-- Each React title/description stays byte-identical to its prebuilt entry.
-- The homepage prebuilt HTML is not touched (it is at its 45 KB budget).
-- Admin-only screens (`SEOValidator`, `SystemReportGenerator`, `URLIssuesTable`) and audit scripts are not public and are left alone.
-
-## Phase 4 — Backend and AI-readable surfaces
-
-- `supabase/functions/whatsapp-webhook/index.ts` L224: "Reservations: 24/7" becomes "Online reservations: 24/7 (advance booking)".
-- `supabase/functions/generate-location-content/index.ts` (8 prompt lines): instruct "24/7 on advance booking", so new generated location text is born correct.
-- `public/llms.txt` (3 lines): add the qualifier.
-- `src/lib/mcp/tools/get-availability-policy.ts` (1 line): review only; the bundled MCP function is regenerated by the normal build, never hand-edited. No version bump unless a tool output actually changes.
-- Stored location descriptions: older database seed files contain "24/7 availability". First step is a read-only count of live rows with unqualified wording; if any exist, one data update rewrites only that phrase. This is the only database write in the plan and is held until the count is seen.
-
-## Phase 5 — Guard so it never comes back
-
-- Extend the existing `scripts/audit-airport-regression.mjs` pattern (or a small sibling audit wired into prebuild) to fail on: "24/7 helpline", "immediate cab", "positioned N minutes", unqualified "operates 24/7" in public data files, and unqualified callback-minute promises.
-- One small test asserting the shared availability sentence equals the one used by the chatbot instructions and `businessFacts.hoursOfOperation`.
-- Save the four ground-truth facts and the callback wording to project memory.
-
-## Order and credit control
-
-Phases are independent and each ends with a commit, so you can stop after any phase and still have a consistent site. Phase 1 alone removes every outright contradiction; Phases 2–3 remove ambiguity; Phase 4 aligns assistants; Phase 5 locks it.
-
-Edits are line-targeted (no file rewrites), driven by the scan list above, so no further exploration is needed.
-
-## Safety checks after each phase
-
-- `bun run test` (currently 485 passing) and the prebuild audits (commercial, regional, airport regression, manifest parity, title/description parity).
-- Build passes with the homepage HTML budget unchanged.
-- Re-run the scan: zero outright contradictions after Phase 1; zero unqualified public lines after Phase 3 (titles excepted).
-- Spot-check in the running site: homepage, `/contact`, one locality page, one route page, `/airport-transfers`, plus the raw prebuilt HTML of one locality and one route.
-- Publishing is still needed afterwards for the live site to change.
-
-## Not in this plan
-
-- No change to fares, distances, travel times, tolls, permits, parking, schema opening hours or URLs.
-- The header menu and footer link differences noted by the memory check (Hotels link, 6 vs 9 popular routes) are separate; say if you want them restored.
+1. Drop the rewrite of the 10 redirected rows. Rewrite only the 4 live rows, with no distances, no ₹14/km, conditional flight monitoring and placard wording, outbound "Chennai to X" intent.
+2. Fix indexed pages first: remove "metered" (prerender L92); settle Velachery 8 vs 14 km; settle Rameswaram 560 vs 580 km; replace "Fixed fare" and "Instant 24/7 confirm" in the route description formula in React and prerender together.
+3. Owner decisions needed: Rameswaram and Madurai fare basis (page fare vs engine); Sriperumbudur ₹1,500 vs 130 km minimum; whether MAA → Sri City includes airport parking; Rameswaram package price.
+4. Repair the "Chennai to Chennai" and "drivers, ." formula output.
+5. Remove per-location LocalBusiness and stored-FAQ schema from `TNLocationPage.tsx`.
+6. Align or retire the stored tariff rows after confirming they are unused.
+7. Tests for each fix, `bun run test`, build. No publish.
