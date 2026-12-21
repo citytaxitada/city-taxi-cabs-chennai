@@ -769,7 +769,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Chennai Airport", distance: "14 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
-      { destination: "Rameshwaram", distance: "550 km", fare: "₹10,500" }
+      { destination: "Rameshwaram", distance: "540 km", fare: "₹10,500" }
     ],
     faqs: [
       { question: "Are cabs available from Kodambakkam film studios?", answer: "Yes, City Cabs serves all studios and production houses. Film industry packages available." },

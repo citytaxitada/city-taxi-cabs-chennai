@@ -18,7 +18,7 @@ import { buildGbpLocalBusiness } from "@/lib/gbpLocalBusiness";
 import { AIRPORT_ANSWERS, INTERNATIONAL_ARRIVAL_ANSWER, INTERNATIONAL_AIRPORT_FAQS } from "@/data/airportAnswers";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { PINNED_AIRPORT_ROUTES, pinnedAirportOffers } from "@/data/airportPinnedRoutes";
-import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE, MAA_PAYMENT_TRUST, MAA_PLACARD_ANSWER, AIRPORT_CHARGE_DISCLOSURE, MAA_FREE_ACCESS_RULE, MAA_PICKUP_ACCESS_CHARGE, MAA_DROP_ACCESS_CHARGE, MAA_PLACARD_POLICY, MAA_RESERVATION_CHECKLIST, MAA_VEHICLE_FIT_RULE, MAA_INTL_COMMUNICATION, MAA_TERMINAL_SUMMARY } from "@/data/airportFacts";
+import { MAA_WAITING_SUMMARY, MAA_WAITING_OVERAGE, MAA_PAYMENT_TRUST, MAA_PLACARD_ANSWER, AIRPORT_CHARGE_DISCLOSURE, MAA_FREE_ACCESS_RULE, MAA_PICKUP_ACCESS_CHARGE, MAA_PINNED_PARKING_INCLUDED, MAA_DROP_ACCESS_CHARGE, MAA_PLACARD_POLICY, MAA_RESERVATION_CHECKLIST, MAA_VEHICLE_FIT_RULE, MAA_INTL_COMMUNICATION, MAA_TERMINAL_SUMMARY } from "@/data/airportFacts";
 import { AIRPORT_SLABS } from "@/lib/pricing";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
 import { HotelTransferPanel } from "@/components/airport/HotelTransferPanel";
@@ -117,7 +117,7 @@ const AirportTransfers = () => {
     },
     {
       question: "Are airport parking or toll charges extra?",
-      answer: `${MAA_PICKUP_ACCESS_CHARGE} ${MAA_DROP_ACCESS_CHARGE}`
+      answer: `${MAA_PICKUP_ACCESS_CHARGE} ${MAA_PINNED_PARKING_INCLUDED} ${MAA_DROP_ACCESS_CHARGE}`
     },
     {
       question: "What payment methods are accepted?",
@@ -477,6 +477,7 @@ const AirportTransfers = () => {
               <li>{MAA_WAITING_SUMMARY}</li>
               <li>{MAA_WAITING_OVERAGE}</li>
               <li>{MAA_PICKUP_ACCESS_CHARGE}</li>
+              <li>{MAA_PINNED_PARKING_INCLUDED}</li>
               <li>{MAA_DROP_ACCESS_CHARGE}</li>
               <li>{MAA_FREE_ACCESS_RULE}</li>
               <li>{MAA_PLACARD_POLICY}</li>

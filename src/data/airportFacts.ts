@@ -84,6 +84,10 @@ export const MAA_FREE_ACCESS_RULE =
 export const MAA_PICKUP_ACCESS_CHARGE =
   'Airport pickup: airport parking/access and toll charges are extra at actuals as per the current AAI tariff, because the free 10-minute period does not cover commercial taxi pickups.';
 
+/** B — owner-confirmed 2026-12-22 (Sri City) and 2026-11-06 (Pondicherry): fixed all-inclusive airport fares include parking. */
+export const MAA_PINNED_PARKING_INCLUDED =
+  'Exception: owner-published all-inclusive airport fares (Chennai Airport to Sri City, Pondicherry, Tirupati and Tirumala) already include airport parking.';
+
 export const MAA_DROP_ACCESS_CHARGE =
   'Airport drop-off: no airport access charge applies when the cab enters and exits within 10 minutes; any longer stay is charged at actuals as per the current AAI tariff.';
 

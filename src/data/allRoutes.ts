@@ -241,9 +241,11 @@ export const allRoutes: RouteInfo[] = [
     id: 'chennai-rameswaram',
     from: 'Chennai',
     to: 'Rameswaram',
-    distance: 580,
-    distanceDisplay: '580 km',
-    duration: '9.5 hours',
+    // Owner-confirmed 2026-12-22 — see src/data/rameswaramFacts.ts (540 km / 10 h
+    // via Pudukkottai–Karaikudi; 610 km / 11 h via Madurai).
+    distance: 540,
+    distanceDisplay: '540 km',
+    duration: '10 hours',
     destinationType: 'pilgrimage',
     sedanFare: { min: 10500, max: 12000 },
     suvFare: { min: 15000, max: 17000 },

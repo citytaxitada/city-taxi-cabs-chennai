@@ -240,7 +240,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       'Krea University Sri City → Krea Chennai HO (Alwarpet) same flat-fare drop with luggage handling',
       'Chennai International Airport (MAA) T1 / T2 / T4 terminal drop available 24×7 via NH-16 + ORR',
       'Corporate billing with GST invoice for Kimberly-Clark, PepsiCo, LG, Daikin, Kellogg’s and other Sri City SEZ tenants',
-      'Flat all-inclusive fare — NH-16 toll, AP-TN inter-state permit, GST and driver bata included; no surge',
+      'Flat all-inclusive fare — NH-16 toll, AP-TN inter-state permit, GST, parking and driver bata included; no surge',
       'Pre-dawn (04:00–06:00) departures for early morning flights from MAA — 90-minute clear runs',
     ],
     routeDescription:

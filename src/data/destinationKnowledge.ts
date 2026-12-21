@@ -906,9 +906,9 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
 
   rameswaram: {
     quickFacts: {
-      highway: "NH36 (Chennai-Madurai-Rameswaram) via Madurai. Pamban Bridge connection.",
-      drivingDistance: "560 km via NH38/NH36",
-      drivingTime: "9 hrs off-peak (overnight strongly recommended)",
+      highway: "Two road options: via Pudukkottai and Karaikudi, or via Madurai. Both reach the island over the Pamban Bridge.",
+      drivingDistance: "540 km via Pudukkottai and Karaikudi; 610 km via Madurai",
+      drivingTime: "About 10 hours via Pudukkottai and Karaikudi; about 11 hours via Madurai (overnight strongly recommended)",
       tollPlazas: ["Multiple along NH38/NH36 — total ~₹600 sedan"],
       bestDepartureTime: "Overnight 9 PM Chennai departure for sunrise arrival at Pamban Bridge (epic photography).",
       fuelStops: ["Villupuram, Trichy, Madurai, Ramanathapuram — fuel every 100 km"],
@@ -917,7 +917,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       teaStops: ["Multiple highway dhabas"],
     },
     overview: {
-      summary: "Rameswaram is one of the 4 Char Dham pilgrimage sites — the southernmost. The Ramanathaswamy Temple (Jyotirlinga + Char Dham) and Dhanushkodi (ghost town at land's-end) are the highlights. Located 560 km south-east of Chennai, the drive crosses the iconic Pamban Bridge.",
+      summary: "Rameswaram is one of the 4 Char Dham pilgrimage sites — the southernmost. The Ramanathaswamy Temple (Jyotirlinga + Char Dham) and Dhanushkodi (ghost town at land's-end) are the highlights. By road it is 540 km from Chennai via Pudukkottai and Karaikudi, or 610 km via Madurai, and the drive crosses the iconic Pamban Bridge.",
       history: "Mythological significance: Lord Rama worshipped Shiva here before invading Lanka. Temple construction by Pandyas (12th century) and expansion by Sethupathi rulers.",
       weatherGuide: "Hot most of year. Best: November-February. Avoid monsoon (Oct-Dec) due to cyclone risk on the island.",
       roadCondition: "NH38/NH36 excellent. Pamban Bridge (new road bridge) is 4-lane. Original rail bridge alongside is a photography highlight.",
@@ -954,7 +954,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
     nearbyDestinations: ["Dhanushkodi (18 km)", "Madurai (175 km)", "Kanyakumari (300 km)", "Tuticorin (130 km)"],
     suggestedDuration: "3 days minimum (Madurai 1 day + Rameswaram 2 days). Or 4 days combining Kanyakumari.",
     faqs: [
-      { question: "How long is the drive from Chennai to Rameswaram?", answer: "560 km / 9 hours one-way via NH38 → NH36 (through Trichy + Madurai). Overnight 9 PM Chennai departure → 6 AM Rameswaram arrival is the most popular plan — saves a hotel night and lets you start sightseeing rested." },
+      { question: "How long is the drive from Chennai to Rameswaram?", answer: "Chennai or Chennai Airport (MAA) to Rameswaram is 540 km and about 10 hours via Pudukkottai and Karaikudi, or 610 km and about 11 hours via Madurai. The same distances and times apply on the return journey. An overnight departure from Chennai is the most popular plan — it saves a hotel night and lets you start sightseeing rested." },
       { question: "What is the 22 Theertham ritual at Ramanathaswamy temple?", answer: "Sacred bath at 22 wells inside the temple, each well having distinct water source + spiritual significance. Pilgrims first take Agni Theertham (sea-bath at Rameswaram beach), then enter temple wet, then receive bucket-water dousings at each of 22 wells. Ticket ₹25. Allow 1.5 hours. Carry change of clothes." },
       { question: "What is the dress code at the temple?", answer: "STRICT traditional dress. Men MUST wear dhoti (no shorts/pants/T-shirts permitted in sanctum). Women: saree, half-saree, or salwar-kameez. Dhotis available for rent at temple gate ₹50. Wet clothes mandatory after Agni Theertham sea-bath." },
       { question: "Is Dhanushkodi worth visiting?", answer: "Absolutely — 18 km from Rameswaram on the road to nowhere (literally — the road ends 15 km before India ends, requiring sand-jeep transfer). 1964 cyclone-destroyed town with ruins. Sand jeep to land's-end ₹1500/jeep 6-seater. Best at sunrise." },

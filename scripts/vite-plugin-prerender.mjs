@@ -851,7 +851,7 @@ export function prerenderPlugin() {
          return [{
           heading: 'Airport Pickup vs Airport Drop at MAA: Key Facts',
           answer: af.MAA_TERMINAL_SUMMARY,
-          points: [af.MAA_WAITING_SUMMARY, af.MAA_WAITING_OVERAGE, af.MAA_PICKUP_ACCESS_CHARGE, af.MAA_DROP_ACCESS_CHARGE, af.MAA_FREE_ACCESS_RULE, af.MAA_PLACARD_POLICY, af.MAA_INTL_COMMUNICATION, ...af.MAA_RESERVATION_CHECKLIST, af.MAA_VEHICLE_FIT_RULE],
+          points: [af.MAA_WAITING_SUMMARY, af.MAA_WAITING_OVERAGE, af.MAA_PICKUP_ACCESS_CHARGE, af.MAA_PINNED_PARKING_INCLUDED, af.MAA_DROP_ACCESS_CHARGE, af.MAA_FREE_ACCESS_RULE, af.MAA_PLACARD_POLICY, af.MAA_INTL_COMMUNICATION, ...af.MAA_RESERVATION_CHECKLIST, af.MAA_VEHICLE_FIT_RULE],
          }];
         })(),
         ...aa.AIRPORT_ANSWERS.map(a => ({ heading: a.heading, answer: a.answer, points: a.points })),
