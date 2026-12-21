@@ -107,7 +107,7 @@ const ALL_TOPICS: Topic[] = [
 
   // General
   { label: "Book Now", query: "How do I book a cab with City Cabs?", category: 'general' },
-  { label: "24/7 Service", query: "Do you operate 24 hours?", category: 'general' },
+  { label: "24/7 Pre-booked", query: "Do you offer 24/7 trips on advance booking, and what are your human support hours?", category: 'general' },
   { label: "Contact", query: "What is your contact number and WhatsApp?", category: 'general' },
 ];
 

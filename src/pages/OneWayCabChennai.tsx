@@ -31,7 +31,7 @@ const OneWayCabChennai = () => {
   const navigate = useNavigate();
   const pageUrl = "https://cabschennai.in/one-way-cab-chennai";
   const pageTitle = "One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare";
-  const pageDescription = "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return fare. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. 24/7.";
+  const pageDescription = "Chennai drop taxi ₹15/km sedan, ₹22/km SUV. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. 24/7 on advance booking; no return fare.";
 
   // UNIQUE FAQs - completely different from other service pages
   const faqs = [

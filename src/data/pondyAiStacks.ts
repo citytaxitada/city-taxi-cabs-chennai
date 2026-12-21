@@ -39,7 +39,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       "Drops within 10 km of Pondicherry city — Auroville, Chunnambar, Kalapet — are included.",
     ],
     summary:
-      "A Chennai to Pondicherry one-way drop taxi costs ₹3,200 for a sedan and ₹4,800 for an SUV, fully inclusive of toll, GST and driver bata. The 150 km ECR drive takes 3 to 3.5 hours with door-to-door pickup anywhere in Chennai, including Chennai International Airport. Night pickups between 22:00 and 06:00 add a flat ₹250. Booking is confirmed instantly over WhatsApp or phone, 24×7.",
+      "A Chennai to Pondicherry one-way drop taxi costs ₹3,200 for a sedan and ₹4,800 for an SUV, fully inclusive of toll, GST and driver bata. The 150 km ECR drive takes 3 to 3.5 hours with door-to-door pickup anywhere in Chennai, including Chennai International Airport. Night pickups between 22:00 and 06:00 add a flat ₹250. Trips run 24/7 on advance booking, subject to confirmation. Online/WhatsApp enquiries are accepted anytime; phone support is 05:00–22:00 IST.",
     checklist: [
       "Share pickup address, drop address, date and time on WhatsApp.",
       "Confirm vehicle type — sedan for 3 pax, SUV for 6 pax.",

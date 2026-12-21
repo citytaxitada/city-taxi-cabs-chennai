@@ -307,7 +307,7 @@ export const fareClusterMeta = (d: FareDestination) => {
     ? `Chennai to ${d.destination} Fare ₹${inr(d.fares.sedan.oneWay)} | One-Way Cab Tariff`
     : `Chennai to ${d.destination} Fare ₹${inr(d.fares.sedan.oneWay)} | One-Way Cab Tariff`;
   const description = (fixed
-    ? `Chennai to ${d.destination} taxi fare: sedan ₹${inr(d.fares.sedan.oneWay)}, SUV ₹${inr(d.fares.suv.oneWay)}, Innova ₹${inr(d.fares.innova.oneWay)}. ${d.distanceKm} km · ${d.driveHours}. All-inclusive. 24/7.`
+    ? `Chennai to ${d.destination} taxi fare: sedan ₹${inr(d.fares.sedan.oneWay)}, SUV ₹${inr(d.fares.suv.oneWay)}, Innova ₹${inr(d.fares.innova.oneWay)}. ${d.distanceKm} km · ${d.driveHours}. All-inclusive. Pre-book 24/7.`
     : `Chennai to ${d.destination} taxi fare from sedan ₹${inr(d.fares.sedan.oneWay)}, SUV ₹${inr(d.fares.suv.oneWay)} one way. ${d.distanceKm} km · ${d.driveHours}. Toll & bata extra. 24/7 booking.`
   ).slice(0, 160);
   const intro = d.directAnswer ? d.directAnswer : fixed

@@ -18,7 +18,7 @@ const CorporateCabChennai = () => {
   const currentDate = SITE_CONTENT_REVISED;
   const pageUrl = "https://cabschennai.in/corporate-cab-chennai";
   const pageTitle = "Corporate Cab Chennai | Employee Transport · GST Invoice";
-  const pageDescription = "Corporate cab service in Chennai — GST invoice on request, IT-park pickups. Employee transport & executive travel. 24/7.";
+  const pageDescription = "Corporate cab service in Chennai: GST invoice on request, IT-park pickups, employee and executive travel. 24/7 on advance booking.";
 
   const faqs = [
     { question: "Can you provide cabs for employee transport from IT parks?", answer: "Absolutely. We serve all major IT corridors — OMR, Sholinganallur, Porur, Guindy, and Ambattur. Dedicated pick-up/drop service for shift timings including night shifts." },
@@ -77,7 +77,7 @@ const CorporateCabChennai = () => {
             <div className="container mx-auto px-4 text-center max-w-4xl">
               <Badge variant="secondary" className="mb-4"><Building2 className="w-4 h-4 mr-1" />Enterprise Solutions</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Corporate Cab Service in Chennai</h1>
-              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Reliable employee transport, client transfers & business travel. GST invoices on request and 24/7 availability.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Reliable employee transport, client transfers & business travel. GST invoices on request and 24/7 service on advance booking.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/#booking"><Briefcase className="w-5 h-5 mr-2" />Get Corporate Quote</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />Call: 84282 97982</a></Button>

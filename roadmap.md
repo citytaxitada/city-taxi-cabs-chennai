@@ -104,3 +104,12 @@ All other previously discussed priorities remain deferred outside this task.
 - [x] Verify exact Contact address, visible Google profile link and branch schema on desktop/mobile; 475 tests passed, 1 skipped; build OK.
 - [x] Stage the synchronized MCP address; deployment tool confirmed it is published automatically, not deployed to preview.
 - [ ] Confirm the live MCP address after publication — waiting on owner publication.
+
+# Availability wording alignment (airport expansion deferred)
+
+- [ ] Align public service/support wording, callbacks, spoken answers and paired metadata without price or URL changes.
+- [ ] Align location-generation prompts and inspect stored wording; preserve unrelated data and live booking operations.
+- [ ] Add a small regression safeguard, run tests and performance/prerender gates, and check representative pages.
+- [ ] Publication and live ranking/Core Web Vitals measurement remain owner actions.
+
+- [ ] Apply owner-confirmed five-minute callbacks only during 05:00–22:00 IST; overnight requests reviewed from 05:00.

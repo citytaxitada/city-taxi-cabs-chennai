@@ -67,7 +67,7 @@ const ReverseRoutePage = ({ slugOverride }: ReverseRoutePageProps) => {
   const forwardUrl = `https://cabschennai.in/${data.forwardSlug}`;
   const pageTitle = data.metaTitle ?? `${data.from} to Chennai Taxi ₹${data.sedanFare} | One Way Drop`.slice(0, 60);
   const pageDescription = data.metaDescription ??
-    `Book ${data.from} to Chennai cab from ₹${data.sedanFare}. ${data.distance}, ${data.duration}. 24/7 drop taxi, MAA airport drop, transparent fare, GST invoice.`.slice(0, 160);
+    `Book ${data.from} to Chennai cab from ₹${data.sedanFare}. ${data.distance}, ${data.duration}. 24/7 pre-booked taxi, MAA drop, transparent fare, GST invoice.`.slice(0, 160);
 
   const dateModified = data.dateModified || SITE_CONTENT_REVISED;
 

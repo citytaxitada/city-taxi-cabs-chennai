@@ -66,7 +66,7 @@ export const companyNAP = {
     opens: "05:00",
     closes: "22:00"
   },
-  responseTime: "Within 5 minutes"
+  responseTime: "Within 5 minutes during 05:00–22:00 IST; overnight requests reviewed from 05:00"
 };
 
 // Page-specific SEO data for all static pages
@@ -86,7 +86,7 @@ export const pageSEO = {
   },
   services: {
     title: "Taxi Services in Chennai ₹15/km | Airport, Outstation, Local",
-    description: "All Chennai taxi services in one place — airport ₹800, outstation ₹15/km, local ₹1,800/8hr, tempo, wedding. WhatsApp booking, GST invoice, advance booking.",
+    description: "Chennai cab services: outstation trips, airport transfers, local rentals and tour packages. Transparent pricing. 24/7 on advance booking.",
     keywords: [
       "cab services Chennai", "taxi in chennai", "car rental in chennai", "local taxi rental Chennai",
       "drop taxi Chennai", "drop cab service", "cab near me Chennai", "taxi near me Chennai",
@@ -156,7 +156,7 @@ export const pageSEO = {
   },
   oneWayCab: {
     title: "One Way Cab Chennai ₹15/km | Drop Taxi · No Return Fare",
-    description: "One way drop taxi from Chennai ₹15/km sedan, ₹22/km SUV — no return fare. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. 24/7.",
+    description: "Chennai drop taxi ₹15/km sedan, ₹22/km SUV. Pondicherry ₹3,200 all-inclusive, Bangalore ₹6,500, Tirupati ₹3,500. 24/7 on advance booking; no return fare.",
     keywords: [
       "one way cab Chennai", "drop taxi", "drop cab Chennai", "cabs in chennai", "online cab booking",
       "single side taxi", "one way taxi", "one way drop Chennai", "cheapest one way cab",
@@ -282,7 +282,7 @@ export const pageSEO = {
   },
   luxuryCarRental: {
     title: "Luxury Car Rental Chennai | Crysta, Carnival, Fortuner",
-    description: "Chauffeur-driven premium cars in Chennai — Innova Crysta, Kia Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers 24/7.",
+    description: "Chennai premium cars: Crysta, Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers. 24/7 on advance booking.",
     keywords: [
       "luxury car rental Chennai", "Innova Crysta hire Chennai", "Toyota Fortuner rental",
       "Kia Carnival rental Chennai", "premium cab booking Chennai", "drop taxi service",
@@ -303,7 +303,7 @@ export const pageSEO = {
   },
   corporateCab: {
     title: "Corporate Cab Chennai | Employee Transport · GST Invoice",
-    description: "Corporate cab service in Chennai — GST invoice on request, IT-park pickups. Employee transport & executive travel. 24/7.",
+    description: "Corporate cab service in Chennai: GST invoice on request, IT-park pickups, employee and executive travel. 24/7 on advance booking.",
     keywords: [
       "corporate cab Chennai", "employee transport Chennai", 
       "corporate taxi service", "office cab booking", "IT park cab Chennai",

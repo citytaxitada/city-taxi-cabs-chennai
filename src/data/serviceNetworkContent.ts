@@ -85,7 +85,7 @@ export const serviceNetworkContent = {
     label: "Airport Network",
     intro: "Direct pickups and drops at every scheduled-service airport within taxi range of Chennai.",
     items: [
-      { name: "Chennai International Airport (MAA)", href: "/airport-transfers", note: "Primary hub · 24/7 flight tracking." },
+      { name: "Chennai International Airport (MAA)", href: "/airport-transfers", note: "Primary hub · 24/7 pre-booked trips; flight monitoring on applicable bookings." },
       { name: "Tiruchirappalli Airport (TRZ)", href: "/tamil-nadu/tiruchirappalli", note: "Trichy district hub · international departures." },
       { name: "Madurai Airport (IXM)", href: "/tamil-nadu/madurai", note: "Southern TN entry · temple-tour hub." },
       { name: "Coimbatore Airport (CJB)", href: "/tamil-nadu/coimbatore", note: "Kongu belt · Ooty & Kodaikanal gateway." },

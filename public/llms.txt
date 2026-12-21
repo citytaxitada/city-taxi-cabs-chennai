@@ -103,12 +103,12 @@ These values mirror the project's canonical fact sources and the published polic
 - [Travel Guide](/travel-guide): South India destination guides, itineraries and trip planning.
 - [Hotel Comparison](/hotel-comparison): Compare Chennai hotels and book airport transfers with City Cabs.
 - [Blog](/blog): Long-form travel guides, fare breakdowns and route tips, updated monthly.
-- [FAQ](/faq): Common questions on fares, cancellation, vehicle types and 24/7 booking.
+- [FAQ](/faq): Common questions on fares, cancellation, vehicle types and 24/7 advance booking.
 - [Reviews](/review): Rated 4.8/5 on Google · 76 Google reviews.
 
 ## About & Contact
 - [About City Cabs](/about): Company background, founder, fleet, trust signals and E-E-A-T credentials.
-- [Contact](/contact): Four physical offices (Anna Nagar HQ, Sri City branch, Gummidipoondi branch, Tada branch), stationed-fleet operating hubs, phone, WhatsApp, email, 24/7 booking number.
+- [Contact](/contact): Four physical offices (Anna Nagar HQ, Sri City branch, Gummidipoondi branch, Tada branch), stationed-fleet operating hubs, phone, WhatsApp, email; online/WhatsApp advance-booking enquiries 24/7, phone support 05:00–22:00 IST.
 
 ## AI assistant access (MCP)
 - [FGAIR AI assistant registration](https://firstglobalairegistry.org/agent/0091-10116-012-1002): City Taxi & Cabs Chennai AI Assistant, registration 0091-10116-012-1002, Blue · Basic Registration, Transportation & Fleet Management. Registered 20 December 2026; registry record version 1 is separate from the MCP software version. Basic registration is an identity record, not an endorsement or technical certification.

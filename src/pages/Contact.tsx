@@ -21,6 +21,7 @@ import { trackEvent } from "@/lib/funnelTelemetry";
 import { businessFacts } from "@/data/businessFacts";
 import { tadaBranchProfile } from "@/data/officialProfiles";
 import { CONTACT_HERO } from "@/data/staticPageHeroes";
+import { pageSEO } from "@/config/seoConfig";
 
 const contactFaqs = [
  {
@@ -419,7 +420,7 @@ export default function Contact() {
     "@id": "https://cabschennai.in/contact#service-airport-transfer",
     "name": "MAA Chennai Airport Transfer Service",
     "serviceType": "Airport Transfer",
-    "description": "24/7 reliable, safe and affordable airport transfers to and from Chennai International Airport (MAA) — fixed fares, flight tracking, meet & greet, and intercity drops to Tirupati, Tada, Sri City, Ponneri, Pondicherry and Bangalore.",
+    "description": "24/7 pre-booked reliable, safe and affordable airport transfers to and from Chennai International Airport (MAA) — fixed fares, flight tracking, meet & greet, and intercity drops to Tirupati, Tada, Sri City, Ponneri, Pondicherry and Bangalore.",
     "provider": { "@id": "https://cabschennai.in/#organization" },
     "areaServed": [
      { "@type": "City", "name": "Chennai" },
@@ -452,8 +453,8 @@ export default function Contact() {
  };
 
  const seo = {
-  title: "Contact City Cabs Chennai | 24/7 Taxi Booking | +91 8428297982",
-  description: "Contact City Cabs Chennai for reliable, safe & affordable cab service across Chennai, Gummidipoondi, Ponneri, Tada, Sri City and Chennai Airport (MAA). Call +91 8428297982 for 24/7 airport transfers, outstation cabs and one-way drops.",
+  title: pageSEO.contact.title,
+  description: pageSEO.contact.description,
   keywords: "Chennai taxi contact, cabs near me Chennai, cab near Gummidipoondi, taxi in Sri City, airport cab Chennai, MAA airport cab counter, Tada cab, Ponneri taxi, Chennai airport drop taxi, City Cabs booking, drop taxi Chennai"
  };
 
@@ -596,7 +597,7 @@ export default function Contact() {
            </div>
            <div className="mt-4 p-3 bg-primary/5 rounded-lg contact-input-border">
             <p className="text-sm text-muted-foreground text-center">
-             <strong>Response Time:</strong> Typically within 5 minutes
+             <strong>Response Time:</strong> Within 5 minutes during desk hours (05:00–22:00 IST); overnight requests are reviewed from 05:00
             </p>
            </div>
           </CardContent>
@@ -748,7 +749,7 @@ export default function Contact() {
         Reliable, Safe & Affordable Cab Service Across Chennai, Tamil Nadu & Andhra Pradesh
        </h2>
        <p className="text-center text-muted-foreground mb-10 max-w-3xl mx-auto text-justify">
-        City Cabs Chennai runs four offices — the Anna Nagar head office in Chennai, the Sri City and Tada branches in Andhra Pradesh, and the Gummidipoondi branch at KAT Complex, GNT Rd — supported by stationed-fleet operating hubs at Ponneri, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a 24/7 airport transfer, our drivers, fleet and transparent fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
+        City Cabs Chennai runs four offices — the Anna Nagar head office in Chennai, the Sri City and Tada branches in Andhra Pradesh, and the Gummidipoondi branch at KAT Complex, GNT Rd — supported by stationed-fleet operating hubs at Ponneri, Sullurupeta, Naidupeta, Gudur, Nellore and Chennai International Airport (MAA). Whether you need a quick local ride, a cross-state outstation trip, or a pre-booked 24/7 airport transfer, our drivers, fleet and transparent fares deliver a consistently safe, secure and affordable experience for families, corporates, NRIs and international travellers.
        </p>
 
        <Card className="brand-border-card rounded-lg mb-8 max-w-5xl mx-auto bg-gradient-to-br from-primary/5 to-secondary/5">
@@ -845,7 +846,7 @@ export default function Contact() {
         <MessageCircle className="h-16 w-16 text-primary mx-auto mb-4" aria-hidden="true" />
         <h2 className="text-3xl font-bold mb-4 text-primary">Need Immediate Assistance? Chat With Us Now!</h2>
         <p className="text-lg text-muted-foreground mb-8 text-justify">
-         Get instant support through our live chat channels. Whether you need urgent taxi booking, have questions about our services, want to modify an existing booking, or need assistance with your journey, our team is here to help: 24/7 service on advance booking, human support 05:00–22:00 and AI support 22:01–04:59. Connect via WhatsApp for fastest response time or call us directly for immediate booking confirmation.
+         Send an enquiry anytime through our chat channels. Whether you need urgent taxi booking, have questions about our services, want to modify an existing booking, or need assistance with your journey, our team is here to help: 24/7 service on advance booking, human support 05:00–22:00 and AI support 22:01–04:59. Connect via WhatsApp for fastest response time or call us during 05:00–22:00 IST to request booking confirmation.
         </p>
         <div className="grid gap-4 md:grid-cols-2 max-w-2xl mx-auto">
          {/* Blue Filled Button */}

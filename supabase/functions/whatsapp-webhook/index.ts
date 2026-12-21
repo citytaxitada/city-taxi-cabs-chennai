@@ -221,8 +221,9 @@ Thank you for your message! Our team will respond shortly.
 📧 Email: booking@cabschennai.in
 
 *Business Hours:*
-Reservations: 24/7
-Office: 9 AM - 9 PM
+Online/WhatsApp advance-booking enquiries: 24/7
+Human phone/dispatch/support: 05:00–22:00 IST
+Trips: 24/7 on advance booking, subject to confirmation
 
 We typically respond within 30 minutes during business hours.`;
 }

@@ -860,7 +860,7 @@ const TNLocationPage = () => {
                     <Clock className="w-5 h-5 sm:w-8 sm:h-8 text-primary" />
                     <div>
                       <p className="text-[10px] sm:text-sm text-muted-foreground">Hours</p>
-                      <p className="text-xs sm:text-base font-semibold">24/7 on booking</p>
+                      <p className="text-xs sm:text-base font-semibold">24/7 on advance booking</p>
                     </div>
                   </CardContent>
                 </Card>

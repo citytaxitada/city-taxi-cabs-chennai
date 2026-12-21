@@ -9,13 +9,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
+import { pageSEO } from "@/config/seoConfig";
 
 const Services = lazy(() => import("@/components/Services"));
 const Footer = lazy(() => import("@/components/Footer"));
 
 const ServicesPage = () => {
   const pageUrl = "https://cabschennai.in/services";
-  const pageTitle = "Cab Services in Chennai | Outstation, Airport & Local Taxi | City Cabs";
+  const pageTitle = pageSEO.services.title;
 
   const schemaData = {
     "@context": "https://schema.org",
@@ -46,7 +47,7 @@ const ServicesPage = () => {
         "@id": pageUrl,
         "url": pageUrl,
         "name": pageTitle,
-        "description": "Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages. 24/7 availability with transparent pricing.",
+        "description": pageSEO.services.description,
         "datePublished": "2024-01-15",
         "dateModified": SITE_CONTENT_REVISED,
         "isPartOf": { "@id": "https://cabschennai.in/#website" },
@@ -90,7 +91,7 @@ const ServicesPage = () => {
           "@type": "City",
           "name": "Chennai"
         },
-        "description": "24/7 Chennai Airport pickup and drop services with flight tracking"
+        "description": "24/7 pre-booked Chennai Airport pickup and drop; flight monitoring on applicable bookings"
       },
       {
         "@type": "Service",
@@ -147,7 +148,7 @@ const ServicesPage = () => {
             "name": "What types of cab services do you offer in Chennai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We offer outstation cabs, airport transfers, one-way drops, full-day and hourly rentals, and customized tour packages. All services are available 24/7 with sedan, SUV, and maxi cab options."
+              "text": "We offer outstation cabs, airport transfers, one-way drops, full-day and hourly rentals, and customized tour packages. All services are available 24/7 on advance booking with sedan, SUV, and maxi cab options."
             }
           },
           {
@@ -155,7 +156,7 @@ const ServicesPage = () => {
             "name": "How do I book a cab with City Cabs Chennai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can book instantly by calling +91 84282 97982, messaging on WhatsApp, or using our online booking form. We confirm bookings within minutes with driver details."
+              "text": "Request advance booking online or on WhatsApp anytime, or call +91 84282 97982 during 05:00–22:00 IST. Driver and vehicle details are shared after booking confirmation, before pickup."
             }
           },
           {
@@ -192,18 +193,18 @@ const ServicesPage = () => {
       <SEOHead path="/services" />
       <Helmet>
         <title>{pageTitle}</title>
-        <meta name="description" content="Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages. 24/7 availability with transparent pricing." />
+        <meta name="description" content={pageSEO.services.description} />
         <meta name="keywords" content="cab services Chennai, outstation cabs, airport taxi Chennai, car rental Chennai, taxi service, one way cab, full day rental, drop taxi Chennai" />
         
         <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content="Professional cab services in Chennai including outstation trips, airport transfers, local rentals, and tour packages." />
+        <meta property="og:description" content={pageSEO.services.description} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://cabschennai.in/og-image.jpg" />
         
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content="Professional cab services in Chennai. 24/7 outstation, airport transfers, local rentals." />
+        <meta name="twitter:description" content={pageSEO.services.description} />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         <meta property="og:site_name" content="City Cabs Chennai" />
         
@@ -236,7 +237,7 @@ const ServicesPage = () => {
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8">
                 Professional outstation, airport transfers, local rentals, and tour packages.
-                24/7 availability with transparent pricing.
+                24/7 service on advance booking with transparent pricing.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild>

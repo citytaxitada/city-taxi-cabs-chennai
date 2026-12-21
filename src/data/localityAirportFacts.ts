@@ -79,7 +79,7 @@ export const getLocalityAirportFacts = (
     : localityName;
   const answer = reference
     ? `${localityName} is a coastal corridor, not a single point. Measured from ${reference}, Chennai Airport (MAA) is about ${driveKm} km, roughly ${fmtTime(offPeakMin)} off-peak and ${fmtTime(peakMin)} in peak traffic. The airport transfer fare is ${inr(sedanFare)} sedan and ${inr(suvFare)} SUV; pickups further down ECR are quoted from the pickup point you enter.`
-    : `Chennai Airport (MAA) is about ${driveKm} km from ${origin} — roughly ${fmtTime(offPeakMin)} off-peak and ${fmtTime(peakMin)} in peak traffic. The airport transfer fare is ${inr(sedanFare)} sedan and ${inr(suvFare)} SUV, available 24/7 with doorstep pickup.`;
+    : `Chennai Airport (MAA) is about ${driveKm} km from ${origin} — roughly ${fmtTime(offPeakMin)} off-peak and ${fmtTime(peakMin)} in peak traffic. The airport transfer fare is ${inr(sedanFare)} sedan and ${inr(suvFare)} SUV, available 24/7 on advance booking with doorstep pickup.`;
 
   return {
     driveKm,

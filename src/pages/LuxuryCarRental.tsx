@@ -121,7 +121,7 @@ const whyChoose = [
 export default function LuxuryCarRental() {
   const pageUrl = `${siteConfig.siteUrl}/luxury-car-rental-chennai`;
   const pageTitle = "Luxury Car Rental Chennai | Crysta, Carnival, Fortuner";
-  const pageDescription = "Chauffeur-driven premium cars in Chennai — Innova Crysta, Kia Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers on advance booking.";
+  const pageDescription = "Chennai premium cars: Crysta, Carnival, Hycross, Fortuner, Vellfire. Wedding, corporate and airport transfers. 24/7 on advance booking.";
 
   const schemaData = useMemo(() => ({
     "@context": "https://schema.org",

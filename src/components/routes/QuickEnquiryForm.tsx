@@ -67,8 +67,8 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
             </p>
           )}
           <p className="text-sm text-muted-foreground">
-            Our team will call you in 5 minutes with the best fare for{" "}
-            {from} → {to}.
+            Our team will call you within 5 minutes during desk hours (05:00–22:00 IST) with a fare for{" "}
+            {from} → {to}. Overnight requests are reviewed from 05:00.
           </p>
         </CardContent>
       </Card>
@@ -103,7 +103,7 @@ const QuickEnquiryForm = ({ from, to }: QuickEnquiryFormProps) => {
           </Button>
         </form>
         <p className="text-xs text-muted-foreground mt-2">
-          We'll call you back within 5 minutes. No spam, ever.
+          We'll call you back within 5 minutes during desk hours (05:00–22:00 IST); overnight requests are reviewed from 05:00. No spam, ever.
         </p>
       </CardContent>
     </Card>

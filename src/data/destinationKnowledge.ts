@@ -355,7 +355,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       { question: "Do you offer special pricing for CMC patient travel?", answer: "Yes — recurring CMC patients (chemo, dialysis, follow-ups) get our compassion pricing: ₹2,400 one-way sedan (vs ₹2,800 standard) with same vehicle assigned for consistency. Request 'CMC patient' tariff at booking." },
       { question: "What is the dress code for Sripuram Golden Temple?", answer: "Traditional only — saree/salwar for women, dhoti or formal pant-shirt for men. No shorts, sleeveless tops, T-shirts or jeans. Footwear deposited at entrance. Cameras and phones prohibited inside the Sri Chakra path." },
       { question: "Can we visit Golden Temple and Vellore Fort in one day?", answer: "Yes — start Chennai 6 AM → Vellore Fort 9 AM (2 hrs) → lunch 11:30 → Golden Temple 1 PM (3 hrs) → depart 5 PM → Chennai 8 PM. 14-hour package recommended." },
-      { question: "Is night travel from Chennai to Vellore safe?", answer: "Yes — NH48 Expressway is fenced, well-lit and CCTV-monitored. CMC emergencies often have 11 PM + 2 AM Chennai departures; our 24/7 fleet handles these regularly." },
+      { question: "Is night travel from Chennai to Vellore safe?", answer: "Yes — NH48 Expressway is fenced, well-lit and CCTV-monitored. CMC emergencies often have 11 PM + 2 AM Chennai departures; our pre-booked trips operate 24/7, subject to booking confirmation." },
       { question: "Can we combine Vellore with Tirupati in one trip?", answer: "Yes — Chennai → Vellore (140 km) → Tirupati (115 km from Vellore, separate leg) → Chennai. Total 400 km. Best as 2-day package with overnight at Tirupati. Sedan ₹9,500, SUV ₹13,500 inclusive." },
       { question: "Is parking free at Sripuram Golden Temple?", answer: "Yes — free car parking inside the temple complex. Tourist buses use separate lot. Cab driver waits in shaded driver-rest area provided by the temple authority." },
       { question: "Are credit cards accepted for fare payment?", answer: "Yes — UPI, credit card, debit card and cash all accepted. GST invoice provided for corporate/medical reimbursement bookings." },
@@ -1016,7 +1016,7 @@ export const destinationKnowledge: Record<string, DestinationKnowledge> = {
       { question: "Are credit cards accepted?", answer: "Yes — UPI, credit card, debit card, cash all accepted. GST invoice for corporate billing." },
       { question: "Is night travel from Gummidipoondi to Chennai safe?", answer: "Yes — NH16 is well-lit and patrolled. Many shift cabs run at 11 PM and 3 AM on advance booking." },
       { question: "Can the cab wait while I attend a meeting at SIPCOT?", answer: "Yes — local packages with waiting time included can be booked; the driver waits at the visitor parking or the main gate and rejoins you at the agreed pickup time." },
-      { question: "What is the typical cab availability for early morning industrial pickup?", answer: "We have dedicated 24/7 fleet on the Chennai-Gummidipoondi corridor. Pre-book at least 4 hours in advance for 5-6 AM departures to guarantee vehicle. Short-notice (2 hr) booking subject to fleet availability." },
+      { question: "What is the typical cab availability for early morning industrial pickup?", answer: "We provide 24/7 service on advance booking on the Chennai-Gummidipoondi corridor, subject to booking confirmation. Pre-book at least 4 hours in advance for 5-6 AM departures. Short-notice (2 hr) booking subject to fleet availability." },
     ],
   },
 };

@@ -42,7 +42,7 @@ export default function BookReliableCab() {
         "@type": "Service",
         "@id": "https://cabschennai.in/cab-booking-chennai#service-airport",
         "name": "Chennai Airport Transfer Service",
-        "description": "Reliable 24/7 airport pickup and drop service from Chennai International Airport",
+        "description": "Reliable pre-booked 24/7 airport pickup and drop service from Chennai International Airport",
         "serviceType": "Airport Transfer",
         "provider": { "@id": "https://cabschennai.in/cab-booking-chennai#localbusiness" },
         "areaServed": { "@type": "City", "name": "Chennai" }
@@ -261,7 +261,7 @@ export default function BookReliableCab() {
                   </CardHeader>
                   <CardContent>
                     <CardDescription className="text-justify">
-                      Reliable 24/7 pickup and drop service from Chennai International Airport. Flight tracking, meet & greet service, and punctual arrivals guaranteed. Starting from ₹800 for airport transfers.
+                      Reliable pre-booked 24/7 pickup and drop service from Chennai International Airport. Flight tracking, meet & greet service, and pickup coordinated after booking confirmation. Starting from ₹800 for airport transfers.
                     </CardDescription>
                   </CardContent>
                 </Card>

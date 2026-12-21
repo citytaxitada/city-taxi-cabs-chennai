@@ -454,7 +454,7 @@ const Sullurupeta = () => {
                 <div className="bg-secondary/10 p-4 rounded-lg border-l-4 border-primary">
                   <p className="font-semibold flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-primary" /> Urgent cab from Chennai Airport to Sullurupeta?</p>
                   <p className="mt-2" style={{ textAlign: "justify" }}>
-                    If your guest, family member or executive lands at MAA and needs an immediate cab to Sullurupeta, Sri City or Tada, Pre-booked airport trips are serviced 24/7, subject to booking confirmation. Call <a className="text-primary font-semibold" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a> to confirm the booking and a verified sedan or SUV is assigned.
+                    If your guest, family member or executive lands at MAA and needs a cab to Sullurupeta, Sri City or Tada, Pre-booked airport trips are serviced 24/7, subject to booking confirmation. Call <a className="text-primary font-semibold" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a> to confirm the booking and a verified sedan or SUV is assigned.
                   </p>
                 </div>
               </CardContent>
@@ -650,7 +650,7 @@ const Sullurupeta = () => {
             <Card className="bg-gradient-to-r from-primary/10 to-secondary/10">
               <CardContent className="py-6 text-center space-y-3">
                 <h2 className="text-2xl font-bold">Book Your Sullurupeta Cab Now</h2>
-                <p className="text-muted-foreground">Drop taxi · Airport transfer · Outstation · Full-day rental — 24/7</p>
+                <p className="text-muted-foreground">Drop taxi · Airport transfer · Outstation · Full-day rental — 24/7 on advance booking</p>
                 <div className="flex flex-wrap gap-3 justify-center">
                   <Button asChild size="lg" className="min-h-12">
                     <a href={`tel:${PHONE_TEL}`}><Phone className="h-5 w-5 mr-2" /> Call {PHONE_DISPLAY}</a>

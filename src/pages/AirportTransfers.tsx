@@ -173,7 +173,7 @@ const AirportTransfers = () => {
         "@type": "TaxiService",
         "@id": "https://cabschennai.in/airport-transfers#taxiservice",
         "name": "Chennai Airport Cab Booking - City Cabs",
-        "description": "Book reliable airport taxi from Chennai International Airport (MAA) to all 38 districts in Tamil Nadu. 24/7 pickup, flight tracking, meet & greet service.",
+        "description": "Book reliable airport taxi from Chennai International Airport (MAA) to all 38 districts in Tamil Nadu. 24/7 pre-booked pickup; flight monitoring and meet & greet on applicable bookings.",
         "url": "https://cabschennai.in/airport-transfers",
         "telephone": "+918428297982",
         "priceRange": "₹₹",

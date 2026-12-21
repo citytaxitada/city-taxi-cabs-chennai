@@ -950,7 +950,7 @@ export default function HotelComparison() {
                 Need Airport Transfer or Cab Service?
               </h2>
               <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8">
-                City Cabs Chennai provides trusted airport transfers and chauffeur-driven cab services for domestic and international travelers. Available 24/7 with sedan, SUV, and Toyota Crysta options. On-time pickup guarantee.
+                City Cabs Chennai provides trusted airport transfers and chauffeur-driven cab services for domestic and international travelers. Available 24/7 on advance booking with sedan, SUV, and Toyota Crysta options, subject to booking confirmation.
               </p>
               <div className="grid gap-4 grid-cols-2 md:grid-cols-4 max-w-4xl mx-auto">
                 <Button asChild size="lg" className="h-16 rounded-xl bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-600/90 shadow-lg">

@@ -48,7 +48,7 @@ const HomepageQuickCallback = () => {
       setReference(r.reference);
       setDone(true);
       trackFunnel("quick_callback_submitted", { ref: r.reference });
-      toast.success(r.reference ? `We'll call you in 5 minutes — Ref ${r.reference}` : "We already have your request — our team will contact you shortly");
+      toast.success(r.reference ? `Callback within 5 minutes during 05:00–22:00 IST; overnight requests reviewed from 05:00 — Ref ${r.reference}` : "We already have your request — our team will contact you shortly");
     } catch (err) {
       console.error("Quick callback failed", err);
       toast.error("Could not submit. Please call +91 84282 97982.");
@@ -67,7 +67,7 @@ const HomepageQuickCallback = () => {
               Callback request received{reference ? ` — Ref ${reference}` : ""}
             </p>
             <p className="text-xs text-muted-foreground">
-              Our team will call you within 5 minutes with the best fare.
+              Our team will call you within 5 minutes during desk hours (05:00–22:00 IST); overnight requests are reviewed from 05:00.
             </p>
           </div>
         </div>
@@ -80,7 +80,7 @@ const HomepageQuickCallback = () => {
       <div className="flex items-center gap-2 mb-2 justify-center sm:justify-start">
         <Phone className="h-4 w-4 text-primary" />
         <p id="quick-callback-title" className="text-sm sm:text-base font-bold">
-          Call me back in 5 minutes — no email needed
+          Request a callback — no email needed
         </p>
       </div>
 

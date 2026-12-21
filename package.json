@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/refresh-blog-freshness.mjs && node scripts/generate-sitemaps.mjs && node scripts/refresh-sitemap-index.mjs && node scripts/validate-sitemap.mjs && node scripts/audit-route-content.mjs && node scripts/audit-commercial-facts.mjs && node scripts/audit-regional-authority.mjs && node scripts/audit-p0-truth-sync.mjs && node scripts/audit-mcp-registry.mjs",
+    "prebuild": "node scripts/refresh-blog-freshness.mjs && node scripts/generate-sitemaps.mjs && node scripts/refresh-sitemap-index.mjs && node scripts/validate-sitemap.mjs && node scripts/audit-route-content.mjs && node scripts/audit-commercial-facts.mjs && node scripts/audit-regional-authority.mjs && node scripts/audit-p0-truth-sync.mjs && node scripts/audit-mcp-registry.mjs && node scripts/audit-availability-wording.mjs",
     "build": "vite build",
     "postbuild": "node scripts/audit-mcp-generated.mjs && node scripts/validate-prerender.mjs && node scripts/audit-perf-budget.mjs && node scripts/generate-governance-dashboard.mjs",
     "build:dev": "vite build --mode development",

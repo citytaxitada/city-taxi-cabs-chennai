@@ -581,7 +581,7 @@ const ChennaiToPondicherryTaxi = () => {
                     "Well-maintained highways · minimal traffic outside peak hours",
                     "English-speaking drivers available on request",
                     "International Visa, Mastercard, Amex accepted (+4% gateway)",
-                    "24/7 booking · WhatsApp confirmation in seconds",
+                    "24/7 advance-booking enquiries · Subject to confirmation",
                     "Free flight tracking for Chennai Airport (MAA) pickups",
                     "GST tax invoice for corporate & international expense claims",
                     "Bottled water, phone chargers, child seats on request",

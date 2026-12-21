@@ -20,7 +20,7 @@ const ChennaiToTirupatiCab = () => {
         "Pickup timed to your darshan slot — Special Entry, SSD token or footpath climb",
         "Comfortable vehicles for elderly pilgrims, driver waits through the darshan",
         "Tiruchanur, Kapila Theertham, Sri Kalahasti and Kanipakam added on request",
-        "24/7 service, including midnight departures for early darshan"
+        "24/7 service on advance booking, including midnight departures for early darshan"
       ]}
       faqs={[
         {
@@ -41,7 +41,7 @@ const ChennaiToTirupatiCab = () => {
         },
         {
           question: "Is an early morning Tirupati cab available from Chennai?",
-          answer: "Yes, we operate 24/7. Pilgrims with an early Special Entry Darshan slot usually leave Chennai in the small hours; those collecting a free Slotted Sarva Darshan token travel the previous evening, since the Tirupati token counters open at midnight for the next day."
+          answer: "Yes, we operate 24/7 on advance booking. Pilgrims with an early Special Entry Darshan slot usually leave Chennai in the small hours; those collecting a free Slotted Sarva Darshan token travel the previous evening, since the Tirupati token counters open at midnight for the next day."
         },
         {
           question: "What does the round trip include?",

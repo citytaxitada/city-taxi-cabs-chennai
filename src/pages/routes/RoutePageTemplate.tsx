@@ -122,7 +122,7 @@ const RoutePageTemplate = ({
   const pageTitle = metaTitle ?? (titleCandidates.find((t) => t.length <= 60)
     ?? titleCandidates[titleCandidates.length - 1]).slice(0, 60);
   // Price hook + distance/time + trust + CTA. <=160 chars.
-  const pageDescription = metaDescription ?? `Chennai to ${to} cab ₹${sedanFare} • ${distance} ${duration} • Sedan/SUV/Tempo • Fixed fare, no surge • WhatsApp 84282 97982 • Instant 24/7 confirm.`.slice(0, 160);
+  const pageDescription = metaDescription ?? `Chennai to ${to} cab ₹${sedanFare} • ${distance} ${duration} • Sedan/SUV/Tempo • Fixed fare, no surge • WhatsApp 84282 97982 • 24/7 advance booking.`.slice(0, 160);
   // 5 unique keywords per route - prevents cannibalization
   const pageKeywords = [
     `Chennai to ${to} cab`,

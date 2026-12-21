@@ -25,7 +25,7 @@ const Footer = lazy(() => import("@/components/Footer"));
 const slug = "chennai-airport-to-pondicherry-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
 const pageTitle = "Chennai Airport to Pondicherry Taxi ₹3,200 | MAA → Pondy";
-const pageDescription = "Chennai Airport (MAA) to Pondicherry taxi — Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500 all-inclusive (parking, toll, permit). 150 km via ECR. 24/7.";
+const pageDescription = "MAA to Pondicherry taxi: Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500; parking, toll, permit included. 150 km via ECR. 24/7 on advance booking.";
 
 const faqs = [
   { q: "What is the taxi fare from Chennai Airport to Pondicherry?", a: "MAA airport to Pondicherry is ₹3,200 for a Sedan, ₹4,800 for an SUV and ₹5,500 for an Innova Crysta — all-inclusive, covering airport parking, toll, interstate permit, GST and driver bata. There is no extra charge for parking, toll or permit." },

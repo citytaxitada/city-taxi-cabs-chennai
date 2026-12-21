@@ -27,7 +27,7 @@ const TOP_INDUSTRY_KEYWORDS = [
   'airport taxi chennai',
   'car travels chennai',
   'book cab online',
-  '24/7 taxi service',
+  '24/7 taxi service on advance booking',
 ];
 
 // Normalized content type taxonomy - expanded for E-E-A-T
@@ -598,7 +598,7 @@ CONTENT CATEGORIES TO COVER (E-E-A-T focused):
 
 KEYWORD INTEGRATION EXAMPLES:
 - "International travelers can book a one way cab from Chennai Airport to ${locationName}"
-- "City Cabs Chennai provides 24/7 taxi service for outstation travel"
+- "City Cabs Chennai provides 24/7 taxi service on advance booking for outstation travel"
 - "Drop taxi available for ${locationName} from Chennai"
 
 DO NOT include any cab fare estimates or pricing information.
@@ -632,7 +632,7 @@ Return a JSON array of FAQ items. Each item should have:
 
 REQUIRED BASE FAQ TOPICS (customize for ${locationName} and ${locationType}):
 1. "How to book a cab from Chennai Airport to ${locationName}?"
-   Answer: Include WhatsApp booking: +91 8428297982, online booking at cabschennai.in, 24/7 availability
+   Answer: Include WhatsApp booking: +91 8428297982, online booking at cabschennai.in, 24/7 service on advance booking, subject to confirmation
 
 2. "What is the distance and travel time from Chennai Airport to ${locationName}?"
    Answer: Include exact distance in km and approximate travel time
@@ -641,7 +641,7 @@ REQUIRED BASE FAQ TOPICS (customize for ${locationName} and ${locationType}):
    Answer: Mention arrivals gate, flight tracking, meet & greet service
 
 4. "What if my international flight to Chennai is delayed?"
-   Answer: Mention flight tracking, free waiting, 24/7 customer support
+   Answer: Mention flight tracking, free waiting, human support 05:00–22:00 IST and automated assistance overnight
 
 5. "What are the cab options available for Chennai to ${locationName}?"
    Answer: Sedan (Etios, Dzire), SUV (Innova Crysta), mention one-way drop taxi
@@ -654,7 +654,7 @@ ADDITIONAL UNIQUE FAQs (4-7 more based on location type "${locationType}"):
 KEYWORD INTEGRATION IN ANSWERS:
 - Use "outstation cab from Chennai" naturally
 - Include "one way drop taxi"
-- Mention "24/7 taxi service Chennai"
+- Mention "24/7 pre-booked taxi service Chennai"
 - Reference "book cab online"
 
 
@@ -679,7 +679,7 @@ Return a JSON object with:
   Include: location name, "cab" or "taxi", service type
   
 - meta_description: 150-160 chars. Structure: [Service] + [Benefit] + [CTA]
-  Include: "Chennai Airport to ${locationName}", "one-way cab", "24/7", price indicator "from ₹X/km"
+  Include: "Chennai Airport to ${locationName}", "one-way cab", "24/7 on advance booking", price indicator "from ₹X/km"
   End with CTA: "Book now!" or "Get instant quote!"
   
 - hero_description: 2-3 sentences for hero section (150-250 chars). 
@@ -697,8 +697,8 @@ KEYWORD REQUIREMENTS:
 
 EXAMPLES:
 meta_title: "Chennai Airport to Pondicherry Cab | One-Way Taxi ₹14/km"
-meta_description: "Book one-way cab from Chennai Airport to Pondicherry. Flight tracking, meet & greet, 24/7 service from ₹14/km. Clean cabs, verified drivers. Book now!"
-hero_description: "Arriving at Chennai Airport? Book your outstation cab to ${locationName} with flight tracking and meet & greet service. 24/7 availability, one-way drops. WhatsApp: +91 8428297982"
+meta_description: "Book one-way cab from Chennai Airport to Pondicherry. Flight tracking, meet & greet, 24/7 pre-booked service from ₹14/km. Clean cabs, verified drivers. Book now!"
+hero_description: "Arriving at Chennai Airport? Book your outstation cab to ${locationName} with flight tracking and meet & greet service. 24/7 service on advance booking, subject to confirmation, one-way drops. WhatsApp: +91 8428297982"
 
 Return ONLY the JSON object, no markdown code blocks, no other text.`;
 

@@ -347,7 +347,7 @@ const FareClusterPage = () => {
               <div className="p-3 rounded-lg border">
                 <Phone className="w-5 h-5 mx-auto text-primary mb-1" />
                 <p className="font-medium">WhatsApp Support</p>
-                <p className="text-xs text-muted-foreground">Within 5 minutes</p>
+                <p className="text-xs text-muted-foreground">Within 5 minutes, 05:00–22:00 IST; overnight requests reviewed from 05:00</p>
               </div>
             </div>
           </section>

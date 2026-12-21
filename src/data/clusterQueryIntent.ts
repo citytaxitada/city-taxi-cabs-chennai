@@ -23,7 +23,7 @@ export interface ClusterIntent {
 export const sriCityIntent: ClusterIntent = {
   heading: "Sri City Distance & Fare from Chennai, Tada, Krea University",
   intro:
-    `Sri City (SEZ) is north of Chennai on NH16, just past Tada in Andhra Pradesh. ${SRI_CITY_AIRPORT_TIME_ANSWER} Below are the published distances and one-way fares used by City Cabs Chennai for 24/7 verified sedan/SUV transfers.`,
+    `Sri City (SEZ) is north of Chennai on NH16, just past Tada in Andhra Pradesh. ${SRI_CITY_AIRPORT_TIME_ANSWER} Below are the published distances and one-way fares used by City Cabs Chennai for 24/7 pre-booked sedan/SUV transfers.`,
   distanceRows: [
     { from: "Chennai (T.Nagar)", to: "Sri City Main Gate", distance: "90 km", drive: "2 hr", sedan: "₹3,000", suv: "₹4,500" },
     { from: "Chennai Airport (MAA)", to: "Sri City / Krea", distance: "90 km", drive: SRI_CITY_AIRPORT_FACTS.durationText, sedan: "₹3,000", suv: "₹4,500" },
@@ -71,7 +71,7 @@ export const sriCityIntent: ClusterIntent = {
 export const sullurupetaIntent: ClusterIntent = {
   heading: "Sullurupeta Distance & Fare — Chennai Airport, Sri City, Tirupati",
   intro:
-    "Sullurupeta (Pin 524121) sits on NH-16, 85 km from Chennai Central and 95 km from Chennai Airport (about 3 hours each via the City route), and 25 km from Sri City. It is the nearest town for Satish Dhawan Space Centre (Sriharikota / SHAR), Pulicat Lake and Naidupet industrial belt. City Cabs runs 24/7 verified sedan and SUV transfers with online and WhatsApp booking.",
+    "Sullurupeta (Pin 524121) sits on NH-16, 85 km from Chennai Central and 95 km from Chennai Airport (about 3 hours each via the City route), and 25 km from Sri City. It is the nearest town for Satish Dhawan Space Centre (Sriharikota / SHAR), Pulicat Lake and Naidupet industrial belt. City Cabs runs 24/7 pre-booked sedan and SUV transfers with online and WhatsApp booking.",
   distanceRows: [
     { from: "Sullurupeta", to: "Chennai Airport (MAA)", distance: "95 km", drive: "3 hr", sedan: "₹3,500", suv: "₹4,500" },
     { from: "Sullurupeta", to: "Chennai Central", distance: "85 km", drive: "3 hr", sedan: "₹3,500", suv: "₹4,500" },

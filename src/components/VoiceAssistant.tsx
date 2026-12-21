@@ -112,7 +112,7 @@ const SERVICE_TOPICS: Topic[] = [
 // General Topics
 const GENERAL_TOPICS: Topic[] = [
   { label: "Book Now", query: "How do I book a cab with City Cabs? You can book by calling plus 91 8 4 2 8 2 9 7 9 8 2, or via WhatsApp, or through our website booking form at cabschennai.in/cab-booking-chennai.", category: 'general' },
-  { label: "Contact", query: "What is your contact number? Call us at plus 91 8 4 2 8 2 9 7 9 8 2 or message on WhatsApp at the same number. We are available 24 hours 7 days a week.", category: 'general' },
+  { label: "Contact", query: "What is your contact number? Call us at plus 91 8 4 2 8 2 9 7 9 8 2 or message on WhatsApp at the same number. Trips run 24/7 on advance booking, subject to confirmation. Human phone support is 05:00 to 22:00 IST; automated assistance is available overnight.", category: 'general' },
   { label: "WhatsApp Booking", query: "How can I book via WhatsApp? Send your travel details to plus 91 8 4 2 8 2 9 7 9 8 2 on WhatsApp. Include pickup location, drop location, date, time, and vehicle preference.", category: 'general' },
   { label: "24/7 Service", query: "Do you operate 24 hours? City Cabs offers 24/7 service on advance booking, including holidays. Human dispatch and support is 05:00 to 22:00, and AI support covers 22:01 to 04:59.", category: 'general' },
   { label: "Travel Guide", query: "Tell me about the travel guide for Mahabalipuram and Kanchipuram from Chennai Airport. Visit cabschennai.in/travel-guide for details.", category: 'travel' },

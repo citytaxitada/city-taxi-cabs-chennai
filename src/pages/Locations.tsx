@@ -129,7 +129,7 @@ const Locations = () => {
         
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Chennai Cab Service Locations | City Cabs" />
-        <meta name="twitter:description" content="Find cab services in all Chennai localities. 24/7 doorstep pickup." />
+        <meta name="twitter:description" content="Find cab services in all Chennai localities. 24/7 doorstep pickup on advance booking." />
         <meta name="twitter:image" content="https://cabschennai.in/og-image.jpg" />
         
         <script type="application/ld+json">{serializeGraph(schemaMarkup)}</script>
@@ -313,7 +313,7 @@ const Locations = () => {
                   Our Chennai cab service coverage extends to all zones - North Chennai, South Chennai, 
                   Central Chennai, and West Chennai. We specialize in one-way outstation drops to destinations 
                   like Pondicherry, Tirupati, Bangalore, Vellore, and more. Airport transfers from any Chennai 
-                  locality to Chennai International Airport are available 24/7.
+                  locality to Chennai International Airport are available 24/7 on advance booking.
                 </p>
                 <p>
                   Book your Chennai taxi online or call +91 8428297982 for instant confirmation. 

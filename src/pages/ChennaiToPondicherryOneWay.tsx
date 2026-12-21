@@ -97,7 +97,7 @@ const ChennaiToPondicherryOneWay = () => {
         step: [
           { "@type": "HowToStep", position: 1, name: "Enter trip details", text: "Pick Chennai pickup point and Pondicherry drop address, choose date and time." },
           { "@type": "HowToStep", position: 2, name: "Select vehicle", text: "Choose Sedan ₹3,200, SUV ₹4,800 or Innova Crysta ₹5,500 — all-inclusive of toll, tax and driver bata." },
-          { "@type": "HowToStep", position: 3, name: "Confirm on WhatsApp", text: "Receive driver and vehicle details on WhatsApp within 2 minutes. Pay after the trip ends." },
+          { "@type": "HowToStep", position: 3, name: "Confirm on WhatsApp", text: "Receive driver and vehicle details on WhatsApp after booking confirmation. Pay after the trip ends." },
         ],
       },
       {

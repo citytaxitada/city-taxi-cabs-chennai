@@ -265,7 +265,7 @@ const BestPractices = () => {
                   <a href="#customer-support" className="no-underline hover:underline">Customer Support</a>
                 </h2>
                 <p>For any assistance during your journey, contact us:</p>
-                <p>24/7 Helpline: +91 8428297982<br/>Email: booking@cabschennai.in</p>
+                <p>Phone: +91 8428297982 (05:00–22:00 IST) · Online and WhatsApp advance-booking enquiries: 24/7<br/>Email: booking@cabschennai.in</p>
               </section>
             </article>
           </div>

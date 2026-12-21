@@ -78,7 +78,7 @@ const NightTaxiChennai = () => {
         <main className="flex-1">
           <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12 md:py-16">
             <div className="container mx-auto px-4 text-center max-w-4xl">
-              <Badge variant="secondary" className="mb-4"><Moon className="w-4 h-4 mr-1" />24/7 Service</Badge>
+              <Badge variant="secondary" className="mb-4"><Moon className="w-4 h-4 mr-1" />24/7 on Advance Booking</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Night Taxi Service in Chennai</h1>
               <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Late-night cab service for early-morning airport pickups and overnight outstation trips. 24/7 service on advance booking.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -219,7 +219,7 @@ const TNLocationsIndex = () => {
                   <span className="text-primary">Tamil Nadu</span>
                 </h1>
                 <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
-                  Book reliable cab service from Chennai Airport to all districts, taluks, and industrial zones in Tamil Nadu. Transparent pricing, 24/7 availability.
+                  Book reliable cab service from Chennai Airport to all districts, taluks, and industrial zones in Tamil Nadu. Transparent pricing, 24/7 service on advance booking.
                 </p>
               </div>
 
