@@ -11,6 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Car, Phone, Briefcase, Shield, Clock, CheckCircle, Building2, Users } from "lucide-react";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
+import { CORPORATE_CAB_HERO_INTRO } from "@/data/staticPageHeroes";
 
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -77,7 +78,7 @@ const CorporateCabChennai = () => {
             <div className="container mx-auto px-4 text-center max-w-4xl">
               <Badge variant="secondary" className="mb-4"><Building2 className="w-4 h-4 mr-1" />Enterprise Solutions</Badge>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">Corporate Cab Service in Chennai</h1>
-              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">Reliable employee transport, client transfers & business travel. GST invoices on request and 24/7 service on advance booking.</p>
+              <p className="speakable-intro text-lg md:text-xl text-muted-foreground mb-6">{CORPORATE_CAB_HERO_INTRO}</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild><Link to="/#booking"><Briefcase className="w-5 h-5 mr-2" />Get Corporate Quote</Link></Button>
                 <Button size="lg" variant="outline" asChild><a href="tel:+918428297982"><Phone className="w-5 h-5 mr-2" />Call: 84282 97982</a></Button>

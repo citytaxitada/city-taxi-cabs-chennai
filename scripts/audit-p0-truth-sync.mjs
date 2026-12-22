@@ -695,13 +695,13 @@ requires('46e. /service-network React hero from shared source', 'src/pages/Servi
     '/chennai-airport-drop-taxi', '/sri-city-corporate-cab', '/chennai-to-pondicherry-tour-package',
     '/about/official-profiles', '/blog/chennai-to-sri-city-cab-guide-krea-university',
     '/privacy-policy', '/terms-conditions', '/refund-policy', '/cancellation-policy', '/delivery-policy', '/data-deletion',
-    '/outstation-taxi-chennai', '/one-way-cab-chennai', '/tempo-traveller-chennai', '/corporate-cab-chennai',
+    '/outstation-taxi-chennai', '/one-way-cab-chennai', '/tempo-traveller-chennai',
     '/night-taxi-chennai', '/wedding-car-hire-chennai', '/faq', '/tamil-nadu', '/about', '/blog', '/hotel-comparison', '/trip-planner',
   ]);
   const unregistered = fallbackRoutes.filter((r) => !sharedOverrides.has(r) && !PENDING_OR_INTENTIONAL.has(r));
   if (unregistered.length) failures.push(`47a. Generic fallback routes without shared hero or explicit registration: ${unregistered.join(', ')}`);
   else notes.push(`OK  47a. Generic fallback policy (${fallbackRoutes.length} fallback routes; ${fallbackRoutes.filter((r) => sharedOverrides.has(r)).length} shared, ${fallbackRoutes.filter((r) => PENDING_OR_INTENTIONAL.has(r)).length} pending/intentional)`);
-  const converted = ['/services', '/routes', '/locations', '/cab-booking-chennai'];
+  const converted = ['/services', '/routes', '/locations', '/cab-booking-chennai', '/corporate-cab-chennai'];
   const missing = converted.filter((r) => !sharedOverrides.has(r));
   if (missing.length) failures.push(`47b. Converted routes lost their shared hero: ${missing.join(', ')}`);
   else notes.push('OK  47b. /services, /routes, /locations, /cab-booking-chennai prerender from staticPageHeroes');
@@ -710,6 +710,14 @@ requires('47c. /services React LCP paragraph from shared source', 'src/component
 requires('47d. /routes React intro from shared source', 'src/pages/Routes.tsx', [/ROUTES_INTRO_SEGMENTS\.map/]);
 requires('47e. /locations React intro from shared source', 'src/pages/Locations.tsx', [/\{LOCATIONS_HERO_INTRO\}/]);
 requires('47f. /cab-booking-chennai React intro from shared source', 'src/pages/BookReliableCab.tsx', [/\{CAB_BOOKING_HERO_INTRO\}/]);
+requires('47g. /corporate-cab-chennai React intro from shared source', 'src/pages/CorporateCabChennai.tsx', [/\{CORPORATE_CAB_HERO_INTRO\}/]);
+// 47h. The prerender wrapper is a flex item of #root: without a definite width a
+// wide static table stretches it past the phone screen and shrinks the first paint.
+requires('47h. Prerender wrapper cannot be stretched by wide tables; /tariff hero style present', 'scripts/vite-plugin-prerender.mjs', [
+  /<div style="width:100%;box-sizing:border-box;max-width:1280px;margin:0 auto;padding:1\.5rem 1rem/,
+  /const introStyle = isTariffHero/,
+  /heroStyle: 'corporateHero'/,
+]);
 
 
 // 48b–48d. Pricing truth: no ₹399 night fare, no night surcharge/surge multipliers,

@@ -615,7 +615,14 @@ function renderHtml(template, url, meta, today, opts = {}) {
  // 'sullurupeta': React uses text-base (mobile) / md:text-lg, max-w-3xl, justify.
  // 'travelGuide': React uses text-lg, max-w-3xl, justify. Line-height is
  // slightly taller than React so the static block is never smaller.
- const introStyle = meta.heroStyle === 'sriCity'
+ const introStyle = isTariffHero
+  // Same font size as React (text-lg); line-height slightly taller so the
+  // static paragraph is never smaller than the hydrated one.
+  ? `font-size:1.125rem;line-height:1.8rem;color:#6b7280;margin:0 0 1.5rem`
+  : meta.heroStyle === 'corporateHero'
+  // React: text-lg md:text-xl, centered inside max-w-4xl with px-4.
+  ? `font-size:1.125rem;line-height:1.8rem;color:#6b7280;max-width:54rem;margin:0 auto 1.5rem;text-align:center`
+  : meta.heroStyle === 'sriCity'
   ? `font-size:1.125rem;line-height:1.8rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
   : meta.heroStyle === 'sullurupeta'
   ? `font-size:1rem;line-height:1.6rem;color:#6b7280;max-width:48rem;margin:0 auto 1.5rem;text-align:justify`
@@ -643,13 +650,13 @@ function renderHtml(template, url, meta, today, opts = {}) {
   ? '<style>@media(min-width:768px){.prerender-hero-intro{font-size:1.125rem!important;line-height:1.9rem!important}}</style>'
   : meta.heroStyle === 'luxury'
   ? '<style>@media(min-width:640px){.prerender-hero-intro{font-size:1.125rem!important;line-height:1.8rem!important}}</style>'
-  : meta.heroStyle === 'servicesSection'
+  : (meta.heroStyle === 'servicesSection' || meta.heroStyle === 'corporateHero')
   ? '<style>@media(min-width:768px){.prerender-hero-intro{font-size:1.25rem!important;line-height:2rem!important}}</style>'
   : meta.heroStyle === 'contact'
   ? '<style>@media(min-width:768px){.prerender-contact-h1{font-size:3rem!important;line-height:3.3rem!important}}</style>'
   : '';
  const fallback = `
-   <div style="max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+   <div style="width:100%;box-sizing:border-box;max-width:1280px;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
     <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #e5e7eb">
      <img src="/city-cabs-logo-64.webp" alt="City Cabs Chennai" width="48" height="48" loading="eager" decoding="async" />
      <span style="font-size:1.125rem;font-weight:700;color:#1e3a5f">City Cabs Chennai</span>
@@ -882,6 +889,7 @@ export function prerenderPlugin() {
       try { const sc = (await ssrServer.ssrLoadModule('/src/data/servicesCatalog.ts')).SERVICES_CATALOG ?? []; STATIC_PAGE_META['/services'].answers = sc.map(x => ({ heading: x.title, answer: x.fullDescription, points: x.features })); } catch (e) { console.warn('[prerender] services catalog load failed', e?.message); }
       STATIC_PAGE_META['/routes'] = { ...STATIC_PAGE_META['/routes'], intro: sph.ROUTES_INTRO, heroStyle: 'routesIntro' };
       STATIC_PAGE_META['/locations'] = { ...STATIC_PAGE_META['/locations'], intro: sph.LOCATIONS_HERO_INTRO, heroStyle: 'locationsHero' };
+      STATIC_PAGE_META['/corporate-cab-chennai'] = { ...STATIC_PAGE_META['/corporate-cab-chennai'], intro: sph.CORPORATE_CAB_HERO_INTRO, heroStyle: 'corporateHero' };
       STATIC_PAGE_META['/cab-booking-chennai'] = { ...STATIC_PAGE_META['/cab-booking-chennai'], intro: sph.CAB_BOOKING_HERO_INTRO, heroStyle: 'cabBookingHero',
        answers: [] };
       try { const cb = await ssrServer.ssrLoadModule('/src/data/cabBookingContent.ts'); STATIC_PAGE_META['/cab-booking-chennai'].answers = [

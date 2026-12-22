@@ -39,6 +39,10 @@ export const LOCATIONS_HERO_INTRO =
 export const CAB_BOOKING_HERO_INTRO =
   "Experience hassle-free travel with City Cabs Chennai. Whether you need an airport transfer, planning an outstation trip, or require a full-day rental, our reliable cab service ensures comfortable and comfortable journeys. Driver and vehicle details before pickup, well-maintained vehicles, and transparent pricing are standard on every booking. 24/7 service on advance booking.";
 
+// /corporate-cab-chennai — hero intro (text-lg md:text-xl, centered).
+export const CORPORATE_CAB_HERO_INTRO =
+  'Reliable employee transport, client transfers & business travel. GST invoices on request and 24/7 service on advance booking.';
+
 // /routes — intro paragraph (prose-sm, leading-relaxed). `b: true` = <strong>.
 export const ROUTES_INTRO_SEGMENTS: ReadonlyArray<{ t: string; b?: boolean }> = [
   { t: 'City Cabs Outstation offers premium ' },
@@ -71,5 +75,5 @@ export const ROUTES_INTRO = ROUTES_INTRO_SEGMENTS.map((s) => s.t).join('');
 // file (or another dedicated shared hero module). Audited by Check 47.
 export const SHARED_HERO_ROUTES = [
   '/contact', '/resources', '/luxury-car-rental-chennai',
-  '/services', '/routes', '/locations', '/cab-booking-chennai',
+  '/services', '/routes', '/locations', '/cab-booking-chennai', '/corporate-cab-chennai',
 ] as const;
