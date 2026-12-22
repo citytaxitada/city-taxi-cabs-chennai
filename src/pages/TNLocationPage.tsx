@@ -26,6 +26,7 @@ import DistrictKnowledgeBlock from "@/components/district/DistrictKnowledgeBlock
 import { getDistrictKnowledge } from "@/data/districtKnowledge";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
+import { RAMESWARAM_FARE_ANSWER } from "@/data/rameswaramFacts";
 const Footer = lazy(() => import("@/components/Footer"));
 
 interface TNLocation {
@@ -193,7 +194,7 @@ const TNLocationPage = () => {
         return;
       }
 
-      setLocation(locationData);
+      setLocation(slug === "ramanathapuram/rameswaram" ? { ...locationData, hero_description: `${RAMESWARAM_FARE_ANSWER} ${locationData.hero_description || ''}` } : locationData);
 
       // Fetch content and FAQs in parallel
       const [contentResult, faqsResult] = await Promise.all([
@@ -210,7 +211,11 @@ const TNLocationPage = () => {
       ]);
 
       if (contentResult.data) setContent(contentResult.data);
-      if (faqsResult.data) setFaqs(faqsResult.data);
+      if (faqsResult.data) setFaqs(slug === "ramanathapuram/rameswaram" ? [
+        { id: "owner-rameswaram-fares", question: "What are the Chennai to Rameswaram one-way fares?", answer: RAMESWARAM_FARE_ANSWER },
+        ...faqsResult.data.map(f => /charges.*pamban bridge|pamban bridge.*charges/i.test(f.question)
+          ? { ...f, answer: `For the Chennai / MAA to Rameswaram Sedan and SUV one-way transfers, all highway and bridge tolls are included in both published route fares. ${RAMESWARAM_FARE_ANSWER} Other local sightseeing itineraries are quoted separately.` } : f),
+      ] : faqsResult.data);
       
       setLoading(false);
     };

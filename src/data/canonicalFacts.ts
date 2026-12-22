@@ -39,6 +39,7 @@ import {
   SULLURUPETA_EVIDENCE,
 } from "./sullurupetaFacts";
 import { BANGALORE_FACTS, BANGALORE_CONFIRMED_AT, BANGALORE_EVIDENCE } from "./bangaloreFacts";
+import { RAMESWARAM_PRIMARY, RAMESWARAM_ALTERNATE, RAMESWARAM_CONFIRMED_AT, RAMESWARAM_INCLUSION } from "./rameswaramFacts";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -208,6 +209,14 @@ export const PUBLISHED_PINS: Record<
   string,
   Partial<Record<FareVehicle, { fare: number; verifiedAt: string; evidence: string }>>
 > = {
+  CHENNAI_RAMESWARAM: {
+    sedan: { fare: RAMESWARAM_PRIMARY.sedan, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION },
+    suv: { fare: RAMESWARAM_PRIMARY.suv, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION },
+  },
+  CHENNAI_RAMESWARAM_VIA_MADURAI: {
+    sedan: { fare: RAMESWARAM_ALTERNATE.sedan, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION },
+    suv: { fare: RAMESWARAM_ALTERNATE.suv, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION },
+  },
   // Owner-confirmed 2026-08-23. "Fare inclusive of all charges. No Hidden Charges."
   CHENNAI_PONDICHERRY: {
     sedan: { fare: 3200, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
@@ -395,6 +404,8 @@ export const OWNER_CONFIRMED_AT_VALUE = "2026-08-23";
  * for canonical purposes and are labelled `PUBLISHED_ROUTE_DISTANCE`.
  */
 export const PUBLISHED_DISTANCES: Record<string, number> = {
+  CHENNAI_RAMESWARAM: RAMESWARAM_PRIMARY.distanceKm,
+  CHENNAI_RAMESWARAM_VIA_MADURAI: RAMESWARAM_ALTERNATE.distanceKm,
   CHENNAI_PONDICHERRY: 150,
   // Owner-confirmed 2026-11-06 — whole Pondicherry corridor is 150 km.
   CHENNAI_AIRPORT_PONDICHERRY: 150,
@@ -444,6 +455,8 @@ export const ALL_CHARGES_INCLUDED: InclusionPolicy = {
 
 /** Routes whose published fare is explicitly inclusive of all charges. */
 export const ALL_INCLUSIVE_ROUTES = new Set([
+  "CHENNAI_RAMESWARAM",
+  "CHENNAI_RAMESWARAM_VIA_MADURAI",
   "CHENNAI_PONDICHERRY",
   // Owner-confirmed 2026-11-06 — Pondicherry reverse and MAA legs.
   "PONDICHERRY_CHENNAI",
@@ -479,6 +492,8 @@ export type PricingModel = "PUBLISHED_FIXED_ONE_WAY" | "ENGINE_PER_KM";
 
 /** Routes presented as a fixed published one-way fare (never as per-km). */
 export const PUBLISHED_FIXED_ONE_WAY_ROUTES = new Set([
+  "CHENNAI_RAMESWARAM",
+  "CHENNAI_RAMESWARAM_VIA_MADURAI",
   "CHENNAI_PONDICHERRY",
   "PONDICHERRY_CHENNAI",
   "CHENNAI_AIRPORT_PONDICHERRY",
@@ -832,6 +847,14 @@ export const pinnedCorridorFacts: CanonicalRouteFact[] = PINNED_CORRIDORS.map((c
 export function resolveAgentFact(query: string): CanonicalRouteFact | undefined {
   const q = query.slice(0, 120).trim().toLowerCase().replace(/puducherry|pondy\b/g, "pondicherry");
   if (!q) return undefined;
+  if (/\bramesh?waram\b/.test(q) && (!/\bto\b/.test(q) || /\bchennai\b|\bmaa\b/.test(q))) {
+    const primary = getCanonicalFact("CHENNAI_RAMESWARAM");
+    if (!primary) return undefined;
+    if (!/\b610\b|via\s+madurai/.test(q)) return { ...primary, source: RAMESWARAM_INCLUSION, lastVerified: RAMESWARAM_CONFIRMED_AT };
+    return { ...primary, factId: "FACT_CHENNAI_RAMESWARAM_VIA_MADURAI_ONEWAY", routeId: "CHENNAI_RAMESWARAM_VIA_MADURAI",
+      distanceKm: RAMESWARAM_ALTERNATE.distanceKm, duration: "11 hours", fares: buildFares("CHENNAI_RAMESWARAM_VIA_MADURAI", "outstation_oneway", RAMESWARAM_ALTERNATE.distanceKm),
+      source: RAMESWARAM_INCLUSION, lastVerified: RAMESWARAM_CONFIRMED_AT };
+  }
   const i = PINNED_CORRIDORS.findIndex((c) => c.match.some((re) => re.test(q)));
   if (i >= 0) return pinnedCorridorFacts[i];
   if (/\b(airport|maa)\b.*pondicherry/.test(q)) return getCanonicalFact("CHENNAI_AIRPORT_PONDICHERRY");

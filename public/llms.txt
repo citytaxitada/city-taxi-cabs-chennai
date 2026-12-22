@@ -78,7 +78,7 @@ These values mirror the project's canonical fact sources and the published polic
 - [Chennai to Kodaikanal](/chennai-to-kodaikanal-taxi): 465 km, ~9 hours.
 - [Chennai to Hyderabad](/chennai-to-hyderabad-taxi): 630 km, ~11 hours.
 - [Chennai to Mysore](/chennai-to-mysore-taxi): 480 km via Bangalore.
-- [Chennai to Rameswaram](/chennai-to-rameswaram-taxi): 540 km, ~10 hours via Pudukkottai and Karaikudi; 610 km, ~11 hours via Madurai. Same from Chennai Airport (MAA) and on the return.
+- [Chennai to Rameswaram](/chennai-to-rameswaram-taxi): 540 km, ~10 hours via Pudukkottai and Karaikudi: Sedan ₹9,500 / SUV ₹13,500; 610 km, ~11 hours via Madurai: Sedan ₹10,500 / SUV ₹15,000. Both one-way fares inclusive of all charges (driver allowance, highway tolls, parking, permits and GST). Select the road route when booking. Same from Chennai Airport (MAA) and on the return.
 - [Chennai to Hosur](/chennai-to-hosur-taxi): 305 km, ~5h 30m.
 - [Chennai to Thanjavur](/chennai-to-thanjavur-taxi): 340 km, Big Temple circuit.
 - [Chennai to Nellore](/chennai-to-nellore-taxi): 180 km on NH16.

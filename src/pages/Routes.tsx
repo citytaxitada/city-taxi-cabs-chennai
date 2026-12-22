@@ -1,4 +1,5 @@
 import { ROUTES_INTRO_SEGMENTS } from "@/data/staticPageHeroes";
+import { RAMESWARAM_ROUTE_OPTIONS } from "@/data/rameswaramFacts";
 import { useState, useMemo, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
@@ -417,6 +418,10 @@ const Routes = () => {
 
                       {/* Fare Range */}
                       <div className="bg-muted/50 rounded-lg p-3 mb-4">
+                        {route.id === "chennai-rameswaram" ? <div className="space-y-2 text-xs">
+                          {RAMESWARAM_ROUTE_OPTIONS.map(o => <p key={o.id}><strong>{o.distanceKm} km via {o.via}</strong> · about {o.hours} hours<br />Sedan ₹{o.sedan.toLocaleString("en-IN")} / SUV ₹{o.suv.toLocaleString("en-IN")}</p>)}
+                          <p>Both one-way fares include all charges.</p>
+                        </div> : <>
                         <div className="flex items-center gap-2 mb-2">
                           <Car className="h-4 w-4 text-primary" />
                           <span className="text-sm font-medium">Starting from</span>
@@ -435,6 +440,7 @@ const Routes = () => {
                             <p className="font-semibold">₹{route.maxiCabFare.min.toLocaleString()}</p>
                           </div>
                         </div>
+                        </>}
                       </div>
 
                       {/* Action Button */}

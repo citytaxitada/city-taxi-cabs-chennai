@@ -46,6 +46,7 @@ import { getComparisonForDestination } from "@/data/routeComparisons";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { REVERSE_PAGE_BY_FORWARD } from "@/data/reverseRouteLinks";
 import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
+import { RAMESWARAM_ROUTE_OPTIONS, RAMESWARAM_FARE_ANSWER, RAMESWARAM_INCLUSION } from "@/data/rameswaramFacts";
 
 const Footer = lazy(() => import("@/components/Footer"));
 const TadaHubBlock = lazy(() => import("@/components/routes/TadaHubBlock"));
@@ -104,6 +105,7 @@ const RoutePageTemplate = ({
 }: RoutePageProps) => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
+  const isRameswaram = slug === "chennai-to-rameswaram-taxi";
   // Phase 1 SEO/AEO patch: lookup destination knowledge pack (only renders
   // additional sections when a curated entry exists; otherwise no-op).
   const destinationKnowledge = useMemo(() => getDestinationKnowledge(to), [to]);
@@ -200,8 +202,13 @@ const RoutePageTemplate = ({
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": `${from} to ${to} Cab Fares`,
-          "numberOfItems": published ? 4 : 3,
-          "itemListElement": [
+          "numberOfItems": isRameswaram ? 4 : published ? 4 : 3,
+          "itemListElement": isRameswaram ? RAMESWARAM_ROUTE_OPTIONS.flatMap(o => (["sedan", "suv"] as const).map(v => ({
+            "@type": "Offer", "name": `${v === "sedan" ? "Sedan" : "SUV"} — ${o.distanceKm} km via ${o.via}`,
+            "description": RAMESWARAM_INCLUSION,
+            "itemOffered": { "@type": "Service", "name": `${from} to ${to} via ${o.via}` },
+            "priceSpecification": { "@type": "PriceSpecification", "price": o[v], "priceCurrency": "INR" },
+          }))) : [
             {
               "@type": "Offer",
               "itemOffered": { "@type": "Service", "name": "Sedan (Maruti Ciaz,  Swift Dzire, Hyundai Aura, Xcent, Toyota Etios)" },
@@ -310,10 +317,10 @@ const RoutePageTemplate = ({
                   <Car className="w-4 h-4 mr-1" />
                   Outstation Drop Taxi Service
                 </Badge>
-                <Badge className="mb-4 ml-2 bg-primary text-primary-foreground">
+                {!isRameswaram && <Badge className="mb-4 ml-2 bg-primary text-primary-foreground">
                   <Tag className="w-3.5 h-3.5 mr-1" />
                   40% OFF One Way
-                </Badge>
+                </Badge>}
                 <h1 className="text-3xl md:text-5xl font-bold mb-4">
                   {from} to {to} Taxi
                 </h1>
@@ -325,7 +332,7 @@ const RoutePageTemplate = ({
                     Perplexity and ChatGPT Search to lift verbatim. */}
                 <div className="max-w-3xl mx-auto text-left mb-4">
                   <TLDR>
-                    {published ? published.directAnswer : (<>
+                    {isRameswaram ? RAMESWARAM_FARE_ANSWER : published ? published.directAnswer : (<>
                     {from} to {to} one-way taxi fare starts at ₹{sedanFare} for a sedan,
                     ₹{suvFare} for an SUV and ₹{maxiCabFare} for a 12-seater tempo
                     traveller. The {distance} trip takes about {duration} with toll {tollCharges}
@@ -408,7 +415,7 @@ const RoutePageTemplate = ({
                 {/* AEO direct-answer snippet — formatted for AI Overviews / Perplexity
                     to lift verbatim above the tariff table. */}
                 <p className="text-center text-base md:text-lg font-semibold mb-6 max-w-3xl mx-auto">
-                  {published ? published.directAnswer : (<>
+                  {isRameswaram ? RAMESWARAM_FARE_ANSWER : published ? published.directAnswer : (<>
                   Fixed one-way taxi fare from {from} to {to} starts at ₹{sedanFare} for a Sedan,
                   ₹{suvFare} for an SUV (Innova Crysta) and ₹{maxiCabFare} for a 12-seater Tempo
                   Traveller, inclusive of base toll allowance ({tollCharges}).
@@ -416,7 +423,10 @@ const RoutePageTemplate = ({
                 </p>
                 <Card>
                   <CardContent className="pt-6">
-                    <Table>
+                    {isRameswaram ? <Table>
+                      <TableHeader><TableRow><TableHead>Road route</TableHead><TableHead>Sedan</TableHead><TableHead>SUV</TableHead></TableRow></TableHeader>
+                      <TableBody>{RAMESWARAM_ROUTE_OPTIONS.map(o => <TableRow key={o.id}><TableCell>{o.distanceKm} km via {o.via} — about {o.hours} hours</TableCell><TableCell>₹{o.sedan.toLocaleString("en-IN")}</TableCell><TableCell>₹{o.suv.toLocaleString("en-IN")}</TableCell></TableRow>)}</TableBody>
+                    </Table> : <Table>
                       <TableHeader>
                         <TableRow>
                           <TableHead>Vehicle Type</TableHead>
@@ -448,9 +458,9 @@ const RoutePageTemplate = ({
                           <TableCell className="font-bold text-primary">₹{maxiCabFare}{published ? "" : "+"}</TableCell>
                         </TableRow>
                       </TableBody>
-                    </Table>
+                    </Table>}
                     <p className="text-sm text-muted-foreground mt-4">
-                      {published ? `* ${published.footnote}` : <>* Toll charges: {tollCharges} | {permitCharges ? `Permit: ${permitCharges} | ` : ''}Driver bata: ₹500/day (Sedan) / ₹600/day (SUV) extra</>}
+                      {isRameswaram ? RAMESWARAM_INCLUSION : published ? `* ${published.footnote}` : <>* Toll charges: {tollCharges} | {permitCharges ? `Permit: ${permitCharges} | ` : ''}Driver bata: ₹500/day (Sedan) / ₹600/day (SUV) extra</>}
                     </p>
                   </CardContent>
                 </Card>
@@ -508,7 +518,7 @@ const RoutePageTemplate = ({
                     A drop taxi from {from} to {to} is the most convenient way to travel the {distance} distance. Unlike round-trip cabs, our drop cab service charges you only for the one-way journey — no return fare, no hidden costs. Whether you're traveling for business, a family trip, or a temple visit, our {from} to {to} drop taxi ensures a comfortable and affordable ride with driver and vehicle details shared before pickup.
                   </p>
                   <p className="text-justify">
-                    {published ? `Booking your ${from} to ${to} cab is quick and easy. ${published.directAnswer} Driver and vehicle details are shared before pickup after booking confirmation.` : <>Booking your {from} to {to} cab is quick and easy. Choose from sedan (Swift Dzire, Hyundai Aura), SUV (Innova Crysta, Ertiga), or Tempo Traveller based on your group size and luggage needs. Sedan fares start at ₹{sedanFare}, SUV at ₹{suvFare}, and Maxi Cab at ₹{maxiCabFare}. All fares include driver bata and are exclusive of toll charges ({tollCharges}). Driver and vehicle details are shared before pickup after booking confirmation.</>}
+                    {isRameswaram ? RAMESWARAM_FARE_ANSWER : published ? `Booking your ${from} to ${to} cab is quick and easy. ${published.directAnswer} Driver and vehicle details are shared before pickup after booking confirmation.` : <>Booking your {from} to {to} cab is quick and easy. Choose from sedan (Swift Dzire, Hyundai Aura), SUV (Innova Crysta, Ertiga), or Tempo Traveller based on your group size and luggage needs. Sedan fares start at ₹{sedanFare}, SUV at ₹{suvFare}, and Maxi Cab at ₹{maxiCabFare}. All fares include driver bata and are exclusive of toll charges ({tollCharges}). Driver and vehicle details are shared before pickup after booking confirmation.</>}
                   </p>
                   <p className="text-justify">
                     City Cabs Chennai has been a trusted outstation taxi provider since 2015, completing over 10,000 trips on this route. Our {from} to {to} taxi service is available 24/7 on advance booking, including early morning airport pickups and late-night drops. NRI and international travelers can pre-book their drop cab online and pay via UPI, credit card, or cash. Experience safe, reliable, and transparent cab service on every ride.

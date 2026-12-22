@@ -1,4 +1,5 @@
 import { LOCAL_BOOKING_LIMIT_NOTICE } from "@/lib/pricing";
+import { rameswaramOption, type RameswaramOptionId } from "@/data/rameswaramFacts";
 import { useState, lazy, Suspense, useMemo, useCallback, memo, useEffect } from "react";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 import { useLocation } from "react-router-dom";
@@ -240,6 +241,7 @@ const HeroBookingPanel = () => {
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [selectedVehicle, setSelectedVehicle] = useState<any>(null);
   const [quotedPrice, setQuotedPrice] = useState(0);
+  const [rameswaramRoute, setRameswaramRoute] = useState<RameswaramOptionId | undefined>();
   const [bookingReference, setBookingReference] = useState("");
   const [bookingDate, setBookingDate] = useState("");
   const [bookingTime, setBookingTime] = useState("");
@@ -381,10 +383,11 @@ const HeroBookingPanel = () => {
     trackFunnel("search_clicked", { service_type: serviceType, distance_km: Math.round(distance) });
     setShowQuotationModal(true);
   }, [serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, distance, rentalPackage, hasValidLocations, endDate, endTime]);
-  const handleVehicleSelect = useCallback((vehicle: any, price: number) => {
+  const handleVehicleSelect = useCallback((vehicle: any, price: number, _breakdown?: unknown, optionId?: RameswaramOptionId) => {
     trackFunnel("vehicle_selected", { vehicle: vehicle?.name, price });
     setSelectedVehicle(vehicle);
     setQuotedPrice(price);
+    setRameswaramRoute(optionId);
     setShowQuotationModal(false);
     setShowBookingForm(true);
     trackFunnel("booking_form_opened");
@@ -417,15 +420,16 @@ const HeroBookingPanel = () => {
     kids: parseInt(kids),
     bags23kg: parseInt(bags23kg),
     bags15kg: parseInt(bags15kg),
-    distance,
-    duration,
+    distance: rameswaramRoute ? rameswaramOption(rameswaramRoute).distanceKm : distance,
+    duration: rameswaramRoute ? rameswaramOption(rameswaramRoute).hours * 60 : duration,
+    rameswaramRoute,
     flightNumber,
     rentalPackage,
     endDate,
     endTime,
     preferredCategory,
     routeId: routeId || undefined
-  }), [routeId, serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration, flightNumber, rentalPackage, endDate, endTime, preferredCategory]);
+  }), [routeId, serviceType, pickupLocations, dropoffLocations, pickupDate, pickupTime, adults, kids, bags23kg, bags15kg, distance, duration, flightNumber, rentalPackage, endDate, endTime, preferredCategory, rameswaramRoute]);
   return <>
         {/* Booking Form - Compact Layout */}
         <Card id="booking" className="max-w-4xl mx-auto p-2 sm:p-3 md:p-4 lg:p-6 border-2 border-primary/20 shadow-xl scroll-mt-24 bg-gradient-to-br from-background via-background to-primary/5">
@@ -646,7 +650,7 @@ const HeroBookingPanel = () => {
 
         {/* Modals - Only render when needed */}
         {showQuotationModal && <Suspense fallback={null}>
-            <QuotationModal open={showQuotationModal} onClose={() => setShowQuotationModal(false)} onSelectVehicle={handleVehicleSelect} distance={distance} duration={duration} serviceType={serviceType} adults={parseInt(adults)} rentalPackage={rentalPackage} preferredCategory={preferredCategory} pickup={pickupLocations} dropoff={dropoffLocations} onSwitchToRoundTrip={() => { setServiceType("outstation-roundtrip"); setShowQuotationModal(false); setValidation("return"); }} />
+            <QuotationModal open={showQuotationModal} onClose={() => setShowQuotationModal(false)} onSelectVehicle={handleVehicleSelect} initialRouteOptionId={rameswaramRoute} distance={distance} duration={duration} serviceType={serviceType} adults={parseInt(adults)} rentalPackage={rentalPackage} preferredCategory={preferredCategory} pickup={pickupLocations} dropoff={dropoffLocations} onSwitchToRoundTrip={() => { setServiceType("outstation-roundtrip"); setRameswaramRoute(undefined); setShowQuotationModal(false); setValidation("return"); }} />
           </Suspense>}
 
         {showBookingForm && <Suspense fallback={null}>
@@ -678,7 +682,7 @@ const HeroBookingPanel = () => {
           setDuration(0);
           setFlightNumber("");
           setRentalPackage(context.serviceType === "local-cab" ? "8hr-80km" : "");
-        }} bookingReference={bookingReference} bookingDate={bookingDate} bookingTime={bookingTime} quotedPrice={quotedPrice} vehicleType={selectedVehicle?.name} fromLocation={pickupLocations[0]?.value} toLocation={dropoffLocations[dropoffLocations.length - 1]?.value} />
+        }} bookingReference={bookingReference} bookingDate={bookingDate} bookingTime={bookingTime} quotedPrice={quotedPrice} vehicleType={selectedVehicle?.name} serviceType={serviceType} fromLocation={pickupLocations[0]?.value} toLocation={dropoffLocations[dropoffLocations.length - 1]?.value} />
           </Suspense>}
     </>;
 

@@ -9,6 +9,7 @@
 import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/data/canonicalFacts";
 import { normalizeVehicle, type FareVehicle } from "@/lib/pricing";
 import { SULLURUPETA_LEGS, sullurupetaVehicleFor } from "@/data/sullurupetaFacts";
+import { isRameswaramCorridor, rameswaramOption } from "@/data/rameswaramFacts";
 
 const AIRPORT = /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i;
 const GUMMIDIPOONDI = /gummidi\s*poondi|gummidipundi/i;
@@ -98,12 +99,19 @@ export function pinnedFareFor(
   to: unknown,
   vehicleType: string,
   serviceType?: string,
+  routeOptionId?: string,
 ): PinnedFare | null {
   // Published pins are one-way transfer fares only.
   // Accept both "outstation-oneway" (UI) and "outstation_oneway"; airport
   // transfers are one-way too.
   const st = (serviceType || "").toLowerCase().replace(/-/g, "_");
   if (st && st !== "outstation_oneway" && st !== "airport_transfer") return null;
+  if (isRameswaramCorridor(from, to)) {
+    const vehicle = normalizeVehicle(vehicleType);
+    if (vehicle !== "sedan" && vehicle !== "suv") return null;
+    const option = rameswaramOption(routeOptionId);
+    return { routeId: option.distanceKm === 610 ? "CHENNAI_RAMESWARAM_VIA_MADURAI" : "CHENNAI_RAMESWARAM", total: option[vehicle], distanceKm: option.distanceKm, allInclusive: true };
+  }
   const routeId = pinnedRouteIdFor(from, to);
   if (!routeId) return null;
   const leg = SULLURUPETA_LEGS.find((l) => l.routeId === routeId);

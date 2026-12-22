@@ -43,5 +43,5 @@
 - Sri City hub content reads PUBLISHED_PINS/LOCAL_PACKAGES through sriCityAuthority.ts; the owner-confirmed Chennai sedan radius policy stays there and other unpinned categories remain quote-only — why: category and corridor facts must not drift.
 - RouteHubBlock lazy-loads destination-specific hub data; prerender uses those same modules and routeHubContent's renderer, preserving existing URLs and canonical fares — why: new hub answers must not burden homepage startup or diverge in raw HTML.
 - /airport-transfers corridor content lives only in src/data/airportCorridors.ts (fares from PUBLISHED_PINS, AIRPORT_SLABS, LOCAL_PACKAGES; no per-place distance or time); explorer and prerender both read it; stay links render only with a stayUrl — why: no competing fares or affiliate scripts.
-- Rameswaram distance/time live only in src/data/rameswaramFacts.ts (test-checked) — why: no drift.
+- Rameswaram facts/fares use rameswaramFacts.ts and keep route choice — why: no drift.
 - MAA_PINNED_PARKING_INCLUDED follows the airport pickup parking rule (not on homepage HTML) — why: fixed airport fares include parking.

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { businessFacts } from "../../../data/businessFacts";
 import { agentDistanceText, fareSummary, resolveAgentFact, resolveCanonicalFact } from "../../../data/canonicalFacts";
 import { SOURCES, provenance } from "../provenance";
+import { RAMESWARAM_ROUTE_OPTIONS, RAMESWARAM_INCLUSION } from "../../../data/rameswaramFacts";
 
 export default defineTool({
   name: "get_route_fare",
@@ -31,6 +32,11 @@ export default defineTool({
     const result = {
       factId: fact.factId,
       routeId: fact.routeId,
+      ...(fact.routeId.startsWith("CHENNAI_RAMESWARAM") ? {
+        routeOptions: RAMESWARAM_ROUTE_OPTIONS,
+        routeSelectionRequired: true,
+        routeInclusions: RAMESWARAM_INCLUSION,
+      } : {}),
       route: `${fact.origin} → ${fact.destination}`,
       distance: agentDistanceText(fact),
       distanceKm: fact.distanceKm,

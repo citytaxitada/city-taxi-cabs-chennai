@@ -763,7 +763,7 @@ export function prerenderPlugin() {
    // Use Vite's own ssr loader to import .ts data sources without a separate bundler
    let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {}, tadaHub = null, sriCityAuth = null;
    let localityAirportFacts = null;
-   let bangaloreFacts = null;
+   let bangaloreFacts = null, rameswaramFacts = null;
    const routeHubs = new Map();
    let hubRenderer = null;
    let homepageFaqs = [];
@@ -772,6 +772,8 @@ export function prerenderPlugin() {
      server: { middlewareMode: true },
      appType: 'custom',
      configFile: false,
+     // Data-only SSR loader must not scan main.tsx for the app's virtual PWA module.
+     optimizeDeps: { noDiscovery: true, entries: [] },
      root: projectRoot,
      resolve: { alias: { '@': path.resolve(projectRoot, 'src') } },
     });
@@ -784,6 +786,7 @@ export function prerenderPlugin() {
      localityAirportFacts = await ssrServer.ssrLoadModule('/src/data/localityAirportFacts.ts');
      // Owner-confirmed Chennai ↔ Bengaluru facts — same source as the React page.
      bangaloreFacts = await ssrServer.ssrLoadModule('/src/data/bangaloreFacts.ts');
+     rameswaramFacts = await ssrServer.ssrLoadModule('/src/data/rameswaramFacts.ts');
      // Homepage FAQ — same module the React FAQ component renders from.
      homepageFaqs = (await ssrServer.ssrLoadModule('/src/data/homepageFaqFacts.ts')).HOMEPAGE_FAQS ?? [];
      const rc = await ssrServer.ssrLoadModule('/src/data/routeContent.ts');
@@ -811,7 +814,7 @@ export function prerenderPlugin() {
      // static HTML — same canonical source as the React page.
      const tls = await ssrServer.ssrLoadModule('/src/data/tariffLocalSummary.ts');
      if (tls.renderTariffLocalSummaryHtml) {
-      STATIC_PAGE_META['/tariff'] = { ...STATIC_PAGE_META['/tariff'], staticSectionHtml: tls.renderTariffLocalSummaryHtml() };
+      STATIC_PAGE_META['/tariff'] = { ...STATIC_PAGE_META['/tariff'], staticSectionHtml: tls.renderTariffLocalSummaryHtml() + `<section><h2>Chennai to Rameswaram: two all-inclusive one-way routes</h2><p>${escHtml(rameswaramFacts.RAMESWARAM_FARE_ANSWER)}</p><a href="https://cabschennai.in/chennai-to-rameswaram-taxi">Rameswaram route fares</a></section>` };
      }
      const sh = await ssrServer.ssrLoadModule('/src/data/sriCityHero.ts');
      if (sh.SRI_CITY_HERO_INTRO) {
@@ -1053,6 +1056,12 @@ export function prerenderPlugin() {
         c.faqs?.length > 6 && { heading: `More Chennai to ${route.to} questions`, answer: c.faqs.slice(6).map(f => `${f.question} ${f.answer}`).join(' ') },
        ].filter(Boolean) : [],
       };
+      if (slug === 'rameswaram' && rameswaramFacts) {
+       const R = rameswaramFacts;
+       meta.highlights = [...meta.highlights, R.RAMESWARAM_FARE_ANSWER];
+       meta.schemaNodes = [{ '@type': 'Service', '@id': `${SITE}${pathname}#rameswaram-route-options`, name: 'Chennai to Rameswaram one-way taxi', provider: { '@id': `${SITE}/#localbusiness` }, description: R.RAMESWARAM_FARE_ANSWER,
+        offers: R.RAMESWARAM_ROUTE_OPTIONS.flatMap(o => ['sedan', 'suv'].map(v => ({ '@type': 'Offer', name: `${v === 'sedan' ? 'Sedan' : 'SUV'} — ${o.distanceKm} km via ${o.via}`, price: o[v], priceCurrency: 'INR', description: R.RAMESWARAM_INCLUSION, url: `${SITE}${pathname}` }))) }];
+      }
       if (slug === 'tada' && tadaHub) {
        const th = tadaHub;
        meta.answers = [...(meta.answers || []), { heading: 'Tada Taxi Hub: Ekam, Sri City, Stations and Temple Trips', answer: th.TADA_HUB_INTRO }, ...th.TADA_HUB_GROUPS.map(g => ({ heading: g.heading, answer: g.answer, points: g.points })), { heading: 'Tada hub questions', answer: th.TADA_HUB_FAQS.map(f => `${f.question} ${f.answer}`).join(' ') }];
@@ -1205,6 +1214,11 @@ export function prerenderPlugin() {
     }
 
     if (!meta) { skipped++; continue; }
+    if (pathname === '/tamil-nadu/ramanathapuram/rameswaram' && rameswaramFacts) {
+     meta.intro = rameswaramFacts.RAMESWARAM_FARE_ANSWER + ' ' + meta.intro;
+     meta.faqs = [{ question: 'What are the Chennai to Rameswaram one-way fares?', answer: rameswaramFacts.RAMESWARAM_FARE_ANSWER },
+      ...(meta.faqs || []).filter(f => !/taxi cost/i.test(f.question))];
+    }
 
     const hub = routeHubs.get(pathname);
     if (hub && hubRenderer) {

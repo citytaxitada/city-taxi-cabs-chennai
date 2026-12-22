@@ -1,3 +1,4 @@
+import { RAMESWARAM_ASSISTANT_FACTS } from './rameswaram.ts';
 // Deno-safe mirror of the approved tariff and airport facts for edge functions.
 // Edge functions cannot import from src/ (Vite aliases, React assets), so the
 // values live here and src/lib/__tests__/edgeCanonicalSync.test.ts fails the
@@ -74,6 +75,7 @@ ${EDGE_AIRPORT_CHARGE_DISCLOSURE}
 
 === FIXED-FARE CORRIDORS (owner-confirmed) ===
 ${EDGE_CORRIDORS.map(corridorLine).join("\n")}
+${RAMESWARAM_ASSISTANT_FACTS}
 For any route not listed above, do not state a fare: say the exact fare is shown in the website quote or by calling +91 84282 97982. On per-km trips, tolls, state permits and parking are billed at actuals and shown in the quote.`;
 }
 
@@ -93,6 +95,7 @@ export function whatsappFareReply(): string {
 For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs ₹250 for a Sedan or ₹350 for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. Online booking covers up to 12 hr / 120 km; nothing extra is collected online — it is confirmed manually by our operations team. Tempo Traveller beyond the published package: our live agent will quote.
 
 Tolls, permits and parking on per-km trips are shown in your quote.
+${RAMESWARAM_ASSISTANT_FACTS}
 
 For exact quote, please share:
 📍 Pickup location

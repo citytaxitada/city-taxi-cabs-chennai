@@ -44,6 +44,8 @@ const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
   [/sullur\w*/i, /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i],
   // CHENNAI_BANGALORE
   [/chennai/i, /bangalore|bengaluru|\bblr\b/i],
+  // CHENNAI_RAMESWARAM / CHENNAI_RAMESWARAM_VIA_MADURAI (one-way only)
+  [/\bchennai\b|\bmaa\b|meenambakkam/i, /\bramesh?waram\b/i],
 ];
 
 export const ALL_INCLUSIVE_NOTE =
@@ -52,15 +54,16 @@ export const ALL_INCLUSIVE_NOTE =
 export const ESTIMATED_FARE_NOTE =
   '*Estimated fare. Toll, parking, interstate permit, heavy luggage, rooftop carrier and waiting charges are billed at actuals where applicable.';
 
-export function isAllInclusiveTrip(from?: string, to?: string): boolean {
+export function isAllInclusiveTrip(from?: string, to?: string, serviceType?: string): boolean {
   const a = (from || '').trim();
   const b = (to || '').trim();
   if (!a || !b) return false;
+  if (/ramesh?waram/i.test(`${a} ${b}`) && serviceType && !["outstation_oneway", "airport_transfer"].includes(serviceType.replace(/-/g, "_"))) return false;
   return ALL_INCLUSIVE_PAIRS.some(
     ([x, y]) => (x.test(a) && y.test(b)) || (x.test(b) && y.test(a)),
   );
 }
 
-export function inclusionNoteFor(from?: string, to?: string): string {
-  return isAllInclusiveTrip(from, to) ? ALL_INCLUSIVE_NOTE : ESTIMATED_FARE_NOTE;
+export function inclusionNoteFor(from?: string, to?: string, serviceType?: string): string {
+  return isAllInclusiveTrip(from, to, serviceType) ? ALL_INCLUSIVE_NOTE : ESTIMATED_FARE_NOTE;
 }

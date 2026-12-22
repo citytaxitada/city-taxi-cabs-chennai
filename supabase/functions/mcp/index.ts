@@ -246,6 +246,33 @@ var get_business_info_default = defineTool({
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z } from "npm:zod@^4.6.7";
 
+// src/data/rameswaramFacts.ts
+var RAMESWARAM_CONFIRMED_AT = "2026-12-22";
+var RAMESWARAM_ROUTE_OPTIONS = Object.freeze([
+  Object.freeze({ id: "via-pudukkottai-karaikudi", via: "Pudukkottai and Karaikudi", distanceKm: 540, hours: 10, sedan: 9500, suv: 13500 }),
+  Object.freeze({ id: "via-madurai", via: "Madurai", distanceKm: 610, hours: 11, sedan: 10500, suv: 15e3 })
+]);
+var RAMESWARAM_PRIMARY = RAMESWARAM_ROUTE_OPTIONS[0];
+var RAMESWARAM_ALTERNATE = RAMESWARAM_ROUTE_OPTIONS[1];
+var RAMESWARAM_INCLUSION = "Inclusive of all charges: cab, fuel, driver allowance, highway tolls, parking, permits and GST. No additional charges for the booked one-way route.";
+var RAMESWARAM_FARE_ANSWER = RAMESWARAM_ROUTE_OPTIONS.map(
+  (o) => `${o.distanceKm} km via ${o.via} (about ${o.hours} hours): Sedan \u20B9${o.sedan.toLocaleString("en-IN")}, SUV \u20B9${o.suv.toLocaleString("en-IN")}.`
+).join(" ") + ` ${RAMESWARAM_INCLUSION}`;
+var RAMESWARAM_META_TITLE = "Chennai to Rameswaram Taxi \u20B99,500 | All-Inclusive Cab";
+var RAMESWARAM_META_DESCRIPTION = "Chennai to Rameswaram: 540 km via Pudukkottai\u2013Karaikudi \u20B99,500/\u20B913,500; 610 km via Madurai \u20B910,500/\u20B915,000 (Sedan/SUV). All charges included.";
+var RAMESWARAM_APPLIES_TO = Object.freeze([
+  "Chennai \u2192 Rameswaram",
+  "Chennai Airport (MAA) \u2192 Rameswaram",
+  "Rameswaram \u2192 Chennai",
+  "Rameswaram \u2192 Chennai Airport (MAA)"
+]);
+var RAMESWARAM_TEXT = Object.freeze({
+  distance: `${RAMESWARAM_PRIMARY.distanceKm} km`,
+  duration: `${RAMESWARAM_PRIMARY.hours} hours`,
+  /** One sentence naming both road options; identical wherever it is used. */
+  options: `Chennai or Chennai Airport (MAA) to Rameswaram is ${RAMESWARAM_PRIMARY.distanceKm} km and about ${RAMESWARAM_PRIMARY.hours} hours via ${RAMESWARAM_PRIMARY.via}, or ${RAMESWARAM_ALTERNATE.distanceKm} km and about ${RAMESWARAM_ALTERNATE.hours} hours via ${RAMESWARAM_ALTERNATE.via}. The same distances and times apply on the return journey.`
+});
+
 // src/data/allRoutes.ts
 var allRoutes = [
   // Existing 9 routes with detailed info
@@ -437,8 +464,10 @@ var allRoutes = [
     distanceDisplay: "540 km",
     duration: "10 hours",
     destinationType: "pilgrimage",
-    sedanFare: { min: 10500, max: 12e3 },
-    suvFare: { min: 15e3, max: 17e3 },
+    sedanFare: { min: RAMESWARAM_PRIMARY.sedan, max: RAMESWARAM_ALTERNATE.sedan },
+    suvFare: { min: RAMESWARAM_PRIMARY.suv, max: RAMESWARAM_ALTERNATE.suv },
+    metaTitle: RAMESWARAM_META_TITLE,
+    metaDescription: RAMESWARAM_META_DESCRIPTION,
     maxiCabFare: { min: 35e3, max: 4e4 },
     hasDetailedInfo: false
   },
@@ -1206,6 +1235,14 @@ var absoluteUrl = (path) => `${businessFacts.website}${path}`;
 var SRI_CITY_TERMINAL_CONFIRMED_AT = "2026-09-29";
 var SRI_CITY_TERMINAL_EVIDENCE = "Owner-confirmed terminal \u2194 Sri City fixed one-way fare, inclusive of toll, permit, GST, parking and driver bata.";
 var PUBLISHED_PINS = {
+  CHENNAI_RAMESWARAM: {
+    sedan: { fare: RAMESWARAM_PRIMARY.sedan, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION },
+    suv: { fare: RAMESWARAM_PRIMARY.suv, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION }
+  },
+  CHENNAI_RAMESWARAM_VIA_MADURAI: {
+    sedan: { fare: RAMESWARAM_ALTERNATE.sedan, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION },
+    suv: { fare: RAMESWARAM_ALTERNATE.suv, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION }
+  },
   // Owner-confirmed 2026-08-23. "Fare inclusive of all charges. No Hidden Charges."
   CHENNAI_PONDICHERRY: {
     sedan: { fare: 3200, verifiedAt: OWNER_CONFIRMED_AT, evidence: OWNER_EVIDENCE },
@@ -1373,6 +1410,8 @@ var PUBLISHED_DURATIONS_MIN = {
   CHENNAI_BANGALORE: BANGALORE_FACTS.durationMinutes
 };
 var PUBLISHED_DISTANCES = {
+  CHENNAI_RAMESWARAM: RAMESWARAM_PRIMARY.distanceKm,
+  CHENNAI_RAMESWARAM_VIA_MADURAI: RAMESWARAM_ALTERNATE.distanceKm,
   CHENNAI_PONDICHERRY: 150,
   // Owner-confirmed 2026-11-06 — whole Pondicherry corridor is 150 km.
   CHENNAI_AIRPORT_PONDICHERRY: 150,
@@ -1416,6 +1455,8 @@ var ALL_CHARGES_INCLUDED = {
   driverBataIncluded: true
 };
 var ALL_INCLUSIVE_ROUTES = /* @__PURE__ */ new Set([
+  "CHENNAI_RAMESWARAM",
+  "CHENNAI_RAMESWARAM_VIA_MADURAI",
   "CHENNAI_PONDICHERRY",
   // Owner-confirmed 2026-11-06 — Pondicherry reverse and MAA legs.
   "PONDICHERRY_CHENNAI",
@@ -1732,6 +1773,21 @@ var pinnedCorridorFacts = PINNED_CORRIDORS.map((c) => {
 function resolveAgentFact(query) {
   const q = query.slice(0, 120).trim().toLowerCase().replace(/puducherry|pondy\b/g, "pondicherry");
   if (!q) return void 0;
+  if (/\bramesh?waram\b/.test(q) && (!/\bto\b/.test(q) || /\bchennai\b|\bmaa\b/.test(q))) {
+    const primary = getCanonicalFact("CHENNAI_RAMESWARAM");
+    if (!primary) return void 0;
+    if (!/\b610\b|via\s+madurai/.test(q)) return { ...primary, source: RAMESWARAM_INCLUSION, lastVerified: RAMESWARAM_CONFIRMED_AT };
+    return {
+      ...primary,
+      factId: "FACT_CHENNAI_RAMESWARAM_VIA_MADURAI_ONEWAY",
+      routeId: "CHENNAI_RAMESWARAM_VIA_MADURAI",
+      distanceKm: RAMESWARAM_ALTERNATE.distanceKm,
+      duration: "11 hours",
+      fares: buildFares("CHENNAI_RAMESWARAM_VIA_MADURAI", "outstation_oneway", RAMESWARAM_ALTERNATE.distanceKm),
+      source: RAMESWARAM_INCLUSION,
+      lastVerified: RAMESWARAM_CONFIRMED_AT
+    };
+  }
   const i = PINNED_CORRIDORS.findIndex((c) => c.match.some((re) => re.test(q)));
   if (i >= 0) return pinnedCorridorFacts[i];
   if (/\b(airport|maa)\b.*pondicherry/.test(q)) return getCanonicalFact("CHENNAI_AIRPORT_PONDICHERRY");
@@ -1770,6 +1826,7 @@ var list_routes_default = defineTool2({
       const fares = fact ? fareSummary(fact) : null;
       return {
         routeId: fact?.routeId ?? null,
+        ...r.id === "chennai-rameswaram" ? { routeOptions: RAMESWARAM_ROUTE_OPTIONS, allInclusive: true } : {},
         route: `Chennai \u2192 ${r.to}`,
         distance: fact ? `${fact.distanceKm} km` : r.distanceDisplay,
         duration: r.duration,
@@ -1822,6 +1879,11 @@ var get_route_fare_default = defineTool3({
     const result = {
       factId: fact.factId,
       routeId: fact.routeId,
+      ...fact.routeId.startsWith("CHENNAI_RAMESWARAM") ? {
+        routeOptions: RAMESWARAM_ROUTE_OPTIONS,
+        routeSelectionRequired: true,
+        routeInclusions: RAMESWARAM_INCLUSION
+      } : {},
       route: `${fact.origin} \u2192 ${fact.destination}`,
       distance: agentDistanceText(fact),
       distanceKm: fact.distanceKm,
@@ -3010,6 +3072,7 @@ var search_routes_default = defineTool13({
       return {
         route: `${r.from} \u2192 ${r.to}`,
         routeId: fact?.routeId ?? r.id,
+        ...r.id === "chennai-rameswaram" ? { routeOptions: RAMESWARAM_ROUTE_OPTIONS } : {},
         distance: fact ? agentDistanceText(fact) : r.distanceDisplay,
         duration: r.duration,
         destinationType: r.destinationType,
@@ -3030,6 +3093,7 @@ var search_routes_default = defineTool13({
       const pinnedRow = {
         route: `${pinned.origin} \u2192 ${pinned.destination}`,
         routeId: pinned.routeId,
+        ...pinned.routeId.startsWith("CHENNAI_RAMESWARAM") ? { routeOptions: RAMESWARAM_ROUTE_OPTIONS } : {},
         distance: agentDistanceText(pinned),
         duration: pinned.duration,
         destinationType: pinned.destinationType,

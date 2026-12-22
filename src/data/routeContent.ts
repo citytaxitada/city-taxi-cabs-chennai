@@ -1,4 +1,5 @@
 import { allRoutes } from "./allRoutes";
+import { RAMESWARAM_FARE_ANSWER, RAMESWARAM_TEXT } from "./rameswaramFacts";
 import { SULLURUPETA_CENTRAL, SULLURUPETA_AIRPORT, SULLURUPETA_FARE_LIST, ORR_OPTION } from "./sullurupetaFacts";
 // Per-destination unique content for /chennai-to-{slug}-taxi pages.
 // Keyed by RouteInfo.id (e.g. 'chennai-madurai').
@@ -98,16 +99,19 @@ export const routeContentMap: Record<string, RouteContent> = {
     ]),
   },
   'chennai-rameswaram': {
-    tollCharges: '₹800-1000',
+    tollCharges: 'Included in Sedan/SUV one-way fares',
     bestTimeToTravel: 'October to April. Avoid monsoon (October-December) for Pamban Bridge crossing. Early morning Agni Theertham bath is best.',
-    routeDescription: 'Travel from Chennai to Rameswaram — one of the four Char Dham pilgrimage sites — for the sacred Ramanathaswamy Temple darshan. Chennai or Chennai Airport (MAA) to Rameswaram is 540 km and about 10 hours via Pudukkottai and Karaikudi, or 610 km and about 11 hours via Madurai. The same distances and times apply on the return journey. Both routes end with the iconic 2-km-long Pamban Bridge crossing onto Rameswaram island. Our drivers are experienced with Char Dham pilgrim packages, the 22 holy theertham wells inside the temple, and side-trip arrangements to Dhanushkodi ghost town. Ideal as a 3-day Madurai-Rameswaram package.',
+    routeDescription: `${RAMESWARAM_FARE_ANSWER} ${RAMESWARAM_TEXT.options} Travel from Chennai to Rameswaram — one of the four Char Dham pilgrimage sites — for the sacred Ramanathaswamy Temple darshan. Both routes cross the Pamban Bridge onto Rameswaram island. Multi-day sightseeing packages and Dhanushkodi side trips are separate bookings, not the one-way transfer.`,
     highlights: ['Ramanathaswamy Temple Char Dham pilgrimage', 'Pamban Bridge scenic crossing', 'Dhanushkodi side-trip arrangements', 'Experienced overnight drivers', 'Combined Madurai-Rameswaram packages', 'Senior-friendly comfortable vehicles'],
     popularStops: ['Trichy', 'Madurai Meenakshi Temple', 'Manamadurai', 'Pamban Bridge viewpoint', 'Dhanushkodi', 'Agni Theertham beach'],
-    faqs: baseFaqs('Rameswaram', '540 km', '10 hours', '10,500', '15,000', '₹800-1000', [
-      { question: 'Which road routes do you use from Chennai to Rameswaram?', answer: 'Chennai or Chennai Airport (MAA) to Rameswaram is 540 km and about 10 hours via Pudukkottai and Karaikudi, or 610 km and about 11 hours via Madurai. The same distances and times apply on the return journey.' },
+    faqs: [
+      { question: 'What is the cab fare from Chennai to Rameswaram?', answer: RAMESWARAM_FARE_ANSWER },
+      { question: 'How long does Chennai to Rameswaram drive take?', answer: RAMESWARAM_TEXT.options },
+      { question: 'Are tolls and driver allowance included?', answer: RAMESWARAM_FARE_ANSWER },
+      { question: 'Which road routes do you use from Chennai to Rameswaram?', answer: RAMESWARAM_TEXT.options },
       { question: 'Is Dhanushkodi included in the Rameswaram trip?', answer: 'Yes — Dhanushkodi (the ghost town at land\'s end, 18 km from Rameswaram) is included in our 2-day and 3-day packages. The drive on the narrow road with sea on both sides is unforgettable. Best time: morning before noon.' },
       { question: 'How many days needed for Rameswaram trip from Chennai?', answer: 'Minimum 2 days, ideally 3. Day 1: Chennai-Madurai (overnight). Day 2: Madurai-Rameswaram with full temple darshan + Dhanushkodi. Day 3: Return to Chennai. We offer fixed-price packages from ₹22,500 (sedan).' },
-    ]),
+    ],
   },
   'chennai-kodaikanal': {
     tollCharges: '₹600-800',

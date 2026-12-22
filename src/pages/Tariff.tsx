@@ -252,7 +252,8 @@ const routeDistances: PopularRouteRow[] = [
   { route: "Chennai to Salem",         from: "Chennai", to: "Salem",       slug: "routes",                      km: 340 },
   { route: "Chennai to Ooty",          from: "Chennai", to: "Ooty",        slug: "routes",                      km: 560 },
   { route: "Chennai to Kodaikanal",    from: "Chennai", to: "Kodaikanal",  slug: "routes",                      km: 470 },
-  { route: "Chennai to Rameswaram",    from: "Chennai", to: "Rameswaram",  slug: "routes",                      km: 540 },
+  { route: "Chennai to Rameswaram via Pudukkottai & Karaikudi", from: "Chennai", to: "Rameswaram", slug: "chennai-to-rameswaram-taxi", km: 540, pinRouteId: "CHENNAI_RAMESWARAM" },
+  { route: "Chennai to Rameswaram via Madurai", from: "Chennai", to: "Rameswaram", slug: "chennai-to-rameswaram-taxi", km: 610, pinRouteId: "CHENNAI_RAMESWARAM_VIA_MADURAI" },
   { route: "Chennai to Yercaud",       from: "Chennai", to: "Yercaud",     slug: "routes",                      km: 360 },
 ];
 

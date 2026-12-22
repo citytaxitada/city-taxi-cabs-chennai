@@ -1,3 +1,4 @@
+import { RAMESWARAM_PRIMARY, RAMESWARAM_ALTERNATE, RAMESWARAM_META_TITLE, RAMESWARAM_META_DESCRIPTION } from "./rameswaramFacts";
 // All popular routes from Chennai with filtering metadata
 export interface RouteInfo {
   id: string;
@@ -247,8 +248,10 @@ export const allRoutes: RouteInfo[] = [
     distanceDisplay: '540 km',
     duration: '10 hours',
     destinationType: 'pilgrimage',
-    sedanFare: { min: 10500, max: 12000 },
-    suvFare: { min: 15000, max: 17000 },
+    sedanFare: { min: RAMESWARAM_PRIMARY.sedan, max: RAMESWARAM_ALTERNATE.sedan },
+    suvFare: { min: RAMESWARAM_PRIMARY.suv, max: RAMESWARAM_ALTERNATE.suv },
+    metaTitle: RAMESWARAM_META_TITLE,
+    metaDescription: RAMESWARAM_META_DESCRIPTION,
     maxiCabFare: { min: 35000, max: 40000 },
     hasDetailedInfo: false
   },

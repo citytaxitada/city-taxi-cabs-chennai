@@ -7,8 +7,8 @@ const generated = await loadGeneratedMcp();
 const names = (mcp) => mcp.tools.map((tool) => tool.name).sort();
 if (!isDeepStrictEqual(names(source), names(generated))) throw new Error("MCP generated tool catalog is stale");
 for (const tool of source.tools) {
-  const inputs = tool.name === "search_routes" ? [{ query: "Chennai Airport to Sri City" }, { query: "Gummidipoondi to Chennai Airport" }]
-    : tool.name === "get_route_fare" ? [{ destination: "Chennai Airport to Sri City" }, { destination: "Pondicherry" }]
+  const inputs = tool.name === "search_routes" ? [{ query: "Chennai Airport to Sri City" }, { query: "Gummidipoondi to Chennai Airport" }, { query: "Chennai to Rameswaram via Madurai" }]
+    : tool.name === "get_route_fare" ? [{ destination: "Chennai Airport to Sri City" }, { destination: "Pondicherry" }, { destination: "Rameswaram" }, { destination: "Chennai to Rameswaram via Madurai" }]
       : {};
   for (const input of Array.isArray(inputs) ? inputs : [inputs]) {
     const a = await callTool(source, tool.name, input);

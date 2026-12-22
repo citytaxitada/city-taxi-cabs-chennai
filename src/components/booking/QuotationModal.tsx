@@ -9,6 +9,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Skeleton } from "@/components/ui/skeleton";
 import { calculateFare, isInterstateTrip, LOCAL_BOOKING_LIMIT_NOTICE, quotedLocalPackageNote, type FareBreakdown } from "@/lib/pricing";
 import { pinnedFareFor } from "@/lib/pinnedFare";
+import { isRameswaramCorridor, RAMESWARAM_ROUTE_OPTIONS, rameswaramOption, type RameswaramOptionId } from "@/data/rameswaramFacts";
+import { Label } from "@/components/ui/label";
 import { InterstateNoticeBanner } from "@/components/InterstateNoticeBanner";
 import { trackFunnel } from "@/lib/funnelTelemetry";
 import { QuoteCallbackForm } from "@/components/booking/QuoteCallbackForm";
@@ -21,7 +23,7 @@ type Vehicle = CatalogueVehicle;
 interface QuotationModalProps {
   open: boolean;
   onClose: () => void;
-  onSelectVehicle: (vehicle: Vehicle, quotedPrice: number, breakdown?: FareBreakdown) => void;
+  onSelectVehicle: (vehicle: Vehicle, quotedPrice: number, breakdown?: FareBreakdown, routeOptionId?: RameswaramOptionId) => void;
   distance: number;
   duration?: number;
   serviceType: string;
@@ -31,6 +33,7 @@ interface QuotationModalProps {
   pickup?: unknown;
   dropoff?: unknown;
   preferredCategory?: "premium";
+  initialRouteOptionId?: RameswaramOptionId;
   /** Called when the customer agrees to switch a One Way trip to Round Trip. */
   onSwitchToRoundTrip?: () => void;
 }
@@ -57,6 +60,7 @@ export const QuotationModal = ({
   pickup,
   dropoff,
   preferredCategory,
+  initialRouteOptionId,
   onSwitchToRoundTrip,
 }: QuotationModalProps) => {
   // Local catalogue: never depends on the database, so the step never renders empty.
@@ -66,6 +70,9 @@ export const QuotationModal = ({
   const [expandedInclusions, setExpandedInclusions] = useState<string | null>(null);
   const [showBreakdown, setShowBreakdown] = useState<string | null>(null);
   const [callbackFor, setCallbackFor] = useState<string | null>(null);
+  const [rameswaramRoute, setRameswaramRoute] = useState<RameswaramOptionId>(initialRouteOptionId ?? "via-pudukkottai-karaikudi");
+  const rameswaramTrip = isRameswaramCorridor(pickup, dropoff) && ["outstation_oneway", "airport_transfer"].includes(serviceType.replace(/-/g, "_"));
+  const selectedRoute = rameswaramOption(rameswaramRoute);
   const locLabel = (v: unknown): string => {
     const first = Array.isArray(v) ? v[0] : v;
     if (typeof first === "string") return first.slice(0, 300);
@@ -76,7 +83,7 @@ export const QuotationModal = ({
   const exceedsCapacity = (vehiclePax: number) => adults > vehiclePax;
 
   const getPinned = (vehicleType: string) =>
-    pinnedFareFor(pickup, dropoff, vehicleType, serviceType);
+    pinnedFareFor(pickup, dropoff, vehicleType, serviceType, rameswaramTrip ? rameswaramRoute : undefined);
 
   const getBreakdown = (vehicleType: string): FareBreakdown =>
     calculateFare({
@@ -113,7 +120,7 @@ export const QuotationModal = ({
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, vehicles, serviceType]);
+  }, [open, vehicles, serviceType, rameswaramRoute]);
 
 
   const getVehicleInclusions = (vehicleType: string) => {
@@ -193,12 +200,12 @@ export const QuotationModal = ({
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 text-sm mt-2 p-3 bg-muted/50 rounded-lg">
             <div className="text-center">
               <span className="text-muted-foreground">Distance</span>
-              <p className="font-bold text-primary">{distance.toFixed(1)} km</p>
+              <p className="font-bold text-primary">{(rameswaramTrip ? selectedRoute.distanceKm : distance).toFixed(1)} km</p>
             </div>
             {duration > 0 && (
               <div className="text-center">
                 <span className="text-muted-foreground">Duration</span>
-                <p className="font-bold">{formatDuration(duration)}</p>
+                <p className="font-bold">{rameswaramTrip ? `About ${selectedRoute.hours} hours` : formatDuration(duration)}</p>
               </div>
             )}
             <div className="text-center">
@@ -206,6 +213,14 @@ export const QuotationModal = ({
               <p className="font-bold">{getServiceLabel()}</p>
             </div>
           </div>
+          {rameswaramTrip && (
+            <div className="mt-3">
+              <Label htmlFor="rameswaram-route">Rameswaram road route</Label>
+              <select id="rameswaram-route" className="w-full min-h-12 rounded-md border bg-background px-3" value={rameswaramRoute} onChange={e => setRameswaramRoute(e.target.value as RameswaramOptionId)}>
+                {RAMESWARAM_ROUTE_OPTIONS.map(o => <option key={o.id} value={o.id}>{o.distanceKm} km via {o.via} — about {o.hours} hours — Sedan ₹{o.sedan.toLocaleString("en-IN")} / SUV ₹{o.suv.toLocaleString("en-IN")} — all charges included</option>)}
+              </select>
+            </div>
+          )}
           {(serviceType === "local-cab" || serviceType === "local_cab") && (
             <p className="mt-2 text-xs text-muted-foreground text-center" data-testid="local-limit-notice">{LOCAL_BOOKING_LIMIT_NOTICE}</p>
           )}
@@ -233,6 +248,7 @@ export const QuotationModal = ({
                 ? {
                     ...engineBreakdown,
                     total: pinned.total,
+                    baseFare: pinned.total,
                     perKm: 0,
                     driverBata: 0,
                     tollEstimate: 0,
@@ -243,7 +259,7 @@ export const QuotationModal = ({
               const quotedPrice = breakdown.total;
               const isExpanded = expandedInclusions === vehicle.id;
               const isBreakdownOpen = showBreakdown === vehicle.id;
-              const inclusions = getVehicleInclusions(vehicle.vehicle_type);
+              const inclusions = rameswaramTrip && pinned?.allInclusive ? ["Cab and fuel", "Driver allowance", "Highway tolls", "Parking, permits and GST", "All charges for the booked one-way route"] : getVehicleInclusions(vehicle.vehicle_type);
               const exclusions = pinned?.allInclusive
                 ? []
                 : getVehicleExclusions(vehicle.vehicle_type);
@@ -391,7 +407,7 @@ export const QuotationModal = ({
 
                   <Button
                     className="w-full mt-auto text-sm h-9"
-                    onClick={() => locked ? setSwitchFor(vehicle) : onSelectVehicle(vehicle, quotedPrice, breakdown)}
+                    onClick={() => locked ? setSwitchFor(vehicle) : onSelectVehicle(vehicle, quotedPrice, breakdown, rameswaramTrip ? rameswaramRoute : undefined)}
                   >
                     {locked ? "Switch to Round Trip" : "Select"}
                   </Button>
@@ -403,8 +419,8 @@ export const QuotationModal = ({
                         quoted_amount: Math.round(quotedPrice),
                         currency: "INR",
                         service_type: serviceType,
-                        distance_km: Number(distance.toFixed(1)),
-                        duration_min: duration || undefined,
+                        distance_km: rameswaramTrip ? selectedRoute.distanceKm : Number(distance.toFixed(1)),
+                        duration_min: rameswaramTrip ? selectedRoute.hours * 60 : duration || undefined,
                         pickup: locLabel(pickup),
                         drop: locLabel(dropoff),
                         all_inclusive: !!pinned?.allInclusive,

@@ -4,6 +4,7 @@ import { allRoutes, type DestinationType, type DistanceRange } from "../../../da
 import { businessFacts } from "../../../data/businessFacts";
 import { fareSummary, resolveCanonicalFact } from "../../../data/canonicalFacts";
 import { SOURCES, provenance } from "../provenance";
+import { RAMESWARAM_ROUTE_OPTIONS } from "../../../data/rameswaramFacts";
 
 export default defineTool({
   name: "list_routes",
@@ -40,6 +41,7 @@ export default defineTool({
         const fares = fact ? fareSummary(fact) : null;
         return {
           routeId: fact?.routeId ?? null,
+          ...(r.id === "chennai-rameswaram" ? { routeOptions: RAMESWARAM_ROUTE_OPTIONS, allInclusive: true } : {}),
           route: `Chennai → ${r.to}`,
           distance: fact ? `${fact.distanceKm} km` : r.distanceDisplay,
           duration: r.duration,

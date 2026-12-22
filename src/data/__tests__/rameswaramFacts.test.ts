@@ -36,7 +36,8 @@ describe("Rameswaram owner-confirmed route facts", () => {
     const dk = read("src/data/destinationKnowledge.ts");
     expect(dk).toContain(RAMESWARAM_TEXT.options);
     expect(dk).toContain("540 km via Pudukkottai and Karaikudi; 610 km via Madurai");
-    expect(read("src/pages/Tariff.tsx")).toMatch(/to: "Rameswaram",\s+slug: "routes",\s+km: 540 \}/);
+    expect(read("src/pages/Tariff.tsx")).toContain('pinRouteId: "CHENNAI_RAMESWARAM"');
+    expect(read("src/pages/Tariff.tsx")).toContain('pinRouteId: "CHENNAI_RAMESWARAM_VIA_MADURAI"');
     const llms = read("public/llms.txt");
     expect(llms).toMatch(/chennai-to-rameswaram-taxi\): 540 km.*610 km/);
   });

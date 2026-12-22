@@ -4,6 +4,7 @@ import { allRoutes } from "../../../data/allRoutes";
 import { businessFacts } from "../../../data/businessFacts";
 import { agentDistanceText, fareSummary, resolveAgentFact, resolveCanonicalFact } from "../../../data/canonicalFacts";
 import { SOURCES, factResult, withProvenance } from "../provenance";
+import { RAMESWARAM_ROUTE_OPTIONS } from "../../../data/rameswaramFacts";
 
 /** Strip origin phrasing so "Chennai Airport to Sri City" resolves to "sri city". */
 function extractDestination(query: string): string {
@@ -57,6 +58,7 @@ export default defineTool({
         return {
           route: `${r.from} → ${r.to}`,
           routeId: fact?.routeId ?? r.id,
+          ...(r.id === "chennai-rameswaram" ? { routeOptions: RAMESWARAM_ROUTE_OPTIONS } : {}),
           distance: fact ? agentDistanceText(fact) : r.distanceDisplay,
           duration: r.duration,
           destinationType: r.destinationType,
@@ -81,6 +83,7 @@ export default defineTool({
       const pinnedRow = {
         route: `${pinned.origin} → ${pinned.destination}`,
         routeId: pinned.routeId,
+        ...(pinned.routeId.startsWith("CHENNAI_RAMESWARAM") ? { routeOptions: RAMESWARAM_ROUTE_OPTIONS } : {}),
         distance: agentDistanceText(pinned),
         duration: pinned.duration,
         destinationType: pinned.destinationType,

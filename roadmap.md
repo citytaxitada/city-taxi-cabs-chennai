@@ -113,3 +113,10 @@ All other previously discussed priorities remain deferred outside this task.
 - [ ] Publication and live ranking/Core Web Vitals measurement remain owner actions.
 
 - [ ] Apply owner-confirmed five-minute callbacks only during 05:00–22:00 IST; overnight requests reviewed from 05:00.
+
+# Current Rameswaram owner fare correction
+
+- [x] Align both route facts, public pages, tariff, FAQs and AI-readable content with all-inclusive ₹9,500/₹13,500 (540 km) and ₹10,500/₹15,000 (610 km).
+- [x] Add route selection and preserve selected distance/fare into booking; stage endpoint-scoped payment and email safeguards without deployment.
+- [x] Run regression, generated HTML/performance gates and preview checks; 509 tests passed, preview route choice/cards/tariff/retained page passed, homepage 45,692 bytes; no publication.
+- [ ] Activate staged Cloud functions and verify live assistant/payment behavior — waits on separate deployment approval.

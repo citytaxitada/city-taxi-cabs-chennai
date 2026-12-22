@@ -18,6 +18,7 @@ interface ConfirmationModalProps {
   /** Trip endpoints — used only to pick route-aware inclusion wording. */
   fromLocation?: string;
   toLocation?: string;
+  serviceType?: string;
 }
 
 export const ConfirmationModal = ({ 
@@ -29,10 +30,11 @@ export const ConfirmationModal = ({
   quotedPrice,
   vehicleType,
   fromLocation,
-  toLocation
+  toLocation,
+  serviceType
 }: ConfirmationModalProps) => {
-  const allInclusive = isAllInclusiveTrip(fromLocation, toLocation);
-  const inclusionNote = inclusionNoteFor(fromLocation, toLocation);
+  const allInclusive = isAllInclusiveTrip(fromLocation, toLocation, serviceType);
+  const inclusionNote = inclusionNoteFor(fromLocation, toLocation, serviceType);
   const copyToClipboard = () => {
     navigator.clipboard.writeText(bookingReference);
     toast.success("Booking reference copied to clipboard!");

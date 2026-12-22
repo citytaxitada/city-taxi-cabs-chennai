@@ -798,7 +798,7 @@ export const districtKnowledge: Record<string, DistrictKnowledge> = {
     ],
     localRentalAvailable: true,
     outstationNote:
-      "Chennai-Rameswaram is a 10-11 hour drive (555 km) via NH32/NH87 through Trichy and Madurai. Most bookings run 3 days: Chennai-Madurai halt-Rameswaram-Dhanushkodi-return. Innova/Crysta is the standard vehicle; Tempo Traveller for family darshan groups of 10+.",
+      "Chennai-Rameswaram has two one-way road options: 540 km / about 10 hours via Pudukkottai and Karaikudi (Sedan ₹9,500 / SUV ₹13,500), or 610 km / about 11 hours via Madurai (Sedan ₹10,500 / SUV ₹15,000). Both fares include all charges, including driver allowance, highway tolls, parking, permits and GST. Multi-day Madurai-Rameswaram-Dhanushkodi-return sightseeing packages are separately quoted.",
     pilgrimageTravel:
       "Ramanathaswamy is simultaneously a Char Dham site and one of the 12 Jyotirlingas — the 22 theerthams (sacred wells) inside the temple are core to the pilgrimage. Devotees traditionally bathe at Agni Theertham (sea) before darshan. Combine with Devipattinam Navagraha in-sea worship on Amavasai days.",
     businessTravel:

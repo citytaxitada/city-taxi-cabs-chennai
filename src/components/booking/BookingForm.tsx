@@ -15,6 +15,7 @@ import { attributionPayload } from "@/lib/attribution";
 import { quotedLocalPackageNote } from "@/lib/pricing";
 import { contactPhoneSchema, normalizeContactPhone } from "@/lib/contactPhone";
 import { bookingServiceEnum } from "@/lib/bookingRecovery";
+import { rameswaramOption, RAMESWARAM_INCLUSION } from "@/data/rameswaramFacts";
 import {
   startRazorpayPayment,
   advanceAmount,
@@ -363,6 +364,7 @@ export const BookingForm = ({
         ? `Vehicle chosen: ${selectedVehicle.name ?? selectedVehicle.vehicle_type}${selectedVehicle.vehicle_type ? ` (${selectedVehicle.vehicle_type})` : ''}${selectedVehicle.models ? `; models: ${selectedVehicle.models}` : ''}`
         : '';
       const tripNotes = [
+        tripDetails.rameswaramRoute && `Rameswaram route: ${tripDetails.rameswaramRoute}; via ${rameswaramOption(tripDetails.rameswaramRoute).via}; ${tripDetails.distance} km. ${RAMESWARAM_INCLUSION}`,
         tripDetails.rentalPackage && `Package: ${tripDetails.rentalPackage}`,
         tripDetails.endDate && `Return: ${tripDetails.endDate} ${tripDetails.endTime || ''}`,
         tripDetails.preferredCategory && `Vehicle preference: ${tripDetails.preferredCategory}`,
@@ -608,7 +610,7 @@ export const BookingForm = ({
                   <span className="text-primary">₹{quotedPrice}</span>
                 </div>
                 <div className="text-xs text-muted-foreground mt-2 pt-2 border-t">
-                  Note: Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable.
+                  {tripDetails.rameswaramRoute ? RAMESWARAM_INCLUSION : "Note: Any applicable airport parking, entry or other access charge will be disclosed in the quotation where applicable."}
                 </div>
               </div>
               

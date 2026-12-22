@@ -7,6 +7,7 @@
 // (e.g. Gummidipoondi ₹1,800), so exact owner-pinned corridors are handled separately.
 
 import { EDGE_CORRIDORS } from './canonicalRates.ts';
+import { rameswaramFare, rameswaramEndpoints } from './rameswaram.ts';
 
 type Vehicle = 'sedan' | 'suv' | 'crysta' | 'tempo';
 
@@ -190,7 +191,10 @@ export async function checkFareFloor(booking: {
   special_notes?: string | null;
 }): Promise<FloorResult> {
   const service = (booking.service_type || '').toLowerCase();
-  const v = vehicleOf(booking.vehicle_type || '');
+  // Local catalogue bookings can have no vehicles-table FK. Their existing
+  // saved vehicle category is authoritative for this fare check.
+  const chosenVehicle = /Vehicle chosen:[^|]*\((sedan|suv|crysta|maxi_cab)\)/i.exec(booking.special_notes || '')?.[1];
+  const v = vehicleOf(booking.vehicle_type || chosenVehicle || '');
   const total = Number(booking.total_fare) || 0;
   const days = tripDays(booking.pickup_date, booking.special_notes);
 
@@ -203,6 +207,14 @@ export async function checkFareFloor(booking: {
 
   const from = placeText(booking.pickup_locations);
   const to = placeText(booking.dropoff_locations, true);
+  const rameswaram = rameswaramFare(service, v, from, to, booking.special_notes || '');
+  if (rameswaram) {
+    return { ok: total === rameswaram.fare, floor: rameswaram.fare, ceiling: rameswaram.fare,
+      ...(total !== rameswaram.fare ? { reason: total < rameswaram.fare ? 'below_tariff' : 'above_tariff' } : {}) };
+  }
+  if (['outstation_oneway', 'airport_transfer'].includes(service) && ['sedan', 'suv'].includes(v) && rameswaramEndpoints(from, to)) {
+    return { ok: false, floor: null, reason: 'route_selection_required' };
+  }
   const roadKm = await roadDistanceKm(from, to);
   const km = roadKm ?? coordinateDistanceKm(booking.pickup_locations, booking.dropoff_locations);
   if (km == null) return { ok: false, floor: null, reason: 'distance_unavailable' };
