@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
-import { getNearbyDistrictLinks, getRoutesForDistrict } from "@/data/internalLinksMap";
+import { getNearbyDistrictLinks, getRoutesForDistrict, getRegionalHubLinks } from "@/data/internalLinksMap";
 import { isDroppedTnSlug, getDropRedirectTarget } from "@/data/keepTnSlugs";
 import { isIndexableTnDistrict, isForceIndexTnDistrict } from "@/data/tnIndexableDistricts";
 import DistrictKnowledgeBlock from "@/components/district/DistrictKnowledgeBlock";
@@ -626,6 +626,7 @@ const TNLocationPage = () => {
   const districtKey = location.district.toLowerCase().replace(/\s+/g, '-');
   const nearbyDistricts = getNearbyDistrictLinks(districtKey);
   const relatedRoutes = getRoutesForDistrict(districtKey);
+  const regionalHubs = !city && !taluk ? getRegionalHubLinks(district || "") : [];
 
   // Compute noindex once — forced-index districts bypass content thresholds
   // so GSC-recovery district hubs stay indexable even when the DB content row
@@ -1003,6 +1004,21 @@ const TNLocationPage = () => {
                 </div>
               </div>
             </section>
+          )}
+
+          {regionalHubs.length > 0 && (
+            <nav aria-label="Regional district hubs" className="py-6 border-t">
+              <div className="container-compact px-2 sm:px-4 max-w-4xl mx-auto">
+                <h2 className="text-lg sm:text-xl font-bold mb-3">Explore Regional District Cab Guides</h2>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {regionalHubs.map(hub => (
+                    <Link key={hub.slug} to={hub.href} className="flex items-center min-h-12 p-3 rounded-lg bg-muted/50 text-sm hover:text-primary">
+                      {hub.label} district cab guide
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </nav>
           )}
 
           {/* Nearby Districts - Internal Linking (Phase 5) */}

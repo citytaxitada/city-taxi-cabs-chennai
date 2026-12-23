@@ -323,3 +323,24 @@ export const getBreadcrumbsForLocation = (
   
   return breadcrumbs;
 };
+
+// Regional navigation only: no new coverage, pricing or neighbouring-distance claims.
+export const REGIONAL_HUBS = [
+  ["coimbatore", "Coimbatore"], ["madurai", "Madurai"], ["tiruchirappalli", "Trichy"],
+  ["salem", "Salem"], ["vellore", "Vellore"], ["tirunelveli", "Tirunelveli"],
+  ["erode", "Erode"], ["tirupur", "Tirupur"], ["thanjavur", "Thanjavur"],
+  ["kanchipuram", "Kanchipuram"], ["thiruvallur", "Thiruvallur"], ["cuddalore", "Cuddalore"],
+  ["dindigul", "Dindigul"], ["kanniyakumari", "Kanyakumari"], ["krishnagiri", "Krishnagiri"],
+].map(([slug, label]) => ({ slug, label, href: `/tamil-nadu/${slug}` }));
+
+const REGIONAL_HUB_GROUPS = [
+  ["thiruvallur", "kanchipuram", "vellore", "krishnagiri", "salem", "cuddalore"],
+  ["krishnagiri", "salem", "erode", "coimbatore", "tirupur", "dindigul"],
+  ["dindigul", "madurai", "tirunelveli", "kanniyakumari", "tiruchirappalli", "thanjavur"],
+  ["cuddalore", "thanjavur", "tiruchirappalli", "kanchipuram", "salem", "vellore"],
+];
+
+export function getRegionalHubLinks(slug: string) {
+  const related = new Set(REGIONAL_HUB_GROUPS.filter(group => group.includes(slug)).flat());
+  return REGIONAL_HUBS.filter(hub => hub.slug !== slug && related.has(hub.slug));
+}

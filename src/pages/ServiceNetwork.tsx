@@ -12,6 +12,7 @@ import TopicGraphBlock from "@/components/seo/TopicGraphBlock";
 import EEATBlock from "@/components/seo/EEATBlock";
 import { serviceNetworkContent as sn } from "@/data/serviceNetworkContent";
 import { chennaiLocalities } from "@/data/chennaiLocalities";
+import { REGIONAL_HUBS } from "@/data/internalLinksMap";
 import { districtKnowledge } from "@/data/districtKnowledge";
 import { serializeGraph } from "@/lib/schemaSerializer";
 
@@ -347,6 +348,17 @@ export default function ServiceNetwork() {
         </section>
 
         {/* Topic graph — related hubs */}
+        <nav aria-label="Regional district hubs" className="container px-4 py-6 border-t">
+          <h2 className="text-xl font-bold mb-3">Explore Regional District Cab Guides</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {REGIONAL_HUBS.map(hub => (
+              <Link key={hub.slug} to={hub.href} className="flex items-center min-h-12 p-3 rounded-lg bg-muted/50 text-sm hover:text-primary">
+                {hub.label} district cab guide
+              </Link>
+            ))}
+          </div>
+        </nav>
+
         <TopicGraphBlock
           graph={{
             parent: { label: "Home", href: "/" },

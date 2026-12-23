@@ -120,3 +120,12 @@ All other previously discussed priorities remain deferred outside this task.
 - [x] Add route selection and preserve selected distance/fare into booking; stage endpoint-scoped payment and email safeguards without deployment.
 - [x] Run regression, generated HTML/performance gates and preview checks; 509 tests passed, preview route choice/cards/tariff/retained page passed, homepage 45,692 bytes; no publication.
 - [ ] Activate staged Cloud functions and verify live assistant/payment behavior — waits on separate deployment approval.
+
+# Scoped regional internal-link fix
+
+- [x] Add shared contextual district links to existing district and service-network pages, with matching prerender output.
+- [x] Replace source-mention counts with distinct rendered source-page counts; check all 15 hubs have at least five inbound pages.
+- [x] Run regression, production/performance gates and desktop/mobile navigation checks; preserve fares, checkout, metadata, footer and coverage.
+- [ ] Publish and monitor indexing — waits on owner publication; ranking gains are not guaranteed.
+
+Verified: 15/15 hubs have 6–12 distinct rendered source-page links, 0 weak hubs; 545 tests passed (1 skipped), production/performance gates passed, desktop/393px phone navigation passed. No publication or database changes.

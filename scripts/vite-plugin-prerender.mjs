@@ -771,6 +771,7 @@ export function prerenderPlugin() {
    let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {}, tadaHub = null, sriCityAuth = null;
    let localityAirportFacts = null;
    let localityMeta = {};
+   let regionalLinks = null;
    let bangaloreFacts = null, rameswaramFacts = null;
    const routeHubs = new Map();
    let hubRenderer = null;
@@ -805,6 +806,7 @@ export function prerenderPlugin() {
      reverseRoutes = rr.reverseRouteMap ?? {};
      const tn = await ssrServer.ssrLoadModule('/src/data/keepTnSlugs.ts');
      keepTnSlugs = Array.from(tn.KEEP_TN_SLUGS ?? []);
+     regionalLinks = await ssrServer.ssrLoadModule('/src/data/internalLinksMap.ts');
      const dk = await ssrServer.ssrLoadModule('/src/data/districtKnowledge.ts');
      districtKnowledge = dk.districtKnowledge ?? {};
      localityKnowledge = (await ssrServer.ssrLoadModule('/src/data/localityKnowledge.ts')).localityKnowledge ?? {};
@@ -1234,6 +1236,13 @@ export function prerenderPlugin() {
     const hub = routeHubs.get(pathname);
     if (hub && hubRenderer) {
      meta = { ...meta, staticSectionHtml: (meta.staticSectionHtml || '') + hubRenderer.renderRouteHubHtml(hub), schemaNodes: [...(meta.schemaNodes || []), hubRenderer.routeHubPlaceSchema(hub)] };
+    }
+
+    // Same visible district navigation as React, not a noscript-only site directory.
+    if (regionalLinks) {
+     const districtSlug = pathname.startsWith('/tamil-nadu/') && pathname.split('/').length === 3 ? pathname.split('/')[2] : '';
+     const links = pathname === '/service-network' ? regionalLinks.REGIONAL_HUBS : regionalLinks.getRegionalHubLinks(districtSlug);
+     if (links.length) meta.staticSectionHtml = (meta.staticSectionHtml || '') + `<nav aria-label="Regional district hubs"><h2>Explore Regional District Cab Guides</h2><ul>${links.map(hub => `<li><a href="${escHtml(hub.href)}">${escHtml(hub.label)} district cab guide</a></li>`).join('')}</ul></nav>`;
     }
 
     // Record in manifest for the inline injector. Includes h1 + intro so
