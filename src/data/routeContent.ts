@@ -1,4 +1,5 @@
 import { allRoutes } from "./allRoutes";
+import { MADURAI_FARE_ANSWER } from "./ownerDirectionalFares";
 import { RAMESWARAM_FARE_ANSWER, RAMESWARAM_TEXT } from "./rameswaramFacts";
 import { SULLURUPETA_CENTRAL, SULLURUPETA_AIRPORT, SULLURUPETA_FARE_LIST, ORR_OPTION } from "./sullurupetaFacts";
 // Per-destination unique content for /chennai-to-{slug}-taxi pages.
@@ -73,7 +74,7 @@ export const routeContentMap: Record<string, RouteContent> = {
     popularStops: ['Trichy Rockfort', 'Srirangam Temple', 'Dindigul Lock', 'Samayapuram', 'Manapparai murukku stop', 'Kallanai Dam'],
     faqs: baseFaqs('Madurai', '460 km', '7.5 hours', '8,500', '12,000', '₹600-800', [
       { question: 'Can you arrange Madurai-Rameswaram-Kanyakumari combo trip?', answer: 'Yes. Our 3-day South Tamil Nadu temple circuit covers Madurai (Meenakshi), Rameswaram (Ramanathaswamy), Kanyakumari (Kumari Amman + sunrise/sunset point) with hotel arrangements. Packages from ₹18,500 (sedan) including all driver expenses.' },
-      { question: 'Is overnight driver available for Madurai trip?', answer: 'Yes. For 7.5-hour journeys we recommend a night halt for the driver in Madurai. Driver bata ₹400/night plus accommodation (₹500-800) is added to the bill. This ensures a fresh driver for your return.' },
+      { question: 'Is overnight driver available for Madurai trip?', answer: 'Yes. Drivers experienced on long highway runs are assigned. The one-way fare includes driver allowance; for a round trip with a night halt in Madurai, the halt charges are confirmed in your quotation.' },
     ]),
   },
   'chennai-coimbatore': {
@@ -597,4 +598,12 @@ for (const [id, content] of Object.entries(routeContentMap)) {
       ? { ...f, answer: f.answer.replace(/starts at ₹[\d,]+ for Sedan/, `starts at ₹${inr(r.sedanFare.min)} for Sedan`).replace(/, ₹[\d,]+ for SUV/, `, ₹${inr(r.suvFare.min)} for SUV`) }
       : f,
   );
+}
+
+// Owner-confirmed 2026-12-22: the Madurai one-way fare includes driver allowance;
+// highway tolls are extra. Same figures the booking quote uses.
+{
+  const madurai = routeContentMap['chennai-madurai'];
+  if (madurai) madurai.faqs = madurai.faqs.map((f) =>
+    f.question === 'What is the cab fare from Chennai to Madurai?' ? { ...f, answer: MADURAI_FARE_ANSWER } : f);
 }

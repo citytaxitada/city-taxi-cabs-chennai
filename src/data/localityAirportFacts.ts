@@ -35,7 +35,18 @@ const slabFare = (vehicle: "sedan" | "suv", km: number): number => {
   return (hit ?? slabs[slabs.length - 1]).price;
 };
 
+/**
+ * Owner-confirmed road distances (slug → km). These replace the geometry model
+ * and publish NO travel time, because none was confirmed.
+ */
+export const CONFIRMED_AIRPORT_ROAD_KM: Record<string, number> = { velachery: 10.5 };
+
+/** Canonical airport slab fares for a road distance. */
+export const airportFaresForKm = (km: number) => ({ sedan: slabFare("sedan", km), suv: slabFare("suv", km) });
+
 export interface LocalityAirportFacts {
+  /** False when the distance is owner-confirmed without a confirmed travel time. */
+  showTime: boolean;
   driveKm: number;
   offPeakMin: number;
   peakMin: number;
@@ -67,7 +78,8 @@ export const getLocalityAirportFacts = (
   longitude: number,
   slug?: string,
 ): LocalityAirportFacts => {
-  const driveKm = Math.max(8, Math.round(haversineKm(latitude, longitude, MAA_LAT, MAA_LNG) * 1.25));
+  const confirmedKm = slug ? CONFIRMED_AIRPORT_ROAD_KM[slug] : undefined;
+  const driveKm = confirmedKm ?? Math.max(8, Math.round(haversineKm(latitude, longitude, MAA_LAT, MAA_LNG) * 1.25));
   const offPeakMin = Math.round(driveKm * 2.5);
   const peakMin = Math.round(driveKm * 3.5);
   const sedanFare = slabFare("sedan", driveKm);
@@ -77,11 +89,14 @@ export const getLocalityAirportFacts = (
   const origin = reference
     ? `${localityName} — measured from ${reference}`
     : localityName;
-  const answer = reference
+  const answer = confirmedKm !== undefined
+    ? `Chennai Airport (MAA) is ${driveKm} km by road from ${localityName}. The airport transfer fare is ${inr(sedanFare)} sedan and ${inr(suvFare)} SUV, available 24/7 on advance booking with doorstep pickup.`
+    : reference
     ? `${localityName} is a coastal corridor, not a single point. Measured from ${reference}, Chennai Airport (MAA) is about ${driveKm} km, roughly ${fmtTime(offPeakMin)} off-peak and ${fmtTime(peakMin)} in peak traffic. The airport transfer fare is ${inr(sedanFare)} sedan and ${inr(suvFare)} SUV; pickups further down ECR are quoted from the pickup point you enter.`
     : `Chennai Airport (MAA) is about ${driveKm} km from ${origin} — roughly ${fmtTime(offPeakMin)} off-peak and ${fmtTime(peakMin)} in peak traffic. The airport transfer fare is ${inr(sedanFare)} sedan and ${inr(suvFare)} SUV, available 24/7 on advance booking with doorstep pickup.`;
 
   return {
+    showTime: confirmedKm === undefined,
     driveKm,
     offPeakMin,
     peakMin,

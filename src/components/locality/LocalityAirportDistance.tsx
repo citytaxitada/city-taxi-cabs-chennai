@@ -46,6 +46,7 @@ const LocalityAirportDistance = ({ localityName, latitude, longitude, slug }: Pr
               <p className="font-semibold text-base">{driveKm} km</p>
             </CardContent>
           </Card>
+          {facts.showTime && (<>
           <Card>
             <CardContent className="p-3">
               <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
@@ -62,6 +63,7 @@ const LocalityAirportDistance = ({ localityName, latitude, longitude, slug }: Pr
               <p className="font-semibold text-base">{fmtTime(peakMin)}</p>
             </CardContent>
           </Card>
+          </>)}
           <Card>
             <CardContent className="p-3">
               <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">

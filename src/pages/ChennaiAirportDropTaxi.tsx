@@ -34,14 +34,14 @@ const ChennaiAirportDropTaxi = () => {
   ];
 
   const dropZones = [
-    { area: "Anna Nagar", fare: "From ₹800", time: "30 min" },
-    { area: "T. Nagar", fare: "From ₹800", time: "35 min" },
-    { area: "Adyar", fare: "From ₹800", time: "40 min" },
-    { area: "Velachery", fare: "From ₹800", time: "35 min" },
-    { area: "OMR / Sholinganallur", fare: "From ₹800", time: "45 min" },
-    { area: "Tambaram", fare: "From ₹800", time: "30 min" },
-    { area: "Porur", fare: "From ₹800", time: "30 min" },
-    { area: "Tiruvallur", fare: "From ₹800", time: "60 min" },
+    { area: "Anna Nagar", fare: "From ₹800", time: "~30 min" },
+    { area: "T. Nagar", fare: "From ₹800", time: "~35 min" },
+    { area: "Adyar", fare: "From ₹800", time: "~40 min" },
+    { area: "Velachery", fare: "From ₹800", time: "10.5 km by road" },
+    { area: "OMR / Sholinganallur", fare: "From ₹800", time: "~45 min" },
+    { area: "Tambaram", fare: "From ₹800", time: "~30 min" },
+    { area: "Porur", fare: "From ₹800", time: "~30 min" },
+    { area: "Tiruvallur", fare: "From ₹800", time: "~60 min" },
   ];
 
   const schema = useMemo(
@@ -121,7 +121,7 @@ const ChennaiAirportDropTaxi = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {dropZones.map((z, i) => (
                   <div key={i} className="flex items-center justify-between p-4 rounded-lg border">
-                    <div className="flex items-center gap-3"><MapPin className="w-5 h-5 text-primary" /><div><p className="font-semibold">{z.area} → MAA</p><p className="text-xs text-muted-foreground">~{z.time}</p></div></div>
+                    <div className="flex items-center gap-3"><MapPin className="w-5 h-5 text-primary" /><div><p className="font-semibold">{z.area} → MAA</p><p className="text-xs text-muted-foreground">{z.time}</p></div></div>
                     <span className="font-bold text-primary">{z.fare}</span>
                   </div>
                 ))}

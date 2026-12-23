@@ -91,7 +91,7 @@ const STATIC_PAGE_META = {
   h1: 'Chennai Airport Taxi Service — Fare & Distance from Every Locality',
   intro: 'Chennai International Airport (MAA) is 21 km south-west of the city centre. City Cabs runs pre-booked 24/7 airport transfers from every locality — Velachery, Porur, Chromepet, Pallikaranai, Thiruvanmiyur, Sholinganallur, T.Nagar, Anna Nagar, OMR and ECR — with flight-tracking pickup, sedan minimum ₹800 and SUV minimum ₹1,500. Distances and one-way fares are pre-loaded so you see the exact price before you book.',
   highlights: [
-   'Velachery → Chennai Airport: 14 km · 30 min · sedan ₹800',
+   'Velachery → Chennai Airport: 10.5 km by road · sedan ₹800',
    'Porur → Chennai Airport: 18 km · 35 min · sedan ₹1,000',
    'Chromepet → Chennai Airport: 9 km · 20 min · sedan ₹800',
    'Pallikaranai → Chennai Airport: 16 km · 35 min · sedan ₹1,000',
@@ -105,7 +105,7 @@ const STATIC_PAGE_META = {
   faqs: [
    { question: 'What is the Chennai Airport to Tirupati taxi fare?', answer: 'Chennai Airport (MAA) to Tirupati is 160 km, one way — Sedan ₹3,500, SUV (Ertiga/Carens) ₹5,800, Innova Crysta ₹9,050, Tempo Traveller ₹14,050. Fare inclusive of all charges.' },
    { question: 'What is the Chennai Airport to Tirumala taxi fare?', answer: 'Chennai Airport (MAA) to Tirumala is 180 km, one way — Sedan ₹4,200, SUV (Ertiga/Carens) ₹6,300, Innova Crysta ₹9,520, Tempo Traveller ₹15,550. Fare inclusive of all charges.' },
-   { question: 'What is the Velachery to Chennai Airport distance?', answer: 'Velachery to Chennai Airport (MAA) is 14 km via 100ft Road and GST Road — 25–35 minutes by cab depending on traffic. Sedan fare ₹800, SUV ₹1,500 (airport distance slab).' },
+   { question: 'What is the Velachery to Chennai Airport distance?', answer: 'Velachery to Chennai Airport (MAA) is 10.5 km by road. Sedan fare ₹800, SUV ₹1,500 (airport distance slab).' },
    { question: 'What is the Porur to Chennai Airport distance and taxi fare?', answer: 'Porur to MAA airport is 18 km via Mount-Poonamallee Road and GST Road, 30–40 minutes. Sedan ₹1,000, SUV ₹1,700. 24/7 pre-booked doorstep pickup, WhatsApp 84282 97982.' },
    { question: 'How much is the Chennai Airport taxi fare?', answer: 'Chennai Airport taxi fares follow fixed distance slabs: sedan ₹800 up to 15 km and ₹1,000 up to 20 km; SUV ₹1,500 up to 15 km and ₹1,700 up to 20 km. The sedan minimum is ₹800.' },
    { question: 'Chromepet to Airport distance?', answer: 'Chromepet to Chennai Airport is just 9 km / 20 minutes — the closest GST-Road suburb. Sedan ₹800, SUV ₹1,500 (airport minimum slab).' },
@@ -770,6 +770,7 @@ export function prerenderPlugin() {
    // Use Vite's own ssr loader to import .ts data sources without a separate bundler
    let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {}, tadaHub = null, sriCityAuth = null;
    let localityAirportFacts = null;
+   let localityMeta = {};
    let bangaloreFacts = null, rameswaramFacts = null;
    const routeHubs = new Map();
    let hubRenderer = null;
@@ -791,6 +792,8 @@ export function prerenderPlugin() {
      localities = l.chennaiLocalities ?? [];
      // Canonical locality airport fact source (shared with LocalityPage).
      localityAirportFacts = await ssrServer.ssrLoadModule('/src/data/localityAirportFacts.ts');
+     // Owner-approved locality titles/descriptions — same module LocalityPage reads.
+     localityMeta = (await ssrServer.ssrLoadModule('/src/data/localityMeta.ts')).LOCALITY_META ?? {};
      // Owner-confirmed Chennai ↔ Bengaluru facts — same source as the React page.
      bangaloreFacts = await ssrServer.ssrLoadModule('/src/data/bangaloreFacts.ts');
      rameswaramFacts = await ssrServer.ssrLoadModule('/src/data/rameswaramFacts.ts');
@@ -1108,8 +1111,8 @@ export function prerenderPlugin() {
        loc.name, loc.latitude, loc.longitude, loc.slug,
       );
       meta = {
-       title: localityTitle,
-       description: `Book cabs from ${loc.name}, Chennai. Airport drops, outstation to ${loc.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 on advance booking. Sedan, SUV, Tempo.`.slice(0, 160),
+       title: localityMeta[slug]?.title ?? localityTitle,
+       description: localityMeta[slug]?.description ?? `Book cabs from ${loc.name}, Chennai. Airport drops, outstation to ${loc.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 on advance booking. Sedan, SUV, Tempo.`.slice(0, 160),
        h1: `Cab Service in ${loc.name}, Chennai`,
        intro: loc.description,
        answers: [{
@@ -1123,7 +1126,7 @@ export function prerenderPlugin() {
         const out = [{ heading: `Living and working in ${k.name}`, answer: `${k.intro} ${k.residentialProfile}`, points: [k.commercialProfile] }];
         const near = [...(k.hospitals || []).map(h => `Hospital: ${h}`), ...(k.schools || []).map(x => `School / college: ${x}`), ...(k.itParks || []).map(x => `IT park: ${x}`), ...(k.malls || []).map(x => `Shopping: ${x}`)];
         if (near.length) out.push({ heading: `Hospitals, schools and work hubs near ${k.name}`, answer: `Common pickup and drop points for ${k.name} residents, students, patients and office travellers:`, points: near });
-        const transit = [k.metroStation && `Metro: ${k.metroStation}`, k.railwayStation && `Railway: ${k.railwayStation}`, k.busStand && `Bus: ${k.busStand}`, `Chennai Airport (MAA): about ${k.airportDistanceKm} km, roughly ${k.airportDriveMin} minutes off-peak`].filter(Boolean);
+        const transit = [k.metroStation && `Metro: ${k.metroStation}`, k.railwayStation && `Railway: ${k.railwayStation}`, k.busStand && `Bus: ${k.busStand}`, k.airportDriveMin ? `Chennai Airport (MAA): about ${k.airportDistanceKm} km, roughly ${k.airportDriveMin} minutes off-peak` : `Chennai Airport (MAA): ${k.airportDistanceKm} km by road`].filter(Boolean);
         out.push({ heading: `Best pickup points, traffic and parking in ${k.name}`, answer: `${k.peakHours} ${k.parking}`, points: [...k.recommendedPickupPoints, ...transit] });
         out.push({ heading: `Business and outstation travel from ${k.name}`, answer: k.businessTravelNote, points: (k.popularRoutes || []).map(r => `${k.name} to ${r.to}`) });
         return out;

@@ -22,6 +22,7 @@ import { getLocalityKnowledge } from "@/data/localityKnowledge";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { getLocalityAirportFacts, resolveLocalityTokens } from "@/data/localityAirportFacts";
 import { SITE_CONTENT_REVISED } from "@/data/contentRevision";
+import { LOCALITY_META } from "@/data/localityMeta";
 const Footer = lazy(() => import("@/components/Footer"));
 
 const LocalityPage = () => {
@@ -166,15 +167,16 @@ const LocalityPage = () => {
   // so the raw HTML and hydrated page carry the same title.
   void shortName;
   const zoneSeg = locality.zone ? ` · ${locality.zone}` : '';
-  const pageTitle = [
+  const metaOverride = LOCALITY_META[locality.slug];
+  const pageTitle = metaOverride?.title ?? ([
     `${locality.name} Cab Service${zoneSeg} | Airport & Outstation`,
     `${locality.name} Cab Service | Airport & Outstation`,
     `${locality.name} Cab Service | Chennai Airport Taxi`,
     `${locality.name} Cab Service Chennai`,
-  ].find((t) => t.length <= 60) || `${locality.name} Cab Service`;
+  ].find((t) => t.length <= 60) || `${locality.name} Cab Service`);
   const landmarkHint = locality.pickupPoints?.[0] ? ` Pickup near ${locality.pickupPoints[0]}.` : '';
   void landmarkHint;
-  const pageDescription = `Book cabs from ${locality.name}, Chennai. Airport drops, outstation to ${locality.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 on advance booking. Sedan, SUV, Tempo.`.slice(0, 160);
+  const pageDescription = metaOverride?.description ?? `Book cabs from ${locality.name}, Chennai. Airport drops, outstation to ${locality.name === 'Tambaram' ? 'Tirupati & Pondicherry' : 'Tirupati, Pondicherry, Bangalore'}. Doorstep pickup, 24/7 on advance booking. Sedan, SUV, Tempo.`.slice(0, 160);
   const pageKeywords = `${locality.name} cab service, taxi in ${locality.name}, ${locality.name} airport cab, outstation cab from ${locality.name}, drop taxi from ${locality.name}, drop cab ${locality.name}, ${locality.name} to Tirupati taxi, cab near ${locality.name}, taxi near ${locality.name} Chennai, cab service ${locality.name}, airport cab from ${locality.name}, cab near me ${locality.name}, cheapest cab ${locality.name}`;
   const canonicalUrl = `https://cabschennai.in/chennai/${locality.slug}`;
 

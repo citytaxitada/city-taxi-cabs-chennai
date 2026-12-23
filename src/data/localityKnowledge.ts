@@ -25,7 +25,8 @@ export interface LocalityKnowledge {
   railwayStation?: string;
   busStand?: string;
   airportDistanceKm: number;
-  airportDriveMin: number;
+  /** Omitted when the owner confirmed a road distance without a travel time. */
+  airportDriveMin?: number;
   peakHours: string;
   recommendedPickupPoints: string[];
   parking: string;
@@ -93,8 +94,7 @@ export const localityKnowledge: Record<string, LocalityKnowledge> = {
     metroStation: "Phase 2 under construction (ETA 2026)",
     railwayStation: "Velachery MRTS Terminal",
     busStand: "Velachery MTC depot",
-    airportDistanceKm: 12,
-    airportDriveMin: 30,
+    airportDistanceKm: 10.5,
     peakHours: "Velachery Main Rd jams 9-11 AM and 6-9 PM. Avoid Vijayanagar signal during school dispersal (3-4 PM).",
     recommendedPickupPoints: [
       "Phoenix MarketCity entrance (Velachery Main Rd)",

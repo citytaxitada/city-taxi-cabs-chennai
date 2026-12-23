@@ -104,7 +104,7 @@ export const airportIntent: ClusterIntent = {
   intro:
     "Chennai International Airport (MAA) sits in Meenambakkam, 21 km south-west of T.Nagar. Below are the fixed distance-slab fares City Cabs Chennai uses for pre-booked airport pickup and drop from major localities, with 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals.",
   distanceRows: [
-    airportRow("Velachery", 14, "30 min"),
+    airportRow("Velachery", 10.5, "Varies with traffic"),
     airportRow("Porur", 18, "35 min"),
     airportRow("Chromepet", 9, "20 min"),
     airportRow("Pallikaranai", 16, "35 min"),
@@ -116,7 +116,7 @@ export const airportIntent: ClusterIntent = {
     airportRow("Adyar", 15, "30 min"),
   ],
   faqs: [
-    { q: "What is the Velachery to Chennai Airport distance?", a: `Velachery to Chennai Airport (MAA) is about 14 km via 100ft Road and GST Road — 25–35 minutes by cab. Fixed airport fare: sedan ₹${airportSlabFare("sedan", 14).toLocaleString("en-IN")}, SUV ₹${airportSlabFare("suv", 14).toLocaleString("en-IN")}.` },
+    { q: "What is the Velachery to Chennai Airport distance?", a: `Velachery to Chennai Airport (MAA) is 10.5 km by road. Fixed airport fare: sedan ₹${airportSlabFare("sedan", 10.5).toLocaleString("en-IN")}, SUV ₹${airportSlabFare("suv", 10.5).toLocaleString("en-IN")}.` },
     { q: "What is the Porur to Chennai Airport distance and taxi fare?", a: `Porur to MAA is about 18 km via Mount-Poonamallee Road, 30–40 minutes. Sedan ₹${airportSlabFare("sedan", 18).toLocaleString("en-IN")}, SUV ₹${airportSlabFare("suv", 18).toLocaleString("en-IN")}. Pre-booked doorstep pickup 24/7, subject to confirmation.` },
     { q: "How much is a city airport taxi in Chennai?", a: "Chennai airport transfers use fixed distance slabs: sedan ₹800 up to 15 km and ₹1,000 up to 20 km; SUV ₹1,500 up to 15 km. Longer distances use the next published slab, shown in your quote before booking." },
     { q: "Chromepet to airport distance?", a: `Chromepet to Chennai Airport is about 9 km / 20 minutes — the closest GST-Road suburb. Sedan ₹${airportSlabFare("sedan", 9).toLocaleString("en-IN")}, SUV ₹${airportSlabFare("suv", 9).toLocaleString("en-IN")} (minimum airport slab).` },

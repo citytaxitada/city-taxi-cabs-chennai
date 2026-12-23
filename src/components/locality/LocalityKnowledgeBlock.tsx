@@ -117,7 +117,7 @@ export default function LocalityKnowledgeBlock({ data }: { data: LocalityKnowled
           {data.metroStation && <div className="flex items-start gap-2"><Train className="w-4 h-4 text-primary mt-0.5" aria-hidden /><div><div className="text-xs text-muted-foreground">Metro</div><div>{data.metroStation}</div></div></div>}
           {data.railwayStation && <div className="flex items-start gap-2"><Train className="w-4 h-4 text-primary mt-0.5" aria-hidden /><div><div className="text-xs text-muted-foreground">Railway</div><div>{data.railwayStation}</div></div></div>}
           {data.busStand && <div className="flex items-start gap-2"><Bus className="w-4 h-4 text-primary mt-0.5" aria-hidden /><div><div className="text-xs text-muted-foreground">Bus Stand</div><div>{data.busStand}</div></div></div>}
-          <div className="flex items-start gap-2"><Plane className="w-4 h-4 text-primary mt-0.5" aria-hidden /><div><div className="text-xs text-muted-foreground">MAA Airport</div><div>{data.airportDistanceKm} km · {data.airportDriveMin} min</div></div></div>
+          <div className="flex items-start gap-2"><Plane className="w-4 h-4 text-primary mt-0.5" aria-hidden /><div><div className="text-xs text-muted-foreground">MAA Airport</div><div>{data.airportDistanceKm} km{data.airportDriveMin ? ` · ${data.airportDriveMin} min` : " by road"}</div></div></div>
         </CardContent>
       </Card>
 

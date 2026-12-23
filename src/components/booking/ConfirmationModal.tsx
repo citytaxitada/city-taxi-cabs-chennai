@@ -33,8 +33,8 @@ export const ConfirmationModal = ({
   toLocation,
   serviceType
 }: ConfirmationModalProps) => {
-  const allInclusive = isAllInclusiveTrip(fromLocation, toLocation, serviceType);
-  const inclusionNote = inclusionNoteFor(fromLocation, toLocation, serviceType);
+  const allInclusive = isAllInclusiveTrip(fromLocation, toLocation, serviceType, vehicleType);
+  const inclusionNote = inclusionNoteFor(fromLocation, toLocation, serviceType, vehicleType);
   const copyToClipboard = () => {
     navigator.clipboard.writeText(bookingReference);
     toast.success("Booking reference copied to clipboard!");

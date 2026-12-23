@@ -272,7 +272,8 @@ serve(async (req) => {
       'fullday': 'Full Day Rental',
       'halfday': 'Half Day Rental'
     };
-    const allInclusive = isAllInclusiveTrip(pickupText, dropoffText, bookingData.service_type);
+    const allInclusive = isAllInclusiveTrip(pickupText, dropoffText, bookingData.service_type,
+      `${bookingData.vehicles?.vehicle_type || ''} ${bookingData.vehicles?.name || ''} ${/Vehicle chosen:[^|;]*/i.exec(bookingData.special_notes || '')?.[0] || ''}`);
     const fareNoteHtml = allInclusive
       ? `✓ All-inclusive fare: toll, interstate permit, parking, GST and driver charges are included.`
       : `*Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier &amp; Waiting Charges are not included in the estimated fare.`;

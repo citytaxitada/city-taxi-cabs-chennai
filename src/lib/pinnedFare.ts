@@ -10,6 +10,7 @@ import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/dat
 import { normalizeVehicle, type FareVehicle } from "@/lib/pricing";
 import { SULLURUPETA_LEGS, sullurupetaVehicleFor } from "@/data/sullurupetaFacts";
 import { isRameswaramCorridor, rameswaramOption } from "@/data/rameswaramFacts";
+import { ownerDirectionalFare } from "@/data/ownerDirectionalFares";
 
 const AIRPORT = /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i;
 const GUMMIDIPOONDI = /gummidi\s*poondi|gummidipundi/i;
@@ -91,6 +92,8 @@ export interface PinnedFare {
   total: number;
   distanceKm?: number;
   allInclusive: boolean;
+  /** Inclusion wording for owner fares that are not all-inclusive. */
+  note?: string;
 }
 
 /** Returns the published fare for this trip + vehicle, or null when unpinned. */
@@ -111,6 +114,13 @@ export function pinnedFareFor(
     if (vehicle !== "sedan" && vehicle !== "suv") return null;
     const option = rameswaramOption(routeOptionId);
     return { routeId: option.distanceKm === 610 ? "CHENNAI_RAMESWARAM_VIA_MADURAI" : "CHENNAI_RAMESWARAM", total: option[vehicle], distanceKm: option.distanceKm, allInclusive: true };
+  }
+  // Owner-confirmed forward-only fares (MAA → Sriperumbudur, Chennai → Madurai).
+  const directional = ownerDirectionalFare(asText(from), asText(to), st);
+  if (directional) {
+    const vehicle = normalizeVehicle(vehicleType);
+    if (vehicle !== "sedan" && vehicle !== "suv") return null;
+    return { routeId: directional.routeId, total: directional[vehicle], distanceKm: directional.distanceKm, allInclusive: false, note: directional.note };
   }
   const routeId = pinnedRouteIdFor(from, to);
   if (!routeId) return null;

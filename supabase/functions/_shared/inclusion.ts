@@ -35,11 +35,13 @@ const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
   [/\bchennai\b|\bmaa\b|meenambakkam/i, /\bramesh?waram\b/i],
 ];
 
-export function isAllInclusiveTrip(from?: string, to?: string, serviceType?: string): boolean {
+export function isAllInclusiveTrip(from?: string, to?: string, serviceType?: string, vehicle?: string): boolean {
   const a = (from || '').trim();
   const b = (to || '').trim();
   if (!a || !b) return false;
   if (/ramesh?waram/i.test(`${a} ${b}`) && serviceType && !["outstation_oneway", "airport_transfer"].includes(serviceType.replace(/-/g, "_"))) return false;
+  // Rameswaram's all-inclusive fare is Sedan / SUV only; other categories are estimates.
+  if (/ramesh?waram/i.test(`${a} ${b}`) && vehicle && /crysta|premium|maxi|tempo|travell?er|hycross/i.test(vehicle)) return false;
   return ALL_INCLUSIVE_PAIRS.some(
     ([x, y]) => (x.test(a) && y.test(b)) || (x.test(b) && y.test(a)),
   );

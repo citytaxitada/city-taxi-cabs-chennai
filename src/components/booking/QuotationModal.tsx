@@ -253,7 +253,7 @@ export const QuotationModal = ({
                     driverBata: 0,
                     tollEstimate: 0,
                     billableKm: pinned.distanceKm ?? engineBreakdown.billableKm,
-                    formula: `Owner-published fixed one-way fare (${pinned.distanceKm ?? engineBreakdown.billableKm} km) — fare inclusive of all charges`,
+                    formula: pinned.note ?? `Owner-published fixed one-way fare (${pinned.distanceKm ?? engineBreakdown.billableKm} km) — fare inclusive of all charges`,
                   }
                 : engineBreakdown;
               const quotedPrice = breakdown.total;
@@ -407,7 +407,7 @@ export const QuotationModal = ({
 
                   <Button
                     className="w-full mt-auto text-sm h-9"
-                    onClick={() => locked ? setSwitchFor(vehicle) : onSelectVehicle(vehicle, quotedPrice, breakdown, rameswaramTrip ? rameswaramRoute : undefined)}
+                    onClick={() => locked ? setSwitchFor(vehicle) : onSelectVehicle(vehicle, quotedPrice, breakdown, rameswaramTrip && pinned?.allInclusive ? rameswaramRoute : undefined)}
                   >
                     {locked ? "Switch to Round Trip" : "Select"}
                   </Button>
