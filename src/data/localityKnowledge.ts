@@ -257,7 +257,7 @@ export const localityKnowledge: Record<string, LocalityKnowledge> = {
       "Hotel Savera, Dr Radhakrishnan Salai (Mylapore-side)",
       "Music Academy, TTK Road",
     ],
-    parking: "Hotel valet (paid) is the most reliable; on-street parking on Sterling and Haddows Road is metered 8 AM–8 PM.",
+    parking: "Hotel valet (paid) is the most reliable option; on-street parking on Sterling and Haddows Road is limited.",
     popularRoutes: [
       { to: "MAA Airport", slug: "airport-transfers", demand: "very-high" },
       { to: "Mahabalipuram", slug: "chennai-to-mahabalipuram-taxi", demand: "high" },

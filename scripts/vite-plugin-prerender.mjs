@@ -89,7 +89,7 @@ const STATIC_PAGE_META = {
   title: 'Chennai Airport Taxi | MAA Hotel Transfers & Booking',
   description: 'Book a Chennai Airport (MAA) transfer to hotels and destinations. Choose a destination, compare vehicles and check your fare before booking.',
   h1: 'Chennai Airport Taxi Service — Fare & Distance from Every Locality',
-  intro: 'Chennai International Airport (MAA) is 21 km south-west of the city centre. City Cabs runs pre-booked 24/7 metered airport transfers from every locality — Velachery, Porur, Chromepet, Pallikaranai, Thiruvanmiyur, Sholinganallur, T.Nagar, Anna Nagar, OMR and ECR — with flight-tracking pickup, sedan minimum ₹800 and SUV minimum ₹1,500. Distances and one-way fares are pre-loaded so you see the exact price before you book.',
+  intro: 'Chennai International Airport (MAA) is 21 km south-west of the city centre. City Cabs runs pre-booked 24/7 airport transfers from every locality — Velachery, Porur, Chromepet, Pallikaranai, Thiruvanmiyur, Sholinganallur, T.Nagar, Anna Nagar, OMR and ECR — with flight-tracking pickup, sedan minimum ₹800 and SUV minimum ₹1,500. Distances and one-way fares are pre-loaded so you see the exact price before you book.',
   highlights: [
    'Velachery → Chennai Airport: 14 km · 30 min · sedan ₹800',
    'Porur → Chennai Airport: 18 km · 35 min · sedan ₹1,000',

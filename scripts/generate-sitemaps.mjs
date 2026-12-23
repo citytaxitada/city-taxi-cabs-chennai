@@ -307,6 +307,15 @@ const PRIORITY_PATHS = new Set([
   '/book-reliable-cabs-in-chennai',
   '/reliable-cab-booking-service-in-chennai',
   '/shop',
+  // Dec-2026 indexation-priority audit — commercial A-tier pages crawled first
+  '/drop-taxi-chennai', '/chennai-airport-drop-taxi', '/chennai-airport-to-sri-city',
+  '/fare-from-chennai-to-bangalore', '/fare-from-chennai-to-coimbatore',
+  '/fare-from-chennai-to-madurai', '/fare-from-chennai-to-pondicherry',
+  '/fare-from-chennai-to-tirupati', '/fare-from-chennai-to-trichy',
+  '/fare-from-chennai-to-vellore',
+  '/sri-city', '/sri-city-airport-transfer', '/sri-city-employee-transport',
+  '/sri-city-executive-cab', '/sri-city-factory-visit-taxi',
+  '/sri-city-vendor-transport', '/sullurupeta', '/tamil-nadu',
 ]);
 
 // Reverse-direction routes (June-2026 Phase 2). Appended to allEntries so

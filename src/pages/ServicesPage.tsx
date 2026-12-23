@@ -161,7 +161,7 @@ const ServicesPage = () => {
           },
           {
             "@type": "Question",
-            "name": "Are your cab fares fixed or metered?",
+            "name": "Are your cab fares fixed in advance?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "We offer transparent fixed pricing based on distance and vehicle type. No hidden charges - what we quote is what you pay. Toll and parking charges are additional."
