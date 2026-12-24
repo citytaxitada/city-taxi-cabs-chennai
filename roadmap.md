@@ -129,3 +129,9 @@ All other previously discussed priorities remain deferred outside this task.
 - [ ] Publish and monitor indexing — waits on owner publication; ranking gains are not guaranteed.
 
 Verified: 15/15 hubs have 6–12 distinct rendered source-page links, 0 weak hubs; 545 tests passed (1 skipped), production/performance gates passed, desktop/393px phone navigation passed. No publication or database changes.
+
+# Scoped homepage snippet and booking order
+
+- [x] Synchronize price-led title/description; move existing booking panel before callback without new dependencies or logic changes.
+- [x] 545 tests passed (1 skipped); full production/performance gates passed (homepage 44.6 KB / 45 KB); desktop/393px phone title, booking-before-callback, no overflow or page errors verified.
+- [ ] Publish and measure real visitor performance and search outcomes — waits on owner publication.

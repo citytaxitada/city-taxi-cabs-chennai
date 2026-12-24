@@ -96,11 +96,16 @@ const Hero = () => {
         </nav>
       </div>
 
+      <Suspense fallback={<BookingPanelSkeleton />}>
+        <HeroBookingPanel />
+      </Suspense>
+
       {/* Reserve the quick-callback widget's measured box (331px @360, 131px
           >=768, plus its own mb-3) from first paint. It idle-mounts, and
           without this reservation it pushed #booking down by ~342px — the
           largest measured CLS source on mobile. `flex` prevents the child's
-          bottom margin collapsing out of the reserved box. */}
+          bottom margin collapsing out of the reserved box. Keep this below
+          booking so its idle mount never pushes the calculator down. */}
       <div className="flex flex-col min-h-[343px] md:min-h-[143px]">
         {showQuickCallback && (
           <Suspense fallback={null}>
@@ -110,9 +115,7 @@ const Hero = () => {
       </div>
 
 
-      <Suspense fallback={<BookingPanelSkeleton />}>
-        <HeroBookingPanel />
-      </Suspense>
+
     </div>
   </section>
   );
