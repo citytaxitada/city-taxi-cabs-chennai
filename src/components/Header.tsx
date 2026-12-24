@@ -103,7 +103,7 @@ const Header = () => {
     { name: "Home", href: "/", isSection: false },
     { name: "Services", href: "/services", isSection: false },
     { name: "Tariff", href: "/tariff", isSection: false },
-    { name: "Locations", href: "/locations", isSection: false },
+    { name: "Chennai", href: "/locations", isSection: false },
     { name: "Tamil Nadu", href: "/tamil-nadu", isSection: false },
     { name: "Contact", href: "/contact", isSection: false },
   ];
