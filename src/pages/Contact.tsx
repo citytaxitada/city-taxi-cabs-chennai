@@ -76,6 +76,13 @@ const contactFaqs = [
 const tadaBranch = businessFacts.branches.find(branch => branch.locality === "Tada")!;
 const tadaAddress = `${tadaBranch.street}, ${tadaBranch.city}, ${tadaBranch.state} ${tadaBranch.pincode}`;
 
+/**
+ * Owner-confirmed 2026-12-24: the Tada Google Business Profile is suspended and
+ * the appeal is under review. Keep the public profile link hidden until the
+ * profile is restored — set this back to true then.
+ */
+const TADA_PROFILE_LINK_ENABLED = false;
+
 const physicalOffices = [
  {
   name: "City Cabs Chennai Head Office - Anna Nagar",
@@ -87,11 +94,14 @@ const physicalOffices = [
   address: "Near KREA University, Central Expressway, Appaiahpalem, Chengambakkam, Sri City, Andhra Pradesh 517646",
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d79.9895!3d13.5560!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSri%20City%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1701590000002!5m2!1sen!2sin"
  },
- {
+  {
   name: "Sri City Cabs Chennai — Tada office",
   address: tadaAddress,
   profileUrl: tadaBranchProfile.url,
-  mapEmbed: `https://www.google.com/maps?q=${encodeURIComponent(`${tadaBranch.name}, ${tadaAddress}`)}&output=embed`
+  // Neutral coordinate embed centred on NH16 next to ILARA Hotels & Spa. The
+  // previous brand-name search embed resolved to a competitor pin while the
+  // Google Business Profile is suspended.
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3880.8!2d80.0410!3d13.5780!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sNH16%2C%20near%20ILARA%20Hotels%2C%20Tada!5e0!3m2!1sen!2sin!4v1701590000005!5m2!1sen!2sin"
  },
  {
   name: "City Cabs Gummidipoondi Branch",
@@ -701,7 +711,7 @@ export default function Contact() {
            <p className="text-muted-foreground text-sm mb-4 flex-1 whitespace-pre-line">
             {office.address}
            </p>
-           {"profileUrl" in office && office.profileUrl && (
+           {TADA_PROFILE_LINK_ENABLED && "profileUrl" in office && office.profileUrl && (
             <a href={office.profileUrl} target="_blank" rel="noopener noreferrer"
              className="inline-flex items-center min-h-12 text-sm text-primary underline mb-2">
              View Tada Google Business Profile
