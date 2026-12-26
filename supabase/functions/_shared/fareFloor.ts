@@ -127,7 +127,7 @@ const ROUND_EXTRA: Record<Vehicle, { bataPerDay: number; margin: number; bufferK
 const AIRPORT_MAX: Record<Vehicle, number> = { sedan: 2300, suv: 5100, crysta: 6300, tempo: 7700 };
 const LOCAL_MAX: Record<Vehicle, number> = { sedan: 3300, suv: 4700, crysta: 8300, tempo: 7500 };
 // Highest owner-pinned one-way fare on corridors under 200 km (PUBLISHED_PINS).
-const SHORT_PIN_MAX: Record<Vehicle, number> = { sedan: 4200, suv: 6600, crysta: 9520, tempo: 15550 };
+const SHORT_PIN_MAX: Record<Vehicle, number> = { sedan: 4500, suv: 7000, crysta: 9520, tempo: 15550 };
 const SHORT_PIN_KM = 250; // 200 km corridor + the 25% distance allowance
 const ALL_VEHICLES: Vehicle[] = ['sedan', 'suv', 'crysta', 'tempo'];
 
@@ -213,6 +213,15 @@ export async function checkFareFloor(booking: {
     if (!ekam) return { ok: false, floor: null, reason: 'vehicle_quote_required' };
     return { ok: total === ekam.total, floor: ekam.total, ceiling: ekam.total,
       ...(total !== ekam.total ? { reason: total < ekam.total ? 'below_tariff' : 'above_tariff' } : {}) };
+  }
+  const sullurupetaChennai = (/sullur\w*/i.test(from) && /chennai|\bmaa\b|meenambakkam/i.test(to)) || (/sullur\w*/i.test(to) && /chennai|\bmaa\b|meenambakkam/i.test(from));
+  if (sullurupetaChennai && ['outstation_oneway', 'airport_transfer'].includes(service) && v !== 'tempo') {
+    const fare = v === 'sedan' ? 3200 : v === 'crysta' ? 6000 : 4500;
+    // Airport ORR is an existing optional, owner-approved surcharge up to ₹400.
+    const airport = /airport|\bmaa\b|meenambakkam/i.test(`${from} ${to}`);
+    const orr = airport && /\bORR\b/i.test(booking.special_notes || '') ? 400 : 0;
+    return { ok: total >= fare && total <= fare + orr, floor: fare, ceiling: fare + orr,
+      ...(total < fare || total > fare + orr ? { reason: total < fare ? 'below_tariff' : 'above_tariff' } : {}) };
   }
   const rameswaram = rameswaramFare(service, v, from, to, booking.special_notes || '');
   if (rameswaram) {

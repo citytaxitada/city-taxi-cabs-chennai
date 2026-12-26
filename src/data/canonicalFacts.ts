@@ -887,6 +887,7 @@ export function canonicalUrlFor(query: string): string | null {
 export function fareSummary(fact: CanonicalRouteFact) {
   const label = (v: FareVehicle) => {
     const f = fact.fares[v];
+    if (fact.routeId.endsWith("_EKAM") && v === "crysta") return { amount: null, currency: f.currency, display: "Quote required; no owner-confirmed Crysta fare", fareStatus: "ESTIMATED" as FareStatus };
     return { amount: f.fare, currency: f.currency, display: `₹${f.fare.toLocaleString("en-IN")}`, fareStatus: f.fareStatus };
   };
   return {

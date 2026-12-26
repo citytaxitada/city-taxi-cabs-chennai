@@ -1,3 +1,4 @@
+import { SULLURUPETA_CENTRAL } from "./sullurupetaFacts";
 import { RAMESWARAM_PRIMARY, RAMESWARAM_ALTERNATE, RAMESWARAM_META_TITLE, RAMESWARAM_META_DESCRIPTION } from "./rameswaramFacts";
 // All popular routes from Chennai with filtering metadata
 export interface RouteInfo {

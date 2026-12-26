@@ -28,6 +28,8 @@ const ALL_INCLUSIVE_PAIRS: Array<[RegExp, RegExp]> = [
   [/chennai/i, /sri\s*city/i],
   // SULLURUPETA_CHENNAI_CENTRAL
   [/sullur\w*/i, /mgr\s*central|chennai\s*central|\bmas\b|central\s*railway/i],
+  // SULLURUPETA_CHENNAI_CENTRAL also covers the owner-confirmed city transfer.
+  [/sullur\w*/i, /chennai/i],
   // SULLURUPETA_AIRPORT
   [/sullur\w*/i, /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i],
   // CHENNAI_BANGALORE

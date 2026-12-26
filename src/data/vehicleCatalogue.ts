@@ -81,5 +81,5 @@ export const isOneWayService = (serviceType: string) =>
   (serviceType || "").toLowerCase().replace(/_/g, "-") === "outstation-oneway";
 
 /** True when the vehicle needs the customer to switch to Round Trip first. */
-export const needsRoundTripSwitch = (v: Pick<CatalogueVehicle, "roundTripOnly">, serviceType: string) =>
-  v.roundTripOnly && isOneWayService(serviceType);
+export const needsRoundTripSwitch = (v: Pick<CatalogueVehicle, "roundTripOnly">, serviceType: string, approvedFixedTransfer = false) =>
+  v.roundTripOnly && isOneWayService(serviceType) && !approvedFixedTransfer;

@@ -10,9 +10,9 @@
  * canonicalFacts.ts (pins) and pinnedFare.ts (booking lock).
  */
 
-export const SULLURUPETA_CONFIRMED_AT = "2026-10-01";
+export const SULLURUPETA_CONFIRMED_AT = "2026-12-25";
 export const SULLURUPETA_EVIDENCE =
-  "Business owner confirmation, 1 Oct 2026: Sullurupeta → Chennai Central 85 km and Sullurupeta → Chennai Airport 95 km, both about 3 hours via the City route / NH-16. Fixed one-way transfer fares inclusive of all charges: Sedan ₹3,200, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000. Airport ORR option from Nallur Toll Plaza is optional, up to ₹400 extra.";
+  "Distances confirmed 1 Oct 2026; fares updated by business owner 25 Dec 2026: Sullurupeta → Chennai Central 85 km and Sullurupeta → Chennai Airport 95 km, both about 3 hours via the City route / NH-16. Fixed one-way transfer fares inclusive of all charges: Sedan ₹3,200, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000. Airport ORR option from Nallur Toll Plaza is optional, up to ₹400 extra.";
 
 export type SullurupetaVehicle = "sedan" | "suv" | "innova" | "crysta";
 

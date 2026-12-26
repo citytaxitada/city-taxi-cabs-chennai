@@ -246,6 +246,102 @@ var get_business_info_default = defineTool({
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z } from "npm:zod@^4.6.7";
 
+// src/data/sullurupetaFacts.ts
+var SULLURUPETA_CONFIRMED_AT = "2026-12-25";
+var SULLURUPETA_EVIDENCE = "Distances confirmed 1 Oct 2026; fares updated by business owner 25 Dec 2026: Sullurupeta \u2192 Chennai Central 85 km and Sullurupeta \u2192 Chennai Airport 95 km, both about 3 hours via the City route / NH-16. Fixed one-way transfer fares inclusive of all charges: Sedan \u20B93,200, SUV (Ertiga/Rumion) \u20B94,500, Innova \u20B95,000, Innova Crysta \u20B96,000. Airport ORR option from Nallur Toll Plaza is optional, up to \u20B9400 extra.";
+var SULLURUPETA_FARES = {
+  sedan: 3200,
+  suv: 4500,
+  innova: 5e3,
+  crysta: 6e3
+};
+var ROUTE = "City route via NH-16";
+var FARE_SENTENCE = "One-way all-inclusive fares are \u20B93,200 for a Sedan, \u20B94,500 for an Ertiga/Rumion SUV, \u20B95,000 for an Innova and \u20B96,000 for an Innova Crysta.";
+var ORR_OPTION = {
+  available: true,
+  entryPoint: "Nallur Toll Plaza",
+  purpose: "Avoid heavy city traffic and save travel time",
+  additionalChargeMax: 400,
+  additionalChargeDisplay: "up to \u20B9400",
+  isMandatory: false,
+  includedInBaseFare: false,
+  description: "An optional ORR route from Nallur Toll Plaza can be chosen to avoid heavy city traffic, with an additional charge of up to \u20B9400."
+};
+var SULLURUPETA_CENTRAL = {
+  routeId: "SULLURUPETA_CHENNAI_CENTRAL",
+  origin: "Sullurupeta",
+  destination: "Chennai Central",
+  destinationFullName: "MGR Chennai Central Railway Station",
+  distanceKm: 85,
+  durationMinutes: 180,
+  durationDisplay: "3 hours",
+  route: ROUTE,
+  fares: SULLURUPETA_FARES,
+  allInclusive: true,
+  directAnswer: `Sullurupeta to Chennai Central is 85 km and approximately 3 hours via the City route/NH-16. ${FARE_SENTENCE}`
+};
+var SULLURUPETA_AIRPORT = {
+  routeId: "SULLURUPETA_AIRPORT",
+  origin: "Sullurupeta",
+  destination: "Chennai Airport",
+  destinationFullName: "Chennai International Airport (MAA)",
+  distanceKm: 95,
+  durationMinutes: 180,
+  durationDisplay: "3 hours",
+  route: ROUTE,
+  fares: SULLURUPETA_FARES,
+  allInclusive: true,
+  directAnswer: `Sullurupeta to Chennai Airport is 95 km and approximately 3 hours via the City route/NH-16. ${FARE_SENTENCE} ${ORR_OPTION.description}`,
+  orrOption: ORR_OPTION
+};
+var SULLURUPETA_FARE_LIST = "Sedan \u20B93,200, SUV (Ertiga/Rumion) \u20B94,500, Innova \u20B95,000, Innova Crysta \u20B96,000";
+var SULLURUPETA_FAQS = [
+  {
+    question: "What is the distance from Sullurupeta to Chennai Central?",
+    answer: "Sullurupeta to Chennai Central (MGR Chennai Central Railway Station) is 85 km via the City route on NH-16."
+  },
+  {
+    question: "How long does Sullurupeta to Chennai Central take by taxi?",
+    answer: "Sullurupeta to Chennai Central takes approximately 3 hours by taxi via the City route on NH-16."
+  },
+  {
+    question: "What is the taxi fare from Sullurupeta to Chennai Central?",
+    answer: `${SULLURUPETA_CENTRAL.directAnswer}`
+  },
+  {
+    question: "Which vehicles are available from Sullurupeta to Chennai?",
+    answer: `Four vehicle options are available on both the Chennai Central and Chennai Airport routes: ${SULLURUPETA_FARE_LIST}. All are fixed one-way transfer fares.`
+  },
+  {
+    question: "Are toll, GST and driver charges included in the Sullurupeta fare?",
+    answer: "Yes. The Sullurupeta to Chennai Central and Sullurupeta to Chennai Airport fares are all-inclusive one-way transfer fares \u2014 toll, permit, GST and driver charges are included. The only optional extra is the Airport ORR route from Nallur Toll Plaza, up to \u20B9400."
+  },
+  {
+    question: "Which route does the Sullurupeta to Chennai taxi use?",
+    answer: "Both the Chennai Central and Chennai Airport transfers use the City route via NH-16. For the Airport transfer only, an optional ORR route from Nallur Toll Plaza is available."
+  },
+  {
+    question: "What is the distance from Sullurupeta to Chennai Airport?",
+    answer: "Sullurupeta to Chennai Airport (Chennai International Airport, MAA) is 95 km via the City route on NH-16."
+  },
+  {
+    question: "How long does Sullurupeta to Chennai Airport take by taxi?",
+    answer: "Sullurupeta to Chennai Airport takes approximately 3 hours by taxi via the City route on NH-16."
+  },
+  {
+    question: "What is the taxi fare from Sullurupeta to Chennai Airport?",
+    answer: `Sullurupeta to Chennai Airport is 95 km and approximately 3 hours via the City route/NH-16. ${FARE_SENTENCE}`
+  },
+  {
+    question: "Can I take the ORR route to Chennai Airport from Sullurupeta?",
+    answer: "Yes. For the Airport transfer you may choose the ORR route from Nallur Toll Plaza to avoid heavy city traffic and save travel time. It is optional, not mandatory."
+  },
+  {
+    question: "What is the additional charge for the ORR route?",
+    answer: "The optional ORR route from Nallur Toll Plaza carries an additional charge of up to \u20B9400. It is not part of the all-inclusive base fare and applies only if you choose it."
+  }
+];
+
 // src/data/rameswaramFacts.ts
 var RAMESWARAM_CONFIRMED_AT = "2026-12-22";
 var RAMESWARAM_ROUTE_OPTIONS = Object.freeze([
@@ -1053,102 +1149,6 @@ var calculateFare = (input) => {
 };
 var INTERSTATE_NOTICE = "Interstate permit charges, state entry taxes or special road taxes (if applicable) are extra and vary depending on government regulations. Our team will confirm these charges before booking confirmation.";
 
-// src/data/sullurupetaFacts.ts
-var SULLURUPETA_CONFIRMED_AT = "2026-10-01";
-var SULLURUPETA_EVIDENCE = "Business owner confirmation, 1 Oct 2026: Sullurupeta \u2192 Chennai Central 85 km and Sullurupeta \u2192 Chennai Airport 95 km, both about 3 hours via the City route / NH-16. Fixed one-way transfer fares inclusive of all charges: Sedan \u20B93,200, SUV (Ertiga/Rumion) \u20B94,500, Innova \u20B95,000, Innova Crysta \u20B96,000. Airport ORR option from Nallur Toll Plaza is optional, up to \u20B9400 extra.";
-var SULLURUPETA_FARES = {
-  sedan: 3200,
-  suv: 4500,
-  innova: 5e3,
-  crysta: 6e3
-};
-var ROUTE = "City route via NH-16";
-var FARE_SENTENCE = "One-way all-inclusive fares are \u20B93,200 for a Sedan, \u20B94,500 for an Ertiga/Rumion SUV, \u20B95,000 for an Innova and \u20B96,000 for an Innova Crysta.";
-var ORR_OPTION = {
-  available: true,
-  entryPoint: "Nallur Toll Plaza",
-  purpose: "Avoid heavy city traffic and save travel time",
-  additionalChargeMax: 400,
-  additionalChargeDisplay: "up to \u20B9400",
-  isMandatory: false,
-  includedInBaseFare: false,
-  description: "An optional ORR route from Nallur Toll Plaza can be chosen to avoid heavy city traffic, with an additional charge of up to \u20B9400."
-};
-var SULLURUPETA_CENTRAL2 = {
-  routeId: "SULLURUPETA_CHENNAI_CENTRAL",
-  origin: "Sullurupeta",
-  destination: "Chennai Central",
-  destinationFullName: "MGR Chennai Central Railway Station",
-  distanceKm: 85,
-  durationMinutes: 180,
-  durationDisplay: "3 hours",
-  route: ROUTE,
-  fares: SULLURUPETA_FARES,
-  allInclusive: true,
-  directAnswer: `Sullurupeta to Chennai Central is 85 km and approximately 3 hours via the City route/NH-16. ${FARE_SENTENCE}`
-};
-var SULLURUPETA_AIRPORT = {
-  routeId: "SULLURUPETA_AIRPORT",
-  origin: "Sullurupeta",
-  destination: "Chennai Airport",
-  destinationFullName: "Chennai International Airport (MAA)",
-  distanceKm: 95,
-  durationMinutes: 180,
-  durationDisplay: "3 hours",
-  route: ROUTE,
-  fares: SULLURUPETA_FARES,
-  allInclusive: true,
-  directAnswer: `Sullurupeta to Chennai Airport is 95 km and approximately 3 hours via the City route/NH-16. ${FARE_SENTENCE} ${ORR_OPTION.description}`,
-  orrOption: ORR_OPTION
-};
-var SULLURUPETA_FARE_LIST = "Sedan \u20B93,200, SUV (Ertiga/Rumion) \u20B94,500, Innova \u20B95,000, Innova Crysta \u20B96,000";
-var SULLURUPETA_FAQS = [
-  {
-    question: "What is the distance from Sullurupeta to Chennai Central?",
-    answer: "Sullurupeta to Chennai Central (MGR Chennai Central Railway Station) is 85 km via the City route on NH-16."
-  },
-  {
-    question: "How long does Sullurupeta to Chennai Central take by taxi?",
-    answer: "Sullurupeta to Chennai Central takes approximately 3 hours by taxi via the City route on NH-16."
-  },
-  {
-    question: "What is the taxi fare from Sullurupeta to Chennai Central?",
-    answer: `${SULLURUPETA_CENTRAL2.directAnswer}`
-  },
-  {
-    question: "Which vehicles are available from Sullurupeta to Chennai?",
-    answer: `Four vehicle options are available on both the Chennai Central and Chennai Airport routes: ${SULLURUPETA_FARE_LIST}. All are fixed one-way transfer fares.`
-  },
-  {
-    question: "Are toll, GST and driver charges included in the Sullurupeta fare?",
-    answer: "Yes. The Sullurupeta to Chennai Central and Sullurupeta to Chennai Airport fares are all-inclusive one-way transfer fares \u2014 toll, permit, GST and driver charges are included. The only optional extra is the Airport ORR route from Nallur Toll Plaza, up to \u20B9400."
-  },
-  {
-    question: "Which route does the Sullurupeta to Chennai taxi use?",
-    answer: "Both the Chennai Central and Chennai Airport transfers use the City route via NH-16. For the Airport transfer only, an optional ORR route from Nallur Toll Plaza is available."
-  },
-  {
-    question: "What is the distance from Sullurupeta to Chennai Airport?",
-    answer: "Sullurupeta to Chennai Airport (Chennai International Airport, MAA) is 95 km via the City route on NH-16."
-  },
-  {
-    question: "How long does Sullurupeta to Chennai Airport take by taxi?",
-    answer: "Sullurupeta to Chennai Airport takes approximately 3 hours by taxi via the City route on NH-16."
-  },
-  {
-    question: "What is the taxi fare from Sullurupeta to Chennai Airport?",
-    answer: `Sullurupeta to Chennai Airport is 95 km and approximately 3 hours via the City route/NH-16. ${FARE_SENTENCE}`
-  },
-  {
-    question: "Can I take the ORR route to Chennai Airport from Sullurupeta?",
-    answer: "Yes. For the Airport transfer you may choose the ORR route from Nallur Toll Plaza to avoid heavy city traffic and save travel time. It is optional, not mandatory."
-  },
-  {
-    question: "What is the additional charge for the ORR route?",
-    answer: "The optional ORR route from Nallur Toll Plaza carries an additional charge of up to \u20B9400. It is not part of the all-inclusive base fare and applies only if you choose it."
-  }
-];
-
 // src/data/bangaloreFacts.ts
 var BANGALORE_CONFIRMED_AT = "2026-10-02";
 var BANGALORE_EVIDENCE = "Owner-confirmed Chennai \u2194 Bengaluru standard published one-way fare, inclusive of all standard charges (Route Option 1).";
@@ -1399,9 +1399,9 @@ var PUBLISHED_PINS = {
   // Innova (₹5,000) has no FareVehicle class; pinnedFare.ts resolves it from
   // the same source.
   SULLURUPETA_CHENNAI_CENTRAL: {
-    sedan: { fare: SULLURUPETA_CENTRAL2.fares.sedan, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
-    suv: { fare: SULLURUPETA_CENTRAL2.fares.suv, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
-    crysta: { fare: SULLURUPETA_CENTRAL2.fares.crysta, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE }
+    sedan: { fare: SULLURUPETA_CENTRAL.fares.sedan, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+    suv: { fare: SULLURUPETA_CENTRAL.fares.suv, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+    crysta: { fare: SULLURUPETA_CENTRAL.fares.crysta, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE }
   },
   SULLURUPETA_AIRPORT: {
     sedan: { fare: SULLURUPETA_AIRPORT.fares.sedan, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
@@ -1418,7 +1418,7 @@ var PUBLISHED_PINS = {
 };
 var PUBLISHED_DURATIONS_MIN = {
   CHENNAI_AIRPORT_SRI_CITY: SRI_CITY_AIRPORT_FACTS.durationMinutes,
-  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL2.durationMinutes,
+  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.durationMinutes,
   SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.durationMinutes,
   CHENNAI_BANGALORE: BANGALORE_FACTS.durationMinutes
 };
@@ -1455,9 +1455,9 @@ var PUBLISHED_DISTANCES = {
   GUMMIDIPOONDI_TIRUPATI: 114,
   GUMMIDIPOONDI_TIRUMALA: 134,
   // Owner-confirmed 2026-10-01 — Central and Airport are DISTINCT distances.
-  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL2.distanceKm,
+  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.distanceKm,
   SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.distanceKm,
-  CHENNAI_SULLURUPETA: SULLURUPETA_CENTRAL2.distanceKm,
+  CHENNAI_SULLURUPETA: SULLURUPETA_CENTRAL.distanceKm,
   CHENNAI_BANGALORE: BANGALORE_FACTS.distanceKm
 };
 var ALL_CHARGES_INCLUDED = {
@@ -1747,8 +1747,8 @@ var PINNED_CORRIDORS = [
     destination: "Chennai Central",
     serviceType: "outstation_oneway",
     match: [/sullur\w*.*\b(central|mas|chennai)\b/, /\b(central|mas|chennai)\b.*sullur/],
-    distanceKm: SULLURUPETA_CENTRAL2.distanceKm,
-    duration: `${Math.round(SULLURUPETA_CENTRAL2.durationMinutes / 60 * 10) / 10} hours`,
+    distanceKm: SULLURUPETA_CENTRAL.distanceKm,
+    duration: `${Math.round(SULLURUPETA_CENTRAL.durationMinutes / 60 * 10) / 10} hours`,
     path: "/sullurupeta"
   },
   ...[
@@ -1830,6 +1830,7 @@ var agentDistanceText = (f) => f.distanceKm > 0 ? `${f.distanceKm} km` : "Confir
 function fareSummary(fact) {
   const label = (v) => {
     const f = fact.fares[v];
+    if (fact.routeId.endsWith("_EKAM") && v === "crysta") return { amount: null, currency: f.currency, display: "Quote required; no owner-confirmed Crysta fare", fareStatus: "ESTIMATED" };
     return { amount: f.fare, currency: f.currency, display: `\u20B9${f.fare.toLocaleString("en-IN")}`, fareStatus: f.fareStatus };
   };
   return {

@@ -127,5 +127,7 @@ Pre-booked pickup & drop at Chennai International Airport (MAA), serviced 24/7 s
 ${EDGE_AIRPORT_CHARGE_DISCLOSURE}
 
 Book now: https://cabschennai.in
+${EKAM_ASSISTANT_FACTS}
+
 📞 +91 8428297982`;
 }

@@ -106,7 +106,7 @@ export const QuotationModal = ({
       return String(o?.value ?? o?.address ?? "").slice(0, 120);
     };
     for (const v of vehicles) {
-      if (needsRoundTripSwitch(v, serviceType)) continue;
+      if (needsRoundTripSwitch(v, serviceType, !!getPinned(v.vehicle_type)?.routeId.endsWith("_EKAM"))) continue;
       const quoted = Math.round(getPinned(v.vehicle_type)?.total ?? getBreakdown(v.vehicle_type).total);
       if (!(quoted > 0)) continue;
       trackFunnel("quote_shown", {
@@ -253,13 +253,13 @@ export const QuotationModal = ({
                     driverBata: 0,
                     tollEstimate: 0,
                     billableKm: pinned.distanceKm ?? engineBreakdown.billableKm,
-                    formula: pinned.note ?? `Owner-published fixed one-way fare (${pinned.distanceKm ?? engineBreakdown.billableKm} km) — fare inclusive of all charges`,
+                    formula: pinned.routeId.endsWith("_EKAM") ? "Owner-published all-inclusive one-way Ekam transfer; gate distance confirmed at booking" : pinned.note ?? `Owner-published fixed one-way fare (${pinned.distanceKm ?? engineBreakdown.billableKm} km) — fare inclusive of all charges`,
                   }
                 : engineBreakdown;
               const quotedPrice = breakdown.total;
               const isExpanded = expandedInclusions === vehicle.id;
               const isBreakdownOpen = showBreakdown === vehicle.id;
-              const inclusions = rameswaramTrip && pinned?.allInclusive ? ["Cab and fuel", "Driver allowance", "Highway tolls", "Parking, permits and GST", "All charges for the booked one-way route"] : getVehicleInclusions(vehicle.vehicle_type);
+              const inclusions = (rameswaramTrip || pinned?.routeId.endsWith("_EKAM")) && pinned?.allInclusive ? ["Cab and fuel", "Driver allowance", "Highway tolls", "Parking, permits and GST", "All charges for the booked one-way route"] : getVehicleInclusions(vehicle.vehicle_type);
               const exclusions = pinned?.allInclusive
                 ? []
                 : getVehicleExclusions(vehicle.vehicle_type);
@@ -267,7 +267,7 @@ export const QuotationModal = ({
               const recommended = category.recommendedPassengers;
               const isOverCapacity = exceedsCapacity(recommended);
               const bootSpace = BOOT_SPACE[vehicle.vehicle_type];
-              const locked = needsRoundTripSwitch(vehicle, serviceType);
+              const locked = needsRoundTripSwitch(vehicle, serviceType, !!pinned?.routeId.endsWith("_EKAM"));
 
               return (
                 <Card key={vehicle.id} className={`p-3 sm:p-4 flex flex-col ${isOverCapacity ? 'border-amber-500/50' : 'hover:border-primary/50 transition-colors'}`}>

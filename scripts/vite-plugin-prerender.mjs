@@ -1229,6 +1229,9 @@ export function prerenderPlugin() {
     }
 
     if (!meta) { skipped++; continue; }
+    if (ekamHub && ['/sri-city', '/sullurupeta', '/tada-to-chennai-taxi', '/sricity-to-chennai-taxi', '/sullurupeta-to-chennai-taxi'].includes(pathname)) {
+     meta.staticSectionHtml = (meta.staticSectionHtml || '') + ekamHub.renderEkamHubHtml();
+    }
     if (pathname === '/tamil-nadu/ramanathapuram/rameswaram' && rameswaramFacts) {
      meta.intro = rameswaramFacts.RAMESWARAM_FARE_ANSWER + ' ' + meta.intro;
      meta.faqs = [{ question: 'What are the Chennai to Rameswaram one-way fares?', answer: rameswaramFacts.RAMESWARAM_FARE_ANSWER },

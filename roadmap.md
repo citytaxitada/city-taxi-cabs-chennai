@@ -1,9 +1,12 @@
 # Ekam regional enhancement — current request
-- [ ] Sync owner Sullurupeta fares across pages, quotes, assistants and prebuilt content.
-- [ ] Add origin-aware Ekam fixed transfers, exact payment validation and inclusion checks.
-- [ ] Add source-qualified campus content, safe international arrival wording and existing-URL interlinks.
-- [ ] Sync search, voice, chatbot and generated MCP; run regression and performance gates.
+- [x] Sync owner Sullurupeta fares across pages, quotes, assistants and prebuilt content.
+- [x] Add origin-aware Ekam fixed transfers, exact payment validation and inclusion checks.
+- [x] Add source-qualified campus content, safe international arrival wording and existing-URL interlinks.
+- [x] Sync search, voice, chatbot and generated MCP; run regression and performance gates.
 - [ ] Hold unresolved campus 4/HQ pins, Nemam identity/geocodes and unsupported competitor comparisons until evidence is provided.
+
+- [ ] Coordinated release: publish frontend and deploy chatbot, WhatsApp, booking-notification, checkout and generated MCP together; no live functions/secrets changed this turn.
+- Verification: 575 tests, production truth/MCP/prerender/performance gates passed; six regional pages plus airport corridor checked on desktop and Tada on mobile. No live payment or customer WhatsApp delivery was attempted.
 
 # Airport corridor hub
 
