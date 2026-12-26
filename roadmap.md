@@ -1,3 +1,10 @@
+# Ekam regional enhancement — current request
+- [ ] Sync owner Sullurupeta fares across pages, quotes, assistants and prebuilt content.
+- [ ] Add origin-aware Ekam fixed transfers, exact payment validation and inclusion checks.
+- [ ] Add source-qualified campus content, safe international arrival wording and existing-URL interlinks.
+- [ ] Sync search, voice, chatbot and generated MCP; run regression and performance gates.
+- [ ] Hold unresolved campus 4/HQ pins, Nemam identity/geocodes and unsupported competitor comparisons until evidence is provided.
+
 # Airport corridor hub
 
 # FGAIR identity integration

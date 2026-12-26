@@ -27,10 +27,10 @@ const SURFACES = [
 
 /** Retired string → replacement guidance. */
 const RETIRED = [
-  ["₹3,400 sedan", "Sullurupeta → MAA sedan is ₹3,500"],
+  ["₹3,400 sedan", "Sullurupeta → MAA sedan is ₹3,200"],
   ["₹5,800", "Sullurupeta → MAA SUV is ₹4,500"],
-  ["₹2,600 sedan", "Sullurupeta → Chennai Central sedan is ₹3,500"],
-  ["₹2,900 sedan", "Sullurupeta → MAA sedan is ₹3,500"],
+  ["₹2,600 sedan", "Sullurupeta → Chennai Central sedan is ₹3,200"],
+  ["₹2,900 sedan", "Sullurupeta → MAA sedan is ₹3,200"],
   ["15 km south of Sri City", "Sullurupeta is 25 km from Sri City"],
   ["15 km south of Sullurupeta", "Sri City is 25 km north of Sullurupeta"],
   ["Sullurupeta, 15 km", "Sullurupeta is 25 km from Sri City"],

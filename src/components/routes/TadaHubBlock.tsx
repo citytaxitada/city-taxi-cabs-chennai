@@ -1,3 +1,4 @@
+import EkamHubBlock from "@/components/seo/EkamHubBlock";
 import { Card, CardContent } from "@/components/ui/card";
 import { TADA_HUB_INTRO, TADA_HUB_GROUPS, TADA_HUB_FAQS } from "@/data/tadaHubContent";
 
@@ -31,6 +32,7 @@ const TadaHubBlock = () => (
         ))}
       </dl>
     </div>
+    <EkamHubBlock />
   </section>
 );
 

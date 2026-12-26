@@ -1,3 +1,4 @@
+import { EKAM_PRICE_ANSWER, EKAM_ARRIVAL_NOTE } from "./ekamFacts";
 /**
  * Chennai Airport (MAA) corridor web for /airport-transfers.
  *
@@ -198,11 +199,13 @@ export const AIRPORT_CORRIDORS: AirportCorridor[] = [
     heading: 'MAA ↔ Ponneri, Gummidipoondi, Tada, Sri City and Sullurupeta',
     answer: `The northern string leaves the airport for the Outer Ring Road and NH16 towards Ponneri, Gummidipoondi, the Tamil Nadu–Andhra Pradesh border at Tada, Sri City and Sullurupeta. Chennai Airport to Sri City is ${SRI_CITY_AIRPORT_FACTS.distanceKm} km, ${SRI_CITY_AIRPORT_FACTS.durationText} via the ${SRI_CITY_AIRPORT_FACTS.routeText}. ${SRI_CITY_AIRPORT_FACTS.trafficText}`,
     fares: [
+      EKAM_PRICE_ANSWER,
       `Chennai Airport ↔ Sri City (${pinKm('CHENNAI_AIRPORT_SRI_CITY')}): ${airportPinText('CHENNAI_AIRPORT_SRI_CITY')}. Fare inclusive of all charges.`,
       `Gummidipoondi → Chennai Airport (${pinKm('GUMMIDIPOONDI_AIRPORT')}): ${airportPinText('GUMMIDIPOONDI_AIRPORT')}.`,
       `Sullurupeta → Chennai Airport (${pinKm('SULLURUPETA_AIRPORT')}): ${airportPinText('SULLURUPETA_AIRPORT')}. Fare inclusive of all charges.`,
     ],
     intents: [
+      { label: 'Ekam and Oneness arrivals', text: EKAM_ARRIVAL_NOTE },
       { label: 'Industrial hubs', text: 'Sri City business city, the Tada industrial cluster and SIPCOT Gummidipoondi. Overseas delegations should send the company name, zone and gate, and whether the car waits at the plant.' },
       { label: 'Ports', text: 'Kamarajar Port at Ennore and Kattupalli port for crew and officer transfers. A taxi booking does not include port-entry passes.' },
       { label: 'Interstate travel', text: 'Tada, Sri City and Sullurupeta are in Andhra Pradesh. The fixed fares listed here already include all charges; other Andhra Pradesh drops are quoted with permit and toll stated.' },
@@ -212,6 +215,7 @@ export const AIRPORT_CORRIDORS: AirportCorridor[] = [
     ...outstation('Sri City'),
     links: [
       { label: 'Chennai Airport to Sri City', href: '/chennai-airport-to-sri-city' }, { label: 'Sri City airport transfer', href: '/sri-city-airport-transfer' },
+      { label: 'Ekam / Oneness campus transfer hub', href: '/chennai-to-tada-taxi' },
       { label: 'Sri City cab hub', href: '/sri-city' }, { label: 'Tada to Chennai taxi', href: '/tada-to-chennai-taxi' },
       { label: 'Gummidipoondi taxi service', href: '/gummidipoondi' }, { label: 'Sullurupeta taxi service', href: '/sullurupeta' },
     ],

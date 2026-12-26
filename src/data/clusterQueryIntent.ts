@@ -73,8 +73,8 @@ export const sullurupetaIntent: ClusterIntent = {
   intro:
     "Sullurupeta (Pin 524121) sits on NH-16, 85 km from Chennai Central and 95 km from Chennai Airport (about 3 hours each via the City route), and 25 km from Sri City. It is the nearest town for Satish Dhawan Space Centre (Sriharikota / SHAR), Pulicat Lake and Naidupet industrial belt. City Cabs runs 24/7 pre-booked sedan and SUV transfers with online and WhatsApp booking.",
   distanceRows: [
-    { from: "Sullurupeta", to: "Chennai Airport (MAA)", distance: "95 km", drive: "3 hr", sedan: "₹3,500", suv: "₹4,500" },
-    { from: "Sullurupeta", to: "Chennai Central", distance: "85 km", drive: "3 hr", sedan: "₹3,500", suv: "₹4,500" },
+    { from: "Sullurupeta", to: "Chennai Airport (MAA)", distance: "95 km", drive: "3 hr", sedan: "₹3,200", suv: "₹4,500" },
+    { from: "Sullurupeta", to: "Chennai Central", distance: "85 km", drive: "3 hr", sedan: "₹3,200", suv: "₹4,500" },
     { from: "Sullurupeta", to: "Sri City", distance: "25 km", drive: "45 min", sedan: "₹1,200", suv: "₹2,000" },
     { from: "Sullurupeta", to: "Tada", distance: "12 km", drive: "20 min", sedan: "₹800", suv: "₹1,500" },
     { from: "Sullurupeta", to: "Tirupati", distance: "75 km", drive: "1 hr 30 min", sedan: "₹3,200", suv: "₹4,500" },
@@ -83,7 +83,7 @@ export const sullurupetaIntent: ClusterIntent = {
   faqs: [
     { q: "What is the Sullurupeta to Chennai Airport distance?", a: SULLURUPETA_AIRPORT.directAnswer },
     { q: "What is the Sri City to Sullurupeta distance?", a: "Sri City to Sullurupeta is 25 km / 45 minutes via NH-16 service road. Sedan ₹1,200, SUV ₹2,000 — used daily by Kimberly-Clark, Krea University and Kellogg's commuters." },
-    { q: "Is a cab available from Sullurupeta to Tirupati?", a: "Yes — Sullurupeta to Tirupati is 75 km / 1 hr 30 min via NH-16 and Sri Kalahasti. Sedan ₹3,200, SUV ₹4,500. Round-trip darshan packages from ₹3,500 with 6-hour Tirumala wait." },
+    { q: "Is a cab available from Sullurupeta to Tirupati?", a: "Yes — Sullurupeta to Tirupati is 75 km / 1 hr 30 min via NH-16 and Sri Kalahasti. Sedan ₹3,200, SUV ₹4,500. Round-trip darshan packages from ₹3,200 with 6-hour Tirumala wait." },
     { q: "Can I book a cab from Sullurupeta to Sriharikota (SHAR)?", a: "Yes. Sullurupeta to SHAR / Satish Dhawan Space Centre is 18 km / 30 minutes. We arrange escorted entry-gate drops for ISRO visitors and contractors with photo-ID drivers." },
   ],
 };

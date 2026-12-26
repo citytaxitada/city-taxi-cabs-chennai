@@ -12,7 +12,7 @@
 
 export const SULLURUPETA_CONFIRMED_AT = "2026-10-01";
 export const SULLURUPETA_EVIDENCE =
-  "Business owner confirmation, 1 Oct 2026: Sullurupeta → Chennai Central 85 km and Sullurupeta → Chennai Airport 95 km, both about 3 hours via the City route / NH-16. Fixed one-way transfer fares inclusive of all charges: Sedan ₹3,500, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000. Airport ORR option from Nallur Toll Plaza is optional, up to ₹400 extra.";
+  "Business owner confirmation, 1 Oct 2026: Sullurupeta → Chennai Central 85 km and Sullurupeta → Chennai Airport 95 km, both about 3 hours via the City route / NH-16. Fixed one-way transfer fares inclusive of all charges: Sedan ₹3,200, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000. Airport ORR option from Nallur Toll Plaza is optional, up to ₹400 extra.";
 
 export type SullurupetaVehicle = "sedan" | "suv" | "innova" | "crysta";
 
@@ -24,7 +24,7 @@ export const SULLURUPETA_VEHICLES: { key: SullurupetaVehicle; label: string }[] 
 ];
 
 export const SULLURUPETA_FARES: Record<SullurupetaVehicle, number> = {
-  sedan: 3500,
+  sedan: 3200,
   suv: 4500,
   innova: 5000,
   crysta: 6000,
@@ -60,7 +60,7 @@ export interface SullurupetaLeg {
 
 const ROUTE = "City route via NH-16";
 const FARE_SENTENCE =
-  "One-way all-inclusive fares are ₹3,500 for a Sedan, ₹4,500 for an Ertiga/Rumion SUV, ₹5,000 for an Innova and ₹6,000 for an Innova Crysta.";
+  "One-way all-inclusive fares are ₹3,200 for a Sedan, ₹4,500 for an Ertiga/Rumion SUV, ₹5,000 for an Innova and ₹6,000 for an Innova Crysta.";
 
 export const ORR_OPTION: SullurupetaOrrOption = {
   available: true,
@@ -107,7 +107,7 @@ export const SULLURUPETA_LEGS = [SULLURUPETA_CENTRAL, SULLURUPETA_AIRPORT] as co
 
 /** Single-line fare list used in tables, FAQs and llms.txt. */
 export const SULLURUPETA_FARE_LIST =
-  "Sedan ₹3,500, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000";
+  "Sedan ₹3,200, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000";
 
 /** Map a free-text booking vehicle to a Sullurupeta fare class. */
 export function sullurupetaVehicleFor(vehicleType: string): SullurupetaVehicle | null {
@@ -171,7 +171,7 @@ export const SULLURUPETA_FAQS: { question: string; answer: string }[] = [
 
 /** Canonical /sullurupeta metadata — React Helmet and prerender both read this. */
 export const SULLURUPETA_META = {
-  title: "Sullurupeta Taxi ₹3,500 | Chennai Central & Airport Cab",
+  title: "Sullurupeta Taxi ₹3,200 | Chennai Central & Airport Cab",
   description:
-    "Sullurupeta to Chennai Central 85 km, Airport 95 km, about 3 hours via NH-16. Fares from ₹3,500; SUV ₹4,500, Innova ₹5,000, Crysta ₹6,000, all-inclusive.",
+    "Sullurupeta to Chennai Central 85 km, Airport 95 km, about 3 hours via NH-16. Fares from ₹3,200; SUV ₹4,500, Innova ₹5,000, Crysta ₹6,000, all-inclusive.",
 } as const;

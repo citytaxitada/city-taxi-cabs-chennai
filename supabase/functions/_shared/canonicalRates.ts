@@ -1,3 +1,4 @@
+import { EKAM_ASSISTANT_FACTS } from "./ekam.ts";
 import { RAMESWARAM_ASSISTANT_FACTS } from './rameswaram.ts';
 // Deno-safe mirror of the approved tariff and airport facts for edge functions.
 // Edge functions cannot import from src/ (Vite aliases, React assets), so the
@@ -38,6 +39,7 @@ export interface EdgeCorridor {
   suv?: number;
   /** True only when the route is in ALL_INCLUSIVE_ROUTES. */
   allInclusive: boolean;
+  crysta?: number;
 }
 
 /** Owner-pinned corridors (src/data/canonicalFacts.ts PUBLISHED_PINS). */
@@ -48,7 +50,8 @@ export const EDGE_CORRIDORS: EdgeCorridor[] = [
   { id: "CHENNAI_AIRPORT_TIRUPATI", label: "Chennai Airport (MAA) to Tirupati", km: 160, sedan: 3500, suv: 5800, allInclusive: true },
   { id: "CHENNAI_TIRUPATI", label: "Chennai city to Tirupati", km: 160, sedan: 3500, suv: 5800, allInclusive: false },
   { id: "GUMMIDIPOONDI_CHENNAI", label: "Chennai to Gummidipoondi", km: 60, sedan: 1800, suv: 2800, allInclusive: false },
-  { id: "SULLURUPETA_CHENNAI_CENTRAL", label: "Sullurupeta to Chennai Central", km: 85, sedan: 3500, suv: 4500, allInclusive: true },
+  { id: "SULLURUPETA_CHENNAI_CENTRAL", label: "Sullurupeta to Chennai Central", km: 85, sedan: 3200, suv: 4500, crysta: 6000, allInclusive: true },
+  { id: "SULLURUPETA_AIRPORT", label: "Sullurupeta to Chennai Airport", km: 95, sedan: 3200, suv: 4500, crysta: 6000, allInclusive: true },
 ];
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -56,6 +59,7 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 export function corridorLine(c: EdgeCorridor): string {
   const parts = [`${c.label}: ${c.km} km`];
   if (c.sedan) parts.push(`Sedan ${inr(c.sedan)}`);
+  if (c.crysta) parts.push(`Innova Crysta ${inr(c.crysta)}`);
   if (c.suv) parts.push(`SUV ${inr(c.suv)}`);
   const note = c.allInclusive
     ? "fixed one-way fare, all-inclusive"
@@ -76,6 +80,7 @@ ${EDGE_AIRPORT_CHARGE_DISCLOSURE}
 === FIXED-FARE CORRIDORS (owner-confirmed) ===
 ${EDGE_CORRIDORS.map(corridorLine).join("\n")}
 ${RAMESWARAM_ASSISTANT_FACTS}
+${EKAM_ASSISTANT_FACTS}
 For any route not listed above, do not state a fare: say the exact fare is shown in the website quote or by calling +91 84282 97982. On per-km trips, tolls, state permits and parking are billed at actuals and shown in the quote.`;
 }
 
@@ -95,7 +100,9 @@ export function whatsappFareReply(): string {
 For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs ₹250 for a Sedan or ₹350 for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. Online booking covers up to 12 hr / 120 km; nothing extra is collected online — it is confirmed manually by our operations team. Tempo Traveller beyond the published package: our live agent will quote.
 
 Tolls, permits and parking on per-km trips are shown in your quote.
+${EDGE_CORRIDORS.filter(c => c.id.startsWith("SULLURUPETA")).map(corridorLine).join("\n")}
 ${RAMESWARAM_ASSISTANT_FACTS}
+${EKAM_ASSISTANT_FACTS}
 
 For exact quote, please share:
 📍 Pickup location

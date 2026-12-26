@@ -43,6 +43,8 @@ interface Topic {
 
 // FAQ Topics synced from main FAQ component
 const FAQ_TOPICS: Topic[] = [
+  { label: "Ekam Campus Transfers", query: "What are the owner-confirmed fares between Chennai Airport, Tirupati Airport or Nemam and Ekam campuses or Oneness headquarters?", category: "faq" },
+  { label: "Sullurupeta Fares", query: "What are the fixed Sullurupeta to Chennai Airport and Chennai Central Sedan, SUV and Crysta fares?", category: "faq" },
   { label: "Book Outstation Cab", query: "How do I book an outstation cab from Chennai?", category: 'faq' },
   { label: "Chennai to Bangalore Fare", query: "What is the one-way cab fare from Chennai to Bangalore?", category: 'faq' },
   { label: "Airport Pickup", query: "Do you provide airport pickup services in Chennai?", category: 'faq' },

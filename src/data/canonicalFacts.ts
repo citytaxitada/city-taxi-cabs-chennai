@@ -1,3 +1,4 @@
+import { EKAM_FARES, EKAM_CONFIRMED_AT, EKAM_ORIGINS, EKAM_ENDPOINT, EKAM_PRICE_ANSWER } from "./ekamFacts";
 /**
  * CANONICAL COMMERCIAL FACT LAYER — Agentic Commercial Data Integrity v1.0
  *
@@ -209,6 +210,7 @@ export const PUBLISHED_PINS: Record<
   string,
   Partial<Record<FareVehicle, { fare: number; verifiedAt: string; evidence: string }>>
 > = {
+  ...Object.fromEntries(EKAM_ORIGINS.map(o => [o.routeId, Object.fromEntries(Object.entries(EKAM_FARES).map(([v, fare]) => [v, { fare, verifiedAt: EKAM_CONFIRMED_AT, evidence: EKAM_PRICE_ANSWER }]))])),
   CHENNAI_RAMESWARAM: {
     sedan: { fare: RAMESWARAM_PRIMARY.sedan, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION },
     suv: { fare: RAMESWARAM_PRIMARY.suv, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION },
@@ -455,6 +457,7 @@ export const ALL_CHARGES_INCLUDED: InclusionPolicy = {
 
 /** Routes whose published fare is explicitly inclusive of all charges. */
 export const ALL_INCLUSIVE_ROUTES = new Set([
+  "CHENNAI_AIRPORT_EKAM", "TIRUPATI_AIRPORT_EKAM", "NEMAM_EKAM",
   "CHENNAI_RAMESWARAM",
   "CHENNAI_RAMESWARAM_VIA_MADURAI",
   "CHENNAI_PONDICHERRY",
@@ -492,6 +495,7 @@ export type PricingModel = "PUBLISHED_FIXED_ONE_WAY" | "ENGINE_PER_KM";
 
 /** Routes presented as a fixed published one-way fare (never as per-km). */
 export const PUBLISHED_FIXED_ONE_WAY_ROUTES = new Set([
+  "CHENNAI_AIRPORT_EKAM", "TIRUPATI_AIRPORT_EKAM", "NEMAM_EKAM",
   "CHENNAI_RAMESWARAM",
   "CHENNAI_RAMESWARAM_VIA_MADURAI",
   "CHENNAI_PONDICHERRY",
@@ -603,6 +607,7 @@ const EXTRA_ALIASES: Record<string, string[]> = {
  */
 const PIN_ALIASES: Record<string, string> = {
   CHENNAI_SRICITY: "CHENNAI_SRI_CITY",
+  CHENNAI_SULLURUPETA: "SULLURUPETA_CHENNAI_CENTRAL",
 };
 
 function routeFact(r: RouteInfo): CanonicalRouteFact {
@@ -781,6 +786,8 @@ const PINNED_CORRIDORS: {
   routeId: string; origin: string; destination: string; serviceType: ServiceType;
   match: RegExp[]; distanceKm: number; duration: string; path: string;
 }[] = [
+  ...EKAM_ORIGINS.map(o => ({ routeId: o.routeId, origin: o.label, destination: "Ekam campuses / Oneness HQ", serviceType: "outstation_oneway" as ServiceType,
+    match: [], distanceKm: 0, duration: "Confirmed at booking using campus gate pin", path: "/chennai-to-tada-taxi" })),
   { routeId: "MAS_SRI_CITY", origin: "Chennai MGR Central Railway Station (MAS)", destination: "Sri City", serviceType: "outstation_oneway",
     match: [/\b(central|mas|mgr|railway station|chennai central)\b.*sri ?city/, /sri ?city.*\b(central|mas|mgr|railway station)\b/], distanceKm: 90, duration: "2 hours", path: "/sri-city" },
   { routeId: "CBMT_SRI_CITY", origin: "Chennai CMBT Koyambedu", destination: "Sri City", serviceType: "outstation_oneway",
@@ -847,6 +854,11 @@ export const pinnedCorridorFacts: CanonicalRouteFact[] = PINNED_CORRIDORS.map((c
 export function resolveAgentFact(query: string): CanonicalRouteFact | undefined {
   const q = query.slice(0, 120).trim().toLowerCase().replace(/puducherry|pondy\b/g, "pondicherry");
   if (!q) return undefined;
+  if (EKAM_ENDPOINT.test(q)) {
+    const origin = EKAM_ORIGINS.find(o => o.pattern.test(q));
+    if (origin) return pinnedCorridorFacts.find(f => f.routeId === origin.routeId);
+    return undefined;
+  }
   if (/\bramesh?waram\b/.test(q) && (!/\bto\b/.test(q) || /\bchennai\b|\bmaa\b/.test(q))) {
     const primary = getCanonicalFact("CHENNAI_RAMESWARAM");
     if (!primary) return undefined;

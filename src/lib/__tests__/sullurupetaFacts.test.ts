@@ -40,7 +40,7 @@ describe("Sullurupeta canonical facts", () => {
   });
   it("7–11 fares and all-inclusive status", () => {
     for (const leg of [C, A]) {
-      expect(leg.fares).toEqual({ sedan: 3500, suv: 4500, innova: 5000, crysta: 6000 });
+      expect(leg.fares).toEqual({ sedan: 3200, suv: 4500, innova: 5000, crysta: 6000 });
       expect(leg.allInclusive).toBe(true);
     }
   });
@@ -68,7 +68,7 @@ describe("Sullurupeta canonical facts", () => {
 });
 
 describe("No stale Sullurupeta values (20–22)", () => {
-  const stale = [/\b80 km/, /₹3,200/, /₹3,700/, /₹5,500/, /1 ?h(r)? 45/, /2 ?h(r)? 15/, /2h 15m/, /\b2 hours\b/, /100 minutes/, /₹250 night/];
+  const stale = [/\b80 km/, /₹3,700/, /₹5,500/, /1 ?h(r)? 45/, /2 ?h(r)? 15/, /2h 15m/, /\b2 hours\b/, /100 minutes/, /₹250 night/];
   for (const [name, text] of Object.entries(surfaces)) {
     it(`${name} contains no stale fare, distance or duration`, () => {
       // The /sullurupeta page also lists unrelated local legs (Sri City, Tirupati …);
@@ -83,12 +83,12 @@ describe("No stale Sullurupeta values (20–22)", () => {
     const fwd = allRoutes.find((r) => r.id === "chennai-sullurupeta")!;
     expect(fwd.distance).toBe(85);
     expect(fwd.duration).toBe("3 hours");
-    expect(fwd.sedanFare).toEqual({ min: 3500, max: 3500 });
+    expect(fwd.sedanFare).toEqual({ min: 3200, max: 3200 });
     expect(fwd.suvFare).toEqual({ min: 4500, max: 4500 });
     const maa = clusterLegFacts.find((l) => l.from === "Sullurupeta" && /Airport/.test(l.to))!;
     const mas = clusterLegFacts.find((l) => l.from === "Sullurupeta" && /Central/.test(l.to))!;
-    expect([maa.distance, maa.drive, maa.sedan, maa.suv, maa.innovaCrysta]).toEqual(["95 km", "3 hr", "₹3,500", "₹4,500", "₹6,000"]);
-    expect([mas.distance, mas.drive, mas.sedan, mas.suv, mas.innovaCrysta]).toEqual(["85 km", "3 hr", "₹3,500", "₹4,500", "₹6,000"]);
+    expect([maa.distance, maa.drive, maa.sedan, maa.suv, maa.innovaCrysta]).toEqual(["95 km", "3 hr", "₹3,200", "₹4,500", "₹6,000"]);
+    expect([mas.distance, mas.drive, mas.sedan, mas.suv, mas.innovaCrysta]).toEqual(["85 km", "3 hr", "₹3,200", "₹4,500", "₹6,000"]);
   });
 });
 
@@ -112,14 +112,14 @@ describe("Surfaces derive from the canonical source (23–29)", () => {
     expect(SULLURUPETA_META.description.length).toBeLessThanOrEqual(160);
     expect(SULLURUPETA_META.description).toMatch(/Central 85 km, Airport 95 km, about 3 hours/);
     expect(page).toMatch(/<title>\{SULLURUPETA_META\.title\}<\/title>/);
-    expect(rev.metaTitle).toMatch(/Chennai Central .*₹3,500 .*85 km/);
+    expect(rev.metaTitle).toMatch(/Chennai Central .*₹3,200 .*85 km/);
   });
   it("26 JSON-LD offers come from the source and ORR is a separate add-on", () => {
     expect(page).toMatch(/price": String\(SULLURUPETA_CENTRAL\.fares\[v\.key\]\)/);
     expect(page).toMatch(/price": String\(SULLURUPETA_AIRPORT\.fares\[v\.key\]\)/);
     expect(page).toMatch(/"addOn"/);
     expect(page).not.toMatch(/"price": "2400"|minPrice": "2400"/);
-    expect(rev.vehicleFares?.map((v) => v.fare)).toEqual(["3,500", "4,500", "5,000", "6,000"]);
+    expect(rev.vehicleFares?.map((v) => v.fare)).toEqual(["3,200", "4,500", "5,000", "6,000"]);
   });
   it("27 prerender loads the canonical module for answers, meta and FAQs", () => {
     expect(prerender).toMatch(/ssrLoadModule\('\/src\/data\/sullurupetaFacts\.ts'\)/);
@@ -132,17 +132,17 @@ describe("Surfaces derive from the canonical source (23–29)", () => {
     const line = surfaces.llmsLine;
     expect(line).toMatch(/Chennai Central[^.]*: 85 km, approximately 3 hours/);
     expect(line).toMatch(/Chennai Airport[^.]*: 95 km, approximately 3 hours/);
-    expect(line).toMatch(/Sedan ₹3,500; SUV \(Ertiga\/Rumion\) ₹4,500; Innova ₹5,000; Innova Crysta ₹6,000/);
+    expect(line).toMatch(/Sedan ₹3,200; SUV \(Ertiga\/Rumion\) ₹4,500; Innova ₹5,000; Innova Crysta ₹6,000/);
     expect(line).toMatch(/Nallur Toll Plaza[^.]*up to ₹400/);
   });
   it("29 booking/quotation locks to the canonical fares", () => {
     for (const [to, km] of [["Chennai Central", 85], ["Chennai International Airport", 95]] as const) {
-      for (const [v, fare] of [["sedan", 3500], ["suv", 4500], ["Innova", 5000], ["crysta", 6000]] as const) {
+      for (const [v, fare] of [["sedan", 3200], ["suv", 4500], ["Innova", 5000], ["crysta", 6000]] as const) {
         expect(pinnedFareFor("Sullurupeta", to, v, "outstation-oneway")).toMatchObject({ total: fare, distanceKm: km, allInclusive: true });
         expect(pinnedFareFor(to, "Sullurpet", v, "airport_transfer")).toMatchObject({ total: fare, distanceKm: km });
       }
     }
-    expect(PUBLISHED_PINS.SULLURUPETA_AIRPORT.sedan?.fare).toBe(3500);
+    expect(PUBLISHED_PINS.SULLURUPETA_AIRPORT.sedan?.fare).toBe(3200);
     expect(ALL_INCLUSIVE_ROUTES.has("SULLURUPETA_CHENNAI_CENTRAL")).toBe(true);
     expect(ALL_INCLUSIVE_ROUTES.has("SULLURUPETA_AIRPORT")).toBe(true);
     // Gummidipoondi → Sullurupeta pins are untouched.

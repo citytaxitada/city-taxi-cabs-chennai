@@ -1,3 +1,4 @@
+import { ekamCorridorFor, ekamVehicleFor } from "./ekamFacts";
 /**
  * Route-aware inclusion wording for booking surfaces.
  *
@@ -58,6 +59,8 @@ export function isAllInclusiveTrip(from?: string, to?: string, serviceType?: str
   const a = (from || '').trim();
   const b = (to || '').trim();
   if (!a || !b) return false;
+  // CHENNAI_AIRPORT_EKAM / TIRUPATI_AIRPORT_EKAM / NEMAM_EKAM: exact one-way, vehicle-aware policy.
+  if (ekamCorridorFor(a, b)) return (!serviceType || ["outstation_oneway", "airport_transfer"].includes(serviceType.replace(/-/g, "_"))) && !!vehicle && ekamVehicleFor(vehicle) !== null;
   if (/ramesh?waram/i.test(`${a} ${b}`) && serviceType && !["outstation_oneway", "airport_transfer"].includes(serviceType.replace(/-/g, "_"))) return false;
   // Rameswaram's all-inclusive fare is Sedan / SUV only; other categories are estimates.
   if (/ramesh?waram/i.test(`${a} ${b}`) && vehicle && /crysta|premium|maxi|tempo|travell?er|hycross/i.test(vehicle)) return false;

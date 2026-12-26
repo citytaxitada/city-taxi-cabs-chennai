@@ -155,6 +155,9 @@ requires('6b. eeatFacts consumes the canonical waiting policy', 'src/data/eeatFa
     failures.push('7. src/data/inclusionCopy.ts is missing');
   } else {
     const map = {
+      CHENNAI_AIRPORT_EKAM: /CHENNAI_AIRPORT_EKAM/,
+      TIRUPATI_AIRPORT_EKAM: /TIRUPATI_AIRPORT_EKAM/,
+      NEMAM_EKAM: /NEMAM_EKAM/,
       CHENNAI_PONDICHERRY: /pondicherr|puducherr|pondy/i,
       CHENNAI_AIRPORT_SRI_CITY: /sri\\?\s*s?\*?city|sri\s*city/i,
       CHENNAI_AIRPORT_TIRUPATI: /tirupat/i,

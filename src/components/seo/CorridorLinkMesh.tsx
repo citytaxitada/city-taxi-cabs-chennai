@@ -1,3 +1,4 @@
+import EkamHubBlock from "./EkamHubBlock";
 /**
  * CorridorLinkMesh — town ↔ town internal link block for the north corridor.
  *
@@ -117,6 +118,7 @@ const CorridorLinkMesh = ({ place, anchorId = "corridor-network" }: Props) => {
           ))}
         </ul>
       </div>
+      {["Tada", "Sri City", "Sullurupeta"].includes(place) && <EkamHubBlock />}
     </section>
   );
 };

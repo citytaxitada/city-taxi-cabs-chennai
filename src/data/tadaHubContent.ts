@@ -11,7 +11,7 @@ export interface TadaHubGroup {
 }
 
 export const TADA_HUB_INTRO =
-  "Tada sits on NH-16 right at the Tamil Nadu – Andhra Pradesh border, which makes it the natural base for Ekam, Sri City, Sullurupeta, Sriharikota, Pulicat and the Tirupati temple circuit. City Cabs Chennai runs pre-booked cabs from Tada and Sullurupeta railway stations, Sri City hotels, factory gates and campuses to every point below. The Chennai ↔ Tada one-way fare is a flat Sedan ₹3,000, SUV ₹5,200 and Tempo Traveller ₹11,500, inclusive of toll, AP–TN permit, driver bata and GST; other trips are quoted at booking with the same all-inclusive approach.";
+  "Tada sits on NH-16 right at the Tamil Nadu – Andhra Pradesh border, which makes it the natural base for Ekam, Sri City, Sullurupeta, Sriharikota, Pulicat and the Tirupati temple circuit. City Cabs Chennai runs pre-booked cabs from Tada and Sullurupeta railway stations, Sri City hotels, factory gates and campuses to every point below. The Chennai ↔ Tada one-way fare is a flat Sedan ₹3,000, SUV ₹5,200 and Tempo Traveller ₹11,500, inclusive of toll, AP–TN permit, driver bata and GST; Ekam airport and Nemam transfers have a separate owner-confirmed fixed fare below; railway, multi-stop and other trips require a written quote.";
 
 export const TADA_HUB_GROUPS: TadaHubGroup[] = [
   {
@@ -23,6 +23,7 @@ export const TADA_HUB_GROUPS: TadaHubGroup[] = [
       "Tada / Sullurupeta Railway Station → Ekam Temple – Oneness World Centre for Enlightenment",
       "Tada / Sullurupeta Railway Station → Ekam City – Svasti Campus",
       "Tada / Sullurupeta Railway Station → Ekam City – Param Campus",
+      "Tada / Sullurupeta Railway Station → Ekam City – Sattva Campus (use your registration pin)",
       "Campus → Chennai Airport (MAA) or Chennai Central for departing seekers and international visitors",
     ],
   },

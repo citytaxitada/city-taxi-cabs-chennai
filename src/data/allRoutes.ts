@@ -138,7 +138,7 @@ export const allRoutes: RouteInfo[] = [
     duration: '3 hours',
     destinationType: 'city',
     // Owner-confirmed 2026-10-01 fixed one-way fares (src/data/sullurupetaFacts.ts).
-    sedanFare: { min: 3500, max: 3500 },
+    sedanFare: { min: SULLURUPETA_CENTRAL.fares.sedan, max: SULLURUPETA_CENTRAL.fares.sedan },
     suvFare: { min: 4500, max: 4500 },
     maxiCabFare: { min: 11500, max: 14000 },
     hasDetailedInfo: true

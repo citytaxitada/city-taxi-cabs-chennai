@@ -354,7 +354,7 @@ var allRoutes = [
     duration: "3 hours",
     destinationType: "city",
     // Owner-confirmed 2026-10-01 fixed one-way fares (src/data/sullurupetaFacts.ts).
-    sedanFare: { min: 3500, max: 3500 },
+    sedanFare: { min: SULLURUPETA_CENTRAL.fares.sedan, max: SULLURUPETA_CENTRAL.fares.sedan },
     suvFare: { min: 4500, max: 4500 },
     maxiCabFare: { min: 11500, max: 14e3 },
     hasDetailedInfo: true
@@ -753,6 +753,18 @@ var allRoutes = [
   { id: "chennai-arakkonam", from: "Chennai", to: "Arakkonam", distance: 70, distanceDisplay: "70 km", duration: "1.5 hours", destinationType: "city", sedanFare: { min: 1800, max: 2200 }, suvFare: { min: 2700, max: 3200 }, maxiCabFare: { min: 7e3, max: 8e3 }, hasDetailedInfo: false }
 ];
 
+// src/data/ekamFacts.ts
+var EKAM_CONFIRMED_AT = "2026-12-25";
+var EKAM_FARES = { sedan: 4500, suv: 7e3, tempo: 15e3 };
+var EKAM_FARE_TEXT = "Sedan \u20B94,500 \xB7 SUV \u20B97,000 \xB7 Tempo Traveller \u20B915,000 per one-way transfer, inclusive of all trip charges";
+var EKAM_ENDPOINT = /\bekam\b|\boneness\b|\b(svasti|sattva|param|ananda)\s+campus\b/i;
+var EKAM_ORIGINS = [
+  { routeId: "CHENNAI_AIRPORT_EKAM", label: "Chennai Airport (MAA)", pattern: /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i },
+  { routeId: "TIRUPATI_AIRPORT_EKAM", label: "Tirupati Airport (TIR)", pattern: /tirupati\s*(international\s*)?airport|\btir\b/i },
+  { routeId: "NEMAM_EKAM", label: "Nemam (Poonamallee)", pattern: /\bnemam\b/i }
+];
+var EKAM_PRICE_ANSWER = `Chennai Airport (MAA) \u2194 Ekam, Tirupati Airport (TIR) \u2194 Ekam and Nemam (Poonamallee) \u2194 Ekam: ${EKAM_FARE_TEXT}. The owner-confirmed fare covers campuses 1\u20135 and Oneness headquarters in either direction. Each arrival and departure is a separately charged one-way transfer; extra stops, waiting beyond the included allowance and different itineraries require a written quote. Distances and travel times depend on the verified gate pin and are confirmed at booking.`;
+
 // src/data/sriCityAirportFacts.ts
 var SRI_CITY_AIRPORT_FACTS = Object.freeze({
   routeId: "CHENNAI_AIRPORT_SRI_CITY",
@@ -1043,15 +1055,15 @@ var INTERSTATE_NOTICE = "Interstate permit charges, state entry taxes or special
 
 // src/data/sullurupetaFacts.ts
 var SULLURUPETA_CONFIRMED_AT = "2026-10-01";
-var SULLURUPETA_EVIDENCE = "Business owner confirmation, 1 Oct 2026: Sullurupeta \u2192 Chennai Central 85 km and Sullurupeta \u2192 Chennai Airport 95 km, both about 3 hours via the City route / NH-16. Fixed one-way transfer fares inclusive of all charges: Sedan \u20B93,500, SUV (Ertiga/Rumion) \u20B94,500, Innova \u20B95,000, Innova Crysta \u20B96,000. Airport ORR option from Nallur Toll Plaza is optional, up to \u20B9400 extra.";
+var SULLURUPETA_EVIDENCE = "Business owner confirmation, 1 Oct 2026: Sullurupeta \u2192 Chennai Central 85 km and Sullurupeta \u2192 Chennai Airport 95 km, both about 3 hours via the City route / NH-16. Fixed one-way transfer fares inclusive of all charges: Sedan \u20B93,200, SUV (Ertiga/Rumion) \u20B94,500, Innova \u20B95,000, Innova Crysta \u20B96,000. Airport ORR option from Nallur Toll Plaza is optional, up to \u20B9400 extra.";
 var SULLURUPETA_FARES = {
-  sedan: 3500,
+  sedan: 3200,
   suv: 4500,
   innova: 5e3,
   crysta: 6e3
 };
 var ROUTE = "City route via NH-16";
-var FARE_SENTENCE = "One-way all-inclusive fares are \u20B93,500 for a Sedan, \u20B94,500 for an Ertiga/Rumion SUV, \u20B95,000 for an Innova and \u20B96,000 for an Innova Crysta.";
+var FARE_SENTENCE = "One-way all-inclusive fares are \u20B93,200 for a Sedan, \u20B94,500 for an Ertiga/Rumion SUV, \u20B95,000 for an Innova and \u20B96,000 for an Innova Crysta.";
 var ORR_OPTION = {
   available: true,
   entryPoint: "Nallur Toll Plaza",
@@ -1062,7 +1074,7 @@ var ORR_OPTION = {
   includedInBaseFare: false,
   description: "An optional ORR route from Nallur Toll Plaza can be chosen to avoid heavy city traffic, with an additional charge of up to \u20B9400."
 };
-var SULLURUPETA_CENTRAL = {
+var SULLURUPETA_CENTRAL2 = {
   routeId: "SULLURUPETA_CHENNAI_CENTRAL",
   origin: "Sullurupeta",
   destination: "Chennai Central",
@@ -1089,7 +1101,7 @@ var SULLURUPETA_AIRPORT = {
   directAnswer: `Sullurupeta to Chennai Airport is 95 km and approximately 3 hours via the City route/NH-16. ${FARE_SENTENCE} ${ORR_OPTION.description}`,
   orrOption: ORR_OPTION
 };
-var SULLURUPETA_FARE_LIST = "Sedan \u20B93,500, SUV (Ertiga/Rumion) \u20B94,500, Innova \u20B95,000, Innova Crysta \u20B96,000";
+var SULLURUPETA_FARE_LIST = "Sedan \u20B93,200, SUV (Ertiga/Rumion) \u20B94,500, Innova \u20B95,000, Innova Crysta \u20B96,000";
 var SULLURUPETA_FAQS = [
   {
     question: "What is the distance from Sullurupeta to Chennai Central?",
@@ -1101,7 +1113,7 @@ var SULLURUPETA_FAQS = [
   },
   {
     question: "What is the taxi fare from Sullurupeta to Chennai Central?",
-    answer: `${SULLURUPETA_CENTRAL.directAnswer}`
+    answer: `${SULLURUPETA_CENTRAL2.directAnswer}`
   },
   {
     question: "Which vehicles are available from Sullurupeta to Chennai?",
@@ -1235,6 +1247,7 @@ var absoluteUrl = (path) => `${businessFacts.website}${path}`;
 var SRI_CITY_TERMINAL_CONFIRMED_AT = "2026-09-29";
 var SRI_CITY_TERMINAL_EVIDENCE = "Owner-confirmed terminal \u2194 Sri City fixed one-way fare, inclusive of toll, permit, GST, parking and driver bata.";
 var PUBLISHED_PINS = {
+  ...Object.fromEntries(EKAM_ORIGINS.map((o) => [o.routeId, Object.fromEntries(Object.entries(EKAM_FARES).map(([v, fare]) => [v, { fare, verifiedAt: EKAM_CONFIRMED_AT, evidence: EKAM_PRICE_ANSWER }]))])),
   CHENNAI_RAMESWARAM: {
     sedan: { fare: RAMESWARAM_PRIMARY.sedan, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION },
     suv: { fare: RAMESWARAM_PRIMARY.suv, verifiedAt: RAMESWARAM_CONFIRMED_AT, evidence: RAMESWARAM_INCLUSION }
@@ -1386,9 +1399,9 @@ var PUBLISHED_PINS = {
   // Innova (₹5,000) has no FareVehicle class; pinnedFare.ts resolves it from
   // the same source.
   SULLURUPETA_CHENNAI_CENTRAL: {
-    sedan: { fare: SULLURUPETA_CENTRAL.fares.sedan, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
-    suv: { fare: SULLURUPETA_CENTRAL.fares.suv, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
-    crysta: { fare: SULLURUPETA_CENTRAL.fares.crysta, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE }
+    sedan: { fare: SULLURUPETA_CENTRAL2.fares.sedan, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+    suv: { fare: SULLURUPETA_CENTRAL2.fares.suv, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
+    crysta: { fare: SULLURUPETA_CENTRAL2.fares.crysta, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE }
   },
   SULLURUPETA_AIRPORT: {
     sedan: { fare: SULLURUPETA_AIRPORT.fares.sedan, verifiedAt: SULLURUPETA_CONFIRMED_AT, evidence: SULLURUPETA_EVIDENCE },
@@ -1405,7 +1418,7 @@ var PUBLISHED_PINS = {
 };
 var PUBLISHED_DURATIONS_MIN = {
   CHENNAI_AIRPORT_SRI_CITY: SRI_CITY_AIRPORT_FACTS.durationMinutes,
-  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.durationMinutes,
+  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL2.durationMinutes,
   SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.durationMinutes,
   CHENNAI_BANGALORE: BANGALORE_FACTS.durationMinutes
 };
@@ -1442,9 +1455,9 @@ var PUBLISHED_DISTANCES = {
   GUMMIDIPOONDI_TIRUPATI: 114,
   GUMMIDIPOONDI_TIRUMALA: 134,
   // Owner-confirmed 2026-10-01 — Central and Airport are DISTINCT distances.
-  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL.distanceKm,
+  SULLURUPETA_CHENNAI_CENTRAL: SULLURUPETA_CENTRAL2.distanceKm,
   SULLURUPETA_AIRPORT: SULLURUPETA_AIRPORT.distanceKm,
-  CHENNAI_SULLURUPETA: SULLURUPETA_CENTRAL.distanceKm,
+  CHENNAI_SULLURUPETA: SULLURUPETA_CENTRAL2.distanceKm,
   CHENNAI_BANGALORE: BANGALORE_FACTS.distanceKm
 };
 var ALL_CHARGES_INCLUDED = {
@@ -1455,6 +1468,9 @@ var ALL_CHARGES_INCLUDED = {
   driverBataIncluded: true
 };
 var ALL_INCLUSIVE_ROUTES = /* @__PURE__ */ new Set([
+  "CHENNAI_AIRPORT_EKAM",
+  "TIRUPATI_AIRPORT_EKAM",
+  "NEMAM_EKAM",
   "CHENNAI_RAMESWARAM",
   "CHENNAI_RAMESWARAM_VIA_MADURAI",
   "CHENNAI_PONDICHERRY",
@@ -1510,7 +1526,8 @@ var EXTRA_ALIASES = {
   "chennai-thiruvannamalai": ["tiruvannamalai"]
 };
 var PIN_ALIASES = {
-  CHENNAI_SRICITY: "CHENNAI_SRI_CITY"
+  CHENNAI_SRICITY: "CHENNAI_SRI_CITY",
+  CHENNAI_SULLURUPETA: "SULLURUPETA_CHENNAI_CENTRAL"
 };
 function routeFact(r) {
   const routeId = toRouteId(r.id);
@@ -1644,6 +1661,16 @@ function resolveCanonicalFact(query) {
   return byRouteId.get(toRouteId(q)) || canonicalRouteFacts.find((f) => f.destination.toLowerCase() === q) || canonicalRouteFacts.find((f) => f.aliases.includes(q) || f.aliases.includes(slug)) || canonicalRouteFacts.find((f) => f.destination.toLowerCase().includes(q)) || canonicalRouteFacts.find((f) => f.aliases.some((a) => a.includes(slug)));
 }
 var PINNED_CORRIDORS = [
+  ...EKAM_ORIGINS.map((o) => ({
+    routeId: o.routeId,
+    origin: o.label,
+    destination: "Ekam campuses / Oneness HQ",
+    serviceType: "outstation_oneway",
+    match: [],
+    distanceKm: 0,
+    duration: "Confirmed at booking using campus gate pin",
+    path: "/chennai-to-tada-taxi"
+  })),
   {
     routeId: "MAS_SRI_CITY",
     origin: "Chennai MGR Central Railway Station (MAS)",
@@ -1720,8 +1747,8 @@ var PINNED_CORRIDORS = [
     destination: "Chennai Central",
     serviceType: "outstation_oneway",
     match: [/sullur\w*.*\b(central|mas|chennai)\b/, /\b(central|mas|chennai)\b.*sullur/],
-    distanceKm: SULLURUPETA_CENTRAL.distanceKm,
-    duration: `${Math.round(SULLURUPETA_CENTRAL.durationMinutes / 60 * 10) / 10} hours`,
+    distanceKm: SULLURUPETA_CENTRAL2.distanceKm,
+    duration: `${Math.round(SULLURUPETA_CENTRAL2.durationMinutes / 60 * 10) / 10} hours`,
     path: "/sullurupeta"
   },
   ...[
@@ -1773,6 +1800,11 @@ var pinnedCorridorFacts = PINNED_CORRIDORS.map((c) => {
 function resolveAgentFact(query) {
   const q = query.slice(0, 120).trim().toLowerCase().replace(/puducherry|pondy\b/g, "pondicherry");
   if (!q) return void 0;
+  if (EKAM_ENDPOINT.test(q)) {
+    const origin = EKAM_ORIGINS.find((o) => o.pattern.test(q));
+    if (origin) return pinnedCorridorFacts.find((f) => f.routeId === origin.routeId);
+    return void 0;
+  }
   if (/\bramesh?waram\b/.test(q) && (!/\bto\b/.test(q) || /\bchennai\b|\bmaa\b/.test(q))) {
     const primary = getCanonicalFact("CHENNAI_RAMESWARAM");
     if (!primary) return void 0;

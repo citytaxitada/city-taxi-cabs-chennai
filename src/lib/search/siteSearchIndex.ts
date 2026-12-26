@@ -43,6 +43,7 @@ const PAGES: SearchItem[] = [
   P("Sri City Factory Visit Taxi", "/sri-city-factory-visit-taxi", "Plant & vendor visits", "sricity industry"),
   P("Sri City Vendor Transport", "/sri-city-vendor-transport", "Vendor & supplier travel", "sricity"),
   P("Sri City to Chennai", "/sricity-to-chennai-taxi", "Return cab to Chennai", "sricity reverse"),
+  P("Ekam and Oneness campus transfers", "/chennai-to-tada-taxi", "Airports, Nemam and campus gate pickups", "ekam oneness svasti sattva param ananda campus nemam varadaiahpalem varadhapalem golden city"),
   P("Tada to Chennai", "/tada-to-chennai-taxi", "Return cab from Tada", "reverse"),
   P("Sullurupeta", "/sullurupeta", "Sullurupeta cab hub", "sullurpet"),
   P("Sullurupeta to Chennai", "/sullurupeta-to-chennai-taxi", "Return cab from Sullurupeta", "sullurpet reverse"),

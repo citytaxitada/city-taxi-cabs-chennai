@@ -295,8 +295,8 @@ const STATIC_PAGE_META = {
  '/sullurupeta': {
   // Title, description, direct answers and FAQs are overwritten at build
   // time from src/data/sullurupetaFacts.ts (see the ssrLoadModule block).
-  title: 'Sullurupeta Taxi ₹3,500 | Chennai Central & Airport Cab',
-  description: 'Sullurupeta to Chennai Central 85 km, Airport 95 km, about 3 hours via NH-16. Fares from ₹3,500; SUV ₹4,500, Innova ₹5,000, Crysta ₹6,000, all-inclusive.',
+  title: 'Sullurupeta Taxi ₹3,200 | Chennai Central & Airport Cab',
+  description: 'Sullurupeta to Chennai Central 85 km, Airport 95 km, about 3 hours via NH-16. Fares from ₹3,200; SUV ₹4,500, Innova ₹5,000, Crysta ₹6,000, all-inclusive.',
   h1: 'Sullurupeta Taxi — Chennai Central, Chennai Airport, Sri City & Tirupati Cab',
   intro: '',
   highlights: [],
@@ -768,7 +768,7 @@ export function prerenderPlugin() {
 
 
    // Use Vite's own ssr loader to import .ts data sources without a separate bundler
-   let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {}, tadaHub = null, sriCityAuth = null;
+   let routes = [], localities = [], routeContent = {}, reverseRoutes = {}, keepTnSlugs = [], districtKnowledge = {}, localityKnowledge = {}, tadaHub = null, ekamHub = null, sriCityAuth = null;
    let localityAirportFacts = null;
    let localityMeta = {};
    let regionalLinks = null;
@@ -811,6 +811,7 @@ export function prerenderPlugin() {
      districtKnowledge = dk.districtKnowledge ?? {};
      localityKnowledge = (await ssrServer.ssrLoadModule('/src/data/localityKnowledge.ts')).localityKnowledge ?? {};
      try { sriCityAuth = await ssrServer.ssrLoadModule('/src/data/sriCityAuthority.ts'); } catch (e) { console.warn('[prerender] sri city authority load failed', e?.message); }
+     ekamHub = await ssrServer.ssrLoadModule('/src/data/ekamFacts.ts');
      try { tadaHub = await ssrServer.ssrLoadModule('/src/data/tadaHubContent.ts'); } catch (e) { console.warn('[prerender] tada hub load failed', e?.message); }
      hubRenderer = await ssrServer.ssrLoadModule('/src/data/routeHubContent.ts');
      for (const module of ['bangaloreHubContent', 'kanchipuramHubContent', 'pondyRoundTripContent']) {
@@ -1077,6 +1078,7 @@ export function prerenderPlugin() {
       }
       if (slug === 'tada' && tadaHub) {
        const th = tadaHub;
+       meta.staticSectionHtml = (meta.staticSectionHtml || '') + ekamHub.renderEkamHubHtml();
        meta.answers = [...(meta.answers || []), { heading: 'Tada Taxi Hub: Ekam, Sri City, Stations and Temple Trips', answer: th.TADA_HUB_INTRO }, ...th.TADA_HUB_GROUPS.map(g => ({ heading: g.heading, answer: g.answer, points: g.points })), { heading: 'Tada hub questions', answer: th.TADA_HUB_FAQS.map(f => `${f.question} ${f.answer}`).join(' ') }];
       }
       if (slug === 'bangalore' && bangaloreFacts) {

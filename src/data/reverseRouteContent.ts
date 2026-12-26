@@ -397,7 +397,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         sedanFareToChennai: '2,600',
         sedanFareToMAA: '2,900',
         passage:
-          'Sullurupeta is a Tirupati-district town on NH-16, 25 km south of Sri City and the nearest railway station for Sri City SEZ passengers. City Cabs Chennai serves Sullurupeta → Chennai Central (85 km) and Sullurupeta → Chennai Airport (95 km), each about 3 hours via NH-16, from ₹3,500 sedan, all-inclusive. Sullurupeta railway station, bus stand and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
+          'Sullurupeta is a Tirupati-district town on NH-16, 25 km south of Sri City and the nearest railway station for Sri City SEZ passengers. City Cabs Chennai serves Sullurupeta → Chennai Central (85 km) and Sullurupeta → Chennai Airport (95 km), each about 3 hours via NH-16, from ₹3,200 sedan, all-inclusive. Sullurupeta railway station, bus stand and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
       },
     ],
     // ---- Knowledge Asset Engineering v3.0/v3.1 — Sri City flagship pack ----
@@ -1742,8 +1742,8 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
     suvFare: SULLURUPETA_CENTRAL.fares.suv.toLocaleString('en-IN'),
     maxiCabFare: SULLURUPETA_CENTRAL.fares.crysta.toLocaleString('en-IN'),
     tollCharges: 'included in the all-inclusive fare',
-    metaTitle: 'Sullurupeta to Chennai Central Taxi ₹3,500 | 85 km One Way',
-    metaDescription: 'Sullurupeta to Chennai Central taxi: 85 km, about 3 hours via NH-16. One-way fares from ₹3,500; SUV ₹4,500, Innova ₹5,000, Crysta ₹6,000, all-inclusive.',
+    metaTitle: 'Sullurupeta to Chennai Central Taxi ₹3,200 | 85 km One Way',
+    metaDescription: 'Sullurupeta to Chennai Central taxi: 85 km, about 3 hours via NH-16. One-way fares from ₹3,200; SUV ₹4,500, Innova ₹5,000, Crysta ₹6,000, all-inclusive.',
     heroSubtitle: 'Sullurupeta → Chennai Central: 85 km · about 3 hours · City route via NH-16 | Chennai Airport: 95 km · about 3 hours',
     vehicleFares: SULLURUPETA_VEHICLES.map((v) => ({ vehicle: v.label, capacity: v.key === 'sedan' ? '4 + 1' : '6 + 1', fare: SULLURUPETA_CENTRAL.fares[v.key].toLocaleString('en-IN') })),
     forwardSlug: 'chennai-to-sullurupeta-taxi',
@@ -1783,7 +1783,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       quickFacts: [
         { label: 'Chennai Central', value: '85 km · about 3 hours · City route via NH-16' },
         { label: 'Chennai Airport (MAA)', value: '95 km · about 3 hours · City route via NH-16' },
-        { label: 'Sedan', value: '₹3,500 all-inclusive' },
+        { label: 'Sedan', value: '₹3,200 all-inclusive' },
         { label: 'SUV (Ertiga/Rumion)', value: '₹4,500 all-inclusive' },
         { label: 'Innova', value: '₹5,000 all-inclusive' },
         { label: 'Innova Crysta', value: '₹6,000 all-inclusive' },
@@ -1845,7 +1845,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         distanceToMAA: '90 km',
         driveToMAA: SRI_CITY_AIRPORT_FACTS.durationText,
         sedanFareToChennai: '3,000',
-        sedanFareToMAA: '3,500',
+        sedanFareToMAA: '3,200',
         passage:
           'Sri City is a 7,500-acre multi-product SEZ 25 km north of Sullurupeta on NH-16, hosting Kimberly-Clark, Daikin, LG Electronics, PepsiCo, Kellogg’s, Panasonic, Havells, Blue Star, Thermax and Krea University. City Cabs Chennai covers all SEZ gates and the Krea campus at ₹3,000 sedan to Chennai and ₹3,000 sedan to MAA airport — inclusive of AP-TN permit, toll and GST. GST-invoiced corporate billing available for SEZ tenants.',
       },
@@ -1932,9 +1932,9 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         id: 'cost-breakdown',
         heading: 'What is included in the Sullurupeta to Chennai fare?',
         answer:
-          'The fixed one-way fare is all-inclusive: toll, AP-TN inter-state permit, GST and driver charges are covered. Chennai Central (85 km) and Chennai Airport (95 km) share the same fares — Sedan ₹3,500, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000. Optional extras: Airport ORR route from Nallur Toll Plaza up to ₹400, and ₹500 for a Pulicat Lake halt.',
+          'The fixed one-way fare is all-inclusive: toll, AP-TN inter-state permit, GST and driver charges are covered. Chennai Central (85 km) and Chennai Airport (95 km) share the same fares — Sedan ₹3,200, SUV (Ertiga/Rumion) ₹4,500, Innova ₹5,000, Innova Crysta ₹6,000. Optional extras: Airport ORR route from Nallur Toll Plaza up to ₹400, and ₹500 for a Pulicat Lake halt.',
         facts: [
-          { label: 'Sedan · Central or Airport', value: '₹3,500 all-inclusive' },
+          { label: 'Sedan · Central or Airport', value: '₹3,200 all-inclusive' },
           { label: 'SUV (Ertiga/Rumion)', value: '₹4,500 all-inclusive' },
           { label: 'Innova / Innova Crysta', value: '₹5,000 / ₹6,000 all-inclusive' },
           { label: 'Airport ORR option', value: 'Optional · up to ₹400' },
@@ -1948,7 +1948,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         heading: 'Sullurupeta to Chennai: taxi vs train vs bus',
         columns: ['Mode', 'Door-to-door time', 'Indicative cost', 'Airport suitable?', 'Night availability'],
         rows: [
-          ['Pre-booked taxi', 'About 3 hours', '₹3,500 sedan (whole car)', 'Yes — current airport pickup point', '24×7'],
+          ['Pre-booked taxi', 'About 3 hours', '₹3,200 sedan (whole car)', 'Yes — current airport pickup point', '24×7'],
           ['Train + city transfer', '2 hr 30 min – 3 hr 30 min', 'Low per head + transfer', 'No — ends at Chennai Central', 'Limited'],
           ['APSRTC / private bus', '2 hr 30 min – 3 hr 30 min', 'Low per head', 'No — CMBT drop', 'Limited'],
           ['App cab', 'Not reliably available', 'Variable', 'Unreliable for this pickup', 'Rare'],
@@ -2238,7 +2238,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       { period: 'Sankranti / Pongal week', scale: 'season', pattern: 'Heavy AP-bound outbound demand; vehicle availability tightens.', advice: 'Book 3–5 days ahead in both directions.' },
     ],
     travelPurposes: [
-      { purpose: 'Airport connections', who: 'Sri City professionals, ISRO staff, NRI families visiting the corridor', typicalTrip: 'Sullurupeta → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), 95 km, about 3 hours, ₹3,500 sedan all-inclusive' },
+      { purpose: 'Airport connections', who: 'Sri City professionals, ISRO staff, NRI families visiting the corridor', typicalTrip: 'Sullurupeta → MAA Terminal 1 / 4 (domestic) or Terminal 2 (international), 95 km, about 3 hours, ₹3,200 sedan all-inclusive' },
       { purpose: 'Space-sector travel', who: 'ISRO employees, contractors and authorised launch visitors', typicalTrip: 'Sullurupeta town or station → SHAR perimeter gate, 18 km' },
       { purpose: 'Industrial and corporate travel', who: 'Sri City SEZ tenants and their Chennai head-office visitors', typicalTrip: 'SEZ gate → Chennai CBD / OMR, GST-invoiced' },
       { purpose: 'Pilgrimage', who: 'Chengalamma devotees from Chennai and the Nellore corridor', typicalTrip: 'Chennai → Sullurupeta temple round trip with 2–3 hours waiting' },
@@ -2264,7 +2264,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
       visitor: 'ISRO staff, Sri City SEZ professionals, Chengalamma pilgrims, Pulicat birdwatchers, Krea students',
       purpose: 'Airport connection, shift travel, pilgrimage, nature tourism, education and medical travel',
       destination: 'Chennai city, MAA airport terminals, Central and Egmore stations, OMR IT corridor',
-      vehicle: 'Sedan ₹3,500 · SUV (Ertiga/Rumion) ₹4,500 · Innova ₹5,000 · Innova Crysta ₹6,000',
+      vehicle: 'Sedan ₹3,200 · SUV (Ertiga/Rumion) ₹4,500 · Innova ₹5,000 · Innova Crysta ₹6,000',
       travelTime: 'About 3 hours — Chennai Central 85 km, Chennai Airport 95 km, City route via NH-16',
       route: 'Sullurupeta → Tada (AP-TN border) → Sri City bypass → Gummidipoondi → Redhills → Madhavaram → Chennai Central; Airport via the City route, or the optional ORR from Nallur Toll Plaza (up to ₹400)',
       nearbyEntities: ['Tada', 'Sri City', 'Sriharikota', 'Pulicat Lake', 'Naidupeta', 'Gummidipoondi', 'Ponneri'],
@@ -3054,7 +3054,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         sedanFareToChennai: '2,600',
         sedanFareToMAA: '2,900',
         passage:
-          'Sullurupeta lies 12 km north of Tada on NH-16 and is the nearest broad-gauge railway station for Tada and Sri City passengers. City Cabs Chennai serves Sullurupeta → Chennai Central (85 km) and Sullurupeta → Chennai Airport (95 km), each about 3 hours via NH-16, from ₹3,500 sedan, all-inclusive. Sullurupeta railway station, bus stand, Pulicat Lake viewpoint and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
+          'Sullurupeta lies 12 km north of Tada on NH-16 and is the nearest broad-gauge railway station for Tada and Sri City passengers. City Cabs Chennai serves Sullurupeta → Chennai Central (85 km) and Sullurupeta → Chennai Airport (95 km), each about 3 hours via NH-16, from ₹3,200 sedan, all-inclusive. Sullurupeta railway station, bus stand, Pulicat Lake viewpoint and the ISRO SHAR access road (Sriharikota) are covered pickup zones.',
       },
     ],
     // ---- Knowledge Asset Engineering v3.1 — Tada content pack ----

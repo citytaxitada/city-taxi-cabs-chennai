@@ -10,6 +10,7 @@ import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/dat
 import { normalizeVehicle, type FareVehicle } from "@/lib/pricing";
 import { SULLURUPETA_LEGS, sullurupetaVehicleFor } from "@/data/sullurupetaFacts";
 import { isRameswaramCorridor, rameswaramOption } from "@/data/rameswaramFacts";
+import { ekamTransferFare } from "@/data/ekamFacts";
 import { ownerDirectionalFare } from "@/data/ownerDirectionalFares";
 
 const AIRPORT = /chennai\s*(international\s*)?airport|\bmaa\b|meenambakkam/i;
@@ -43,6 +44,7 @@ const ROUTE_MATCHERS: Array<{ routeId: string; a: RegExp; b: RegExp }> = [
   // the SPE station pin above is Gummidipoondi-origin only.
   { routeId: "SULLURUPETA_AIRPORT", a: SULLURUPETA, b: AIRPORT },
   { routeId: "SULLURUPETA_CHENNAI_CENTRAL", a: SULLURUPETA, b: MAS },
+  { routeId: "SULLURUPETA_CHENNAI_CENTRAL", a: SULLURUPETA, b: /chennai/i },
 
   // Chennai terminal ↔ Sri City — before generic Chennai matchers.
   { routeId: "MAS_SRI_CITY", a: MAS, b: SRI_CITY },
@@ -109,6 +111,8 @@ export function pinnedFareFor(
   // transfers are one-way too.
   const st = (serviceType || "").toLowerCase().replace(/-/g, "_");
   if (st && st !== "outstation_oneway" && st !== "airport_transfer") return null;
+  const ekam = ekamTransferFare(asText(from), asText(to), vehicleType, st);
+  if (ekam) return ekam;
   if (isRameswaramCorridor(from, to)) {
     const vehicle = normalizeVehicle(vehicleType);
     if (vehicle !== "sedan" && vehicle !== "suv") return null;
