@@ -459,7 +459,7 @@ requires('36. One canonical Crysta + Hycross tariff (premiumVehicleTariff2026.ts
 requires('37. Fare engine derives Crysta from the canonical tariff (no literal Crysta rates)', 'src/lib/pricing.ts', [
   /crysta: \{ perKm: CRYSTA_TARIFF_2026\.outstation\.perKm[^\n]*minBillableKm: CRYSTA_TARIFF_2026\.outstation\.minKmPerDay/,
   /crysta: \{ perKm: CRYSTA_TARIFF_2026\.outstation\.perKm[^\n]*minKmPerDay: CRYSTA_TARIFF_2026\.outstation\.minKmPerDay/,
-  /\{ maxKm: 50, price: CRYSTA_TARIFF_2026\.airportTransfer \}/,
+  /\{ maxKm: 10, price: CRYSTA_TARIFF_2026\.airportTransfer \}[\s\S]{0,400}\{ maxKm: 120, price: 6300 \}/,
   /premiumPackageFor\(CRYSTA_TARIFF_2026, key\)/,
 ]);
 banned('38. No stale Crysta / Hycross prices remain', [
@@ -561,11 +561,11 @@ requires('43b. Homepage schema carries canonical ₹15 / ₹14 per-km and ₹800
 ]);
 fileBanned('43c. index.html OfferCatalog has no ₹700 airport or ₹26/₹23 tempo price', 'index.html', [
   /"Chennai Airport Transfers"\}[,\s\S]{0,80}"price": "700"/,
-  /"Tempo Traveller Hire"\}[,\s\S]{0,200}"price": "(26|23)"/,
+  /"Tempo Traveller Hire"\}[,\s\S]{0,200}"price": "(26|24|23)"/,
 ]);
-requires('43d. index.html carries ₹800 airport and ₹24/km tempo schema', 'index.html', [
+requires('43d. index.html carries ₹800 airport and ₹25/km tempo schema', 'index.html', [
   /"Chennai Airport Transfers"\}[,\s\S]{0,80}"price": "800"/,
-  /"Tempo Traveller Hire"\}[,\s\S]{0,200}"price": "24"/,
+  /"Tempo Traveller Hire"\}[,\s\S]{0,200}"price": "25"/,
 ]);
 fileBanned('43e. /outstation-taxi-chennai metadata drops Bangalore ₹4,900 / Madurai ₹6,900', 'src/pages/OutstationTaxiChennai.tsx', [
   /Bangalore ₹4,900/,
@@ -619,8 +619,8 @@ fileBanned('43n-b. /sri-city has no non-canonical sedan/SUV per-km rate', 'src/p
 fileBanned('43o. /tempo-traveller-chennai has no ₹22/km round-trip claim', 'src/pages/TempoTravellerChennai.tsx', [
   /round trips at ₹22\/km/,
 ]);
-requires('43p. /tempo-traveller-chennai round trip is ₹24/km', 'src/pages/TempoTravellerChennai.tsx', [
-  /round trips at ₹24\/km/,
+requires('43p. /tempo-traveller-chennai round trip is ₹25/km', 'src/pages/TempoTravellerChennai.tsx', [
+  /round trips at ₹25\/km/,
 ]);
 
 // 44. Chennai terminal ↔ Sri City fixed all-inclusive fares ---------------

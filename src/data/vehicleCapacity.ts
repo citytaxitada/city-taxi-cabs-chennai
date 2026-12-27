@@ -45,7 +45,7 @@ export const FLEET_CATEGORIES: Record<CommercialCategory, CategoryCapacity> = {
     displayName: "Toyota Innova Crysta",
     models: ["Toyota Innova Crysta"],
     recommendedPassengers: 6,
-    configurationNote: "Standard City Cabs Crysta service is 6+1. A 7+1 option is subject to availability; baby-seat accommodation in a 6+1 Crysta may be arranged where operationally appropriate and available.",
+    configurationNote: "Standard City Cabs Crysta service is 6+1. A 7+1 option is subject to availability.",
   },
   premium: {
     id: "premium",

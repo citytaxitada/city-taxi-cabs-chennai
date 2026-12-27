@@ -38,7 +38,7 @@ const hub: RouteHubContent = {
       answer: 'Students arriving for admission, parents visiting a campus and patients attending appointments often need more than a city name. IISc, IIM Bangalore and Christ University have specific campus entrances; confirm the campus, hostel and visiting rules with the institution. For hospital travel, tell us about luggage, a foldable wheelchair and a companion when requesting the vehicle. This is ordinary passenger transport, not an ambulance or medical assistance service.',
       points: [
         'Narayana Health City on the Bommasandra side and Manipal hospital locations: specify the branch and appointment time rather than only the hospital brand.',
-        'An elderly parent or a mother with an infant may prefer planned rest breaks. Child seats and accessibility requests require availability confirmation.',
+        'An elderly parent or a mother with an infant may prefer planned rest breaks. Accessibility requests require availability confirmation.',
         'For international visitors landing in Chennai, book the airport pickup and Bengaluru onward trip together with the flight details; follow current airport pickup instructions.',
       ],
     },

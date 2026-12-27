@@ -12,7 +12,7 @@ describe('homepage fleet and fares section', () => {
     expect(card('sedan').outstation).toBe('One-way ₹15/km · round trip ₹14/km');
     expect(card('suv').outstation).toBe('One-way ₹22/km · round trip ₹18/km');
     expect(card('crysta').outstation).toContain('round trip: ₹21/km, 250 km/day minimum');
-    expect(card('tempo').outstation).toContain('round trip: ₹24/km');
+    expect(card('tempo').outstation).toContain('round trip: ₹25/km');
     expect(HOME_FLEET_CARDS.map(c => c.local.match(/₹[\d,]+/)![0])).toEqual(['₹2,300', '₹3,300', '₹4,300', '₹7,000']);
   });
 

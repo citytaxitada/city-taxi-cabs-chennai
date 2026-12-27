@@ -29,7 +29,7 @@ const hub: RouteHubContent = {
       points: [
         'Keep hotel check-in and a meal break ahead of optional sightseeing, especially after an international arrival or a long Chennai approach.',
         'Matrimandir visits need the official Auroville visitor arrangements. A cab booking is not an inner-chamber reservation or priority entry.',
-        'Share infant, senior-citizen and luggage needs in advance. Child-seat requests, mobility assistance and accessible vehicle arrangements are subject to confirmation.',
+        'Share infant, senior-citizen and luggage needs in advance. Mobility assistance and accessible vehicle arrangements are subject to confirmation.',
       ],
     },
     {

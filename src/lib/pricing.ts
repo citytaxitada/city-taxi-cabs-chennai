@@ -54,17 +54,18 @@ export const ONEWAY_RATES: Record<FareVehicle, RateRow> = {
   suv:    { perKm: 22, driverBata: 600,  margin: 220, garageBufferKm: 0,  minKmPerDay: 0,   minBillableKm: 130, forceRoundTrip: false },
   // Crysta: 2026 tariff sheet — ₹21/km, 250 km minimum, ₹600/day driver allowance.
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: CRYSTA_TARIFF_2026.outstation.minKmPerDay, forceRoundTrip: false },
-  tempo:  { perKm: 24, driverBata: 1000, margin: 400, garageBufferKm: 10, minKmPerDay: 0,   minBillableKm: 0,   forceRoundTrip: true  },
+  tempo:  { perKm: 25, driverBata: 1000, margin: 400, garageBufferKm: 10, minKmPerDay: 0,   minBillableKm: 0,   forceRoundTrip: true  },
 };
 
 export const ROUNDTRIP_RATES: Record<FareVehicle, RateRow> = {
   sedan:  { perKm: 14, driverBata: 500,  margin: 200, garageBufferKm: 0,  minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv:    { perKm: 18, driverBata: 700,  margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 10, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
-  tempo:  { perKm: 24, driverBata: 1000, margin: 500, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  tempo:  { perKm: 25, driverBata: 1000, margin: 500, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
 };
 
-// ─── Airport transfer slabs (unchanged) ────────────────────────────────────
+// ─── Airport transfer slabs ────────────────────────────────────────────────
+// Crysta and Tempo Traveller ladders: owner-confirmed 2026-12-27.
 export const AIRPORT_SLABS: Record<FareVehicle, { maxKm: number; price: number }[]> = {
   sedan: [
     { maxKm: 15, price: 800 }, { maxKm: 20, price: 1000 },
@@ -80,14 +81,20 @@ export const AIRPORT_SLABS: Record<FareVehicle, { maxKm: number; price: number }
     { maxKm: 55, price: 2500 }, { maxKm: 60, price: 2900 }, { maxKm: 75, price: 3800 },
     { maxKm: 120, price: 5100 },
   ],
-  // Crysta city airport transfer (≤50 km) = 2026 tariff sheet; longer
-  // airport runs keep the existing distance slabs.
+  // First slab is the tariff sheet's city airport transfer figure.
   crysta: [
-    { maxKm: 50, price: CRYSTA_TARIFF_2026.airportTransfer }, { maxKm: 75, price: 3500 }, { maxKm: 120, price: 6300 },
+    { maxKm: 10, price: CRYSTA_TARIFF_2026.airportTransfer }, { maxKm: 15, price: 2500 }, { maxKm: 20, price: 2500 },
+    { maxKm: 25, price: 2900 }, { maxKm: 30, price: 3200 }, { maxKm: 35, price: 3600 },
+    { maxKm: 40, price: 4300 }, { maxKm: 45, price: 4300 }, { maxKm: 50, price: 4700 },
+    { maxKm: 55, price: 4700 }, { maxKm: 60, price: 5400 }, { maxKm: 75, price: 6300 },
+    { maxKm: 120, price: 6300 },
   ],
   tempo: [
-    { maxKm: 35, price: 3500 }, { maxKm: 40, price: 4000 }, { maxKm: 45, price: 4500 },
-    { maxKm: 50, price: 5000 }, { maxKm: 60, price: 5500 }, { maxKm: 120, price: 7700 },
+    { maxKm: 10, price: 3500 }, { maxKm: 15, price: 3500 }, { maxKm: 20, price: 3500 },
+    { maxKm: 25, price: 4000 }, { maxKm: 30, price: 4500 }, { maxKm: 35, price: 4500 },
+    { maxKm: 40, price: 5000 }, { maxKm: 45, price: 5000 }, { maxKm: 50, price: 5600 },
+    { maxKm: 55, price: 5600 }, { maxKm: 60, price: 6200 }, { maxKm: 75, price: 7700 },
+    { maxKm: 120, price: 7700 },
   ],
 };
 

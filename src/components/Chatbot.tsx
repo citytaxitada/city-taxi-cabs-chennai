@@ -102,7 +102,6 @@ const ALL_TOPICS: Topic[] = [
   { label: "Cancellation Policy", query: "What is your cancellation policy for cab bookings?", category: 'faq' },
   { label: "Payment Methods", query: "What payment methods do you accept for cab bookings?", category: 'faq' },
   { label: "Refund Policy", query: "What is your refund policy?", category: 'faq' },
-  { label: "Child Seats", query: "Do you provide child seats or infant carriers?", category: 'faq' },
   { label: "Flight Delay", query: "What if my flight is delayed for airport pickup?", category: 'faq' },
 
   // General
@@ -121,7 +120,7 @@ const CHATBOT_TOPICS_KEY = 'citycabs_chatbot_topics';
 const PRICING_SUMMARY = {
   airport: "₹800 min",
   oneway: "₹15/km",
-  roundtrip: "₹15/km",
+  roundtrip: "₹14/km",
   local: "₹1800"
 };
 

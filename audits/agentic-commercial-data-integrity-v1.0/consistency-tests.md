@@ -1,6 +1,6 @@
 # Canonical Commercial Fact Consistency — test run
 
-Generated: 2026-12-21T18:44:23.243Z
+Generated: 2026-12-27T15:05:52.842Z
 
 BLOCKING checks: 51/51 passed
 REPORTED findings (owner decision required, non-blocking unless STRICT=1): 0

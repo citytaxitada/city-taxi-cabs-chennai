@@ -21,7 +21,7 @@ const rateSummary = (r: typeof ONEWAY_RATES.sedan) => ({
 const TARIFF = {
   oneWay: {
     formula:
-      "billableKm × per-km + driver bata + operational charges. Sedan/SUV/Crysta: minimum 130 km billable. Tempo one-way is priced as round-trip (distance × 2 + 10 km total garage).",
+      "billableKm × per-km + driver bata + operational charges. Sedan/SUV: minimum 130 km billable; Innova Crysta: minimum 250 km billable. Tempo Traveller is round trip only — a one-way request is priced as round-trip (distance × 2 + 10 km total garage).",
     sedan: rateSummary(ONEWAY_RATES.sedan),
     suv: rateSummary(ONEWAY_RATES.suv),
     crysta: rateSummary(ONEWAY_RATES.crysta),

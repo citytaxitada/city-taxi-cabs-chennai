@@ -111,7 +111,7 @@ const outstationOnewayPricing: {
     vehicle: "Tempo Traveller (12 Seater)",
     baseKm: "Round-Trip Only",
     basePrice: "Auto Round-Trip",
-    extraKm: "₹24/km",
+    extraKm: `${inr(ONEWAY_RATES.tempo.perKm)}/km`,
     driverBata: `${inr(ONEWAY_RATES.tempo.driverBata)}/day`,
     margin: inr(ONEWAY_RATES.tempo.margin),
     pax: "12",
@@ -150,7 +150,7 @@ const outstationRoundtripPricing = [
   {
     vehicle: "Tempo Traveller (12 Seater)",
     baseKmDay: `${ROUNDTRIP_RATES.tempo.minKmPerDay} km/day`,
-    perKm: "₹24/km",
+    perKm: `${inr(ROUNDTRIP_RATES.tempo.perKm)}/km`,
     driverBata: `${inr(ROUNDTRIP_RATES.tempo.driverBata)}/day`,
     margin: inr(ROUNDTRIP_RATES.tempo.margin),
     garage: `${ROUNDTRIP_RATES.tempo.garageBufferKm} km`,
@@ -270,7 +270,7 @@ const popularRoutesPricing = routeDistances.map((r) => {
     if (p) return inr(p.fare);
     // On a pinned corridor, never publish an engine guess beside owner fares.
     if (r.pinRouteId) return null;
-    // Owner-confirmed one-way fares (Madurai Sedan/SUV, Vellore Sedan) win over the per-km estimate.
+    // Owner-confirmed one-way fares (Madurai Sedan/SUV, Vellore Sedan/SUV) win over the per-km estimate.
     const owner = pinnedFareFor(r.from, r.to, v, "outstation_oneway");
     if (owner) return inr(owner.total);
     return inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: v, distanceKm: r.km }).total);
@@ -291,7 +291,7 @@ const popularRoutesPricing = routeDistances.map((r) => {
     /** Owner fare that covers only some vehicles or is not all-inclusive. */
     ownerBadge: ownerSedan
       ? ownerSedan.allInclusive
-        ? "Sedan fare all-inclusive · other vehicles estimated, toll & permit extra"
+        ? "Sedan & SUV fare all-inclusive · other vehicles estimated, toll & permit extra"
         : "Owner-confirmed Sedan & SUV fare · tolls extra"
       : null,
   };
@@ -318,7 +318,7 @@ const Tariff = () => {
     },
     {
       q: "What is the Chennai Airport taxi fare?",
-      a: `Local Chennai Airport (MAA) transfers are slab-priced by distance: sedan from ${airportMin} (up to ${AIRPORT_SLABS.sedan[0].maxKm} km), SUV from ${inr(AIRPORT_SLABS.suv[0].price)}, Innova Crysta ${inr(CRYSTA_TARIFF_2026.airportTransfer)}, Toyota Hycross ${inr(HYCROSS_TARIFF_2026.airportTransfer)}.`,
+      a: `Local Chennai Airport (MAA) transfers are slab-priced by distance: sedan from ${airportMin} (up to ${AIRPORT_SLABS.sedan[0].maxKm} km), SUV from ${inr(AIRPORT_SLABS.suv[0].price)}, Innova Crysta from ${inr(CRYSTA_TARIFF_2026.airportTransfer)} (up to 20 km), Toyota Hycross ${inr(HYCROSS_TARIFF_2026.airportTransfer)}, Tempo Traveller from ${inr(AIRPORT_SLABS.tempo[0].price)} (up to 20 km).`,
       href: "#airport-transfer", link: "See airport slabs",
     },
     {
@@ -358,7 +358,7 @@ const Tariff = () => {
     {
       question: "How much does a cab from Chennai Airport to city cost?",
       answer:
-        `Chennai Airport sedan transfer starts at ${airportMin} (0-${AIRPORT_SLABS.sedan[0].maxKm} km). SUV starts at ${inr(AIRPORT_SLABS.suv[0].price)}. Innova Crysta city airport transfer is ${inr(CRYSTA_TARIFF_2026.airportTransfer)} and Toyota Hycross ${inr(HYCROSS_TARIFF_2026.airportTransfer)}. There is no night surcharge.`,
+        `Chennai Airport sedan transfer starts at ${airportMin} (0-${AIRPORT_SLABS.sedan[0].maxKm} km). SUV starts at ${inr(AIRPORT_SLABS.suv[0].price)}. Innova Crysta airport transfer starts at ${inr(CRYSTA_TARIFF_2026.airportTransfer)} (up to 20 km) and rises by distance to ${inr(AIRPORT_SLABS.crysta[AIRPORT_SLABS.crysta.length - 1].price)} (75–120 km); Toyota Hycross is ${inr(HYCROSS_TARIFF_2026.airportTransfer)}; Tempo Traveller starts at ${inr(AIRPORT_SLABS.tempo[0].price)} (up to 20 km). There is no night surcharge.`,
     },
     {
       question: "How much is a full-day local car rental in Chennai?",
@@ -381,7 +381,7 @@ const Tariff = () => {
     {
       question: "Are toll charges included in the cab fare?",
       answer:
-        "For standard per-km trips, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey. Owner-published all-inclusive routes — Chennai ↔ Pondicherry, Tada, Sri City and Bangalore — already include toll, permit, GST, parking and driver bata in the quoted fare.",
+        "For standard per-km trips, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey. Owner-published all-inclusive routes — Chennai ↔ Pondicherry, Tada, Sri City, Bangalore and Rameswaram (Sedan / SUV), and Chennai Airport or Chennai city → Vellore (Sedan / SUV, one-way) — already include toll, permit, GST, parking and driver bata in the quoted fare.",
     },
     {
       question: "What is the driver bata (allowance) for outstation trips?",
@@ -396,12 +396,7 @@ const Tariff = () => {
     {
       question: "What payment methods do you accept?",
       answer:
-        "We accept Cash, UPI (Google Pay, PhonePe, Paytm), Credit/Debit cards, International cards, AMEX, and digital wallets. A 3.5% payment gateway charge applies for card payments.",
-    },
-    {
-      question: "Do you provide baby seats or child safety seats?",
-      answer:
-        "Yes! Child safety seats and infant carriers are available on request at no extra charge. Please mention your requirement while booking to ensure availability.",
+        "We accept Cash, UPI (Google Pay, PhonePe, Paytm), Credit/Debit cards, International cards, AMEX, and digital wallets. A 4% processing fee applies to card payments; UPI and cash carry no fee.",
     },
     {
       question: "What is the cancellation policy for cab bookings?",
@@ -411,7 +406,7 @@ const Tariff = () => {
     {
       question: "Can I book a round trip cab for multiple days?",
       answer:
-        `Yes! Multi-day round trips are charged at ${inr(ROUNDTRIP_RATES.sedan.perKm)}/km Sedan, ${inr(ROUNDTRIP_RATES.suv.perKm)}/km SUV, ${inr(ROUNDTRIP_RATES.crysta.perKm)}/km Premium SUV, ${inr(ROUNDTRIP_RATES.tempo.perKm)}/km Tempo — 250 km/day minimum. Driver allowance is additional.`,
+        `Yes! Multi-day round trips are charged at ${inr(ROUNDTRIP_RATES.sedan.perKm)}/km Sedan, ${inr(ROUNDTRIP_RATES.suv.perKm)}/km SUV, ${inr(ROUNDTRIP_RATES.crysta.perKm)}/km Premium SUV, ${inr(ROUNDTRIP_RATES.tempo.perKm)}/km Tempo Traveller — 250 km/day minimum — and ${inr(HYCROSS_TARIFF_2026.outstation.perKm)}/km Toyota Hycross with a ${HYCROSS_TARIFF_2026.outstation.minKmPerDay} km/day minimum. Driver allowance is additional.`,
     },
     {
       question: "What vehicles are available for outstation trips?",
@@ -433,16 +428,17 @@ const Tariff = () => {
       answer:
         (() => {
           const u = routeFare("Tirupati", "suv", 160);
-          return `Chennai to Tirupati (160 km, about 3 hrs): the published SUV (Ertiga/Carens) one-way fare is ${u}; toll, AP permit and driver bata are extra at actuals. Sedan and Innova Crysta fares are confirmed at booking. Chennai Airport → Tirupati is a separate all-inclusive transfer (sedan ${inr(3500)}). Same-day return packages available.`;
+          const sd = routeFare("Tirupati", "sedan", 160);
+          return `Chennai to Tirupati (160 km, about 3 hrs): the owner-confirmed one-way fare from Chennai city is ${sd} for a Sedan and ${u} for an SUV (Ertiga/Carens); toll, AP permit and driver bata follow the quotation. The Innova Crysta fare is confirmed at booking. Chennai Airport → Tirupati is a separate all-inclusive transfer (sedan ${inr(3500)}). Same-day return packages available.`;
         })(),
     },
     {
       question: "What is the Innova Crysta rental tariff in Chennai?",
-      answer: `Innova Crysta 2026: Chennai Airport transfer ${inr(CRYSTA_TARIFF_2026.airportTransfer)}; city packages ${CRYSTA_TARIFF_2026.packages.map((p) => `${p.hours} hr/${p.km} km ${inr(p.price)}`).join(", ")}; outstation ${inr(CRYSTA_TARIFF_2026.outstation.perKm)}/km with a ${CRYSTA_TARIFF_2026.outstation.minKmPerDay} km/day minimum and ${inr(CRYSTA_TARIFF_2026.outstation.driverBataPerDay)}/day driver allowance.`,
+      answer: `Innova Crysta 2027: Chennai Airport transfer from ${inr(CRYSTA_TARIFF_2026.airportTransfer)} (up to 20 km, by distance slab); city packages ${CRYSTA_TARIFF_2026.packages.map((p) => `${p.hours} hr/${p.km} km ${inr(p.price)}`).join(", ")}; outstation ${inr(CRYSTA_TARIFF_2026.outstation.perKm)}/km with a ${CRYSTA_TARIFF_2026.outstation.minKmPerDay} km/day minimum and ${inr(CRYSTA_TARIFF_2026.outstation.driverBataPerDay)}/day driver allowance.`,
     },
     {
       question: "What is the Toyota Hycross rental tariff in Chennai?",
-      answer: `Toyota Hycross 2026: Chennai Airport transfer ${inr(HYCROSS_TARIFF_2026.airportTransfer)}; city packages ${HYCROSS_TARIFF_2026.packages.map((p) => `${p.hours} hr/${p.km} km ${inr(p.price)}`).join(", ")}; outstation ${inr(HYCROSS_TARIFF_2026.outstation.perKm)}/km with a ${HYCROSS_TARIFF_2026.outstation.minKmPerDay} km/day minimum and ${inr(HYCROSS_TARIFF_2026.outstation.driverBataPerDay)}/day driver allowance.`,
+      answer: `Toyota Hycross 2027: Chennai Airport transfer ${inr(HYCROSS_TARIFF_2026.airportTransfer)}; city packages ${HYCROSS_TARIFF_2026.packages.map((p) => `${p.hours} hr/${p.km} km ${inr(p.price)}`).join(", ")}; outstation ${inr(HYCROSS_TARIFF_2026.outstation.perKm)}/km with a ${HYCROSS_TARIFF_2026.outstation.minKmPerDay} km/day minimum and ${inr(HYCROSS_TARIFF_2026.outstation.driverBataPerDay)}/day driver allowance.`,
     },
     {
       question: "Is this the government taxi tariff for Chennai?",
@@ -683,7 +679,7 @@ const Tariff = () => {
   const seo = {
     title: TARIFF_HERO.title,
     description: TARIFF_HERO.description,
-    keywords: "Chennai taxi fare, taxi fare per km Chennai, Chennai cab tariff 2026, Innova Crysta tariff, Hycross tariff, outstation taxi rates, Chennai airport taxi price, cab fare Chennai, drop taxi rate Chennai, drop taxi service, one way cab booking fare, drop cab service from Chennai airport, pre-book taxi India, Innova Crysta Chennai",
+    keywords: "Chennai taxi fare, taxi fare per km Chennai, Chennai cab tariff 2027, Chennai taxi rate card 2027, Innova Crysta tariff, Hycross tariff, outstation taxi rates, Chennai airport taxi price, cab fare Chennai, drop taxi rate Chennai, drop taxi service, one way cab booking fare, drop cab service from Chennai airport, pre-book taxi India, Innova Crysta Chennai",
   };
 
   return (
@@ -751,13 +747,13 @@ const Tariff = () => {
                   <p className="text-sm text-muted-foreground">(Crysta)&nbsp;(Round-Trip)</p>
                 </div>
                 <div className="p-3 bg-primary/5 rounded-lg">
-                  <p className="text-2xl font-bold text-primary">₹24/km</p>
+                  <p className="text-2xl font-bold text-primary">{inr(ROUNDTRIP_RATES.tempo.perKm)}/km</p>
                   <p className="text-sm text-muted-foreground">Tempo (Round-Trip)</p>
                 </div>
               </div>
               <p className="text-xs text-center text-muted-foreground mt-4">
                 <Clock className="inline h-3 w-3 mr-1" />
-                Rates live-synced with booking engine · {new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
+                Rates synced with the booking engine · revised {new Date(`${SITE_CONTENT_REVISED}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
               </p>
             </div>
           </div>
@@ -806,7 +802,7 @@ const Tariff = () => {
         <div className="container px-4 pt-6">
           <SocialShare
             url="https://cabschennai.in/tariff"
-            title="Chennai Cab Tariff 2026 | City Cabs Chennai"
+            title="2027 Chennai Taxi Cab Tariff & Rate Card | City Cabs Chennai"
             description={`Sedan ${inr(ONEWAY_RATES.sedan.perKm)}/km, SUV ${inr(ONEWAY_RATES.suv.perKm)}/km, Premium SUV ${inr(ONEWAY_RATES.crysta.perKm)}/km. Transparent pricing.`}
           />
         </div>
@@ -1053,7 +1049,7 @@ const Tariff = () => {
                   ))}
                 </div>
                 <div className="mt-4 p-4 bg-muted/50 rounded-lg text-sm space-y-2" role="note">
-                  <p><strong>How the package progresses:</strong> {LOCAL_PROGRESSION_TEXT} {LOCAL_BOOKING_FORM_NOTE} Tempo Traveller trips beyond the published packages are quoted by our live agent.</p>
+                  <p><strong>How the package progresses:</strong> {LOCAL_PROGRESSION_TEXT} {LOCAL_BOOKING_FORM_NOTE} Tempo Traveller bookings over 8 hours are strictly billed as the 12 hr / 120 km package; only trips beyond 12 hr / 120 km are quoted by our live agent.</p>
                   <p><strong>Innova Crysta local package:</strong> {inr(LOCAL_PACKAGE_ROWS.find((r) => r.id === "crysta-15h")!.price)} for 15 hours / 150 km (Premium SUV, up to {LOCAL_CAPACITY.crysta} passengers excluding the driver) — not a 12 hours / 120 km package.</p>
                   <p><strong>Driver bata:</strong> not charged on local packages.</p>
                   <p><strong>Airport pickup, parking and entry charges:</strong> airport pickup or access charges, parking (for example at shopping malls or Marina Beach) and tourist-spot entry fees are additional at actual cost where they apply. They depend on the location and are not included in the package price.</p>
@@ -1084,7 +1080,7 @@ const Tariff = () => {
                     </TableBody>
                   </Table>
                 </div>
-                <p className="text-sm text-muted-foreground mt-2">Tempo Traveller bookings over 8 hours, including 9, 10 and 11 hours, are billed as the 12 hr / 120 km package at ₹10,500. Beyond 12 hr / 120 km requires a custom quotation. Innova Crysta and Toyota Hycross packages are listed separately below.</p>
+                <p className="text-sm text-muted-foreground mt-2">Tempo Traveller bookings over 8 hours, including 9, 10 and 11 hours, are strictly billed as the 12 hr / 120 km package at ₹10,500. Beyond 12 hr / 120 km requires a custom quotation. Innova Crysta and Toyota Hycross packages are listed separately below.</p>
               </section>
 
               <section aria-labelledby="local-sightseeing">
@@ -1101,17 +1097,17 @@ const Tariff = () => {
             </CardContent>
           </Card>
 
-          {/* Crysta + Hycross 2026 — from src/data/premiumVehicleTariff2026.ts */}
+          {/* Crysta + Hycross — from src/data/premiumVehicleTariff2026.ts */}
           <Card className="mb-8" id="premium-tariff">
             <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
               <CardTitle className="flex items-center gap-2">
                 <Car className="h-6 w-6 text-primary" />
-                Innova Crysta &amp; Toyota Hycross Tariff 2026
+                Innova Crysta &amp; Toyota Hycross Tariff 2027
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6 space-y-6">
               <p className="text-muted-foreground">
-                Innova Crysta rents at {inr(CRYSTA_TARIFF_2026.outstation.perKm)}/km and Toyota Hycross at {inr(HYCROSS_TARIFF_2026.outstation.perKm)}/km for outstation trips; city airport transfers are {inr(CRYSTA_TARIFF_2026.airportTransfer)} (Crysta) and {inr(HYCROSS_TARIFF_2026.airportTransfer)} (Hycross). Hourly city packages for both are listed below.
+                Innova Crysta rents at {inr(CRYSTA_TARIFF_2026.outstation.perKm)}/km and Toyota Hycross at {inr(HYCROSS_TARIFF_2026.outstation.perKm)}/km for outstation trips; city airport transfers start at {inr(CRYSTA_TARIFF_2026.airportTransfer)} (Crysta, up to 20 km — see the airport table above) and {inr(HYCROSS_TARIFF_2026.airportTransfer)} (Hycross). Hourly city packages for both are listed below.
               </p>
               <div className="grid md:grid-cols-2 gap-6">
                 {PREMIUM_TARIFFS.map((t) => (
@@ -1119,7 +1115,7 @@ const Tariff = () => {
                     <h3 className="font-semibold text-lg mb-2">{t.name} <span className="text-sm text-muted-foreground">({t.seats})</span></h3>
                     <Table aria-label={`${t.name} tariff`}>
                       <TableBody>
-                        <TableRow><TableCell>Chennai Airport transfer</TableCell><TableCell className="text-primary font-semibold">{inr(t.airportTransfer)}</TableCell></TableRow>
+                        <TableRow><TableCell>Chennai Airport transfer</TableCell><TableCell className="text-primary font-semibold">{t.id === "crysta" ? `From ${inr(t.airportTransfer)} (up to 20 km)` : inr(t.airportTransfer)}</TableCell></TableRow>
                         {t.packages.map((p) => (
                           <TableRow key={p.key}><TableCell>{p.hours} hours / {p.km} km</TableCell><TableCell className="text-primary font-semibold">{inr(p.price)}</TableCell></TableRow>
                         ))}
@@ -1284,7 +1280,7 @@ const Tariff = () => {
                   <h3 className="font-semibold text-lg mb-2">SUV</h3>
                   <p className="text-sm text-muted-foreground mb-3 text-justify">Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga</p>
                   <ul className="text-sm space-y-1 text-left">
-                    <li>✓ 5 passengers</li>
+                    <li>✓ 6+1 and 7+1, subject to availability</li>
                     <li>✓ 4 large bags</li>
                     <li>✓ Extra legroom</li>
                     <li>✓ Premium comfort</li>
@@ -1302,7 +1298,7 @@ const Tariff = () => {
                     <li>✓ Group travel</li>
                     <li>✓ Weddings, events</li>
                   </ul>
-                  <p className="mt-4 text-xl font-bold text-primary">From ₹24/km</p>
+                  <p className="mt-4 text-xl font-bold text-primary">{inr(ROUNDTRIP_RATES.tempo.perKm)}/km · round trip only</p>
                 </div>
               </div>
             </CardContent>
@@ -1320,7 +1316,7 @@ const Tariff = () => {
                   <span>
                     Per-km and estimated fares are base rates — toll, parking, interstate permit (₹500-1,500), and
                     hill station fees are additional. Routes published as all-inclusive (Pondicherry, Tada, Sri City,
-                    Bangalore, airport pilgrim transfers) already include toll, permit, GST, parking and driver bata.
+                    Bangalore, Rameswaram, Chennai Airport or city → Vellore for Sedan / SUV, and airport pilgrim transfers) already include toll, permit, GST, parking and driver bata.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -1329,7 +1325,7 @@ const Tariff = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>One-way minimum: 130 km billing. Round trip minimum: 250 km/day.</span>
+                  <span>One-way minimum: 130 km billing (Innova Crysta {CRYSTA_TARIFF_2026.outstation.minKmPerDay} km). Round trip minimum: 250 km/day (Toyota Hycross {HYCROSS_TARIFF_2026.outstation.minKmPerDay} km/day). Tempo Traveller is round trip only.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
@@ -1337,7 +1333,7 @@ const Tariff = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>Payment: Cash, UPI, Cards (3.5% gateway fee), Digital wallets accepted.</span>
+                  <span>Payment: Cash, UPI, Cards (4% processing fee; none on UPI or cash), Digital wallets accepted.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
@@ -1357,7 +1353,17 @@ const Tariff = () => {
             </CardHeader>
             <CardContent className="p-6 space-y-4">
               <p className="text-muted-foreground text-justify">{RATE_CARD_2027.summary} Every figure matches this page and the booking quote.</p>
-              <p className="text-sm rounded-lg border p-3 bg-muted/40" role="note"><strong>Please note:</strong> {RATE_CARD_2027.notice}</p>
+              <div className="text-sm rounded-lg border p-4 bg-muted/40 space-y-2" role="note" id="fare-disclaimer" data-testid="fare-disclaimer">
+                <p className="font-semibold text-foreground">Important fare disclaimer</p>
+                <p className="text-justify">{RATE_CARD_2027.disclaimer}</p>
+                <p className="text-justify"><strong>Regulatory context:</strong> {RATE_CARD_2027.regulatory}</p>
+                <p><strong>Official government references:</strong></p>
+                <ul className="list-disc pl-5 space-y-1">
+                  {RATE_CARD_2027.references.map((r) => (
+                    <li key={r.href}><a href={r.href} target="_blank" rel="noopener noreferrer" className="text-primary underline">{r.label}</a></li>
+                  ))}
+                </ul>
+              </div>
               <Button asChild className="min-h-[48px]">
                 <a href={RATE_CARD_2027.href} download={RATE_CARD_2027.fileName} data-testid="rate-card-download" onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "rate_card_pdf" })}>
                   {RATE_CARD_2027.linkLabel}

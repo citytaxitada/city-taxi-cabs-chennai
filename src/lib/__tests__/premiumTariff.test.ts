@@ -10,7 +10,7 @@ describe("Crysta / Hycross 2026 canonical tariff", () => {
     expect(ROUNDTRIP_RATES.crysta.perKm).toBe(21);
     expect(ROUNDTRIP_RATES.crysta.driverBata).toBe(600);
     expect(ROUNDTRIP_RATES.crysta.minKmPerDay).toBe(250);
-    expect(AIRPORT_SLABS.crysta[0]).toEqual({ maxKm: 50, price: 2500 });
+    expect(AIRPORT_SLABS.crysta[0]).toEqual({ maxKm: 10, price: 2500 });
   });
   it("Crysta packages come only from the sheet", () => {
     for (const p of CRYSTA_TARIFF_2026.packages) {

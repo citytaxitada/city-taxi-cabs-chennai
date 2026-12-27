@@ -1,5 +1,5 @@
 # src/data rules
-- Forward-only or vehicle-limited owner fares (MAA → Sriperumbudur, Chennai → Madurai, Chennai → Vellore Sedan) live in src/data/ownerDirectionalFares.ts, each with its own allInclusive flag, and reach quotes through pinnedFareFor and canonical facts through deriveFare; locality title/description overrides live in src/data/localityMeta.ts — why: these are not route-wide all-inclusive pins and must not enter PUBLISHED_PINS or diverge between React and prerender.
+- Forward-only or vehicle-limited owner fares (MAA → Sriperumbudur, Chennai → Madurai, Chennai Airport or city → Vellore Sedan/SUV) live in src/data/ownerDirectionalFares.ts, each with its own allInclusive flag, and reach quotes through pinnedFareFor and canonical facts through deriveFare; locality title/description overrides live in src/data/localityMeta.ts — why: these are not route-wide all-inclusive pins and must not enter PUBLISHED_PINS or diverge between React and prerender.
 
 - Ekam transfer fares/matching live in ekamFacts.ts, mirrored in functions/_shared/ekam.ts and tested; keep campus numbers source-qualified and gate distances unpublished — why: official numbering conflicts and fixed fares must not drift or alter other routes.
 

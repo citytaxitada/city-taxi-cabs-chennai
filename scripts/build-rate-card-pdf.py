@@ -43,19 +43,22 @@ def table(head, rows, cls=""):
 
 P = lambda n: f'<b class="p">{inr(n)}</b>'
 Q = '<span class="q">Quote on request</span>'
+RC = d["rateCard"]
+REFS = " · ".join(f'<a href="{r["href"]}">{r["label"]}</a>' for r in RC["references"])
 A, L, C, H, OW, RT, F = d["airport"], d["local"], d["crysta"], d["hycross"], d["oneWay"], d["roundTrip"], d["fleet"]
 
-airport = table(["Vehicle category", "Starting fare", "Distance basis", "Booking capacity"], [
- ["Sedan", P(A["sedan"][0]["price"]), f'Up to {A["sedan"][0]["maxKm"]} km; distance slabs apply beyond', "4 passengers"],
- ["SUV / MPV", P(A["suv"][0]["price"]), "Up to 15 km; distance slabs apply beyond", "6 passengers (6+1 / 7+1)"],
- ["Toyota Innova Crysta", P(C["airportTransfer"]), f'Chennai city airport transfer, up to {A["crysta"][0]["maxKm"]} km', "6+1 standard; 7+1 subject to availability"],
- ["Toyota Innova Hycross", P(H["airportTransfer"]), "Chennai city airport transfer; final fare by written quotation", "6+1 / 7+1, subject to availability"],
- ["Tempo Traveller", P(A["tempo"][0]["price"]), f'Up to {A["tempo"][0]["maxKm"]} km; longer runs follow distance slabs', "12+1 standard; 18 / 21 / 24 on demand"],
-], "t")
+def slab(v, km):
+    return next((x["price"] for x in A[v] if km <= x["maxKm"]), A[v][-1]["price"])
+VS = ("sedan", "suv", "crysta", "tempo")
+BANDS = sorted({x["maxKm"] for v in VS for x in A[v]})
+# A band priced the same as the next one for every vehicle is folded into it.
+BANDS = [km for i, km in enumerate(BANDS) if i == len(BANDS) - 1 or any(slab(v, km) != slab(v, BANDS[i + 1]) for v in VS)]
+airport = table(["Distance", "Sedan", "SUV / MPV", "Innova Crysta", "Tempo Traveller (12 seats)"], [
+ [f"Up to {km} km", P(slab("sedan", km)), P(slab("suv", km)), P(slab("crysta", km)), P(slab("tempo", km))] for km in BANDS], "t c k")
 
 local = table(["Package", "Sedan", "SUV / MPV", "Tempo Traveller"], [
  [k.replace("hr-", " hr / ").replace("km", " km"), P(v["sedan"]), P(v["suv"]), P(v["tempo"]) if v.get("tempo") else Q]
- for k, v in L.items()], "t c")
+ for k, v in L.items()], "t c k")
 
 pk = lambda t: table(["Package", "Price"], [[f'{p["hours"]} hr / {p["km"]} km', P(p["price"])] for p in t["packages"]], "t c")
 
@@ -64,7 +67,7 @@ outstation = table(["Vehicle category", "Per-km rate", "Minimum billing", "Drive
  ["SUV / MPV", f'{P(OW["suv"]["perKm"])}/km one-way<br>{P(RT["suv"]["perKm"])}/km round trip', f'{OW["suv"]["minBillableKm"]} km one-way<br>{RT["suv"]["minKmPerDay"]} km/day round trip', f'{inr(OW["suv"]["driverBata"])} / day one-way<br>{inr(RT["suv"]["driverBata"])} / day round trip'],
  ["Toyota Innova Crysta", f'{P(C["outstation"]["perKm"])}/km', f'Round trip only; {C["outstation"]["minKmPerDay"]} km/day', f'{inr(C["outstation"]["driverBataPerDay"])} / day'],
  ["Toyota Innova Hycross", f'{P(H["outstation"]["perKm"])}/km', f'Round trip only; {H["outstation"]["minKmPerDay"]} km/day', f'{inr(H["outstation"]["driverBataPerDay"])} / day'],
- ["Tempo Traveller", f'{P(RT["tempo"]["perKm"])}/km', f'Billed as round trip; {RT["tempo"]["minKmPerDay"]} km/day', f'{inr(RT["tempo"]["driverBata"])} / day'],
+ ["Tempo Traveller (12 seats)", f'{P(RT["tempo"]["perKm"])}/km', f'Round trip only; {RT["tempo"]["minKmPerDay"]} km/day', f'{inr(RT["tempo"]["driverBata"])} / day'],
 ], "t")
 
 fleet = table(["Category", "Representative models", "Booking capacity"], [
@@ -96,10 +99,11 @@ def page(n, sub, body):
 p1 = f'''<div class="title"><h1>2027 City Cabs Chennai Private Taxi Tariff &amp; Rate Card</h1>
 <p class="tl">{TAG}</p><p class="st">Chennai Airport transfers · Local hourly car rental · Outstation one-way and round trips · Chennai, Tamil Nadu</p></div>
 <div class="notice"><b>Private operator rate card.</b> This is City Cabs Chennai's own published tariff for pre-booked private cabs in Chennai, Tamil Nadu. It is not a government-approved or government-notified taxi fare list.</div>
-<h2>Chennai Airport (MAA) transfer rates</h2>{airport}
+<h2>Chennai Airport (MAA) transfer rates — by distance</h2>{airport}
+<p class="fine">Toyota Innova Hycross airport transfer: {inr(H["airportTransfer"])}; final fare by written quotation.</p>
 <div class="note"><h3>Airport transfer notes</h3><p>Domestic arrivals include up to 30 minutes of complimentary waiting and international arrivals up to 60 minutes, measured from landing when flight details are shared at booking. Airport access, pickup parking, tolls or other applicable charges are disclosed in the quotation. Flights are monitored for pre-booked pickups, and the meeting point is shared before arrival.</p></div>
 <h2>Local hourly rental packages — Sedan, SUV / MPV and Tempo Traveller</h2>{local}
-<p class="fine">Tempo Traveller bookings over 8 hours (including 9, 10 and 11 hours) are billed as the 12 hr / 120 km package at ₹10,500. Beyond 12 hr / 120 km requires a custom quotation.</p>
+<p class="fine">Tempo Traveller bookings over 8 hours (including 9, 10 and 11 hours) are strictly billed as the 12 hr / 120 km package at ₹10,500. Beyond 12 hr / 120 km requires a custom quotation.</p>
 {cta("Book a cab", "Advance reservations")}'''
 
 p2 = f'''<div class="two"><div><h2>Toyota Innova Crysta — local packages</h2>{pk(C)}<p class="fine">6+1 standard; 7+1 subject to availability.</p></div>
@@ -113,12 +117,9 @@ p2 = f'''<div class="two"><div><h2>Toyota Innova Crysta — local packages</h2>{
 p3 = f'''<h2>Fleet categories and booking capacity</h2>{fleet}
 <h2>Optional services and additional charges</h2>{vas}
 <div class="note warn"><h3>Important fare disclaimer</h3>
-<p><b>Private rate card.</b> This document is the independently published commercial tariff of City Cabs Chennai, Chennai, Tamil Nadu. It is not a Government of Tamil Nadu gazette notification, a government-approved fare schedule or a statutory fare order. Fares may be revised; the fare for a trip is the one confirmed in the written quotation before travel, together with the vehicle category, inclusions and any applicable extras.</p>
-<p><b>Regulatory context.</b> Government fare notifications in Tamil Nadu such as G.O. Ms. No. 366 (27 October 2026) concern autorickshaw meter fares; they are not a universal car taxi tariff. Under Rule 169-A of the Tamil Nadu Motor Vehicles Rules, 1989, tourist motor cab and tourist maxi cab permits covered by the Rule are subject to applicable RTA-fixed fare conditions. Applicability depends on the vehicle's permit classification.</p>
-<p class="links"><b>Official government references:</b>
-<a href="https://www.indiacode.nic.in/handle/123456789/1798">Motor Vehicles Act, 1988 — India Code</a> ·
-<a href="https://tnsta.gov.in/">Tamil Nadu State Transport Authority — Motor Vehicles Rules, 1989 and fare notifications</a> ·
-<a href="https://parivahan.gov.in/">Parivahan Sewa — vehicle and permit verification</a></p></div>
+<p><b>Private rate card.</b> {RC["disclaimer"]}</p>
+<p><b>Regulatory context.</b> {RC["regulatory"]}</p>
+<p class="links"><b>Official government references:</b> {REFS}</p></div>
 {cta("Booking desk", MAIL)}
 <div class="ty"><div class="ty1">Thank You for Choosing City Cabs Chennai</div><div class="ty2">{TAG}</div></div>'''
 
@@ -142,6 +143,7 @@ table{width:100%;border-collapse:collapse;border:.3mm solid #dbe3ee}
 th{background:#1e3a5f;color:#fff;font-size:7.5pt;text-transform:uppercase;letter-spacing:.3pt;text-align:left;padding:1.7mm 2.6mm;font-weight:700}
 td{padding:1.55mm 2.6mm;border-top:.25mm solid #e5eaf1;vertical-align:middle}tbody tr:nth-child(even) td{background:#f6f9fd}
 td:first-child{font-weight:700;color:#111827}.c td:not(:first-child),.c th:not(:first-child){text-align:center}
+.k td{padding:.8mm 2.6mm;font-size:8.3pt}.k th{padding:1.2mm 2.6mm}
 .p{color:#1a56c4;font-weight:800;white-space:nowrap}.q{color:#64748b;font-style:italic;font-size:8pt}
 .note{border:.3mm solid #dbe3ee;border-left:1.1mm solid #4285F4;background:#f8fafd;border-radius:1.6mm;padding:2.3mm 3.5mm}
 .note h3{font-size:8.8pt;color:#1e3a5f;margin-bottom:.8mm}.note p{text-align:justify}.note p+p{margin-top:1.4mm}

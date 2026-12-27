@@ -16,7 +16,7 @@ export const CAB_BOOKING_TARIFF: TariffRow[] = [
   { service: "Outstation One-Way (Drop Taxi)", vehicle: "Sedan", fare: "From ₹15/km", note: "Pay for the one-way distance only" },
   { service: "Outstation One-Way (Drop Taxi)", vehicle: "SUV", fare: "₹22/km", note: "One-way drop with room for family luggage" },
   { service: "Outstation", vehicle: "Toyota Innova Crysta (6+1)", fare: "₹21/km", note: "Round trip only" },
-  { service: "Outstation", vehicle: "Tempo Traveller (12+1)", fare: "₹24/km", note: "Round trip only" },
+  { service: "Outstation", vehicle: "Tempo Traveller (12+1)", fare: "₹25/km", note: "Round trip only" },
 ];
 
 export const CAB_BOOKING_STORIES: Story[] = [
@@ -56,7 +56,7 @@ export const CAB_BOOKING_FAQS: Faq[] = [
   { q: "How do I book a cab in Chennai online?", a: "Use the booking form on cabschennai.in, call +91 8428297982 or send a WhatsApp message. You receive a booking confirmation, and driver and vehicle details are shared before pickup." },
   { q: "Is the Chennai airport taxi available at night?", a: "Yes. Pre-booked airport pickups and drops run 24/7, including late-night international arrivals at T2. Share your flight number when you book." },
   { q: "Where is the taxi pickup point at Chennai Airport?", a: "Pickups are from the West Multi-Level Car Park (West MLCP), a short walk from the arrival exits of T1, T2 and T4." },
-  { q: "Can I book an Innova Crysta or Tempo Traveller for a one-way trip?", a: "No. Innova Crysta (₹21/km) and Tempo Traveller (₹24/km) are offered as round trips only. For one-way drops, choose a sedan (from ₹15/km) or an SUV (₹22/km)." },
+  { q: "Can I book an Innova Crysta or Tempo Traveller for a one-way trip?", a: "No. Innova Crysta (₹21/km) and Tempo Traveller (₹25/km) are offered as round trips only. For one-way drops, choose a sedan (from ₹15/km) or an SUV (₹22/km)." },
   { q: "Is a cab suitable for elderly parents or a pregnant passenger?", a: "Yes. You can ask for gentle driving, extra waiting time and rest stops when you book. Full-day packages keep the car with you through long hospital visits." },
   { q: "How much is a full day cab in Chennai?", a: "A sedan local rental is ₹1,300 for 4 hours / 40 km, ₹2,300 for 8 hours / 80 km and ₹2,800 for 10 hours / 100 km." },
 ];

@@ -1060,7 +1060,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'There is no night surcharge for 22:00–06:00 pickups.',
         'Leave 3 hours before international and 2.5 hours before domestic MAA departures.',
         'Request a GST invoice at booking time if you need corporate reimbursement.',
-        'Prefer UPI or cash to skip the 3.5% card gateway fee.',
+        'Prefer UPI or cash to skip the 4% card gateway fee.',
         'Confirm Tempo Traveller (12-seat) at least 4 hours ahead for factory shift batches.',
       ],
     },
@@ -1186,7 +1186,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
           { label: 'SUV (any Chennai drop)', value: '₹2,800' },
           { label: 'Sedan to MAA airport', value: '₹1,800' },
           { label: 'SUV to MAA airport', value: '₹2,800' },
-          { label: 'Card gateway fee', value: '3.5% (waived on UPI / cash)' },
+          { label: 'Card gateway fee', value: '4% (none on UPI / cash)' },
         ],
       },
       {
@@ -1373,7 +1373,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         tips: [
           'Quote your SIPCOT gate number or a nearby landmark — the town has several similar-sounding approach roads.',
           'Check the written quotation for toll and other inclusions; no interstate permit applies.',
-          'Keep UPI ready — it avoids the 3.5% card gateway fee.',
+          'Keep UPI ready — it avoids the 4% card gateway fee.',
         ],
       },
       {
@@ -2072,7 +2072,6 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         tips: [
           'For Chengalamma temple visits, book a round trip with waiting instead of two one-way drops.',
           'Fridays and Amavasya are crowded — start from Chennai before 06:00.',
-          'Child seats can be requested at booking at no extra charge.',
         ],
       },
       {
@@ -2421,7 +2420,7 @@ export const reverseRouteMap: Record<string, ReverseRouteContent> = {
         'Leave 5 hours before international and 4.5 hours before domestic MAA departures.',
         'There is no night surcharge for 22:00–06:00 pickups.',
         'Request a GST invoice at booking for corporate reimbursement (Nellore medical, port, industrial travel).',
-        'Prefer UPI or cash to skip the 3.5% card gateway fee.',
+        'Prefer UPI or cash to skip the 4% card gateway fee.',
       ],
     },
     airportSection: {

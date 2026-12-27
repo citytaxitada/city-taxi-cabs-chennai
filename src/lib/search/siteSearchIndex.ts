@@ -18,7 +18,7 @@ const PAGES: SearchItem[] = [
   P("Chennai Airport Drop Taxi", "/chennai-airport-drop-taxi", "Drop to MAA from anywhere", "airport drop"),
   P("Chennai Airport to Pondicherry", "/chennai-airport-to-pondicherry-taxi", "Airport to Puducherry cab", "pondy puducherry"),
   P("Chennai Airport to Sri City", "/chennai-airport-to-sri-city", "MAA to Sri City transfer", "sricity"),
-  P("Tariff & Local Packages", "/tariff", "Per-km rates and hourly rentals", "price rate fare rental hourly 4hr 8hr package"),
+  P("2027 Tariff & Rate Card", "/tariff", "Per-km rates, airport fares, hourly packages and PDF", "price rate fare rental hourly 4hr 8hr 12hr package tariff 2027 rate card pdf download crysta hycross tempo traveller airport slab local packages"),
   P("All Services", "/services", "Outstation, airport, local, corporate"),
   P("All Routes", "/routes", "Outstation routes from Chennai", "outstation destinations"),
   P("Outstation Taxi", "/outstation-taxi-chennai", "Inter-city trips from Chennai"),

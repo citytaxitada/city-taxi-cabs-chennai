@@ -119,12 +119,12 @@ export function pinnedFareFor(
     const option = rameswaramOption(routeOptionId);
     return { routeId: option.distanceKm === 610 ? "CHENNAI_RAMESWARAM_VIA_MADURAI" : "CHENNAI_RAMESWARAM", total: option[vehicle], distanceKm: option.distanceKm, allInclusive: true };
   }
-  // Owner-confirmed forward-only fares (MAA → Sriperumbudur, Chennai → Madurai, Chennai → Vellore Sedan).
+  // Owner-confirmed forward-only fares (MAA → Sriperumbudur, Chennai → Madurai, Chennai → Vellore Sedan / SUV).
   const directional = ownerDirectionalFare(asText(from), asText(to), st);
   if (directional) {
     const vehicle = normalizeVehicle(vehicleType);
     const total = vehicle === "sedan" ? directional.sedan : vehicle === "suv" ? directional.suv : undefined;
-    // No owner fare for this vehicle (e.g. Vellore SUV) → normal per-km tariff.
+    // No owner fare for this vehicle (e.g. Vellore Crysta) → normal per-km tariff.
     if (!total) return null;
     return { routeId: directional.routeId, total, distanceKm: directional.distanceKm, allInclusive: directional.allInclusive, note: directional.note };
   }

@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { OWNER_DIRECTIONAL_FARES } from "@/data/ownerDirectionalFares";
 import { Helmet } from "react-helmet";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import { MapPin, Phone, Clock, Car, ChevronRight, Navigation } from "lucide-react";
@@ -372,7 +373,11 @@ const LocalityPage = () => {
                           </div>
                           <div className="text-right">
                             <p className="text-lg font-bold text-primary">{route.fare}</p>
-                            <p className="text-xs text-muted-foreground">Sedan</p>
+                            <p className="text-xs text-muted-foreground">
+                              {/^vellore/i.test(route.destination)
+                                ? `Sedan · SUV ₹${OWNER_DIRECTIONAL_FARES.CHENNAI_VELLORE.suv?.toLocaleString("en-IN")} · all charges included`
+                                : "Sedan"}
+                            </p>
                           </div>
                         </div>
                         <div className="flex gap-2">

@@ -70,12 +70,12 @@ const AirportTransfers = () => {
 
   const popularRoutes = [
     { from: "Chennai Airport", to: "Coimbatore", distance: "505 km", time: "8 hrs", price: "₹8,500", published: false },
-    { from: "Chennai Airport", to: "Madurai", distance: "460 km", time: "7 hrs", price: "₹7,800", published: false },
+    { from: "Chennai Airport", to: "Madurai", distance: "460 km", time: "7 hrs", price: "₹8,500", published: false },
     { from: "Chennai Airport", to: "Trichy", distance: "330 km", time: "5 hrs", price: "₹5,600", published: false },
     { from: "Chennai Airport", to: "Pondicherry", distance: "150 km", time: "3 hrs", price: "₹3,200", published: true },
     { from: "Chennai Airport", to: "Tirupati", distance: "160 km", time: "3.5 hrs", price: "₹3,500", published: true },
     { from: "Chennai Airport", to: "Tirumala", distance: "180 km", time: "4 hrs", price: "₹4,200", published: true },
-    { from: "Chennai Airport", to: "Vellore", distance: "145 km", time: "3 hrs", price: "₹2,600", published: false },
+    { from: "Chennai Airport", to: "Vellore", distance: "140 km", time: "3 hrs", price: "₹2,800", published: true },
   ];
 
   const airportFaqs = [
@@ -132,10 +132,6 @@ const AirportTransfers = () => {
       answer: "Yes! We track both domestic and international flights. For international arrivals, we account for immigration and customs clearance time."
     },
     ...INTERNATIONAL_AIRPORT_FAQS,
-    {
-      question: "Do you provide child seats or infant carriers?",
-      answer: "Yes, child safety seats and infant carriers are available on request at no extra charge. Please mention your requirement while booking."
-    },
     {
       question: "How much is a Gummidipoondi to Chennai Airport (MAA) taxi?",
       answer: "Gummidipoondi to MAA is 60 km / about 1 hr 30 min via NH-16 and the Chennai Outer Ring Road. Flat sedan ₹1,800 and SUV ₹2,800; inclusions are confirmed in your quotation. Pre-booked trips are serviced 24/7, with flight monitoring on applicable pre-booked trips for Terminal 1 / Terminal 4 (Domestic) and Terminal 2 (International)."
@@ -607,7 +603,7 @@ const AirportTransfers = () => {
                 </CardHeader>
                 <CardContent className="text-center">
                   <p className="text-3xl font-bold text-primary">₹{AIRPORT_SLABS.tempo[0].price.toLocaleString("en-IN")}</p>
-                  <p className="text-sm text-muted-foreground">up to {AIRPORT_SLABS.tempo[0].maxKm} km</p>
+                  <p className="text-sm text-muted-foreground">up to {AIRPORT_SLABS.tempo[2].maxKm} km</p>
                   <p className="text-sm text-muted-foreground mt-2">Groups & families</p>
                   <Button className="w-full mt-4" asChild>
                     <Link to="/?pickup=Chennai+Airport&vehicle=tempo#booking" rel="nofollow">Book Tempo</Link>

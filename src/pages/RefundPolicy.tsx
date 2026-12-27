@@ -161,7 +161,7 @@ const RefundPolicy = () => {
                 <h2 id="processing-fee" className="text-2xl font-semibold text-foreground mb-4 group">
                   <a href="#processing-fee" className="no-underline hover:underline">Processing Fee</a>
                 </h2>
-                <p>A payment gateway processing fee of 3.5% (for card/UPI payments) is non-refundable and will be deducted from the refund amount.</p>
+                <p>The 4% card processing fee (charged on card payments only; UPI and cash carry no fee) is non-refundable and will be deducted from the refund amount.</p>
               </section>
 
               <section>

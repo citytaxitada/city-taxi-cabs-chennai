@@ -200,7 +200,7 @@ export default function SurchargesManager() {
               Additional Surcharges
             </CardTitle>
             <CardDescription>
-              Manage extra charges for baggage, child seats, tolls, and other services
+              Manage extra charges for baggage, tolls, and other services
             </CardDescription>
           </div>
           <Dialog open={dialogOpen} onOpenChange={(open) => {
@@ -229,7 +229,7 @@ export default function SurchargesManager() {
                     id="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g., Extra Baggage (23kg), Child Seat"
+                    placeholder="e.g., Extra Baggage (23kg), Roof Carrier"
                     required
                   />
                 </div>

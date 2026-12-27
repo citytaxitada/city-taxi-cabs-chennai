@@ -16,7 +16,7 @@ const BUILD_DATE = '2026-04-26';
 const PAGE_LASTMOD: Record<string, string> = {
   '/': '2026-04-26',
   '/services': '2026-04-20',
-  '/tariff': '2026-04-15',
+  '/tariff': '2026-12-27',
   '/about': '2026-03-10',
   '/contact': '2026-04-25',
   '/faq': '2026-04-10',

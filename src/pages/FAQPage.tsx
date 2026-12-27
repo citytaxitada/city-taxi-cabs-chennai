@@ -51,7 +51,7 @@ const faqCategories = [
       },
       {
         question: "What payment methods do you accept for cab bookings?",
-        answer: "We accept multiple convenient payment options including Cash, all major UPI apps (Google Pay, PhonePe, Paytm), Credit/Debit/International/AMEX cards, and all major digital wallets. For card payments processed through the payment gateway, a convenience fee of 3.5% is applicable. You can choose to pay online while booking or pay the driver directly after the trip completion."
+        answer: "We accept multiple convenient payment options including Cash, all major UPI apps (Google Pay, PhonePe, Paytm), Credit/Debit/International/AMEX cards, and all major digital wallets. For card payments processed through the payment gateway, a processing fee of 4% is applicable; UPI and cash carry no fee. You can choose to pay online while booking or pay the driver directly after the trip completion."
       },
       {
         question: "Is there a minimum kilometer charge for one-way drop trips?",
@@ -136,10 +136,6 @@ const faqCategories = [
       {
         question: "Can I book a cab for someone else?",
         answer: "Yes, you can book a cab for friends, family, or colleagues. Simply provide the passenger's name and contact number during booking. The driver will contact the passenger directly for pickup coordination. This is popular for airport pickups for visiting guests."
-      },
-      {
-        question: "Do you provide child seats or car seats?",
-        answer: "Yes, we provide child safety seats on request at no extra charge. Please mention your requirement while booking so we can arrange a vehicle with the appropriate child seat. We have seats suitable for infants, toddlers, and young children."
       }
     ]
   }

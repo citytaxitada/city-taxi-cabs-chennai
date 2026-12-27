@@ -88,6 +88,10 @@ export function renderTariffLocalSummaryHtml(): string {
 <p style="margin:0.75rem 0 0.5rem"><strong>How the package progresses:</strong> ${esc(LOCAL_PROGRESSION_TEXT)} ${esc(LOCAL_BOOKING_FORM_NOTE)}</p>
 <ul style="padding-left:1.25rem;margin:0">${LOCAL_POLICY_DISCLOSURES.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
 <h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">${esc(RATE_CARD_2027.title)}</h3>
-<p style="margin:0 0 0.5rem">${esc(RATE_CARD_2027.summary)} ${esc(RATE_CARD_2027.notice)} <a href="${RATE_CARD_2027.href}">${esc(RATE_CARD_2027.linkLabel)}</a></p>
+<p style="margin:0 0 0.5rem">${esc(RATE_CARD_2027.summary)} <a href="${RATE_CARD_2027.href}">${esc(RATE_CARD_2027.linkLabel)}</a></p>
+<h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">Important fare disclaimer</h3>
+<p style="margin:0 0 0.5rem">${esc(RATE_CARD_2027.disclaimer)}</p>
+<p style="margin:0 0 0.5rem"><strong>Regulatory context:</strong> ${esc(RATE_CARD_2027.regulatory)}</p>
+<ul style="padding-left:1.25rem;margin:0">${RATE_CARD_2027.references.map((r) => `<li><a href="${r.href}" rel="noopener">${esc(r.label)}</a></li>`).join("")}</ul>
 </section>`;
 }

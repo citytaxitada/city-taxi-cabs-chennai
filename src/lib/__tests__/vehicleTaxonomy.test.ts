@@ -13,9 +13,9 @@ describe("Round 1 tariff + vehicle taxonomy", () => {
       expect(calculateFare({ serviceType: "local_package", vehicleType: "crysta", distanceKm: 0, packageKey: k }).total).toBe(4300);
     }
   });
-  it("Tempo ₹24/km; base sedan/SUV/Crysta rates unchanged", () => {
-    expect(ROUNDTRIP_RATES.tempo.perKm).toBe(24);
-    expect(ONEWAY_RATES.tempo.perKm).toBe(24);
+  it("Tempo ₹25/km; base sedan/SUV/Crysta rates unchanged", () => {
+    expect(ROUNDTRIP_RATES.tempo.perKm).toBe(25);
+    expect(ONEWAY_RATES.tempo.perKm).toBe(25);
     expect(ONEWAY_RATES.tempo.driverBata).toBe(1000);
     expect([ONEWAY_RATES.sedan.perKm, ONEWAY_RATES.suv.perKm, ROUNDTRIP_RATES.sedan.perKm, ROUNDTRIP_RATES.suv.perKm]).toEqual([15, 22, 14, 18]);
     expect(CRYSTA_TARIFF_2026.outstation.perKm).toBe(21);

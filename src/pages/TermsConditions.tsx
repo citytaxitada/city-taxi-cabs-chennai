@@ -150,7 +150,7 @@ const TermsConditions = () => {
                 <ul className="list-disc pl-6 space-y-2">
                   <li>All bookings are subject to availability</li>
                   <li>Payment can be made via cash, card, or UPI</li>
-                  <li>Card/UPI payments include a 3.5% gateway fee</li>
+                  <li>Card payments include a 4% processing fee; UPI and cash carry no fee</li>
                   <li>Advance payment may be required for long-distance trips</li>
                   <li>All prices are in Indian Rupees (INR)</li>
                 </ul>

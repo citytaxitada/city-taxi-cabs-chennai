@@ -84,7 +84,7 @@ Policy / legal:
 - Data Deletion: https://cabschennai.in/data-deletion
 
 
-=== DETAILED PRICING (Updated June 2026) ===
+=== DETAILED PRICING (2027 rate card, revised 27 December 2026) ===
 
 *** AIRPORT / RAILWAY STATION TRANSFER PRICING (Fixed Slabs) ***
 Sedan slabs:
@@ -95,35 +95,51 @@ SUV slabs:
 - 0-10 km: 1500 | 0-15 km: 1500 | 0-20 km: 1700 | 0-25 km: 1700 | 0-30 km: 1700
 - 0-35 km: 1800 | 0-40 km: 1900 | 0-45 km: 2100 | 0-50 km: 2300
 - 0-55 km: 2500 | 0-60 km: 2900 | 0-75-120 km: 3800-5100 Rupees
-Minimum airport fare: Sedan 800, SUV 1500.
+Innova Crysta slabs:
+- 0-10 km: 2500 | 0-15 km: 2500 | 0-20 km: 2500 | 0-25 km: 2900 | 0-30 km: 3200
+- 0-35 km: 3600 | 0-40 km: 4300 | 0-45 km: 4300 | 0-50 km: 4700
+- 0-55 km: 4700 | 0-60 km: 5400 | 0-75 km: 6300 | 0-120 km: 6300 Rupees
+Tempo Traveller (12 seater) slabs:
+- 0-10 km: 3500 | 0-15 km: 3500 | 0-20 km: 3500 | 0-25 km: 4000 | 0-30 km: 4500
+- 0-35 km: 4500 | 0-40 km: 5000 | 0-45 km: 5000 | 0-50 km: 5600
+- 0-55 km: 5600 | 0-60 km: 6200 | 0-75 km: 7700 | 0-120 km: 7700 Rupees
+Minimum airport fare: Sedan 800, SUV 1500, Innova Crysta 2500, Tempo Traveller 3500.
 
 Chennai Airport to Outstation (40+ km, per-km):
 - Sedan: 15 Rupees per kilometer
 - SUV: 22 Rupees per kilometer
-- Tempo Traveller: 24 Rupees per kilometer
+- Tempo Traveller: 25 Rupees per kilometer, round trip only
 
 Night Surcharge: NONE. The quoted price is final; if anything changes, the City Cabs team informs the customer upfront.
 
 *** OUTSTATION ONE-WAY DROP PRICING ***
 Sedan (Swift Dzire, Hyundai Aura):
 - Rate: 15 Rupees per kilometer
-- Minimum: 130 km billing = 2450 Rupees (includes return fuel)
-- Driver Allowance: 500 Rupees per day extra
+- Minimum: 130 km billing; minimum one-way fare 2600 Rupees including driver allowance and operational charges
+- Driver Allowance: 500 Rupees per day
 
 SUV (Innova, Ertiga):
 - Rate: 22 Rupees per kilometer
-- Minimum: 130 km billing = 3300 Rupees (includes return fuel)
-- Driver Allowance: 600 Rupees per day extra
+- Minimum: 130 km billing; minimum one-way fare 3680 Rupees including driver allowance and operational charges
+- Driver Allowance: 600 Rupees per day
 
-Maxi Cab / Tempo Traveller (12-14 seater):
-- Rate: 24 Rupees per kilometer
-- Minimum: 250 km billing = 6000 Rupees (includes return fuel)
-- Driver Allowance: 1000 Rupees per day extra
+Innova Crysta:
+- Rate: 21 Rupees per kilometer
+- Minimum: 250 km billing (never 130 km)
+- Driver Allowance: 600 Rupees per day
+
+Tempo Traveller (12 seater):
+- ROUND TRIP ONLY. A one-way request is automatically billed as a round trip
+- Rate: 25 Rupees per kilometer
+- Minimum: 250 km per day
+- Driver Allowance: 1000 Rupees per day
 
 *** ROUND TRIP PRICING ***
 Sedan: 14 Rupees/km, minimum 250 km/day, driver allowance 500 Rupees/day
 SUV: 18 Rupees/km, minimum 250 km/day, driver allowance 700 Rupees/day
-Maxi Cab: 24 Rupees/km, minimum 250 km/day, driver allowance 1000 Rupees/day
+Innova Crysta: 21 Rupees/km, minimum 250 km/day, driver allowance 600 Rupees/day
+Innova Hycross: 27 Rupees/km, minimum 300 km/day, driver allowance 800 Rupees/day
+Tempo Traveller (12 seater): 25 Rupees/km, round trip only, minimum 250 km/day, driver allowance 1000 Rupees/day
 
 *** LOCAL PACKAGE PRICING ***
 Half Day (6 hours / 60 km):
@@ -135,15 +151,19 @@ Full Day (12 hours / 120 km):
 - There are no separate hourly or per-km surcharges; never describe the extra hour and extra 10 km as separate charges
 - The online booking form accepts local packages up to 12 hours / 120 km only. It does NOT calculate or collect extra charges; any additional usage is calculated and confirmed manually by the operations team
 - No driver allowance on local packages
-- Tempo Traveller beyond published packages: transfer to live agent for a quote
+- SUV ladder: 4 hr 2000 | 5 hr 2350 | 6 hr 2700 | 7 hr 3050 | 8 hr 3300 | 9 hr 3650 | 10 hr 4000 | 11 hr / 110 km 4350 | 12 hr 4700 Rupees
+- Innova Crysta: 4 hr / 40 km 2500 | 8, 9 and 10 hr 4300 | 15 hr / 150 km 6300 | 20 hr / 200 km 8300 Rupees
+- Tempo Traveller: 4 hr 3500 | 5 hr 3500 | 6 hr 4000 | 7 hr 4500 | 8 hr / 80 km 7000 Rupees. Any booking over 8 hours (9, 10 or 11 hours) is STRICTLY billed as the 12 hr / 120 km package at 10500 Rupees
+- Tempo Traveller beyond 12 hr / 120 km: transfer to live agent for a quote
 
 *** ADDITIONAL CHARGES ***
 - Toll charges: Actual as per highway tolls
 - Parking fees: Actual as per location
 - Interstate permit: 500-1500 Rupees (if applicable)
 - Hill station entry fees: Actual charges
-- Extra baggage (23kg+): 200 Rupees per bag
-- Child seat: 500 Rupees per trip
+- Excess luggage: 300 to 500 Rupees depending on bag volume, confirmed before departure
+- Roof-top luggage carrier: 500 Rupees on demand
+- Child seats, baby seats and infant carriers are NOT offered. Never offer one or quote a charge for one
 
 === LUXURY CAR RENTAL SERVICE ===
 Website: https://cabschennai.in/luxury-car-rental-chennai
@@ -151,7 +171,7 @@ Website: https://cabschennai.in/luxury-car-rental-chennai
 Premium Fleet:
 1. Innova Crysta (6+1 seats) — Captain seats, premium comfort, 21 Rupees/km
 2. Innova Hycross (6+1 seats) — Hybrid, 27 Rupees/km
-Other luxury models (Fortuner, Mercedes, Vellfire, luxury Tempo): quoted on request only — never state a per-km rate.
+Other premium models (Fortuner, Kia Carnival, Vellfire): quoted on request only — never state a per-km rate.
 
 Best for: Corporate travel, VIP transfers, weddings, airport VIP pickup, special occasions
 Corporate billing available with GST invoice
@@ -198,17 +218,19 @@ Visit https://cabschennai.in/locations for all localities.
    - Best for: 2-4 passengers with light luggage
    - Rate: 15 Rupees/km one-way, 14 Rupees/km round trip
 
-2. SUV (6+1 Seater):
-   - Models: Toyota Innova, Crysta, Hyrider, Hycross, Mahindra Xylo, Marazzo, XUV300
+2. SUV / MPV (6+1 and 7+1, subject to availability):
+   - Models: Toyota Innova, Mahindra Xylo, Renault Lodgy, Kia Carens, Maruti Ertiga, Toyota Rumion, Mahindra Marazzo
    - Boot space: 300 litres
    - Best for: Families, groups up to 6
    - Rate: 22 Rupees/km one-way, 18 Rupees/km round trip
 
-3. MAXI CAB (12-14 Seater):
-   - Models: Force Tempo Traveller, Urbania
+3. TEMPO TRAVELLER (12+1 standard; 18+1, 21+1 and 24+1 on demand):
+   - Models: Force Tempo Traveller
    - Boot space: 500 litres
    - Best for: Large groups, weddings, corporate events
-   - Rate: 24 Rupees/km, billed as a round trip (minimum 250 km per day)
+   - Rate: 25 Rupees/km, round trip only (minimum 250 km per day)
+
+4. PREMIUM: Toyota Innova Crysta (6+1 standard, 7+1 subject to availability) 21 Rupees/km with a 250 km minimum; Toyota Innova Hycross 27 Rupees/km with a 300 km per day minimum. These are separate from the SUV category.
 
 === WRITTEN FIXED-FARE GUARANTEE (City Cabs vs typical app/local cabs) ===
 Slogan: Before You Book, Fix Your Fare. No Surprises, No Arguments.
@@ -235,7 +257,7 @@ Slogan: Before You Book, Fix Your Fare. No Surprises, No Arguments.
 5. Pay on arrival or via UPI/Card
 
 PAYMENT OPTIONS:
-- Cash (INR) | UPI (Google Pay, PhonePe, Paytm) | Credit/Debit card (3.5% fee) | International cards accepted
+- Cash (INR) | UPI (Google Pay, PhonePe, Paytm) | Credit/Debit card (4% processing fee; UPI and cash carry no fee) | International cards accepted
 
 === CANCELLATION & REFUND POLICY ===
 - More than 6 hours before pickup: FREE cancellation

@@ -201,7 +201,6 @@ const ChennaiAirportToPondicherryTaxi = () => {
                     "English-speaking driver on request, no extra cost",
                     "Bottled water and phone charger in vehicle",
                     "Optional Mahabalipuram lunch stop (free, on request)",
-                    "Child safety seat ₹250 (advance request)",
                     "Visa, Mastercard, Amex, Apple Pay & Google Pay accepted",
                   ].map((b) => (
                     <div key={b} className="flex items-start gap-3 bg-background p-3 rounded-lg border border-border">

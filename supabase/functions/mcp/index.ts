@@ -492,9 +492,9 @@ var allRoutes = [
     distanceDisplay: "140 km",
     duration: "3 hours",
     destinationType: "city",
-    // Owner-confirmed 2026-12-27: Sedan one-way ₹2,800, all charges included.
+    // Owner-confirmed 2026-12-27: Sedan ₹2,800 and SUV ₹3,900 one-way, all charges included.
     sedanFare: { min: 2800, max: 2800 },
-    suvFare: { min: 3600, max: 4500 },
+    suvFare: { min: 3900, max: 3900 },
     maxiCabFare: { min: 7800, max: 8500 },
     hasDetailedInfo: true
   },
@@ -885,20 +885,21 @@ var OWNER_DIRECTIONAL_FARES = Object.freeze({
     services: ["", "outstation_oneway", "airport_transfer"],
     note: "Owner-confirmed one-way fare (460 km) \u2014 driver allowance included; highway tolls extra at actuals"
   }),
-  // Chennai city → Vellore, Sedan only. SUV, Crysta and Tempo keep the per-km tariff.
+  // Chennai Airport or Chennai city → Vellore, Sedan and SUV. Crysta and Tempo keep the per-km tariff.
   CHENNAI_VELLORE: Object.freeze({
     routeId: "CHENNAI_VELLORE",
     distanceKm: 140,
     duration: "3 hours",
     sedan: 2800,
+    suv: 3900,
     allInclusive: true,
-    services: ["", "outstation_oneway"],
-    note: "Owner-confirmed Sedan one-way fare (140 km) \u2014 inclusive of all charges"
+    services: ["", "outstation_oneway", "airport_transfer"],
+    note: "Owner-confirmed one-way fare from Chennai Airport or Chennai city (140 km) \u2014 inclusive of all charges"
   })
 });
 var inr = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
 var MADURAI_FARE_ANSWER = `Chennai to Madurai one-way cab fare is ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_MADURAI.sedan)} for Sedan and ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_MADURAI.suv)} for SUV. Driver allowance is included; highway tolls are extra at actuals. The fare is confirmed at booking.`;
-var VELLORE_FARE_ANSWER = `Chennai to Vellore one-way Sedan fare is ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_VELLORE.sedan)}, inclusive of all charges \u2014 toll, parking, driver allowance and GST. SUV and Innova Crysta are quoted on the per-km tariff, with tolls and parking at actuals. The fare is confirmed at booking.`;
+var VELLORE_FARE_ANSWER = `Chennai to Vellore one-way cab fare, from Chennai Airport or Chennai city, is ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_VELLORE.sedan)} for Sedan and ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_VELLORE.suv)} for SUV, inclusive of all charges \u2014 toll, parking, driver allowance and GST. Innova Crysta and Tempo Traveller are quoted on the per-km tariff, with tolls and parking at actuals. The fare is confirmed at booking.`;
 
 // src/data/sriCityAirportFacts.ts
 var SRI_CITY_AIRPORT_FACTS = Object.freeze({
@@ -976,13 +977,13 @@ var ONEWAY_RATES = {
   suv: { perKm: 22, driverBata: 600, margin: 220, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
   // Crysta: 2026 tariff sheet — ₹21/km, 250 km minimum, ₹600/day driver allowance.
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: CRYSTA_TARIFF_2026.outstation.minKmPerDay, forceRoundTrip: false },
-  tempo: { perKm: 24, driverBata: 1e3, margin: 400, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
+  tempo: { perKm: 25, driverBata: 1e3, margin: 400, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
 };
 var ROUNDTRIP_RATES = {
   sedan: { perKm: 14, driverBata: 500, margin: 200, garageBufferKm: 0, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv: { perKm: 18, driverBata: 700, margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 10, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
-  tempo: { perKm: 24, driverBata: 1e3, margin: 500, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
+  tempo: { perKm: 25, driverBata: 1e3, margin: 500, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
 };
 var AIRPORT_SLABS = {
   sedan: [
@@ -1014,19 +1015,35 @@ var AIRPORT_SLABS = {
     { maxKm: 75, price: 3800 },
     { maxKm: 120, price: 5100 }
   ],
-  // Crysta city airport transfer (≤50 km) = 2026 tariff sheet; longer
-  // airport runs keep the existing distance slabs.
+  // First slab is the tariff sheet's city airport transfer figure.
   crysta: [
-    { maxKm: 50, price: CRYSTA_TARIFF_2026.airportTransfer },
-    { maxKm: 75, price: 3500 },
+    { maxKm: 10, price: CRYSTA_TARIFF_2026.airportTransfer },
+    { maxKm: 15, price: 2500 },
+    { maxKm: 20, price: 2500 },
+    { maxKm: 25, price: 2900 },
+    { maxKm: 30, price: 3200 },
+    { maxKm: 35, price: 3600 },
+    { maxKm: 40, price: 4300 },
+    { maxKm: 45, price: 4300 },
+    { maxKm: 50, price: 4700 },
+    { maxKm: 55, price: 4700 },
+    { maxKm: 60, price: 5400 },
+    { maxKm: 75, price: 6300 },
     { maxKm: 120, price: 6300 }
   ],
   tempo: [
-    { maxKm: 35, price: 3500 },
-    { maxKm: 40, price: 4e3 },
-    { maxKm: 45, price: 4500 },
-    { maxKm: 50, price: 5e3 },
-    { maxKm: 60, price: 5500 },
+    { maxKm: 10, price: 3500 },
+    { maxKm: 15, price: 3500 },
+    { maxKm: 20, price: 3500 },
+    { maxKm: 25, price: 4e3 },
+    { maxKm: 30, price: 4500 },
+    { maxKm: 35, price: 4500 },
+    { maxKm: 40, price: 5e3 },
+    { maxKm: 45, price: 5e3 },
+    { maxKm: 50, price: 5600 },
+    { maxKm: 55, price: 5600 },
+    { maxKm: 60, price: 6200 },
+    { maxKm: 75, price: 7700 },
     { maxKm: 120, price: 7700 }
   ]
 };
@@ -1249,7 +1266,7 @@ var BANGALORE_FAQS = [
   },
   {
     q: "What is the Tempo Traveller fare from Chennai to Bangalore?",
-    a: `The published one-way Tempo Traveller fare is ${BANGALORE_TEXT.tempo}, all-inclusive on the standard route. Round-trip Tempo Traveller bookings use the \u20B924/km round-trip tariff.`
+    a: `The published one-way Tempo Traveller fare is ${BANGALORE_TEXT.tempo}, all-inclusive on the standard route. Round-trip Tempo Traveller bookings use the \u20B925/km round-trip tariff.`
   }
 ];
 
@@ -2023,7 +2040,7 @@ var rateSummary = (r) => ({
 });
 var TARIFF = {
   oneWay: {
-    formula: "billableKm \xD7 per-km + driver bata + operational charges. Sedan/SUV/Crysta: minimum 130 km billable. Tempo one-way is priced as round-trip (distance \xD7 2 + 10 km total garage).",
+    formula: "billableKm \xD7 per-km + driver bata + operational charges. Sedan/SUV: minimum 130 km billable; Innova Crysta: minimum 250 km billable. Tempo Traveller is round trip only \u2014 a one-way request is priced as round-trip (distance \xD7 2 + 10 km total garage).",
     sedan: rateSummary(ONEWAY_RATES.sedan),
     suv: rateSummary(ONEWAY_RATES.suv),
     crysta: rateSummary(ONEWAY_RATES.crysta),
@@ -3362,7 +3379,7 @@ var CANCELLATION_REFUND = "Approved refunds are processed within 5\u20137 busine
 var CARD_FEE_RATE = 0.04;
 
 // src/data/contentRevision.ts
-var SITE_CONTENT_REVISED = "2026-12-07";
+var SITE_CONTENT_REVISED = "2026-12-27";
 
 // src/data/eeatFacts.ts
 var FOUNDED2 = 2015;

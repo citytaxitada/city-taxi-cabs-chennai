@@ -109,14 +109,14 @@ export const pageSEO = {
     h1: "Contact City Cabs Chennai"
   },
   tariff: {
-    title: "Chennai Cab Tariff 2026 | ₹15/km Sedan, ₹22/km SUV · Fixed",
-    description: "Live Chennai cab fare: outstation sedan ₹15/km, SUV ₹22/km, airport ₹800, local 8hr ₹1,800. No surge, no hidden toll. Instant quote on WhatsApp.",
+    title: "2027 Chennai Taxi Cab Tariff & Rate Card | City Cabs",
+    description: "Live Chennai cab fare: outstation sedan ₹15/km, SUV ₹22/km, airport ₹800, local 8 hr ₹2,300. No surge, no hidden toll. Instant quote on WhatsApp.",
     keywords: [
       "Chennai cab tariff", "outstation taxi rates", "Chennai airport taxi price",
       "cab fare Chennai", "taxi rate per km Chennai", "Innova Crysta rate Chennai",
       "tempo traveller rate Chennai", "cheapest cab rate Chennai", "SUV rental price Chennai"
     ],
-    h1: "Chennai Cab Tariff 2026"
+    h1: "2027 Chennai Taxi Cab Tariff & Rate Card"
   },
   airportTransfers: {
     title: "Chennai Airport Taxi ₹800 | Velachery, Porur, OMR · 24/7",
@@ -291,8 +291,8 @@ export const pageSEO = {
     h1: "Luxury Car Rental in Chennai"
   },
   tempoTraveller: {
-    title: "Tempo Traveller Chennai ₹24/km | 12+1 Seater AC 24/7",
-    description: "Tempo Traveller hire in Chennai — 12+1 AC, ₹24/km round trip, ₹1,000/day driver bata. 18+1, 21+1 and 24+1 on demand, subject to availability.",
+    title: "Tempo Traveller Chennai ₹25/km | 12+1 Seater AC 24/7",
+    description: "Tempo Traveller hire in Chennai — 12+1 AC, ₹25/km round trip, ₹1,000/day driver bata. 18+1, 21+1 and 24+1 on demand, subject to availability.",
     keywords: [
       "tempo traveller Chennai", "tempo traveller hire Chennai", "12 seater tempo traveller",
       "minibus rental Chennai", "group travel cab Chennai", "tempo traveller booking",

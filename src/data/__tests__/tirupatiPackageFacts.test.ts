@@ -22,11 +22,11 @@ describe("Tirupati one-day darshan package", () => {
     expect(TIRUPATI_PACKAGE_TIMEZONE).toBe("Asia/Kolkata");
     expect(TIRUPATI_PACKAGE_SUMMARY).toContain("00:00–23:59 IST");
   });
-  it("charges extra km at 14/18/21/24", () => {
+  it("charges extra km at 14/18/21/25", () => {
     expect(tirupatiPackageDayFare("sedan", 450)).toBe(8100);
     expect(tirupatiPackageDayFare("suv", 450)).toBe(10700);
     expect(tirupatiPackageDayFare("crysta", 450)).toBe(12550);
-    expect(tirupatiPackageDayFare("tempo", 450)).toBe(15700);
+    expect(tirupatiPackageDayFare("tempo", 450)).toBe(15750);
     expect(tirupatiPackageDayFare("sedan", 380)).toBe(7400);
   });
   it("has no automatic additional-day price", () => {

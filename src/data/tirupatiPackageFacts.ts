@@ -12,7 +12,7 @@ export const TIRUPATI_PACKAGES = [
   { key: "sedan", label: "Sedan (Swift Dzire / Aura / Etios)", short: "Sedan", price: 7400, extraPerKm: 14 },
   { key: "suv", label: "SUV (Ertiga / Carens)", short: "SUV", price: 9800, extraPerKm: 18 },
   { key: "crysta", label: "Innova Crysta", short: "Innova Crysta", price: 11500, extraPerKm: 21 },
-  { key: "tempo", label: "12-Seater Tempo Traveller", short: "Tempo Traveller", price: 14500, extraPerKm: 24 },
+  { key: "tempo", label: "12-Seater Tempo Traveller", short: "Tempo Traveller", price: 14500, extraPerKm: 25 },
 ] as const;
 
 export type TirupatiPackageKey = (typeof TIRUPATI_PACKAGES)[number]["key"];

@@ -142,7 +142,6 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       "Send flight number, terminal and landing time when booking.",
       "Save the driver's WhatsApp number shared two hours before landing.",
       "Follow the current airport pickup instructions for West MLCP and the pickup point named in the driver's message.",
-      "Request a child seat (₹250) at least 12 hours in advance.",
       "Ask for the free Mahabalipuram stop if you want a break.",
       "Pay by UPI or cash with zero surcharge; cards add 4%.",
     ],

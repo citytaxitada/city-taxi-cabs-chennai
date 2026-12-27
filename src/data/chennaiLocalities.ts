@@ -65,7 +65,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Mahabalipuram", distance: "60 km", fare: "₹1,500" },
       { destination: "Kanchipuram", distance: "75 km", fare: "₹1,800" },
-      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" }
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" }
     ],
     faqs: [
       { question: "What is the best cab service in T. Nagar for outstation trips?", answer: "City Cabs offers the most reliable outstation service from T. Nagar with transparent pricing and advance booking." },
@@ -152,7 +152,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Mahabalipuram", distance: "30-50 km", fare: "₹800-1,500" },
       { destination: "Pondicherry", distance: "130 km", fare: "₹3,200" },
       { destination: "Chennai Airport", distance: "15-25 km", fare: "₹1,000-1,200" },
-      { destination: "Tirupati", distance: "150 km", fare: "₹3,600" }
+      { destination: "Tirupati", distance: "150 km", fare: "₹3,500" }
     ],
     faqs: [
       { question: "Which is the best cab service on OMR for airport drops?", answer: "City Cabs is the preferred choice for OMR IT professionals. Reliable pickups from tech parks, transparent pricing, and flight tracking." },
@@ -268,7 +268,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Chennai Airport", distance: "8 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" },
-      { destination: "Vellore", distance: "140 km", fare: "₹2,700" }
+      { destination: "Vellore", distance: "140 km", fare: "₹2,800" }
     ],
     faqs: [
       { question: "What is the taxi fare from Guindy to Chennai Airport?", answer: "Just ₹800 (sedan, fixed distance slab). Guindy is very close to the airport. Book City Cabs for quick 15-20 minute airport transfers." },
@@ -295,7 +295,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "18 km", fare: "₹1,000" },
-      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Pondicherry", distance: "165 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
@@ -327,10 +327,10 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Sembium"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "130 km", fare: "₹3,200" },
+      { destination: "Tirupati", distance: "130 km", fare: "₹3,500" },
       { destination: "Nellore", distance: "175 km", fare: "₹4,200" },
       { destination: "Chennai Airport", distance: "22 km", fare: "₹1,200" },
-      { destination: "Vellore", distance: "140 km", fare: "₹2,900" }
+      { destination: "Vellore", distance: "140 km", fare: "₹2,800" }
     ],
     faqs: [
       { question: "How to book a cab from Perambur to Tirupati?", answer: "Call +91 8428297982 or book online. Perambur to Tirupati sedan fare is ₹3,500. Early morning pickup available for darshan." },
@@ -356,7 +356,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Basin Bridge"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "160 km", fare: "₹3,300" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Srikalahasti", distance: "115 km", fare: "₹2,800" },
       { destination: "Chennai Airport", distance: "25 km", fare: "₹1,200" },
       { destination: "Nellore", distance: "180 km", fare: "₹4,300" }
@@ -385,7 +385,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Kasimedu"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "132 km", fare: "₹3,200" },
+      { destination: "Tirupati", distance: "132 km", fare: "₹3,500" },
       { destination: "Chennai Central", distance: "5 km", fare: "₹250" },
       { destination: "Chennai Airport", distance: "23 km", fare: "₹1,200" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
@@ -443,8 +443,8 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Ambattur Industrial Estate"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
-      { destination: "Vellore", distance: "130 km", fare: "₹2,700" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,800" },
       { destination: "Chennai Airport", distance: "20 km", fare: "₹1,000" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
@@ -679,7 +679,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Mandaveli"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Mahabalipuram", distance: "55 km", fare: "₹1,400" },
       { destination: "Chennai Airport", distance: "15 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" }
@@ -738,13 +738,13 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "17 km", fare: "₹1,000" },
-      { destination: "Vellore CMC", distance: "135 km", fare: "₹2,800" },
+      { destination: "Vellore CMC", distance: "140 km", fare: "₹2,800" },
       { destination: "Tirupati", distance: "145 km", fare: "₹3,500" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [
       { question: "Are cabs available from Kilpauk Medical College?", answer: "Yes, 24/7 pre-booked pickup from KMC and surrounding areas. Medical emergency travel available." },
-      { question: "What is the fare from Kilpauk to Vellore CMC?", answer: "Sedan fare ₹2,800-3,300. 2.5-3 hour journey. Medical travel packages available." },
+      { question: "What is the fare from Kilpauk to Vellore CMC?", answer: "One-way fare is ₹2,800 for a Sedan and ₹3,900 for an SUV, inclusive of all charges. 2.5-3 hour journey." },
       { question: "Can I book airport cabs from Kilpauk?", answer: "Yes, airport transfer ₹1,000 (sedan, fixed distance slab). Pre-book for early morning flights." }
     ],
     latitude: 13.0833,
@@ -768,7 +768,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Chennai Airport", distance: "14 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
-      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Rameshwaram", distance: "540 km", fare: "₹10,500" }
     ],
     faqs: [
@@ -797,7 +797,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "100 Feet Road"
     ],
     popularRoutes: [
-      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Chennai Airport", distance: "12 km", fare: "₹800" },
       { destination: "Palani", distance: "350 km", fare: "₹6,800" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
@@ -828,7 +828,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     popularRoutes: [
       { destination: "Chennai Airport", distance: "13 km", fare: "₹800" },
       { destination: "Pondicherry", distance: "155 km", fare: "₹3,200" },
-      { destination: "Tirupati", distance: "160 km", fare: "₹3,400" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Ooty", distance: "530 km", fare: "₹9,500" }
     ],
     faqs: [
@@ -856,7 +856,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "11 km", fare: "₹800" },
-      { destination: "Tirupati", distance: "138 km", fare: "₹3,300" },
+      { destination: "Tirupati", distance: "138 km", fare: "₹3,500" },
       { destination: "Pondicherry", distance: "158 km", fare: "₹3,200" },
       { destination: "Madurai", distance: "460 km", fare: "₹8,800" }
     ],
@@ -885,8 +885,8 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Chennai Airport", distance: "18 km", fare: "₹1,000" },
-      { destination: "Tirupati", distance: "160 km", fare: "₹3,300" },
-      { destination: "Vellore", distance: "125 km", fare: "₹2,600" },
+      { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,800" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" }
     ],
     faqs: [

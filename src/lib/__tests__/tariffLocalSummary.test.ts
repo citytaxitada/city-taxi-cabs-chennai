@@ -31,7 +31,7 @@ describe("tariff local summary", () => {
     expect(OUTSTATION_SCOPES.sedan).toEqual({ oneWay: { perKm: 15, minKm: 130 }, roundTrip: { perKm: 14, minKmPerDay: 250 } });
     expect(OUTSTATION_SCOPES.suv).toEqual({ oneWay: { perKm: 22, minKm: 130 }, roundTrip: { perKm: 18, minKmPerDay: 250 } });
     expect(OUTSTATION_SCOPES.crysta).toEqual({ oneWay: null, roundTrip: { perKm: 21, minKmPerDay: 250 } });
-    expect(OUTSTATION_SCOPES.tempo).toEqual({ oneWay: null, roundTrip: { perKm: 24, minKmPerDay: 250 } });
+    expect(OUTSTATION_SCOPES.tempo).toEqual({ oneWay: null, roundTrip: { perKm: 25, minKmPerDay: 250 } });
   });
   it("static HTML has one H2, a table with headers, all prices and the progression text", () => {
     const html = renderTariffLocalSummaryHtml();

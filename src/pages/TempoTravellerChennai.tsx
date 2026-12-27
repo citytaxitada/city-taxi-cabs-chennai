@@ -18,12 +18,12 @@ const Footer = lazy(() => import("@/components/Footer"));
 const TempoTravellerChennai = () => {
   const currentDate = SITE_CONTENT_REVISED;
   const pageUrl = "https://cabschennai.in/tempo-traveller-chennai";
-  const pageTitle = "Tempo Traveller Chennai ₹24/km | 12+1 Seater AC 24/7";
-  const pageDescription = "Tempo Traveller hire in Chennai — 12+1 AC, ₹24/km round trip, ₹1,000/day driver bata. 18+1, 21+1 and 24+1 on demand, subject to availability.";
+  const pageTitle = "Tempo Traveller Chennai ₹25/km | 12+1 Seater AC 24/7";
+  const pageDescription = "Tempo Traveller hire in Chennai — 12+1 AC, ₹25/km round trip, ₹1,000/day driver bata. 18+1, 21+1 and 24+1 on demand, subject to availability.";
 
   const faqs = [
-    { question: "How much does a tempo traveller cost in Chennai?", answer: "A 12+1 Tempo Traveller is ₹24/km on a round trip, with driver bata ₹1,000/day. One-way Tempo trips are calculated automatically as a round trip. On outstation trips, toll, parking and permit are extra at actuals. The Chennai local 8 hr / 80 km package is ₹7,000 and the 12 hr / 120 km package is ₹10,500. 18+1, 21+1 and 24+1 Tempo Travellers are available on demand, subject to availability, and are quoted on request." },
-    { question: "Can I book a tempo traveller for a one-way outstation trip?", answer: "Yes. One-way Tempo Traveller trips are priced automatically as a round trip at ₹24/km plus ₹1,000/day driver bata. Owner-published fixed fares (for example Chennai to Bangalore ₹21,500, all-inclusive) apply where a route has one." },
+    { question: "How much does a tempo traveller cost in Chennai?", answer: "A 12+1 Tempo Traveller is ₹25/km on a round trip, with driver bata ₹1,000/day. One-way Tempo trips are calculated automatically as a round trip. On outstation trips, toll, parking and permit are extra at actuals. The Chennai local 8 hr / 80 km package is ₹7,000 and the 12 hr / 120 km package is ₹10,500. 18+1, 21+1 and 24+1 Tempo Travellers are available on demand, subject to availability, and are quoted on request." },
+    { question: "Can I book a tempo traveller for a one-way outstation trip?", answer: "Yes. One-way Tempo Traveller trips are priced automatically as a round trip at ₹25/km plus ₹1,000/day driver bata. Owner-published fixed fares (for example Chennai to Bangalore ₹21,500, all-inclusive) apply where a route has one." },
     { question: "Is AC available in tempo travellers?", answer: "All our tempo travellers come with AC, push-back reclining seats, music system, charging points, and ample luggage space. We maintain a clean, sanitized fleet." },
     { question: "How to book a tempo traveller in Chennai?", answer: "Book online at cabschennai.in, call +91 84282 97982, or WhatsApp us. Instant confirmation with driver details. We accept UPI, cards, and cash." },
     { question: "Which tempo traveller is best for a group of 15?", answer: "For 15 passengers, request an 18+1 Tempo Traveller. Larger configurations (18+1, 21+1 and 24+1) are available on demand, subject to availability, and are quoted on request." },
@@ -94,7 +94,7 @@ const TempoTravellerChennai = () => {
   }), [currentDate]);
 
   const vehicles = [
-    { seats: "12+1 (standard)", rate: "₹24/km round trip", best: "Groups up to 12, outstation & pilgrimages", features: ["Driver bata ₹1,000/day", "One-way calculated as round trip", "Local 8 hr / 80 km ₹7,000", "Toll, parking, permit at actuals (outstation)"] },
+    { seats: "12+1 (standard)", rate: "₹25/km round trip", best: "Groups up to 12, outstation & pilgrimages", features: ["Driver bata ₹1,000/day", "One-way calculated as round trip", "Local 8 hr / 80 km ₹7,000", "Toll, parking, permit at actuals (outstation)"] },
     { seats: "18+1 (on demand)", rate: "On request", best: "Larger groups, weddings", features: ["Subject to availability", "Quoted before confirmation"] },
     { seats: "21+1 (on demand)", rate: "On request", best: "Mid-size groups, pilgrimages", features: ["Subject to availability", "Quoted before confirmation"] },
     { seats: "24+1 (on demand)", rate: "On request", best: "Large events, tours", features: ["Subject to availability", "Quoted before confirmation"] },
@@ -176,7 +176,7 @@ const TempoTravellerChennai = () => {
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>Hiring a tempo traveller in Chennai is the smartest choice for group travel. Whether you're planning a family pilgrimage to Tirupati, a corporate team outing to Pondicherry, or a wedding guest transfer, our tempo traveller fleet offers spacious, comfortable, and affordable group travel across Tamil Nadu and South India. With City Cabs Chennai, you get transparent per-km pricing with no hidden charges — what we quote is what you pay.</p>
                 <p>Our tempo travellers are equipped with AC, push-back reclining seats, ample luggage space, charging points, and music systems. Every vehicle is regularly serviced and sanitized for your safety. Our drivers are trained for long-distance outstation routes and handle all highway driving with professionalism. Whether it's a 12-seater for a small group or a 24-seater for a large event, we have the right tempo traveller for your needs.</p>
-                <p>Book your tempo traveller in Chennai for outstation round trips at ₹24/km (one-way calculated automatically as a round trip), and the 8 hr / 80 km local package at ₹7,000. NRI and international travelers can pre-book online and pay via UPI, credit card, or cash. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. Service covers Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry, plus one-way drops into Kerala.</p>
+                <p>Book your tempo traveller in Chennai for outstation round trips at ₹25/km (one-way calculated automatically as a round trip), and the 8 hr / 80 km local package at ₹7,000. NRI and international travelers can pre-book online and pay via UPI, credit card, or cash. 24/7 service on advance booking. 05:00–22:00 human dispatch/support. 22:01–04:59 AI support. Service covers Tamil Nadu, Karnataka, Andhra Pradesh and Puducherry, plus one-way drops into Kerala.</p>
               </div>
             </div>
           </section>

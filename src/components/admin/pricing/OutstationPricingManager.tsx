@@ -236,7 +236,7 @@ export default function OutstationPricingManager() {
             <div className="mb-4 p-3 bg-primary/5 rounded-lg text-sm">
               <strong>Formula:</strong> billableKm × ₹/km + Driver Bata + Operational Charges.<br />
               <span className="text-muted-foreground">
-                Sedan / SUV / Crysta: minimum 130 km billable. Tempo one-way is auto-billed as round-trip.
+                Sedan / SUV: minimum 130 km billable. Innova Crysta: minimum 250 km billable. Tempo Traveller is round trip only — one-way is auto-billed as round-trip.
               </span>
             </div>
             {renderTable('one_way')}

@@ -8,8 +8,8 @@ import { RAMESWARAM_ASSISTANT_FACTS } from './rameswaram.ts';
 // Never add a fare here that is not in those sources.
 
 export const EDGE_RATES = {
-  oneWay: { sedan: 15, suv: 22, crysta: 21, tempo: 24 },
-  roundTrip: { sedan: 14, suv: 18, crysta: 21, tempo: 24 },
+  oneWay: { sedan: 15, suv: 22, crysta: 21, tempo: 25 },
+  roundTrip: { sedan: 14, suv: 18, crysta: 21, tempo: 25 },
   hycrossPerKm: 27,
   oneWayMinKm: 130,
   roundTripMinKmPerDay: 250,
@@ -21,6 +21,18 @@ export const EDGE_AIRPORT_SLABS = [
   { maxKm: 20, sedan: 1000 },
 ] as const;
 export const EDGE_AIRPORT_SUV_FROM = 1500;
+/** Owner-confirmed 2026-12-27 airport ladders (src/lib/pricing.ts AIRPORT_SLABS.crysta / .tempo). */
+export const EDGE_AIRPORT_CRYSTA = [
+  { maxKm: 20, price: 2500 }, { maxKm: 25, price: 2900 }, { maxKm: 30, price: 3200 }, { maxKm: 35, price: 3600 },
+  { maxKm: 45, price: 4300 }, { maxKm: 55, price: 4700 }, { maxKm: 60, price: 5400 }, { maxKm: 120, price: 6300 },
+] as const;
+export const EDGE_AIRPORT_TEMPO = [
+  { maxKm: 20, price: 3500 }, { maxKm: 25, price: 4000 }, { maxKm: 35, price: 4500 }, { maxKm: 45, price: 5000 },
+  { maxKm: 55, price: 5600 }, { maxKm: 60, price: 6200 }, { maxKm: 120, price: 7700 },
+] as const;
+const ladder = (rows: readonly { maxKm: number; price: number }[]) =>
+  rows.map((r) => `up to ${r.maxKm} km ${r.price} Rupees`).join(", ");
+export const EDGE_CARD_FEE_PERCENT = 4;
 
 export const EDGE_TERMINALS = {
   T1: "Domestic",
@@ -52,8 +64,8 @@ export const EDGE_CORRIDORS: EdgeCorridor[] = [
   { id: "GUMMIDIPOONDI_CHENNAI", label: "Chennai to Gummidipoondi", km: 60, sedan: 1800, suv: 2800, allInclusive: false },
   { id: "SULLURUPETA_CHENNAI_CENTRAL", label: "Sullurupeta to Chennai Central", km: 85, sedan: 3200, suv: 4500, crysta: 6000, allInclusive: true },
   { id: "SULLURUPETA_AIRPORT", label: "Sullurupeta to Chennai Airport", km: 95, sedan: 3200, suv: 4500, crysta: 6000, allInclusive: true },
-  // src/data/ownerDirectionalFares.ts — Sedan only, Chennai city → Vellore direction.
-  { id: "CHENNAI_VELLORE", label: "Chennai city to Vellore (Sedan only; SUV and Innova Crysta on the per-km tariff)", km: 140, sedan: 2800, allInclusive: true },
+  // src/data/ownerDirectionalFares.ts — Chennai Airport or Chennai city → Vellore direction only.
+  { id: "CHENNAI_VELLORE", label: "Chennai Airport or Chennai city to Vellore (one-way; Innova Crysta and Tempo Traveller on the per-km tariff)", km: 140, sedan: 2800, suv: 3900, allInclusive: true },
 ];
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -73,11 +85,15 @@ export function corridorLine(c: EdgeCorridor): string {
 export function chatbotPricingBlock(): string {
   const r = EDGE_RATES;
   return `=== VERIFIED TARIFF (only quote these numbers) ===
-Outstation one-way: Sedan ${r.oneWay.sedan} Rupees/km, SUV ${r.oneWay.suv} Rupees/km (minimum ${r.oneWayMinKm} km). Tempo Traveller one-way is billed as a round trip.
+Outstation one-way: Sedan ${r.oneWay.sedan} Rupees/km, SUV ${r.oneWay.suv} Rupees/km (minimum ${r.oneWayMinKm} km). Innova Crysta ${r.oneWay.crysta} Rupees/km with a ${r.roundTripMinKmPerDay} km minimum. Tempo Traveller (12 seater) is round trip only at ${r.roundTrip.tempo} Rupees/km: a one-way request is billed as a round trip.
 Local Tempo Traveller: 8 hr / 80 km ₹7,000. Over 8 hours (including 9, 10 and 11) is billed as 12 hr / 120 km ₹10,500; beyond 12 hr / 120 km requires a custom quotation.
 Round-trip garage allowance: Sedan none; SUV, Innova Crysta and Tempo Traveller 10 km total, added once to the return distance, not per leg.
-Round trip: Sedan ${r.roundTrip.sedan} Rupees/km, SUV ${r.roundTrip.suv} Rupees/km, Innova Crysta ${r.roundTrip.crysta} Rupees/km, Innova Hycross ${r.hycrossPerKm} Rupees/km, Tempo Traveller ${r.roundTrip.tempo} Rupees/km (minimum ${r.roundTripMinKmPerDay} km per day).
+Round trip: Sedan ${r.roundTrip.sedan} Rupees/km, SUV ${r.roundTrip.suv} Rupees/km, Innova Crysta ${r.roundTrip.crysta} Rupees/km, Tempo Traveller ${r.roundTrip.tempo} Rupees/km (minimum ${r.roundTripMinKmPerDay} km per day); Innova Hycross ${r.hycrossPerKm} Rupees/km (minimum 300 km per day).
 Chennai Airport transfers (sedan): ${EDGE_AIRPORT_SLABS[0].sedan} Rupees up to ${EDGE_AIRPORT_SLABS[0].maxKm} km, ${EDGE_AIRPORT_SLABS[1].sedan} Rupees for ${EDGE_AIRPORT_SLABS[0].maxKm}-${EDGE_AIRPORT_SLABS[1].maxKm} km; SUV from ${EDGE_AIRPORT_SUV_FROM} Rupees. Longer distances use the quote.
+Chennai Airport transfers (Innova Crysta): ${ladder(EDGE_AIRPORT_CRYSTA)}.
+Chennai Airport transfers (Tempo Traveller 12 seater): ${ladder(EDGE_AIRPORT_TEMPO)}.
+Card payments carry a ${EDGE_CARD_FEE_PERCENT}% processing fee; UPI and cash carry none.
+Child seats, baby seats and infant carriers are NOT offered: never offer one or quote a charge for one.
 Airport terminals: Terminal 1 and Terminal 4 are Domestic; Terminal 2 is International.
 ${EDGE_AIRPORT_CHARGE_DISCLOSURE}
 
@@ -96,14 +112,15 @@ export function whatsappFareReply(): string {
 *Outstation per km:*
 🚗 Sedan: ₹${r.oneWay.sedan}/km one-way · ₹${r.roundTrip.sedan}/km round trip
 🚙 SUV: ₹${r.oneWay.suv}/km one-way · ₹${r.roundTrip.suv}/km round trip
-🚐 Tempo Traveller: ₹${r.roundTrip.tempo}/km
+🚐 Tempo Traveller (12 seater): ₹${r.roundTrip.tempo}/km · round trip only
 
 *Chennai Airport (sedan):* ${inr(EDGE_AIRPORT_SLABS[0].sedan)} up to ${EDGE_AIRPORT_SLABS[0].maxKm} km · ${inr(EDGE_AIRPORT_SLABS[1].sedan)} for ${EDGE_AIRPORT_SLABS[0].maxKm}–${EDGE_AIRPORT_SLABS[1].maxKm} km
+*Chennai Airport (Innova Crysta):* from ${inr(EDGE_AIRPORT_CRYSTA[0].price)} up to ${EDGE_AIRPORT_CRYSTA[0].maxKm} km · *Tempo Traveller:* from ${inr(EDGE_AIRPORT_TEMPO[0].price)} up to ${EDGE_AIRPORT_TEMPO[0].maxKm} km
 
 *Local Chennai full day (12 hr / 120 km):* Sedan ₹3,300 · SUV ₹4,700
 Tempo Traveller: 8 hr / 80 km ₹7,000; over 8 hours (including 9, 10 and 11) billed as 12 hr / 120 km ₹10,500. Beyond 12 hr / 120 km requires a custom quotation.
 Round-trip garage allowance: Sedan none; SUV, Crysta and Tempo Traveller 10 km total, added once (not per leg).
-For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs ₹250 for a Sedan or ₹350 for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. Online booking covers up to 12 hr / 120 km; nothing extra is collected online — it is confirmed manually by our operations team. Tempo Traveller beyond the published package: our live agent will quote.
+For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs ₹250 for a Sedan or ₹350 for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. Online booking covers up to 12 hr / 120 km; nothing extra is collected online — it is confirmed manually by our operations team. Tempo Traveller beyond 12 hr / 120 km: our live agent will quote.
 
 Tolls, permits and parking on per-km trips are shown in your quote.
 ${EDGE_CORRIDORS.filter(c => c.id.startsWith("SULLURUPETA")).map(corridorLine).join("\n")}

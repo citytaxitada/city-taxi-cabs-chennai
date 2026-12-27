@@ -72,6 +72,6 @@ export const BANGALORE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What is the Tempo Traveller fare from Chennai to Bangalore?",
-    a: `The published one-way Tempo Traveller fare is ${BANGALORE_TEXT.tempo}, all-inclusive on the standard route. Round-trip Tempo Traveller bookings use the ₹24/km round-trip tariff.`,
+    a: `The published one-way Tempo Traveller fare is ${BANGALORE_TEXT.tempo}, all-inclusive on the standard route. Round-trip Tempo Traveller bookings use the ₹25/km round-trip tariff.`,
   },
 ];

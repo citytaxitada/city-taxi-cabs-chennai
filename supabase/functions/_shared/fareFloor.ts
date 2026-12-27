@@ -3,7 +3,7 @@ import { ekamTransferFare, ekamCorridorFor } from "./ekam.ts";
 // The browser-submitted total_fare is never trusted: before a Razorpay order is
 // created we re-measure the road distance with Google and compute the lowest
 // and highest fare our published tariff could produce for that trip. Rates mirror
-// src/lib/pricing.ts (sedan ₹15/₹14, SUV ₹22/₹18, Crysta ₹21, Tempo ₹24; airport
+// src/lib/pricing.ts (sedan ₹15/₹14, SUV ₹22/₹18, Crysta ₹21, Tempo ₹25; airport
 // minimum ₹800). Owner-pinned corridor fares can sit below the per-km formula
 // (e.g. Gummidipoondi ₹1,800), so exact owner-pinned corridors are handled separately.
 
@@ -12,9 +12,9 @@ import { rameswaramFare, rameswaramEndpoints } from './rameswaram.ts';
 
 type Vehicle = 'sedan' | 'suv' | 'crysta' | 'tempo';
 
-const ONEWAY_PER_KM: Record<Vehicle, number> = { sedan: 15, suv: 22, crysta: 21, tempo: 24 };
-const ROUND_PER_KM: Record<Vehicle, number> = { sedan: 14, suv: 18, crysta: 21, tempo: 24 };
-const AIRPORT_MIN: Record<Vehicle, number> = { sedan: 800, suv: 1500, crysta: 1500, tempo: 3500 };
+const ONEWAY_PER_KM: Record<Vehicle, number> = { sedan: 15, suv: 22, crysta: 21, tempo: 25 };
+const ROUND_PER_KM: Record<Vehicle, number> = { sedan: 14, suv: 18, crysta: 21, tempo: 25 };
+const AIRPORT_MIN: Record<Vehicle, number> = { sedan: 800, suv: 1500, crysta: 2500, tempo: 3500 };
 const LOCAL_MIN: Record<Vehicle, number> = { sedan: 1300, suv: 2000, crysta: 2000, tempo: 3500 };
 // No discount tolerance: a stored fare must reach the full tariff floor, unless it
 // reaches an owner-pinned fare for the matching corridor.

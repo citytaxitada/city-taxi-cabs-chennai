@@ -567,7 +567,7 @@ function deriveFare(
 ): FareFact {
   const pin = PUBLISHED_PINS[routeId]?.[vehicle];
   const breakdown = calculateFare({ serviceType, vehicleType: vehicle, distanceKm });
-  // Owner-confirmed forward one-way fares (Madurai Sedan/SUV, Vellore Sedan).
+  // Owner-confirmed forward one-way fares (Madurai Sedan/SUV, Vellore Sedan/SUV).
   const directional = serviceType === "outstation_oneway"
     ? (OWNER_DIRECTIONAL_FARES as Record<string, OwnerDirectionalFare>)[routeId]
     : undefined;

@@ -181,9 +181,9 @@ export const allRoutes: RouteInfo[] = [
     distanceDisplay: '140 km',
     duration: '3 hours',
     destinationType: 'city',
-    // Owner-confirmed 2026-12-27: Sedan one-way ₹2,800, all charges included.
+    // Owner-confirmed 2026-12-27: Sedan ₹2,800 and SUV ₹3,900 one-way, all charges included.
     sedanFare: { min: 2800, max: 2800 },
-    suvFare: { min: 3600, max: 4500 },
+    suvFare: { min: 3900, max: 3900 },
     maxiCabFare: { min: 7800, max: 8500 },
     hasDetailedInfo: true
   },

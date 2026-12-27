@@ -223,11 +223,6 @@ const ChennaiToPondicherryTaxi = () => {
         "Yes. We arrange dedicated Pondicherry → Pichavaram → Chidambaram → Pondicherry day-trip packages (approx. 220 km round trip, 8–9 hours). Sedan from ₹4,500, SUV from ₹6,500. Boat ride charges at Pichavaram (rowboat ₹150 / motor-boat ₹750) are paid directly at TTDC counter.",
     },
     {
-      question: "Are baby seats / child car seats available?",
-      answer:
-        "Yes, child safety seats are available on request at ₹250 per seat per trip. Please mention this while booking and confirm the child's age/weight so we can fit the appropriate seat (infant, toddler or booster).",
-    },
-    {
       question: "What about extra bed / cot in Pondicherry hotels?",
       answer:
         "Most Pondicherry resorts and hotels provide a baby cot free of charge on prior request. An extra bed (rollaway) typically costs ₹500 to ₹1,500 per night depending on the hotel category. We can help coordinate with your chosen hotel during booking.",
@@ -584,7 +579,7 @@ const ChennaiToPondicherryTaxi = () => {
                     "24/7 advance-booking enquiries · Subject to confirmation",
                     "Free flight tracking for Chennai Airport (MAA) pickups",
                     "GST tax invoice for corporate & international expense claims",
-                    "Bottled water, phone chargers, child seats on request",
+                    "Bottled water and phone chargers on request",
                   ].map((highlight, idx) => (
                     <div key={idx} className="flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
