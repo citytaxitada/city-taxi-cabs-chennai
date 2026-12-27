@@ -306,7 +306,7 @@ function generateInvoiceHTML(booking: any): string {
                   ` : ''}
                   ${booking.child_seat_charge > 0 ? `
                   <tr>
-                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; color: #374151;">Child Seat Charge</td>
+                    <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; color: #374151;">Legacy Charge</td>
                     <td style="padding: 12px 18px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; color: #1e3a5f;">₹${booking.child_seat_charge.toFixed(2)}</td>
                   </tr>
                   ` : ''}

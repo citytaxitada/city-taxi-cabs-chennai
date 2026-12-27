@@ -40,7 +40,7 @@ const TARIFF = {
     "Local packages list Sedan, SUV and Tempo Traveller prices. Tempo Traveller bookings over 8 hours, including 9, 10 and 11 hours, are billed as the 12 hr / 120 km package at ₹10,500. Beyond 12 hr / 120 km requires a custom quotation. Innova Crysta and Hycross packages come from the premium tariff.",
   airport: AIRPORT_SLABS,
   surcharges: {
-    night: "None — the quoted price is final",
+    night: "No night surcharge on airport transfers or local packages. Outstation round trips only: pickup or drop 23:00–05:00 may attract a driver allowance confirmed in the quotation; all-inclusive fares unchanged",
     interstatePermit:
       "Interstate permit charges, state entry taxes and border taxes are extra and billed at actuals (not included in the quoted fare).",
     tolls: "Actual highway toll receipts collected from customer",

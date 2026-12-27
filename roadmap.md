@@ -1,11 +1,11 @@
 # 2027 rate card — current request
-- [x] New SUV and Tempo local packages, Crysta 4 hr / 40 km, round-trip garage allowance and Vellore sedan fare synced across quote, payment checks, pages, chatbot/WhatsApp data, AI tools and prebuilt pages.
-- [x] Three-page Corporate Light PDF built from the fare engine and linked twice on /tariff with FAQ answers.
-- [x] 584 tests passed (1 skipped), truth and generated MCP checks passed, build OK, desktop/mobile tariff and PDF downloads verified. Updated three-page PDF is 230 KB; visual review found no clipping or overlap. Nothing published.
-- [x] Owner confirmed Tempo Traveller over 8 hr uses the 12 hr / 120 km ₹10,500 package; synchronize and verify the quote, tariff, AI data and PDF.
-- [x] Apply and verify owner-confirmed garage allowance: Sedan 0; SUV, Crysta and Tempo 10 km total, once per round trip (including Tempo auto-return billing).
-- [ ] Owner figure: Chennai → Vellore SUV shows ₹3,900 on /tariff (per-km) but ₹3,600 on route listings — existing difference, not changed.
-- [ ] Publish after owner review; backend functions (chatbot, WhatsApp, payment checks, AI tools) go live with that release. Admin price tables in the database are not yet updated.
+- [x] Confirmed airport Crysta / Tempo tables, Tempo ₹25/km and Tirupati package extra-km ₹25 applied.
+- [x] Vellore Airport/city Sedan ₹2,800 / SUV ₹3,900 all-inclusive synchronized; Crysta 250 km and Hycross 300 km/day wording corrected.
+- [x] 4% card fee, 2027 metadata, assistant/search answers, child-seat removal and visible disclaimer aligned.
+- [x] Saved admin outstation settings aligned; child-seat surcharge disabled, historical charges retained as legacy charges.
+- [x] 590 tests passed; full build, MCP/truth/performance gates passed. Built HTML facts, 3-page 234 KB PDF links, desktop/mobile tariff, download and search verified.
+- [ ] Publish frontend and deploy changed Cloud functions together after owner review; no publication or function deployment in this request.
+- [ ] Rule 169-A: requires an official government text; specific unverified claim withheld from the public disclaimer.
 
 # Ekam regional enhancement — current request
 - [x] Sync owner Sullurupeta fares across pages, quotes, assistants and prebuilt content.

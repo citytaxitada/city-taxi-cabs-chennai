@@ -110,7 +110,7 @@ Chennai Airport to Outstation (40+ km, per-km):
 - SUV: 22 Rupees per kilometer
 - Tempo Traveller: 25 Rupees per kilometer, round trip only
 
-Night Surcharge: NONE. The quoted price is final; if anything changes, the City Cabs team informs the customer upfront.
+Night: no surcharge on airport transfers or local packages. For outstation round trips only, pickup or drop 23:00–05:00 may attract a driver allowance confirmed in the quotation. All-inclusive fares remain unchanged.
 
 *** OUTSTATION ONE-WAY DROP PRICING ***
 Sedan (Swift Dzire, Hyundai Aura):
@@ -234,7 +234,7 @@ Visit https://cabschennai.in/locations for all localities.
 
 === WRITTEN FIXED-FARE GUARANTEE (City Cabs vs typical app/local cabs) ===
 Slogan: Before You Book, Fix Your Fare. No Surprises, No Arguments.
-- Surge pricing: No surge pricing — the same published rate day and night.
+- Surge pricing: No surge pricing. Any applicable outstation round-trip night driver allowance is confirmed in the quotation; all-inclusive fares unchanged.
 - Bill shock at drop: The fare is confirmed in writing on WhatsApp or email before the trip.
 - Tolls and extras: All-inclusive fixed fares on popular corridors; any other charge is listed upfront.
 - Cancellations: Pre-booked trip with driver and vehicle details shared before pickup.

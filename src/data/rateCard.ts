@@ -16,7 +16,7 @@ export const RATE_CARD_2027 = {
   disclaimer:
     "This is the independently published commercial tariff of City Cabs Chennai, a private operator in Chennai, Tamil Nadu. It is not a Government of Tamil Nadu gazette notification, not a government-approved fare schedule and not a statutory fare order. Fares may be revised; the fare for a trip is the one confirmed in the written quotation before travel, together with the vehicle category, inclusions and any applicable extras.",
   regulatory:
-    "G.O. (Ms) No. 366, Home (Transport-I) Department, dated 27 October 2026 (Tamil Nadu Government Gazette Extraordinary No. 466) fixes fares for contract carriage auto rickshaws only; it does not fix private taxi or tourist cab fares. Rule 169-A of the Tamil Nadu Motor Vehicles Rules, 1989 sets out the guiding principles for granting tourist motor cab and tourist maxi cab permits.",
+    "G.O. (Ms) No. 366, Home (Transport-I) Department, dated 27 October 2026 (Tamil Nadu Government Gazette Extraordinary No. 466) fixes fares for contract carriage auto rickshaws only; it does not fix private taxi or tourist cab fares. Vehicle operations remain subject to the applicable Motor Vehicles Act, transport rules and permit conditions; this rate card does not replace them.",
   references: [
     { label: "Tamil Nadu Government Gazette Extraordinary No. 466 — G.O. (Ms) No. 366, 27 October 2026", href: "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/466_Ex_II_2_2026.pdf" },
     { label: "State Transport Authority, Chennai — revised auto rickshaw fare notice", href: "https://tnsta.gov.in/whatsnew/whatsnew_tn_8fDPIHO_2026_11_02.pdf" },

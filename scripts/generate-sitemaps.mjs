@@ -331,7 +331,7 @@ const reverseLastmod = mtime('src/data/reverseRouteContent.ts');
 
 
 const allEntries = [
-  ...pages.map((p) => ({ loc: `${SITE}${p.path}`, path: p.path, lastmod: pagesLastmod, changefreq: p.changefreq, priority: p.priority })),
+  ...pages.map((p) => ({ loc: `${SITE}${p.path}`, path: p.path, lastmod: p.path === "/tariff" ? "2026-12-27" : pagesLastmod, changefreq: p.changefreq, priority: p.priority })),
   ...routeIds.sort().map((id) => {
     const dest = id.replace(/^chennai-/, '');
     const p = `/chennai-to-${dest}-taxi`;

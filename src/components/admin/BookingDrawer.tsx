@@ -99,7 +99,7 @@ export function BookingDrawer({ booking, open, onOpenChange }: BookingDrawerProp
               <Row label="Base fare" value={money(booking.base_fare)} />
               <Row label="Night surcharge" value={money(booking.night_surcharge)} />
               <Row label="Extra baggage" value={money(booking.extra_baggage_charge)} />
-              <Row label="Child seat" value={money(booking.child_seat_charge)} />
+              {Number(booking.child_seat_charge) > 0 && <Row label="Legacy charge" value={money(booking.child_seat_charge)} />}
               <Row label={<strong>Total</strong> as any} value={<strong>{money(booking.total_fare)}</strong>} />
               <div className="mt-3 pt-3 border-t">
                 <Row label="Payment method" value={booking.payment_method} />

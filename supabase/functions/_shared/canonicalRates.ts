@@ -93,6 +93,7 @@ Chennai Airport transfers (sedan): ${EDGE_AIRPORT_SLABS[0].sedan} Rupees up to $
 Chennai Airport transfers (Innova Crysta): ${ladder(EDGE_AIRPORT_CRYSTA)}.
 Chennai Airport transfers (Tempo Traveller 12 seater): ${ladder(EDGE_AIRPORT_TEMPO)}.
 Card payments carry a ${EDGE_CARD_FEE_PERCENT}% processing fee; UPI and cash carry none.
+Night: no surcharge on airport transfers or local packages. Outstation round trips only: pickup or drop 23:00–05:00 may attract an additional driver allowance confirmed before booking; all-inclusive fares stay unchanged.
 Child seats, baby seats and infant carriers are NOT offered: never offer one or quote a charge for one.
 Airport terminals: Terminal 1 and Terminal 4 are Domestic; Terminal 2 is International.
 ${EDGE_AIRPORT_CHARGE_DISCLOSURE}

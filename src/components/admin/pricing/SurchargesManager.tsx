@@ -48,7 +48,7 @@ export default function SurchargesManager() {
         .order('name');
 
       if (error) throw error;
-      setSurcharges(data || []);
+      setSurcharges((data || []).filter((row) => !/child[ -]?seat|baby[ -]?seat|infant carrier/i.test(row.name)));
     } catch (error) {
       console.error('Error fetching surcharges:', error);
       toast({

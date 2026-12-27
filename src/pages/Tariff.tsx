@@ -416,7 +416,7 @@ const Tariff = () => {
     {
       question: "Is there a night surcharge?",
       answer:
-        "No. No night surcharge — the quoted price is the final price. If anything changes, the City Cabs team informs you upfront.",
+        "No night surcharge applies to airport transfers or local packages. For outstation round trips only, a pickup or drop between 23:00 and 05:00 may attract an additional driver allowance, confirmed in the written quotation. Published all-inclusive fares remain unchanged.",
     },
     {
       question: "Do you provide AC cabs only or non-AC also?",
@@ -1124,7 +1124,7 @@ const Tariff = () => {
                         <TableRow><TableCell>Roof-top carrier (on demand)</TableCell><TableCell>{inr(t.extras.roofCarrier)}</TableCell></TableRow>
                         <TableRow><TableCell>Hill-road charge (where applicable)</TableCell><TableCell>{inr(t.extras.hillRoad)}</TableCell></TableRow>
                         <TableRow><TableCell>{PREMIUM_PERMIT_STATES} permit</TableCell><TableCell>{inr(t.extras.interstatePermit)}</TableCell></TableRow>
-                        <TableRow><TableCell>Night driver allowance ({PREMIUM_EXTRAS_WINDOW})</TableCell><TableCell>{inr(t.extras.nightAllowance)}</TableCell></TableRow>
+                        <TableRow><TableCell>Outstation round trips only: night driver allowance ({PREMIUM_EXTRAS_WINDOW})</TableCell><TableCell>{inr(t.extras.nightAllowance)}</TableCell></TableRow>
                       </TableBody>
                     </Table>
                   </div>
@@ -1329,7 +1329,7 @@ const Tariff = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span>No night surcharge — the quoted fare is final.</span>
+                  <span>No night surcharge on airport transfers or local packages. Outstation round trips only: a pickup or drop between 23:00 and 05:00 may attract a driver allowance, confirmed before booking; all-inclusive fares are unchanged.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <IndianRupee className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />

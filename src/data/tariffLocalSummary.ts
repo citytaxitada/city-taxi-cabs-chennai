@@ -4,10 +4,12 @@
  * module via ssrLoadModule). Every ₹, hour, km and capacity value is read from
  * the canonical modules; nothing here is a second price registry.
  */
-import { LOCAL_PACKAGES, LOCAL_PACKAGE_STEP, ONEWAY_RATES, ROUNDTRIP_RATES } from "../lib/pricing";
+import { AIRPORT_SLABS, LOCAL_PACKAGES, LOCAL_PACKAGE_STEP, ONEWAY_RATES, ROUNDTRIP_RATES } from "../lib/pricing";
 import { CRYSTA_TARIFF_2026 } from "./premiumVehicleTariff2026";
 import { FLEET_CATEGORIES } from "./vehicleCapacity";
 import { RATE_CARD_2027 } from "./rateCard";
+import { VELLORE_FARE_ANSWER } from "./ownerDirectionalFares";
+import { HYCROSS_TARIFF_2026 } from "./premiumVehicleTariff2026";
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
@@ -79,7 +81,7 @@ export function renderTariffLocalSummaryHtml(): string {
 <h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">Sedan and SUV full-day packages</h3>
 <p style="margin:0 0 0.5rem">Sedan seats up to ${LOCAL_CAPACITY.sedan} passengers and SUV up to ${LOCAL_CAPACITY.suv} passengers, excluding the driver.</p>
 <h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">Tempo Traveller and Innova Crysta packages</h3>
-<p style="margin:0 0 0.5rem">Tempo Traveller seats up to ${LOCAL_CAPACITY.tempo} passengers and Innova Crysta up to ${LOCAL_CAPACITY.crysta}, excluding the driver. Tempo Traveller bookings over 8 hours (including 9, 10 and 11 hours) are billed as the 12 hr / 120 km package at ${inr(BASE.tempo)}. Journeys beyond 12 hours / 120 km require a custom quotation. The Innova Crysta local package is 15 hours / 150 km and is separate from its outstation per-km tariff.</p>
+<p style="margin:0 0 0.5rem">Tempo Traveller seats up to ${LOCAL_CAPACITY.tempo} passengers and Innova Crysta up to ${LOCAL_CAPACITY.crysta}, excluding the driver. Tempo Traveller bookings over 8 hours (including 9, 10 and 11 hours) are strictly billed as the 12 hr / 120 km package at ${inr(BASE.tempo)}. Journeys beyond 12 hours / 120 km require a custom quotation. The Innova Crysta local package is 15 hours / 150 km and is separate from its outstation per-km tariff.</p>
 <p style="margin:0 0 0.5rem">Round-trip garage allowance: Sedan none; SUV, Innova Crysta and Tempo Traveller 10 km total, added once to the return distance, not per leg. Existing multi-day minimum billing applies.</p>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:0.9375rem">
 <caption style="text-align:left;font-weight:600;margin-bottom:0.5rem">Local Chennai package fares (INR)</caption>
@@ -87,6 +89,10 @@ export function renderTariffLocalSummaryHtml(): string {
 <tbody>${rows}</tbody></table></div>
 <p style="margin:0.75rem 0 0.5rem"><strong>How the package progresses:</strong> ${esc(LOCAL_PROGRESSION_TEXT)} ${esc(LOCAL_BOOKING_FORM_NOTE)}</p>
 <ul style="padding-left:1.25rem;margin:0">${LOCAL_POLICY_DISCLOSURES.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+<h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">2027 airport transfers and outstation fares</h3>
+<p>Chennai Airport transfers are distance-priced. Innova Crysta: ${AIRPORT_SLABS.crysta.map(r => `up to ${r.maxKm} km ${inr(r.price)}`).join("; ")}. Tempo Traveller (12 seats): ${AIRPORT_SLABS.tempo.map(r => `up to ${r.maxKm} km ${inr(r.price)}`).join("; ")}.</p>
+<p>Tempo Traveller outstation is round trip only at ${inr(ROUNDTRIP_RATES.tempo.perKm)}/km; a one-way request is billed as a round trip. Innova Crysta minimum billing is 250 km. Multi-day minimum is 250 km/day; Toyota Hycross ${HYCROSS_TARIFF_2026.outstation.minKmPerDay} km/day. Card payments carry a 4% processing fee; UPI and cash carry none.</p>
+<p>${esc(VELLORE_FARE_ANSWER)} Chennai city to Tirupati Sedan one-way is ₹3,500; the airport transfer is a separate all-inclusive product.</p>
 <h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">${esc(RATE_CARD_2027.title)}</h3>
 <p style="margin:0 0 0.5rem">${esc(RATE_CARD_2027.summary)} <a href="${RATE_CARD_2027.href}">${esc(RATE_CARD_2027.linkLabel)}</a></p>
 <h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">Important fare disclaimer</h3>

@@ -449,7 +449,6 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, onUpdate, mo
                   ['base_fare', 'Base Fare'],
                   ['night_surcharge', 'Night Charges'],
                   ['extra_baggage_charge', 'Extra Baggage'],
-                  ['child_seat_charge', 'Child Seat'],
                   ['waiting_charges', 'Waiting'],
                   ['driver_allowance', 'Driver Allowance'],
                   ['parking_charges', 'Parking'],
