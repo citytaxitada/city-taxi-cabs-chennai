@@ -52,6 +52,8 @@ export const EDGE_CORRIDORS: EdgeCorridor[] = [
   { id: "GUMMIDIPOONDI_CHENNAI", label: "Chennai to Gummidipoondi", km: 60, sedan: 1800, suv: 2800, allInclusive: false },
   { id: "SULLURUPETA_CHENNAI_CENTRAL", label: "Sullurupeta to Chennai Central", km: 85, sedan: 3200, suv: 4500, crysta: 6000, allInclusive: true },
   { id: "SULLURUPETA_AIRPORT", label: "Sullurupeta to Chennai Airport", km: 95, sedan: 3200, suv: 4500, crysta: 6000, allInclusive: true },
+  // src/data/ownerDirectionalFares.ts — Sedan only, Chennai city → Vellore direction.
+  { id: "CHENNAI_VELLORE", label: "Chennai city to Vellore (Sedan only; SUV and Innova Crysta on the per-km tariff)", km: 140, sedan: 2800, allInclusive: true },
 ];
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;

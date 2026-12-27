@@ -119,13 +119,13 @@ const ONEWAY_EXTRA: Record<Vehicle, { fixed: number; bufferKm: number; minKm: nu
   tempo: { fixed: 1400, bufferKm: 30, minKm: 0 },
 };
 const ROUND_EXTRA: Record<Vehicle, { bataPerDay: number; margin: number; bufferKm: number; minKmPerDay: number }> = {
-  sedan: { bataPerDay: 500, margin: 200, bufferKm: 8, minKmPerDay: 250 },
+  sedan: { bataPerDay: 500, margin: 200, bufferKm: 0, minKmPerDay: 250 },
   suv: { bataPerDay: 700, margin: 300, bufferKm: 10, minKmPerDay: 250 },
-  crysta: { bataPerDay: 600, margin: 300, bufferKm: 20, minKmPerDay: 250 },
+  crysta: { bataPerDay: 600, margin: 300, bufferKm: 10, minKmPerDay: 250 },
   tempo: { bataPerDay: 1000, margin: 500, bufferKm: 15, minKmPerDay: 250 },
 };
 const AIRPORT_MAX: Record<Vehicle, number> = { sedan: 2300, suv: 5100, crysta: 6300, tempo: 7700 };
-const LOCAL_MAX: Record<Vehicle, number> = { sedan: 3300, suv: 4700, crysta: 8300, tempo: 7500 };
+const LOCAL_MAX: Record<Vehicle, number> = { sedan: 3300, suv: 4700, crysta: 8300, tempo: 10500 };
 // Highest owner-pinned one-way fare on corridors under 200 km (PUBLISHED_PINS).
 const SHORT_PIN_MAX: Record<Vehicle, number> = { sedan: 4500, suv: 7000, crysta: 9520, tempo: 15550 };
 const SHORT_PIN_KM = 250; // 200 km corridor + the 25% distance allowance

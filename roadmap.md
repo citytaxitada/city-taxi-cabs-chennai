@@ -1,3 +1,12 @@
+# 2027 rate card — current request
+- [x] New SUV and Tempo local packages, Crysta 4 hr / 40 km, round-trip garage allowance and Vellore sedan fare synced across quote, payment checks, pages, chatbot/WhatsApp data, AI tools and prebuilt pages.
+- [x] Three-page Corporate Light PDF built from the fare engine and linked twice on /tariff with FAQ answers.
+- [x] 583 tests, truth audits, build and desktop/mobile /tariff checks passed. Nothing published.
+- [ ] Owner answer: Tempo Traveller 9–11 hr prices (shown as quote on request meanwhile).
+- [ ] Owner answer: garage allowance added once (10 km total) or on each leg (today's quotes).
+- [ ] Owner figure: Chennai → Vellore SUV shows ₹3,900 on /tariff (per-km) but ₹3,600 on route listings — existing difference, not changed.
+- [ ] Publish after owner review; backend functions (chatbot, WhatsApp, payment checks, AI tools) go live with that release. Admin price tables in the database are not yet updated.
+
 # Ekam regional enhancement — current request
 - [x] Sync owner Sullurupeta fares across pages, quotes, assistants and prebuilt content.
 - [x] Add origin-aware Ekam fixed transfers, exact payment validation and inclusion checks.

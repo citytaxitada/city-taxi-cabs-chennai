@@ -452,7 +452,7 @@ banned('35. No Ponneri branch or physical-office claim remains', [
 
 // ── /tariff 2026 patch guards (owner-confirmed 2026-09-26) ─────────────────
 requires('36. One canonical Crysta + Hycross tariff (premiumVehicleTariff2026.ts)', 'src/data/premiumVehicleTariff2026.ts', [
-  /CRYSTA_TARIFF_2026[\s\S]*?airportTransfer:\s*2500[\s\S]*?"5hr-50km", hours: 5, km: 50, price: 2500[\s\S]*?"10hr-100km", hours: 10, km: 100, price: 4300[\s\S]*?"15hr-150km", hours: 15, km: 150, price: 6300[\s\S]*?"20hr-200km", hours: 20, km: 200, price: 8300[\s\S]*?perKm: 21, minKmPerDay: 250, driverBataPerDay: 600/,
+  /CRYSTA_TARIFF_2026[\s\S]*?airportTransfer:\s*2500[\s\S]*?"4hr-40km", hours: 4, km: 40, price: 2500[\s\S]*?"10hr-100km", hours: 10, km: 100, price: 4300[\s\S]*?"15hr-150km", hours: 15, km: 150, price: 6300[\s\S]*?"20hr-200km", hours: 20, km: 200, price: 8300[\s\S]*?perKm: 21, minKmPerDay: 250, driverBataPerDay: 600/,
   /HYCROSS_TARIFF_2026[\s\S]*?airportTransfer:\s*3000[\s\S]*?price: 3000[\s\S]*?"8hr-80km", hours: 8, km: 80, price: 5000[\s\S]*?price: 6000[\s\S]*?"15hr-150km", hours: 15, km: 150, price: 8500[\s\S]*?perKm: 27, minKmPerDay: 300, driverBataPerDay: 800/,
   /roofCarrier: 500, hillRoad: 500, interstatePermit: 1200, nightAllowance: 600/,
 ]);

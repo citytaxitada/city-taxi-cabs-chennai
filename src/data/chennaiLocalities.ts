@@ -36,7 +36,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" },
-      { destination: "Vellore", distance: "140 km", fare: "₹2,500" }
+      { destination: "Vellore", distance: "140 km", fare: "₹2,800" }
     ],
     faqs: [
       { question: "How to book a cab from Anna Nagar to Chennai Airport?", answer: "{AIRPORT_ANSWER} Book online or call +91 8428297982 for doorstep pickup." },
@@ -208,7 +208,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
     ],
     popularRoutes: [
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" },
-      { destination: "Vellore", distance: "140 km", fare: "₹2,500" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,800" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Coimbatore", distance: "510 km", fare: "₹9,000" }
     ],
@@ -708,7 +708,7 @@ export const chennaiLocalities: ChennaiLocality[] = [
       "Sterling Road"
     ],
     popularRoutes: [
-      { destination: "Vellore", distance: "140 km", fare: "₹2,500" },
+      { destination: "Vellore", distance: "140 km", fare: "₹2,800" },
       { destination: "Tirupati", distance: "160 km", fare: "₹3,500" },
       { destination: "Bangalore", distance: "330 km", fare: "₹6,500" },
       { destination: "Pondicherry", distance: "150 km", fare: "₹3,200" }

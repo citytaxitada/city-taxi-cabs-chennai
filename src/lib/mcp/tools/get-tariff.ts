@@ -36,6 +36,8 @@ const TARIFF = {
     tempo: rateSummary(ROUNDTRIP_RATES.tempo),
   },
   local: LOCAL_PACKAGES,
+  localNote:
+    "Local packages list Sedan, SUV and Tempo Traveller prices. Tempo Traveller 9, 10 and 11 hour packages have no published price and are quoted on request. Innova Crysta and Hycross packages come from the premium tariff.",
   airport: AIRPORT_SLABS,
   surcharges: {
     night: "None — the quoted price is final",
@@ -62,7 +64,7 @@ export default defineTool({
     const payload =
       t === "one_way" ? { oneWay: TARIFF.oneWay, surcharges: TARIFF.surcharges }
       : t === "round_trip" ? { roundTrip: TARIFF.roundTrip, surcharges: TARIFF.surcharges }
-      : t === "local" ? { local: TARIFF.local }
+      : t === "local" ? { local: TARIFF.local, localNote: TARIFF.localNote }
       : t === "airport" ? { airport: TARIFF.airport, surcharges: TARIFF.surcharges }
       : TARIFF;
 

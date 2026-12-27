@@ -3,7 +3,7 @@ import { LOCAL_PACKAGES, resolveLocalPackageProgression as r, calculateFare } fr
 
 describe("local package slab pricing", () => {
   it("keeps 12 hr / 120 km base fares", () => {
-    expect(LOCAL_PACKAGES["12hr-120km"]).toEqual({ sedan: 3300, suv: 4700, tempo: 7000 });
+    expect(LOCAL_PACKAGES["12hr-120km"]).toEqual({ sedan: 3300, suv: 4700, tempo: 10500 });
   });
   it("exactly at limits = no slab", () => {
     expect(r("sedan", 12, 120).price).toBe(3300);
@@ -28,7 +28,7 @@ describe("local package slab pricing", () => {
   it("local driver bata is zero; other packages and tempo unchanged", () => {
     expect(calculateFare({ serviceType: "local_package", vehicleType: "sedan", packageKey: "12hr-120km" } as never).driverBata).toBe(0);
     expect(LOCAL_PACKAGES["4hr-40km"]).toEqual({ sedan: 1300, suv: 2000, tempo: 3500 });
-    expect(LOCAL_PACKAGES["8hr-80km"]).toEqual({ sedan: 2300, suv: 3300, tempo: 7500 });
+    expect(LOCAL_PACKAGES["8hr-80km"]).toEqual({ sedan: 2300, suv: 3300, tempo: 7000 });
   });
 });
 

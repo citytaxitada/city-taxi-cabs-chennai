@@ -12,7 +12,7 @@ describe("tariff local summary", () => {
     expect(LOCAL_PACKAGE_ROWS.map((r) => [r.id, r.hours, r.km, r.price])).toEqual([
       ["sedan-12h", 12, 120, 3300], ["sedan-13h", 13, 130, 3550],
       ["suv-12h", 12, 120, 4700], ["suv-13h", 13, 130, 5050],
-      ["tempo-12h", 12, 120, 7000], ["crysta-15h", 15, 150, 6300],
+      ["tempo-12h", 12, 120, 10500], ["crysta-15h", 15, 150, 6300],
     ]);
   });
   it("never fabricates a Tempo extension fare", () => {
@@ -38,7 +38,7 @@ describe("tariff local summary", () => {
     expect(html.match(/<h2/g)).toHaveLength(1);
     expect(html).not.toContain("<h1");
     expect(html).toContain('<th scope="col"');
-    for (const p of ["₹3,300", "₹3,550", "₹4,700", "₹5,050", "₹7,000", "₹6,300"]) expect(html).toContain(p);
+    for (const p of ["₹3,300", "₹3,550", "₹4,700", "₹5,050", "₹10,500", "₹6,300"]) expect(html).toContain(p);
     expect(html).toContain(APPROVED);
     expect(html).not.toMatch(/display:\s*none/);
   });
@@ -46,7 +46,7 @@ describe("tariff local summary", () => {
   it.runIf(existsSync(dist))("built dist/tariff/index.html contains the commercial content", () => {
     const html = readFileSync(dist, "utf8");
     expect(html).toContain('id="local-chennai-summary"');
-    for (const p of ["₹3,300", "₹3,550", "₹4,700", "₹5,050", "₹7,000", "₹6,300"]) expect(html).toContain(p);
+    for (const p of ["₹3,300", "₹3,550", "₹4,700", "₹5,050", "₹10,500", "₹6,300"]) expect(html).toContain(p);
     expect(html).toContain(APPROVED);
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
   });

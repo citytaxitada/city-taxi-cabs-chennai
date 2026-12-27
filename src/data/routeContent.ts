@@ -1,5 +1,5 @@
 import { allRoutes } from "./allRoutes";
-import { MADURAI_FARE_ANSWER } from "./ownerDirectionalFares";
+import { MADURAI_FARE_ANSWER, VELLORE_FARE_ANSWER } from "./ownerDirectionalFares";
 import { RAMESWARAM_FARE_ANSWER, RAMESWARAM_TEXT } from "./rameswaramFacts";
 import { SULLURUPETA_CENTRAL, SULLURUPETA_AIRPORT, SULLURUPETA_FARE_LIST, ORR_OPTION } from "./sullurupetaFacts";
 // Per-destination unique content for /chennai-to-{slug}-taxi pages.
@@ -500,7 +500,7 @@ export const routeContentMap: Record<string, RouteContent> = {
     highlights: ['CMC Hospital patient & attendant transfers', 'Sripuram Golden Temple darshan trips', 'Vellore Fort & Jalakandeswarar Temple', 'VIT University parent visits', 'Medical-grade clean vehicles for senior citizens', 'Round-trip & multi-day waiting packages'],
     popularStops: ['Sriperumbudur', 'Kanchipuram (detour)', 'Walajapet toll plaza', 'Ranipet SIPCOT', 'Sripuram Golden Temple', 'Vellore Fort'],
     faqs: baseFaqs('Vellore', '140 km', '2.5-3 hours', '2,800', '4,200', '₹180-240', [
-      { question: 'Do you offer CMC Hospital pickup and drop?', answer: 'Yes. Chennai-CMC Vellore is our most-booked medical route. We offer one-way drop (from ₹2,500 sedan), same-day round-trip with 4-hour waiting (₹4,500), and multi-day patient packages with daily pickup-drop. Drivers know hospital entry gates and parking.' },
+      { question: 'Do you offer CMC Hospital pickup and drop?', answer: 'Yes. Chennai-CMC Vellore is our most-booked medical route. We offer one-way drop (₹2,800 sedan, all charges included), same-day round-trip with 4-hour waiting (₹4,500), and multi-day patient packages with daily pickup-drop. Drivers know hospital entry gates and parking.' },
       { question: 'Can we visit Sripuram Golden Temple and return same day?', answer: 'Absolutely. The Golden Temple opens 8 AM–8 PM. Leave Chennai by 6 AM, reach by 9 AM, complete darshan by noon, lunch in Vellore, return by 6 PM. Day-trip package from ₹4,500 (sedan, 12 hours).' },
     ]),
   },
@@ -606,4 +606,11 @@ for (const [id, content] of Object.entries(routeContentMap)) {
   const madurai = routeContentMap['chennai-madurai'];
   if (madurai) madurai.faqs = madurai.faqs.map((f) =>
     f.question === 'What is the cab fare from Chennai to Madurai?' ? { ...f, answer: MADURAI_FARE_ANSWER } : f);
+}
+
+// Owner-confirmed 2026-12-27: Chennai → Vellore Sedan one-way is all-inclusive.
+{
+  const vellore = routeContentMap['chennai-vellore'];
+  if (vellore) vellore.faqs = vellore.faqs.map((f) =>
+    f.question === 'What is the cab fare from Chennai to Vellore?' ? { ...f, answer: VELLORE_FARE_ANSWER } : f);
 }

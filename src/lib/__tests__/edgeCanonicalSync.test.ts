@@ -8,6 +8,7 @@ import {
 import { ONEWAY_RATES, ROUNDTRIP_RATES, AIRPORT_SLABS } from "@/lib/pricing";
 import { PUBLISHED_PINS, PUBLISHED_DISTANCES, ALL_INCLUSIVE_ROUTES } from "@/data/canonicalFacts";
 import { HYCROSS_TARIFF_2026 } from "@/data/premiumVehicleTariff2026";
+import { OWNER_DIRECTIONAL_FARES } from "@/data/ownerDirectionalFares";
 import { MAA_TERMINALS, AIRPORT_CHARGE_DISCLOSURE } from "@/data/airportFacts";
 
 const read = (p: string) => readFileSync(p, "utf8");
@@ -39,6 +40,12 @@ describe("edge-function canonical mirror stays in sync", () => {
 
   it("corridor fares, distances and inclusion flags match canonical pins", () => {
     for (const c of EDGE_CORRIDORS) {
+      // Forward-only owner fares (e.g. Chennai → Vellore Sedan) mirror ownerDirectionalFares.ts.
+      const owner = (OWNER_DIRECTIONAL_FARES as Record<string, { sedan: number; suv?: number; distanceKm: number; allInclusive: boolean }>)[c.id];
+      if (owner) {
+        expect([c.sedan, c.suv, c.km, c.allInclusive]).toEqual([owner.sedan, owner.suv, owner.distanceKm, owner.allInclusive]);
+        continue;
+      }
       expect(c.sedan).toBe(PUBLISHED_PINS[c.id]?.sedan?.fare);
       expect(c.suv).toBe(PUBLISHED_PINS[c.id]?.suv?.fare);
       expect(c.km).toBe(PUBLISHED_DISTANCES[c.id]);

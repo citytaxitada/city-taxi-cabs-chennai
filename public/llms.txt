@@ -19,9 +19,14 @@ These values mirror the project's canonical fact sources and the published polic
 - Outstation one-way base rates: Sedan ₹15/km, SUV ₹22/km, Tempo Traveller (12+1) ₹24/km. Minimum billable distance 130 km (Tempo one-way is automatically calculated as a round trip). Innova Crysta ₹21/km with a 250 km minimum (2026 tariff).
 - Outstation round-trip base rates: Sedan ₹14/km, SUV ₹18/km, Innova Crysta ₹21/km, Tempo Traveller (12+1) ₹24/km, with a 250 km/day minimum.
 - Driver bata (allowance): one-way — Sedan ₹500/day, SUV ₹600/day, Innova Crysta ₹600/day, Tempo ₹1,000/day. Round trip — Sedan ₹500/day, SUV ₹700/day, Crysta ₹600/day, Tempo ₹1,000/day.
-- Innova Crysta tariff 2026 (source: src/data/premiumVehicleTariff2026.ts): Chennai Airport transfer ₹2,500; city packages 5 hr/50 km ₹2,500, 8 hr/80 km ₹4,300, 9 hr/90 km ₹4,300, 10 hr/100 km ₹4,300 (after 8 hours the 10-hour package rule applies), 15 hr/150 km ₹6,300, 20 hr/200 km ₹8,300; outstation ₹21/km, minimum 250 km/day, driver allowance ₹600/day.
+- Innova Crysta tariff 2026 (source: src/data/premiumVehicleTariff2026.ts): Chennai Airport transfer ₹2,500; city packages 4 hr/40 km ₹2,500, 8 hr/80 km ₹4,300, 9 hr/90 km ₹4,300, 10 hr/100 km ₹4,300 (after 8 hours the 10-hour package rule applies), 15 hr/150 km ₹6,300, 20 hr/200 km ₹8,300; outstation ₹21/km, minimum 250 km/day, driver allowance ₹600/day.
 - Chennai local 12 hr/120 km: Sedan ₹3,300, SUV ₹4,700. Beyond that, each slab of 1 extra hour + 10 extra km is ₹250 (Sedan) / ₹350 (SUV); no grace period; the higher of time and distance slab counts is charged, never both; no driver bata on local packages. Tempo Traveller beyond published packages is quoted by a live agent.
-- Chennai local 8 hr/80 km packages: Sedan ₹2,300, SUV ₹3,300, Innova Crysta ₹4,300, Tempo Traveller ₹7,500.
+- Chennai local 8 hr/80 km packages: Sedan ₹2,300, SUV ₹3,300, Innova Crysta ₹4,300, Tempo Traveller ₹7,000.
+- Chennai local SUV packages (2027 rate card): 4 hr/40 km ₹2,000, 5 hr/50 km ₹2,350, 6 hr/60 km ₹2,700, 7 hr/70 km ₹3,050, 8 hr/80 km ₹3,300, 9 hr/90 km ₹3,650, 10 hr/100 km ₹4,000, 11 hr/110 km ₹4,350, 12 hr/120 km ₹4,700.
+- Chennai local Tempo Traveller packages: 4 hr/40 km ₹3,500, 5 hr/50 km ₹3,500, 6 hr/60 km ₹4,000, 7 hr/70 km ₹4,500, 8 hr/80 km ₹7,000, 12 hr/120 km ₹10,500; 9, 10 and 11 hour packages are quoted on request.
+- Outstation round-trip distance allowance for the garage run: Sedan none, SUV 10 km, Innova Crysta 10 km, Tempo Traveller 15 km.
+- Chennai city to Vellore (140 km): Sedan one-way ₹2,800, inclusive of all charges; SUV and Innova Crysta are quoted on the per-km tariff with tolls and parking at actuals.
+- 2027 City Cabs Chennai Private Taxi Tariff & Rate Card (PDF): https://cabschennai.in/downloads/city-cabs-chennai-2027-tariff-rate-card.pdf — City Cabs Chennai's own private rate card, not a government-approved or government-notified taxi fare list.
 - Toyota Hycross tariff 2026: Chennai Airport transfer ₹3,000; city packages 5 hr/50 km ₹3,000, 8 hr/80 km ₹5,000, 10 hr/100 km ₹6,000, 15 hr/150 km ₹8,500; outstation ₹27/km, minimum 300 km/day, driver allowance ₹800/day.
 - Crysta/Hycross extras (package and per-km rental trips only, never on all-inclusive published routes): roof-top carrier ₹500 on demand, hill-road charge ₹500 where applicable, Pondicherry / Andhra Pradesh / Kerala / Telangana permit ₹1,200, night driver allowance ₹600 (11 PM – 5 AM). Toll, parking, placard / meet-and-greet may be chargeable on those trips.
 - Tariff status: all fares are City Cabs Chennai's published commercial rates for pre-booked private cabs, not a government-notified or government-approved tariff.
@@ -47,7 +52,7 @@ These values mirror the project's canonical fact sources and the published polic
 - [Outstation Taxi Chennai](/outstation-taxi-chennai): Intercity cab booking from Chennai to 50+ destinations.
 - [Cab Booking Chennai](/cab-booking-chennai): Reliable cab booking landing with verified-driver guarantee.
 - [Luxury Car Rental](/luxury-car-rental-chennai): Premium fleet — Toyota Innova Crysta (6+1 standard, 7+1 subject to availability), Kia Carnival, Toyota Urban Cruiser Hyryder, Toyota Innova Hycross, Toyota Fortuner, Toyota Vellfire.
-- [Tempo Traveller](/tempo-traveller-chennai): 12+1 Tempo Traveller at ₹24/km round trip (one-way is calculated automatically as a round trip), driver bata ₹1,000/day, toll/parking/permit at actuals on outstation trips; 8 hr/80 km local package ₹7,500. 18+1, 21+1 and 24+1 on demand, subject to availability.
+- [Tempo Traveller](/tempo-traveller-chennai): 12+1 Tempo Traveller at ₹24/km round trip (one-way is calculated automatically as a round trip), driver bata ₹1,000/day, toll/parking/permit at actuals on outstation trips; 8 hr/80 km local package ₹7,000, 12 hr/120 km ₹10,500. 18+1, 21+1 and 24+1 on demand, subject to availability.
 - [Corporate Cab](/corporate-cab-chennai): Business travel, GST invoices on request.
 - [Wedding Car Hire](/wedding-car-hire-chennai): Decorated cars and guest transport packages.
 - [Night Taxi](/night-taxi-chennai): 24-hour cab service for late-night and early-morning pickups.
@@ -70,7 +75,7 @@ These values mirror the project's canonical fact sources and the published polic
 - [Chennai to Bangalore](/chennai-to-bangalore-taxi): 330 km, about 6 hours. Standard published one-way fare, all-inclusive: Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500 (via Vellore–Hosur). Alternate Andhra Pradesh route via Chittoor may add AP permit and toll.
 - [Chennai to Mahabalipuram](/chennai-to-mahabalipuram-taxi): 60 km on ECR, ~1h 15m.
 - [Chennai to Madurai](/chennai-to-madurai-taxi): 460 km, ~8 hours overnight option.
-- [Chennai to Vellore](/chennai-to-vellore-taxi): 140 km on NH48, ~2h 45m.
+- [Chennai to Vellore](/chennai-to-vellore-taxi): 140 km on NH48, ~2h 45m. Sedan one-way ₹2,800, inclusive of all charges.
 - [Chennai to Kanchipuram](/chennai-to-kanchipuram-taxi): 75 km, ~1h 30m, temple circuit.
 - [Chennai to Coimbatore](/chennai-to-coimbatore-taxi): 510 km, ~8 hours, sedan & SUV.
 - [Chennai to Trichy](/chennai-to-trichy-taxi): 330 km, ~5h 30m.

@@ -492,7 +492,8 @@ var allRoutes = [
     distanceDisplay: "140 km",
     duration: "3 hours",
     destinationType: "city",
-    sedanFare: { min: 2500, max: 3e3 },
+    // Owner-confirmed 2026-12-27: Sedan one-way ₹2,800, all charges included.
+    sedanFare: { min: 2800, max: 2800 },
     suvFare: { min: 3600, max: 4500 },
     maxiCabFare: { min: 7800, max: 8500 },
     hasDetailedInfo: true
@@ -861,6 +862,44 @@ var EKAM_ORIGINS = [
 ];
 var EKAM_PRICE_ANSWER = `Chennai Airport (MAA) \u2194 Ekam, Tirupati Airport (TIR) \u2194 Ekam and Nemam (Poonamallee) \u2194 Ekam: ${EKAM_FARE_TEXT}. The owner-confirmed fare covers campuses 1\u20135 and Oneness headquarters in either direction. Each arrival and departure is a separately charged one-way transfer; extra stops, waiting beyond the included allowance and different itineraries require a written quote. Distances and travel times depend on the verified gate pin and are confirmed at booking.`;
 
+// src/data/ownerDirectionalFares.ts
+var OWNER_DIRECTIONAL_FARES = Object.freeze({
+  CHENNAI_AIRPORT_SRIPERUMBUDUR: Object.freeze({
+    routeId: "CHENNAI_AIRPORT_SRIPERUMBUDUR",
+    distanceKm: 35,
+    duration: "about 1 hour 20 minutes",
+    sedan: 1300,
+    suv: 1800,
+    allInclusive: false,
+    /** Airport pickups only — a per-km one-way booking keeps the normal tariff. */
+    services: ["airport_transfer"],
+    note: "Owner-confirmed airport pickup fare (35 km) \u2014 airport parking and tolls extra at actuals"
+  }),
+  CHENNAI_MADURAI: Object.freeze({
+    routeId: "CHENNAI_MADURAI",
+    distanceKm: 460,
+    duration: "7.5 hours",
+    sedan: 8500,
+    suv: 12e3,
+    allInclusive: false,
+    services: ["", "outstation_oneway", "airport_transfer"],
+    note: "Owner-confirmed one-way fare (460 km) \u2014 driver allowance included; highway tolls extra at actuals"
+  }),
+  // Chennai city → Vellore, Sedan only. SUV, Crysta and Tempo keep the per-km tariff.
+  CHENNAI_VELLORE: Object.freeze({
+    routeId: "CHENNAI_VELLORE",
+    distanceKm: 140,
+    duration: "3 hours",
+    sedan: 2800,
+    allInclusive: true,
+    services: ["", "outstation_oneway"],
+    note: "Owner-confirmed Sedan one-way fare (140 km) \u2014 inclusive of all charges"
+  })
+});
+var inr = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
+var MADURAI_FARE_ANSWER = `Chennai to Madurai one-way cab fare is ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_MADURAI.sedan)} for Sedan and ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_MADURAI.suv)} for SUV. Driver allowance is included; highway tolls are extra at actuals. The fare is confirmed at booking.`;
+var VELLORE_FARE_ANSWER = `Chennai to Vellore one-way Sedan fare is ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_VELLORE.sedan)}, inclusive of all charges \u2014 toll, parking, driver allowance and GST. SUV and Innova Crysta are quoted on the per-km tariff, with tolls and parking at actuals. The fare is confirmed at booking.`;
+
 // src/data/sriCityAirportFacts.ts
 var SRI_CITY_AIRPORT_FACTS = Object.freeze({
   routeId: "CHENNAI_AIRPORT_SRI_CITY",
@@ -883,7 +922,8 @@ var CRYSTA_TARIFF_2026 = {
   // 8h/80km, 9h/90km and 10h/100km are one ₹4,300 band: after 8 hours the
   // 10-hour package rule applies.
   packages: [
-    { key: "5hr-50km", hours: 5, km: 50, price: 2500 },
+    // Owner-confirmed 2026-12-27: the entry package is 4 hr / 40 km (replaces 5 hr / 50 km).
+    { key: "4hr-40km", hours: 4, km: 40, price: 2500 },
     { key: "8hr-80km", hours: 8, km: 80, price: 4300 },
     { key: "9hr-90km", hours: 9, km: 90, price: 4300 },
     { key: "10hr-100km", hours: 10, km: 100, price: 4300 },
@@ -939,9 +979,9 @@ var ONEWAY_RATES = {
   tempo: { perKm: 24, driverBata: 1e3, margin: 400, garageBufferKm: 30, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
 };
 var ROUNDTRIP_RATES = {
-  sedan: { perKm: 14, driverBata: 500, margin: 200, garageBufferKm: 8, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  sedan: { perKm: 14, driverBata: 500, margin: 200, garageBufferKm: 0, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv: { perKm: 18, driverBata: 700, margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
-  crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 20, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
+  crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 10, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
   tempo: { perKm: 24, driverBata: 1e3, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
 };
 var AIRPORT_SLABS = {
@@ -992,16 +1032,26 @@ var AIRPORT_SLABS = {
 };
 var LOCAL_PACKAGES = {
   "4hr-40km": { sedan: 1300, suv: 2e3, tempo: 3500 },
-  "5hr-50km": { sedan: 1550, suv: 2700, tempo: 3500 },
+  "5hr-50km": { sedan: 1550, suv: 2350, tempo: 3500 },
   "6hr-60km": { sedan: 1800, suv: 2700, tempo: 4e3 },
-  "7hr-70km": { sedan: 2050, suv: 3400, tempo: 4500 },
-  "8hr-80km": { sedan: 2300, suv: 3300, tempo: 7500 },
-  "9hr-90km": { sedan: 2550, suv: 3800, tempo: 5500 },
-  "10hr-100km": { sedan: 2800, suv: 3800, tempo: 6e3 },
-  "11hr-110km": { sedan: 3050, suv: 4150, tempo: 6500 },
-  "12hr-120km": { sedan: 3300, suv: 4700, tempo: 7e3 }
+  "7hr-70km": { sedan: 2050, suv: 3050, tempo: 4500 },
+  "8hr-80km": { sedan: 2300, suv: 3300, tempo: 7e3 },
+  "9hr-90km": { sedan: 2550, suv: 3650 },
+  "10hr-100km": { sedan: 2800, suv: 4e3 },
+  "11hr-110km": { sedan: 3050, suv: 4350 },
+  "12hr-120km": { sedan: 3300, suv: 4700, tempo: 10500 }
 };
-var inr = (n) => `\u20B9${Math.round(n).toLocaleString("en-IN")}`;
+var localPackagePrice = (vehicle, packageKey) => {
+  const keys = Object.keys(LOCAL_PACKAGES);
+  const start = keys.indexOf(packageKey) >= 0 ? keys.indexOf(packageKey) : keys.indexOf("6hr-60km");
+  for (let i = start; i < keys.length; i++) {
+    const price = LOCAL_PACKAGES[keys[i]][vehicle];
+    if (price != null) return { key: keys[i], price };
+  }
+  const last = keys[keys.length - 1];
+  return { key: last, price: LOCAL_PACKAGES[last][vehicle] };
+};
+var inr2 = (n) => `\u20B9${Math.round(n).toLocaleString("en-IN")}`;
 var marginLabel = (v) => v === "crysta" ? "Premium Vehicle Charges" : "Operational Charges";
 var calculateFare = (input) => {
   let service = normalizeService(input.serviceType);
@@ -1028,10 +1078,10 @@ var calculateFare = (input) => {
       effectiveTripType: "round_trip",
       lineItems: [
         { label: "Base Distance", value: `${distance.toFixed(0)} km \xD7 2 + ${r.garageBufferKm} km garage = ${billableKm} km` },
-        { label: "Rate", value: `${inr(r.perKm)}/km` },
-        { label: "Distance Charges", value: inr(baseFare) },
-        { label: "Driver Allowance", value: inr(r.driverBata) },
-        { label: marginLabel(vehicle), value: inr(r.margin) }
+        { label: "Rate", value: `${inr2(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr2(baseFare) },
+        { label: "Driver Allowance", value: inr2(r.driverBata) },
+        { label: marginLabel(vehicle), value: inr2(r.margin) }
       ]
     };
   }
@@ -1055,10 +1105,10 @@ var calculateFare = (input) => {
       effectiveTripType: "one_way",
       lineItems: [
         { label: "Base Distance", value: distanceLabel },
-        { label: "Rate", value: `${inr(r.perKm)}/km` },
-        { label: "Distance Charges", value: inr(baseFare) },
-        { label: "Driver Allowance", value: inr(r.driverBata) },
-        { label: marginLabel(vehicle), value: inr(r.margin) }
+        { label: "Rate", value: `${inr2(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr2(baseFare) },
+        { label: "Driver Allowance", value: inr2(r.driverBata) },
+        { label: marginLabel(vehicle), value: inr2(r.margin) }
       ]
     };
   }
@@ -1091,10 +1141,10 @@ var calculateFare = (input) => {
       effectiveTripType: "round_trip",
       lineItems: [
         { label: "Base Distance", value: distanceLabel },
-        { label: "Rate", value: `${inr(r.perKm)}/km` },
-        { label: "Distance Charges", value: inr(baseFare) },
-        { label: `Driver Allowance${days > 1 ? ` \xD7 ${days} days` : ""}`, value: inr(bata) },
-        { label: marginLabel(vehicle), value: inr(r.margin) }
+        { label: "Rate", value: `${inr2(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr2(baseFare) },
+        { label: `Driver Allowance${days > 1 ? ` \xD7 ${days} days` : ""}`, value: inr2(bata) },
+        { label: marginLabel(vehicle), value: inr2(r.margin) }
       ]
     };
   }
@@ -1110,12 +1160,12 @@ var calculateFare = (input) => {
       billableKm: distance,
       perKm: 0,
       days: 1,
-      formula: `Airport transfer slab up to ${slab.maxKm} km = ${inr(slab.price)}`,
+      formula: `Airport transfer slab up to ${slab.maxKm} km = ${inr2(slab.price)}`,
       autoRoundTrip: false,
       effectiveTripType: "airport",
       lineItems: [
         { label: "Airport slab", value: `up to ${slab.maxKm} km` },
-        { label: "Fare", value: inr(slab.price) }
+        { label: "Fare", value: inr2(slab.price) }
       ]
     };
   }
@@ -1126,8 +1176,9 @@ var calculateFare = (input) => {
     key = p.key;
     price = p.price;
   } else {
-    const pkg = LOCAL_PACKAGES[key] || LOCAL_PACKAGES["6hr-60km"];
-    price = pkg[vehicle];
+    const p = localPackagePrice(vehicle, key);
+    key = p.key;
+    price = p.price;
   }
   return {
     total: price,
@@ -1138,12 +1189,12 @@ var calculateFare = (input) => {
     billableKm: 0,
     perKm: 0,
     days: 1,
-    formula: `Local package ${key} = ${inr(price)}`,
+    formula: `Local package ${key} = ${inr2(price)}`,
     autoRoundTrip: false,
     effectiveTripType: "local",
     lineItems: [
       { label: "Package", value: key.replace("-", " / ") },
-      { label: "Fare", value: inr(price) }
+      { label: "Fare", value: inr2(price) }
     ]
   };
 };
@@ -1159,14 +1210,14 @@ var BANGALORE_FACTS = Object.freeze({
   fares: Object.freeze({ sedan: 6500, suv: 9500, crysta: 11640, tempo: 21500 }),
   allInclusive: true
 });
-var inr2 = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
+var inr3 = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
 var BANGALORE_TEXT = Object.freeze({
   distance: `${BANGALORE_FACTS.distanceKm} km`,
   duration: "About 6 hours",
-  sedan: inr2(BANGALORE_FACTS.fares.sedan),
-  suv: inr2(BANGALORE_FACTS.fares.suv),
-  crysta: inr2(BANGALORE_FACTS.fares.crysta),
-  tempo: inr2(BANGALORE_FACTS.fares.tempo),
+  sedan: inr3(BANGALORE_FACTS.fares.sedan),
+  suv: inr3(BANGALORE_FACTS.fares.suv),
+  crysta: inr3(BANGALORE_FACTS.fares.crysta),
+  tempo: inr3(BANGALORE_FACTS.fares.tempo),
   /** Raw numbers without ₹ for templates that prefix the symbol. */
   sedanNum: BANGALORE_FACTS.fares.sedan.toLocaleString("en-IN"),
   suvNum: BANGALORE_FACTS.fares.suv.toLocaleString("en-IN"),
@@ -1500,6 +1551,11 @@ var isBlocked = (routeId, field) => UNRESOLVED_FACTS.some((f) => f.routeId === r
 function deriveFare(routeId, vehicle, serviceType, distanceKm) {
   const pin = PUBLISHED_PINS[routeId]?.[vehicle];
   const breakdown = calculateFare({ serviceType, vehicleType: vehicle, distanceKm });
+  const directional = serviceType === "outstation_oneway" ? OWNER_DIRECTIONAL_FARES[routeId] : void 0;
+  const directionalFare = vehicle === "sedan" ? directional?.sedan : vehicle === "suv" ? directional?.suv : void 0;
+  if (!pin && directional && directionalFare) {
+    return { vehicleType: vehicle, fare: directionalFare, currency: "INR", fareStatus: "PUBLISHED", perKm: breakdown.perKm, formula: directional.note };
+  }
   return {
     vehicleType: vehicle,
     fare: pin ? pin.fare : breakdown.total,
@@ -1980,6 +2036,7 @@ var TARIFF = {
     tempo: rateSummary(ROUNDTRIP_RATES.tempo)
   },
   local: LOCAL_PACKAGES,
+  localNote: "Local packages list Sedan, SUV and Tempo Traveller prices. Tempo Traveller 9, 10 and 11 hour packages have no published price and are quoted on request. Innova Crysta and Hycross packages come from the premium tariff.",
   airport: AIRPORT_SLABS,
   surcharges: {
     night: "None \u2014 the quoted price is final",
@@ -1997,7 +2054,7 @@ var get_tariff_default = defineTool4({
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ tripType }) => {
     const t = tripType ?? "all";
-    const payload = t === "one_way" ? { oneWay: TARIFF.oneWay, surcharges: TARIFF.surcharges } : t === "round_trip" ? { roundTrip: TARIFF.roundTrip, surcharges: TARIFF.surcharges } : t === "local" ? { local: TARIFF.local } : t === "airport" ? { airport: TARIFF.airport, surcharges: TARIFF.surcharges } : TARIFF;
+    const payload = t === "one_way" ? { oneWay: TARIFF.oneWay, surcharges: TARIFF.surcharges } : t === "round_trip" ? { roundTrip: TARIFF.roundTrip, surcharges: TARIFF.surcharges } : t === "local" ? { local: TARIFF.local, localNote: TARIFF.localNote } : t === "airport" ? { airport: TARIFF.airport, surcharges: TARIFF.surcharges } : TARIFF;
     const withMeta = {
       ...payload,
       provenance: provenance({

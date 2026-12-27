@@ -58,9 +58,9 @@ export const ONEWAY_RATES: Record<FareVehicle, RateRow> = {
 };
 
 export const ROUNDTRIP_RATES: Record<FareVehicle, RateRow> = {
-  sedan:  { perKm: 14, driverBata: 500,  margin: 200, garageBufferKm: 8,  minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  sedan:  { perKm: 14, driverBata: 500,  margin: 200, garageBufferKm: 0,  minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv:    { perKm: 18, driverBata: 700,  margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
-  crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 20, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
+  crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 10, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
   tempo:  { perKm: 24, driverBata: 1000, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
 };
 
@@ -92,19 +92,47 @@ export const AIRPORT_SLABS: Record<FareVehicle, { maxKm: number; price: number }
 };
 
 // ─── Local rental packages (unchanged) ─────────────────────────────────────
-// Crysta local packages come ONLY from CRYSTA_TARIFF_2026 (5/10/15/20 hr);
+// Crysta local packages come ONLY from CRYSTA_TARIFF_2026 (4/8/9/10/15/20 hr);
 // the generic ladder below covers sedan / SUV / tempo.
+// Owner-confirmed 2026-12-27 (2027 rate card): SUV rises ₹350 per level from
+// 5 hr; Tempo Traveller 8 hr ₹7,000 and 12 hr ₹10,500. Tempo has NO published
+// 9 / 10 / 11 hr price — those packages are quoted on request, so no number is
+// stored for them (see isLocalQuoteOnly).
 type GenericVehicle = Exclude<FareVehicle, "crysta">;
-export const LOCAL_PACKAGES: Record<string, Record<GenericVehicle, number>> = {
+export interface LocalPackagePrices { sedan: number; suv: number; tempo?: number }
+export const LOCAL_PACKAGES: Record<string, LocalPackagePrices> = {
   "4hr-40km":  { sedan: 1300, suv: 2000, tempo: 3500 },
-  "5hr-50km":  { sedan: 1550, suv: 2700, tempo: 3500 },
+  "5hr-50km":  { sedan: 1550, suv: 2350, tempo: 3500 },
   "6hr-60km":  { sedan: 1800, suv: 2700, tempo: 4000 },
-  "7hr-70km":  { sedan: 2050, suv: 3400, tempo: 4500 },
-  "8hr-80km":  { sedan: 2300, suv: 3300, tempo: 7500 },
-  "9hr-90km":  { sedan: 2550, suv: 3800, tempo: 5500 },
-  "10hr-100km":{ sedan: 2800, suv: 3800, tempo: 6000 },
-  "11hr-110km":{ sedan: 3050, suv: 4150, tempo: 6500 },
-  "12hr-120km":{ sedan: 3300, suv: 4700, tempo: 7000 },
+  "7hr-70km":  { sedan: 2050, suv: 3050, tempo: 4500 },
+  "8hr-80km":  { sedan: 2300, suv: 3300, tempo: 7000 },
+  "9hr-90km":  { sedan: 2550, suv: 3650 },
+  "10hr-100km":{ sedan: 2800, suv: 4000 },
+  "11hr-110km":{ sedan: 3050, suv: 4350 },
+  "12hr-120km":{ sedan: 3300, suv: 4700, tempo: 10500 },
+};
+
+export const LOCAL_QUOTE_ON_REQUEST = "Quote on request";
+
+/** True when this vehicle has no published price for the package (Tempo 9–11 hr). */
+export const isLocalQuoteOnly = (vehicleType: string, packageKey?: string): boolean => {
+  const v = normalizeVehicle(vehicleType);
+  if (v === "crysta" || !packageKey) return false;
+  const pkg = LOCAL_PACKAGES[packageKey];
+  return !!pkg && pkg[v as GenericVehicle] == null;
+};
+
+/** Published price for the package, or the next published package for that
+ *  vehicle when none exists — never a lower figure than a longer package. */
+const localPackagePrice = (vehicle: GenericVehicle, packageKey: string): { key: string; price: number } => {
+  const keys = Object.keys(LOCAL_PACKAGES);
+  const start = keys.indexOf(packageKey) >= 0 ? keys.indexOf(packageKey) : keys.indexOf("6hr-60km");
+  for (let i = start; i < keys.length; i++) {
+    const price = LOCAL_PACKAGES[keys[i]][vehicle];
+    if (price != null) return { key: keys[i], price };
+  }
+  const last = keys[keys.length - 1];
+  return { key: last, price: LOCAL_PACKAGES[last][vehicle] as number };
 };
 
 // Owner-confirmed local package progression beyond 12 hr / 120 km (sedan/SUV
@@ -293,8 +321,9 @@ export const calculateFare = (input: CalculateFareInput): FareBreakdown => {
     key = p.key;
     price = p.price;
   } else {
-    const pkg = LOCAL_PACKAGES[key] || LOCAL_PACKAGES["6hr-60km"];
-    price = pkg[vehicle];
+    const p = localPackagePrice(vehicle, key);
+    key = p.key;
+    price = p.price;
   }
   return {
     total: price, baseFare: price,

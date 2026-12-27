@@ -61,7 +61,8 @@ export const CRYSTA_TARIFF_2026: PremiumVehicleTariff = {
   // 8h/80km, 9h/90km and 10h/100km are one ₹4,300 band: after 8 hours the
   // 10-hour package rule applies.
   packages: [
-    { key: "5hr-50km", hours: 5, km: 50, price: 2500 },
+    // Owner-confirmed 2026-12-27: the entry package is 4 hr / 40 km (replaces 5 hr / 50 km).
+    { key: "4hr-40km", hours: 4, km: 40, price: 2500 },
     { key: "8hr-80km", hours: 8, km: 80, price: 4300 },
     { key: "9hr-90km", hours: 9, km: 90, price: 4300 },
     { key: "10hr-100km", hours: 10, km: 100, price: 4300 },

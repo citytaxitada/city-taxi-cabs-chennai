@@ -48,13 +48,13 @@ const STATIC_PAGE_META = {
  // component's existing <meta name="description">.
  '/drop-taxi-chennai': {
   title: 'Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare',
-  description: 'Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore from ₹2,500. No return charge. WhatsApp 24/7.',
+  description: 'Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore ₹2,800. No return charge. WhatsApp 24/7.',
   h1: 'Drop Taxi in Chennai — One-Way Drop Cab Service',
   intro: 'Pay only for the outward journey. Chennai drop taxi to Bangalore, Pondicherry, Tirupati, Vellore and every Tamil Nadu district from ₹15/km — no return fare, no hidden charges, safe rides. A drop taxi bills only the outbound leg, which makes it 40-50% cheaper than a round-trip outstation taxi for single-direction travel.',
   highlights: [
    'Sedan (Dzire / Etios / Xcent) one-way drop at ₹15 per km; SUV (Ertiga / Carens) at ₹22 per km.',
    'Chennai to Bangalore drop taxi: Sedan ₹6,500, SUV ₹9,500, Innova Crysta ₹11,640, Tempo Traveller ₹21,500 — 330 km, all-inclusive on the standard route.',
-   'Chennai to Pondicherry drop taxi ₹3,200; Chennai to Tirupati ₹3,500; Chennai to Vellore from ₹2,500.',
+   'Chennai to Pondicherry drop taxi ₹3,200; Chennai to Tirupati ₹3,500; Chennai to Vellore ₹2,800 (sedan, all charges included).',
    'One-way billing with no return-leg fare on any drop route.',
    'Minimum billing of 130 km applies on short drop routes such as Mahabalipuram and Kanchipuram.',
    'Drivers, trips and advance booking.',

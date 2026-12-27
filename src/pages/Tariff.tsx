@@ -9,7 +9,7 @@ import SocialShare from "@/components/SocialShare";
 import SEOHead from "@/components/SEOHead";
 import { buildFleetItemList } from "@/data/fleetSchemas";
 import InterstateNoticeBanner from "@/components/InterstateNoticeBanner";
-import { ONEWAY_RATES, ROUNDTRIP_RATES, LOCAL_PACKAGES, LOCAL_PACKAGE_STEP, resolveLocalPackageProgression, AIRPORT_SLABS, calculateFare, type FareVehicle } from "@/lib/pricing";
+import { ONEWAY_RATES, ROUNDTRIP_RATES, LOCAL_PACKAGES, LOCAL_PACKAGE_STEP, LOCAL_QUOTE_ON_REQUEST, resolveLocalPackageProgression, AIRPORT_SLABS, calculateFare, type FareVehicle } from "@/lib/pricing";
 import { FLEET_CATEGORIES } from "@/data/vehicleCapacity";
 import { LOCAL_PROGRESSION_TEXT, LOCAL_BOOKING_FORM_NOTE, LOCAL_PACKAGE_ROWS, LOCAL_CAPACITY, OUTSTATION_SCOPES } from "@/data/tariffLocalSummary";
 import { CANCELLATION_SUMMARY } from "@/data/cancellationPolicy";
@@ -20,6 +20,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { serializeGraph } from "@/lib/schemaSerializer";
 import { pinnedFareFor } from "@/lib/pinnedFare";
+import { RATE_CARD_2027 } from "@/data/rateCard";
 import { PUBLISHED_PINS, ALL_INCLUSIVE_ROUTES } from "@/data/canonicalFacts";
 import { TARIFF_HERO, TARIFF_HERO_INTRO_CLASS } from "@/data/tariffHero";
 import {
@@ -163,7 +164,7 @@ const localPackagePricing = Object.entries(LOCAL_PACKAGES).map(([key, p]) => {
     package: `${hrs.replace("hr", " Hours")} ${km.toUpperCase()}`,
     sedan: inr(p.sedan),
     suv: inr(p.suv),
-    tempo: inr(p.tempo),
+    tempo: p.tempo != null ? inr(p.tempo) : LOCAL_QUOTE_ON_REQUEST,
   };
 });
 
@@ -269,8 +270,12 @@ const popularRoutesPricing = routeDistances.map((r) => {
     if (p) return inr(p.fare);
     // On a pinned corridor, never publish an engine guess beside owner fares.
     if (r.pinRouteId) return null;
+    // Owner-confirmed one-way fares (Madurai Sedan/SUV, Vellore Sedan) win over the per-km estimate.
+    const owner = pinnedFareFor(r.from, r.to, v, "outstation_oneway");
+    if (owner) return inr(owner.total);
     return inr(calculateFare({ serviceType: "outstation_oneway", vehicleType: v, distanceKm: r.km }).total);
   };
+  const ownerSedan = r.pinRouteId ? null : pinnedFareFor(r.from, r.to, "sedan", "outstation_oneway");
   return {
     route: r.route,
     from: r.from,
@@ -283,6 +288,12 @@ const popularRoutesPricing = routeDistances.map((r) => {
     tempo:  fare("tempo"),
     pinned: Boolean(r.pinRouteId),
     allInclusive: r.pinRouteId ? ALL_INCLUSIVE_ROUTES.has(r.pinRouteId) : false,
+    /** Owner fare that covers only some vehicles or is not all-inclusive. */
+    ownerBadge: ownerSedan
+      ? ownerSedan.allInclusive
+        ? "Sedan fare all-inclusive · other vehicles estimated, toll & permit extra"
+        : "Owner-confirmed Sedan & SUV fare · tolls extra"
+      : null,
   };
 });
 
@@ -428,6 +439,12 @@ const Tariff = () => {
     {
       question: "Is this the government taxi tariff for Chennai?",
       answer: "No. These are City Cabs Chennai's own published commercial rates for pre-booked private cabs. They are not a government-notified or government-approved fare. Government meter or auto-rickshaw fare notifications are separate regulatory references.",
+    },
+    // Question and its "No" answer stay on one line: the truth audit rejects any un-negated government-approval wording.
+    { question: "Is there a government-approved taxi fare PDF for Chennai or Tamil Nadu on this page?", answer: `No. City Cabs Chennai does not publish a government-approved fare list, and the fares here are not government rates. Government fare notifications in Tamil Nadu, such as the auto-rickshaw meter fare order, are separate regulatory references. What you can download here is our own ${RATE_CARD_2027.title} — a private operator rate card for pre-booked cabs.` },
+    {
+      question: "Where can I download the Chennai taxi fare chart and rate card?",
+      answer: `Download the ${RATE_CARD_2027.title} from the rate card section of this page. ${RATE_CARD_2027.summary} The final fare for your trip is confirmed in a written quotation before pickup.`,
     },
     {
       question: "Do you provide Tempo Traveller for groups?",
@@ -753,7 +770,8 @@ const Tariff = () => {
               </div>
             ))}
             <div className="rounded-lg border p-4 bg-muted/40 text-sm" role="note">
-              <strong>Commercial tariff notice:</strong> the fares on this page are City Cabs Chennai's own published commercial rates for pre-booked private cabs. They are not a government-notified or government-approved tariff. Government auto-rickshaw or meter-fare notifications are separate regulatory references and do not apply to these bookings.
+              <strong>Commercial tariff notice:</strong> the fares on this page are City Cabs Chennai's own published commercial rates for pre-booked private cabs. They are not a government-notified or government-approved tariff. Government auto-rickshaw or meter-fare notifications are separate regulatory references and do not apply to these bookings.{" "}
+              <a href={RATE_CARD_2027.href} download={RATE_CARD_2027.fileName} className="text-primary underline font-medium" data-testid="rate-card-download-top" onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "rate_card_pdf_top" })}>{RATE_CARD_2027.linkLabel}</a>
             </div>
           </div>
         </section>
@@ -1058,6 +1076,7 @@ const Tariff = () => {
                     </TableBody>
                   </Table>
                 </div>
+                <p className="text-sm text-muted-foreground mt-2">Tempo Traveller 9, 10 and 11 hour packages are quoted on request — call or WhatsApp +91 84282 97982. Innova Crysta and Toyota Hycross packages are listed separately below.</p>
               </section>
 
               <section aria-labelledby="local-sightseeing">
@@ -1172,6 +1191,8 @@ const Tariff = () => {
                           <div className="mt-1">
                             {route.allInclusive ? (
                               <Badge variant="secondary">All-inclusive</Badge>
+                            ) : route.ownerBadge ? (
+                              <Badge variant="outline">{route.ownerBadge}</Badge>
                             ) : route.pinned ? (
                               <Badge variant="outline">Fixed fare · toll &amp; permit extra</Badge>
                             ) : (
@@ -1315,6 +1336,25 @@ const Tariff = () => {
                   <span>GST applicable as per government regulations.</span>
                 </li>
               </ul>
+            </CardContent>
+          </Card>
+
+          {/* 2027 private rate card download */}
+          <Card className="mb-8" id="rate-card">
+            <CardHeader className="bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardTitle as="h2" className="flex items-center gap-2">
+                <IndianRupee className="h-6 w-6 text-primary" />
+                {RATE_CARD_2027.title}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6 space-y-4">
+              <p className="text-muted-foreground text-justify">{RATE_CARD_2027.summary} Every figure matches this page and the booking quote.</p>
+              <p className="text-sm rounded-lg border p-3 bg-muted/40" role="note"><strong>Please note:</strong> {RATE_CARD_2027.notice}</p>
+              <Button asChild className="min-h-[48px]">
+                <a href={RATE_CARD_2027.href} download={RATE_CARD_2027.fileName} data-testid="rate-card-download" onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "rate_card_pdf" })}>
+                  {RATE_CARD_2027.linkLabel}
+                </a>
+              </Button>
             </CardContent>
           </Card>
 

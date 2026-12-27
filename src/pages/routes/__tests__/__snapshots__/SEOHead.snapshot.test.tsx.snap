@@ -64,12 +64,12 @@ exports[`SEOHead — full meta snapshots for sample dynamic routes > snapshot fo
 {
   "canonicalCount": 1,
   "canonicalFirst": "https://cabschennai.in/chennai-to-vellore-taxi",
-  "descriptionStartsWith": "Chennai to Vellore cab ₹2,500 • 140 km 3",
+  "descriptionStartsWith": "Chennai to Vellore cab ₹2,800 • 140 km 3",
   "hasOg": true,
   "hasTwitter": true,
   "ogImage": "https://cabschennai.in/og-image.jpg",
   "robots": null,
-  "title": "Chennai to Vellore Taxi ₹2,500 | 24/7 One Way Cab",
+  "title": "Chennai to Vellore Taxi ₹2,800 | 24/7 One Way Cab",
   "twitterCard": "summary_large_image",
   "twitterImage": "https://cabschennai.in/og-image.jpg",
 }

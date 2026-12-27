@@ -24,9 +24,9 @@ describe("pricing engine — outstation one-way (193 km)", () => {
 });
 
 describe("pricing engine — outstation round-trip (193 km)", () => {
-  it("Sedan 1 day: (193+8)×2×14 + 500 + 200 = 6,328", () => {
+  it("Sedan 1 day (no garage allowance): 193×2×14 + 500 + 200 = 6,104", () => {
     const r = calculateFare({ serviceType: "outstation_roundtrip", vehicleType: "sedan", distanceKm: 193, days: 1 });
-    expect(r.total).toBe(6328);
+    expect(r.total).toBe(6104);
   });
 
   it("SUV 1 day: (193+10)×2×18 + 700 + 300 = 8,308", () => {

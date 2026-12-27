@@ -7,7 +7,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { VEHICLE_CATALOGUE, needsRoundTripSwitch, type CatalogueVehicle } from "@/data/vehicleCatalogue";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
-import { calculateFare, isInterstateTrip, LOCAL_BOOKING_LIMIT_NOTICE, quotedLocalPackageNote, type FareBreakdown } from "@/lib/pricing";
+import { calculateFare, isInterstateTrip, LOCAL_BOOKING_LIMIT_NOTICE, quotedLocalPackageNote, type FareBreakdown, isLocalQuoteOnly } from "@/lib/pricing";
 import { pinnedFareFor } from "@/lib/pinnedFare";
 import { isRameswaramCorridor, RAMESWARAM_ROUTE_OPTIONS, rameswaramOption, type RameswaramOptionId } from "@/data/rameswaramFacts";
 import { Label } from "@/components/ui/label";
@@ -107,6 +107,7 @@ export const QuotationModal = ({
     };
     for (const v of vehicles) {
       if (needsRoundTripSwitch(v, serviceType, !!getPinned(v.vehicle_type)?.routeId.endsWith("_EKAM"))) continue;
+      if (isLocalQuoteOnly(v.vehicle_type, rentalPackage) && /^local[-_]cab$/.test(serviceType)) continue;
       const quoted = Math.round(getPinned(v.vehicle_type)?.total ?? getBreakdown(v.vehicle_type).total);
       if (!(quoted > 0)) continue;
       trackFunnel("quote_shown", {
@@ -268,6 +269,9 @@ export const QuotationModal = ({
               const isOverCapacity = exceedsCapacity(recommended);
               const bootSpace = BOOT_SPACE[vehicle.vehicle_type];
               const locked = needsRoundTripSwitch(vehicle, serviceType, !!pinned?.routeId.endsWith("_EKAM"));
+              // No published price for this package (Tempo Traveller 9–11 hr): quote on request.
+              const quoteOnly = !locked && (serviceType === "local-cab" || serviceType === "local_cab") && isLocalQuoteOnly(vehicle.vehicle_type, rentalPackage);
+              const quoteOnlyUrl = `https://wa.me/918428297982?text=${encodeURIComponent(`Hi City Cabs, please quote a ${vehicle.name} local package (${(rentalPackage || "").replace("hr-", " hr / ").replace("km", " km")}).`)}`;
 
               return (
                 <Card key={vehicle.id} className={`p-3 sm:p-4 flex flex-col ${isOverCapacity ? 'border-amber-500/50' : 'hover:border-primary/50 transition-colors'}`}>
@@ -320,6 +324,8 @@ export const QuotationModal = ({
 
                   {locked ? (
                     <p className="text-sm font-medium mb-2">Available for Round Trip only. Fare shown after switching.</p>
+                  ) : quoteOnly ? (
+                    <p className="text-sm font-medium mb-2" data-testid="quote-on-request">Quote on request for this package. Published prices cover the 4 to 8 hour and 12 hour packages — call or WhatsApp +91 84282 97982.</p>
                   ) : (<>
                   <div className="mb-1">
                     <span className="text-2xl sm:text-3xl font-bold text-primary">
@@ -407,9 +413,9 @@ export const QuotationModal = ({
 
                   <Button
                     className="w-full mt-auto text-sm h-9"
-                    onClick={() => locked ? setSwitchFor(vehicle) : onSelectVehicle(vehicle, quotedPrice, breakdown, rameswaramTrip && pinned?.allInclusive ? rameswaramRoute : undefined)}
+                    onClick={() => locked ? setSwitchFor(vehicle) : quoteOnly ? window.open(quoteOnlyUrl, "_blank", "noopener") : onSelectVehicle(vehicle, quotedPrice, breakdown, rameswaramTrip && pinned?.allInclusive ? rameswaramRoute : undefined)}
                   >
-                    {locked ? "Switch to Round Trip" : "Select"}
+                    {locked ? "Switch to Round Trip" : quoteOnly ? "Get quote on WhatsApp" : "Select"}
                   </Button>
                   {callbackFor === vehicle.id ? (
                     <QuoteCallbackForm

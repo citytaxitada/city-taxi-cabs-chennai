@@ -1,4 +1,5 @@
 import { EKAM_FARES, EKAM_CONFIRMED_AT, EKAM_ORIGINS, EKAM_ENDPOINT, EKAM_PRICE_ANSWER } from "./ekamFacts";
+import { OWNER_DIRECTIONAL_FARES, type OwnerDirectionalFare } from "./ownerDirectionalFares";
 /**
  * CANONICAL COMMERCIAL FACT LAYER — Agentic Commercial Data Integrity v1.0
  *
@@ -566,6 +567,14 @@ function deriveFare(
 ): FareFact {
   const pin = PUBLISHED_PINS[routeId]?.[vehicle];
   const breakdown = calculateFare({ serviceType, vehicleType: vehicle, distanceKm });
+  // Owner-confirmed forward one-way fares (Madurai Sedan/SUV, Vellore Sedan).
+  const directional = serviceType === "outstation_oneway"
+    ? (OWNER_DIRECTIONAL_FARES as Record<string, OwnerDirectionalFare>)[routeId]
+    : undefined;
+  const directionalFare = vehicle === "sedan" ? directional?.sedan : vehicle === "suv" ? directional?.suv : undefined;
+  if (!pin && directional && directionalFare) {
+    return { vehicleType: vehicle, fare: directionalFare, currency: "INR", fareStatus: "PUBLISHED", perKm: breakdown.perKm, formula: directional.note };
+  }
   return {
     vehicleType: vehicle,
     fare: pin ? pin.fare : breakdown.total,

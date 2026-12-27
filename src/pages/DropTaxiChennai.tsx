@@ -19,7 +19,7 @@ const DropTaxiChennai = () => {
   const pageUrl = "https://cabschennai.in/drop-taxi-chennai";
   const pageTitle = "Drop Taxi Chennai ₹15/km | One Way Cab · No Return Fare";
   const pageDescription =
-    "Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore from ₹2,500. No return charge. WhatsApp 24/7.";
+    "Chennai drop taxi ₹15/km sedan, ₹22/km SUV — one-way to Bangalore ₹6,500, Pondicherry ₹3,200, Tirupati ₹3,500, Vellore ₹2,800. No return charge. WhatsApp 24/7.";
 
   const faqs = [
     { question: "What is drop taxi in Chennai?", answer: "A drop taxi (also called one-way drop cab) charges you only for the outward journey — not the return leg. You pay ₹14–₹16 per km from Chennai to your destination with no return fare, making it 40-50% cheaper than a round-trip outstation taxi." },
@@ -34,7 +34,7 @@ const DropTaxiChennai = () => {
     { to: "Bangalore", km: "330 km", fare: "₹6,500", slug: "/chennai-to-bangalore-taxi" },
     { to: "Pondicherry", km: "150 km", fare: "₹3,200", slug: "/chennai-to-pondicherry-one-way-taxi" },
     { to: "Tirupati", km: "160 km", fare: "₹3,500", slug: "/chennai-to-tirupati-taxi" },
-    { to: "Vellore", km: "140 km", fare: "from ₹2,500", slug: "/chennai-to-vellore-taxi" },
+    { to: "Vellore", km: "140 km", fare: "₹2,800", slug: "/chennai-to-vellore-taxi" },
     { to: "Madurai", km: "460 km", fare: "from ₹8,500", slug: "/chennai-to-madurai-taxi" },
     { to: "Coimbatore", km: "500 km", fare: "₹7,400", slug: "/chennai-to-coimbatore-taxi" },
     { to: "Trichy", km: "330 km", fare: "₹4,800", slug: "/chennai-to-trichy-taxi" },

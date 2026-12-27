@@ -8,7 +8,7 @@ import { analyticsDenied, trackVerifiedPurchase, trackEvent, getQueuedEventCount
 
 describe("Round 1 tariff + vehicle taxonomy", () => {
   it("8h/80km canonical packages", () => {
-    expect(LOCAL_PACKAGES["8hr-80km"]).toEqual({ sedan: 2300, suv: 3300, tempo: 7500 });
+    expect(LOCAL_PACKAGES["8hr-80km"]).toEqual({ sedan: 2300, suv: 3300, tempo: 7000 });
     for (const k of ["8hr-80km", "9hr-90km", "10hr-100km"]) {
       expect(calculateFare({ serviceType: "local_package", vehicleType: "crysta", distanceKm: 0, packageKey: k }).total).toBe(4300);
     }

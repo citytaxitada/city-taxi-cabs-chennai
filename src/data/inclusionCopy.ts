@@ -66,6 +66,9 @@ export function isAllInclusiveTrip(from?: string, to?: string, serviceType?: str
   if (/ramesh?waram/i.test(`${a} ${b}`) && serviceType && !["outstation_oneway", "airport_transfer"].includes(serviceType.replace(/-/g, "_"))) return false;
   // Rameswaram's all-inclusive fare is Sedan / SUV only; other categories are estimates.
   if (/ramesh?waram/i.test(`${a} ${b}`) && vehicle && /crysta|premium|maxi|tempo|travell?er|hycross/i.test(vehicle)) return false;
+  // CHENNAI_VELLORE: owner-confirmed Sedan-only, forward one-way fare with all charges included.
+  if (/\bvellore\b/i.test(b) && !/\bvellore\b/i.test(a) && /\bchennai\b/i.test(a) && !/airport|\bmaa\b|meenambakkam/i.test(a) && !/chennai/i.test(b))
+    return (!serviceType || serviceType.replace(/-/g, "_") === "outstation_oneway") && !!vehicle && /sedan/i.test(vehicle);
   return ALL_INCLUSIVE_PAIRS.some(
     ([x, y]) => (x.test(a) && y.test(b)) || (x.test(b) && y.test(a)),
   );

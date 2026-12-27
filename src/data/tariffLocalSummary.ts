@@ -7,6 +7,7 @@
 import { LOCAL_PACKAGES, LOCAL_PACKAGE_STEP, ONEWAY_RATES, ROUNDTRIP_RATES } from "../lib/pricing";
 import { CRYSTA_TARIFF_2026 } from "./premiumVehicleTariff2026";
 import { FLEET_CATEGORIES } from "./vehicleCapacity";
+import { RATE_CARD_2027 } from "./rateCard";
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
@@ -85,5 +86,7 @@ export function renderTariffLocalSummaryHtml(): string {
 <tbody>${rows}</tbody></table></div>
 <p style="margin:0.75rem 0 0.5rem"><strong>How the package progresses:</strong> ${esc(LOCAL_PROGRESSION_TEXT)} ${esc(LOCAL_BOOKING_FORM_NOTE)}</p>
 <ul style="padding-left:1.25rem;margin:0">${LOCAL_POLICY_DISCLOSURES.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+<h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">${esc(RATE_CARD_2027.title)}</h3>
+<p style="margin:0 0 0.5rem">${esc(RATE_CARD_2027.summary)} ${esc(RATE_CARD_2027.notice)} <a href="${RATE_CARD_2027.href}">${esc(RATE_CARD_2027.linkLabel)}</a></p>
 </section>`;
 }
