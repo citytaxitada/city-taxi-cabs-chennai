@@ -1,9 +1,9 @@
 # 2027 rate card — current request
 - [x] New SUV and Tempo local packages, Crysta 4 hr / 40 km, round-trip garage allowance and Vellore sedan fare synced across quote, payment checks, pages, chatbot/WhatsApp data, AI tools and prebuilt pages.
 - [x] Three-page Corporate Light PDF built from the fare engine and linked twice on /tariff with FAQ answers.
-- [x] 583 tests, truth audits, build and desktop/mobile /tariff checks passed. Nothing published.
-- [ ] Owner answer: Tempo Traveller 9–11 hr prices (shown as quote on request meanwhile).
-- [ ] Owner answer: garage allowance added once (10 km total) or on each leg (today's quotes).
+- [x] 584 tests passed (1 skipped), truth and generated MCP checks passed, build OK, desktop/mobile tariff and PDF downloads verified. Updated three-page PDF is 230 KB; visual review found no clipping or overlap. Nothing published.
+- [x] Owner confirmed Tempo Traveller over 8 hr uses the 12 hr / 120 km ₹10,500 package; synchronize and verify the quote, tariff, AI data and PDF.
+- [x] Apply and verify owner-confirmed garage allowance: Sedan 0; SUV, Crysta and Tempo 10 km total, once per round trip (including Tempo auto-return billing).
 - [ ] Owner figure: Chennai → Vellore SUV shows ₹3,900 on /tariff (per-km) but ₹3,600 on route listings — existing difference, not changed.
 - [ ] Publish after owner review; backend functions (chatbot, WhatsApp, payment checks, AI tools) go live with that release. Admin price tables in the database are not yet updated.
 

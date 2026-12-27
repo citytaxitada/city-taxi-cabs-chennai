@@ -15,11 +15,11 @@ describe("pricing engine — outstation one-way (193 km)", () => {
     expect(r.total).toBe(5066);
   });
 
-  it("Tempo one-way is auto-priced as round-trip: (193×2+30)×24 + 1000 + 400 = 11,384", () => {
+  it("Tempo one-way is auto-priced as round-trip: (193×2+10)×24 + 1000 + 400 = 10,904", () => {
     const r = calculateFare({ serviceType: "outstation_oneway", vehicleType: "tempo", distanceKm: 193 });
-    expect(r.total).toBe(11384);
+    expect(r.total).toBe(10904);
     expect(r.autoRoundTrip).toBe(true);
-    expect(r.billableKm).toBe(416);
+    expect(r.billableKm).toBe(396);
   });
 });
 
@@ -29,14 +29,14 @@ describe("pricing engine — outstation round-trip (193 km)", () => {
     expect(r.total).toBe(6104);
   });
 
-  it("SUV 1 day: (193+10)×2×18 + 700 + 300 = 8,308", () => {
+  it("SUV 1 day: (193×2+10)×18 + 700 + 300 = 8,128", () => {
     const r = calculateFare({ serviceType: "outstation_roundtrip", vehicleType: "suv", distanceKm: 193, days: 1 });
-    expect(r.total).toBe(8308);
+    expect(r.total).toBe(8128);
   });
 
-  it("Tempo 1 day: (193+15)×2×24 + 1000 + 500 = 11,484", () => {
+  it("Tempo 1 day: (193×2+10)×24 + 1000 + 500 = 11,004", () => {
     const r = calculateFare({ serviceType: "outstation_roundtrip", vehicleType: "tempo", distanceKm: 193, days: 1 });
-    expect(r.total).toBe(11484);
+    expect(r.total).toBe(11004);
   });
 
   it("Sedan 2 days: 2×250×14 + 500×2 + 200 = 8,200", () => {

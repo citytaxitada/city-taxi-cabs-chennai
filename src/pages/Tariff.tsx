@@ -371,6 +371,14 @@ const Tariff = () => {
         "The next package level applies whenever either the included hours or the included kilometres are exceeded. Going over both within the same level is charged as one level only. No additional driver bata is charged on local packages; airport pickup or access charges, parking and applicable entry fees are additional at actual cost. Local packages are for city travel — outstation trips use the per-km tariff.",
     },
     {
+      question: "How are Tempo Traveller bookings over 8 hours billed?",
+      answer: `Tempo Traveller bookings over 8 hours, including 9, 10 and 11 hours, use the 12 hr / 120 km package at ${inr(LOCAL_PACKAGES["12hr-120km"].tempo)}. Beyond 12 hr / 120 km requires a custom quotation.`,
+    },
+    {
+      question: "Is the round-trip garage allowance added on each leg?",
+      answer: "No. Sedan round trips have no garage allowance. SUV, Innova Crysta and Tempo Traveller round trips add 10 km in total, once to the return distance, not 10 km on each leg. Existing multi-day minimum billing applies. Route-specific all-inclusive fares remain unchanged.",
+    },
+    {
       question: "Are toll charges included in the cab fare?",
       answer:
         "For standard per-km trips, toll charges, parking fees, interstate permit charges, and hill station entry fees are additional and charged as per actuals during the journey. Owner-published all-inclusive routes — Chennai ↔ Pondicherry, Tada, Sri City and Bangalore — already include toll, permit, GST, parking and driver bata in the quoted fare.",
@@ -1076,7 +1084,7 @@ const Tariff = () => {
                     </TableBody>
                   </Table>
                 </div>
-                <p className="text-sm text-muted-foreground mt-2">Tempo Traveller 9, 10 and 11 hour packages are quoted on request — call or WhatsApp +91 84282 97982. Innova Crysta and Toyota Hycross packages are listed separately below.</p>
+                <p className="text-sm text-muted-foreground mt-2">Tempo Traveller bookings over 8 hours, including 9, 10 and 11 hours, are billed as the 12 hr / 120 km package at ₹10,500. Beyond 12 hr / 120 km requires a custom quotation. Innova Crysta and Toyota Hycross packages are listed separately below.</p>
               </section>
 
               <section aria-labelledby="local-sightseeing">

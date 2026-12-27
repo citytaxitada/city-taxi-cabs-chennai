@@ -21,7 +21,7 @@ const rateSummary = (r: typeof ONEWAY_RATES.sedan) => ({
 const TARIFF = {
   oneWay: {
     formula:
-      "billableKm × per-km + driver bata + operational charges. Sedan/SUV/Crysta: minimum 130 km billable. Tempo one-way is priced as round-trip (distance × 2 + 30 km garage).",
+      "billableKm × per-km + driver bata + operational charges. Sedan/SUV/Crysta: minimum 130 km billable. Tempo one-way is priced as round-trip (distance × 2 + 10 km total garage).",
     sedan: rateSummary(ONEWAY_RATES.sedan),
     suv: rateSummary(ONEWAY_RATES.suv),
     crysta: rateSummary(ONEWAY_RATES.crysta),
@@ -29,7 +29,7 @@ const TARIFF = {
   },
   roundTrip: {
     formula:
-      "1 day: (distance + buffer) × 2 × per-km + bata + operational. Multi-day: days × 250 km × per-km + bata × days + operational (250 km/day minimum).",
+      "1 day: (distance × 2 + total buffer) × per-km + bata + operational. Multi-day: days × 250 km × per-km + bata × days + operational (250 km/day minimum).",
     sedan: rateSummary(ROUNDTRIP_RATES.sedan),
     suv: rateSummary(ROUNDTRIP_RATES.suv),
     crysta: rateSummary(ROUNDTRIP_RATES.crysta),
@@ -37,7 +37,7 @@ const TARIFF = {
   },
   local: LOCAL_PACKAGES,
   localNote:
-    "Local packages list Sedan, SUV and Tempo Traveller prices. Tempo Traveller 9, 10 and 11 hour packages have no published price and are quoted on request. Innova Crysta and Hycross packages come from the premium tariff.",
+    "Local packages list Sedan, SUV and Tempo Traveller prices. Tempo Traveller bookings over 8 hours, including 9, 10 and 11 hours, are billed as the 12 hr / 120 km package at ₹10,500. Beyond 12 hr / 120 km requires a custom quotation. Innova Crysta and Hycross packages come from the premium tariff.",
   airport: AIRPORT_SLABS,
   surcharges: {
     night: "None — the quoted price is final",

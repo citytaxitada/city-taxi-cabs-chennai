@@ -99,7 +99,7 @@ p1 = f'''<div class="title"><h1>2027 City Cabs Chennai Private Taxi Tariff &amp;
 <h2>Chennai Airport (MAA) transfer rates</h2>{airport}
 <div class="note"><h3>Airport transfer notes</h3><p>Domestic arrivals include up to 30 minutes of complimentary waiting and international arrivals up to 60 minutes, measured from landing when flight details are shared at booking. Airport access, pickup parking, tolls or other applicable charges are disclosed in the quotation. Flights are monitored for pre-booked pickups, and the meeting point is shared before arrival.</p></div>
 <h2>Local hourly rental packages — Sedan, SUV / MPV and Tempo Traveller</h2>{local}
-<p class="fine">Tempo Traveller 9, 10 and 11 hour packages are quoted on request. Standard online bookings cover packages up to 12 hr / 120 km.</p>
+<p class="fine">Tempo Traveller bookings over 8 hours (including 9, 10 and 11 hours) are billed as the 12 hr / 120 km package at ₹10,500. Beyond 12 hr / 120 km requires a custom quotation.</p>
 {cta("Book a cab", "Advance reservations")}'''
 
 p2 = f'''<div class="two"><div><h2>Toyota Innova Crysta — local packages</h2>{pk(C)}<p class="fine">6+1 standard; 7+1 subject to availability.</p></div>

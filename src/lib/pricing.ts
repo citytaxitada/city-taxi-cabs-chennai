@@ -54,14 +54,14 @@ export const ONEWAY_RATES: Record<FareVehicle, RateRow> = {
   suv:    { perKm: 22, driverBata: 600,  margin: 220, garageBufferKm: 0,  minKmPerDay: 0,   minBillableKm: 130, forceRoundTrip: false },
   // Crysta: 2026 tariff sheet — ₹21/km, 250 km minimum, ₹600/day driver allowance.
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: CRYSTA_TARIFF_2026.outstation.minKmPerDay, forceRoundTrip: false },
-  tempo:  { perKm: 24, driverBata: 1000, margin: 400, garageBufferKm: 30, minKmPerDay: 0,   minBillableKm: 0,   forceRoundTrip: true  },
+  tempo:  { perKm: 24, driverBata: 1000, margin: 400, garageBufferKm: 10, minKmPerDay: 0,   minBillableKm: 0,   forceRoundTrip: true  },
 };
 
 export const ROUNDTRIP_RATES: Record<FareVehicle, RateRow> = {
   sedan:  { perKm: 14, driverBata: 500,  margin: 200, garageBufferKm: 0,  minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv:    { perKm: 18, driverBata: 700,  margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 10, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
-  tempo:  { perKm: 24, driverBata: 1000, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
+  tempo:  { perKm: 24, driverBata: 1000, margin: 500, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
 };
 
 // ─── Airport transfer slabs (unchanged) ────────────────────────────────────
@@ -95,9 +95,8 @@ export const AIRPORT_SLABS: Record<FareVehicle, { maxKm: number; price: number }
 // Crysta local packages come ONLY from CRYSTA_TARIFF_2026 (4/8/9/10/15/20 hr);
 // the generic ladder below covers sedan / SUV / tempo.
 // Owner-confirmed 2026-12-27 (2027 rate card): SUV rises ₹350 per level from
-// 5 hr; Tempo Traveller 8 hr ₹7,000 and 12 hr ₹10,500. Tempo has NO published
-// 9 / 10 / 11 hr price — those packages are quoted on request, so no number is
-// stored for them (see isLocalQuoteOnly).
+// 5 hr; Tempo Traveller 8 hr ₹7,000. Over 8 hr is billed as the
+// 12 hr / 120 km package at ₹10,500 (including 9 / 10 / 11 hr).
 type GenericVehicle = Exclude<FareVehicle, "crysta">;
 export interface LocalPackagePrices { sedan: number; suv: number; tempo?: number }
 export const LOCAL_PACKAGES: Record<string, LocalPackagePrices> = {
@@ -106,15 +105,15 @@ export const LOCAL_PACKAGES: Record<string, LocalPackagePrices> = {
   "6hr-60km":  { sedan: 1800, suv: 2700, tempo: 4000 },
   "7hr-70km":  { sedan: 2050, suv: 3050, tempo: 4500 },
   "8hr-80km":  { sedan: 2300, suv: 3300, tempo: 7000 },
-  "9hr-90km":  { sedan: 2550, suv: 3650 },
-  "10hr-100km":{ sedan: 2800, suv: 4000 },
-  "11hr-110km":{ sedan: 3050, suv: 4350 },
+  "9hr-90km":  { sedan: 2550, suv: 3650, tempo: 10500 },
+  "10hr-100km":{ sedan: 2800, suv: 4000, tempo: 10500 },
+  "11hr-110km":{ sedan: 3050, suv: 4350, tempo: 10500 },
   "12hr-120km":{ sedan: 3300, suv: 4700, tempo: 10500 },
 };
 
 export const LOCAL_QUOTE_ON_REQUEST = "Quote on request";
 
-/** True when this vehicle has no published price for the package (Tempo 9–11 hr). */
+/** True when this vehicle has no published price for the package. */
 export const isLocalQuoteOnly = (vehicleType: string, packageKey?: string): boolean => {
   const v = normalizeVehicle(vehicleType);
   if (v === "crysta" || !packageKey) return false;
@@ -151,7 +150,15 @@ export const quotedLocalPackageNote = (
   vehicleType: string,
   selectedPackageKey?: string,
 ): { quotedKey: string; label: string; note: string } | null => {
-  if (!selectedPackageKey || normalizeVehicle(vehicleType) !== "crysta") return null;
+  if (!selectedPackageKey) return null;
+  if (normalizeVehicle(vehicleType) === "tempo" && ["9hr-90km", "10hr-100km", "11hr-110km"].includes(selectedPackageKey)) {
+    return {
+      quotedKey: "12hr-120km",
+      label: "12 hours / 120 km",
+      note: "Tempo Traveller bookings over 8 hours are billed as the 12 hours / 120 km package at ₹10,500.",
+    };
+  }
+  if (normalizeVehicle(vehicleType) !== "crysta") return null;
   const p = premiumPackageFor(CRYSTA_TARIFF_2026, selectedPackageKey);
   if (p.key === selectedPackageKey) return null;
   const label = `${p.hours} hours / ${p.km} km`;
@@ -214,7 +221,7 @@ export const calculateFare = (input: CalculateFareInput): FareBreakdown => {
   // Tempo one-way → auto-switch to round-trip pricing (still called "one-way" service).
   let autoRoundTrip = false;
   if (service === "outstation_oneway" && ONEWAY_RATES[vehicle].forceRoundTrip) {
-    // Tempo one-way: distance × 2 + 30 km garage, per user brief
+    // Tempo one-way is billed as a round trip with 10 km total garage allowance.
     const r = ONEWAY_RATES[vehicle];
     const billableKm = distance * 2 + r.garageBufferKm;
     const baseFare = Math.round(billableKm * r.perKm);
@@ -270,8 +277,8 @@ export const calculateFare = (input: CalculateFareInput): FareBreakdown => {
     let billableKm: number;
     let distanceLabel: string;
     if (days === 1) {
-      billableKm = (distance + r.garageBufferKm) * 2;
-      distanceLabel = `(${distance.toFixed(0)} + ${r.garageBufferKm} km) × 2 = ${billableKm} km`;
+      billableKm = distance * 2 + r.garageBufferKm;
+      distanceLabel = `${distance.toFixed(0)} km × 2 + ${r.garageBufferKm} km total garage = ${billableKm} km`;
     } else {
       billableKm = days * r.minKmPerDay;
       distanceLabel = `${days} days × ${r.minKmPerDay} km minimum = ${billableKm} km`;
@@ -325,6 +332,7 @@ export const calculateFare = (input: CalculateFareInput): FareBreakdown => {
     key = p.key;
     price = p.price;
   }
+  if (vehicle === "tempo" && ["9hr-90km", "10hr-100km", "11hr-110km"].includes(key)) key = "12hr-120km";
   return {
     total: price, baseFare: price,
     driverBata: 0, tollEstimate: 0, margin: 0,

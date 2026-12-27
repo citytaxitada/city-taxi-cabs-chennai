@@ -116,13 +116,13 @@ const ONEWAY_EXTRA: Record<Vehicle, { fixed: number; bufferKm: number; minKm: nu
   sedan: { fixed: 650, bufferKm: 0, minKm: 130 },
   suv: { fixed: 820, bufferKm: 0, minKm: 130 },
   crysta: { fixed: 800, bufferKm: 10, minKm: 250 },
-  tempo: { fixed: 1400, bufferKm: 30, minKm: 0 },
+  tempo: { fixed: 1400, bufferKm: 10, minKm: 0 },
 };
 const ROUND_EXTRA: Record<Vehicle, { bataPerDay: number; margin: number; bufferKm: number; minKmPerDay: number }> = {
   sedan: { bataPerDay: 500, margin: 200, bufferKm: 0, minKmPerDay: 250 },
   suv: { bataPerDay: 700, margin: 300, bufferKm: 10, minKmPerDay: 250 },
   crysta: { bataPerDay: 600, margin: 300, bufferKm: 10, minKmPerDay: 250 },
-  tempo: { bataPerDay: 1000, margin: 500, bufferKm: 15, minKmPerDay: 250 },
+  tempo: { bataPerDay: 1000, margin: 500, bufferKm: 10, minKmPerDay: 250 },
 };
 const AIRPORT_MAX: Record<Vehicle, number> = { sedan: 2300, suv: 5100, crysta: 6300, tempo: 7700 };
 const LOCAL_MAX: Record<Vehicle, number> = { sedan: 3300, suv: 4700, crysta: 8300, tempo: 10500 };
@@ -135,7 +135,7 @@ function engineMax(service: string, v: Vehicle, km: number, days: number): numbe
   const ow = ONEWAY_EXTRA[v];
   const oneWay = (v === 'tempo' ? km * 2 + ow.bufferKm : Math.max(km + ow.bufferKm, ow.minKm)) * ONEWAY_PER_KM[v] + ow.fixed;
   const rt = ROUND_EXTRA[v];
-  const round = Math.max((km + rt.bufferKm) * 2, days * rt.minKmPerDay) * ROUND_PER_KM[v] + rt.bataPerDay * days + rt.margin;
+  const round = Math.max(km * 2 + rt.bufferKm, days * rt.minKmPerDay) * ROUND_PER_KM[v] + rt.bataPerDay * days + rt.margin;
   if (service === 'halfday') return LOCAL_MAX[v];
   // Airport pins (e.g. MAA → Tirupati) sit above the slab table, so allow the one-way fare too.
   if (service === 'airport_transfer') return Math.max(AIRPORT_MAX[v], oneWay);

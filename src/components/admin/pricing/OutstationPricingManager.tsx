@@ -243,7 +243,7 @@ export default function OutstationPricingManager() {
           </TabsContent>
           <TabsContent value="round_trip" className="mt-4">
             <div className="mb-4 p-3 bg-primary/5 rounded-lg text-sm">
-              <strong>Formula:</strong> 1 day → (distance + buffer) × 2 × ₹/km + bata + operational.<br />
+              <strong>Formula:</strong> 1 day → (distance × 2 + total buffer) × ₹/km + bata + operational.<br />
               <span className="text-muted-foreground">
                 Multi-day: days × Min km/day × ₹/km + (bata × days) + operational.
               </span>

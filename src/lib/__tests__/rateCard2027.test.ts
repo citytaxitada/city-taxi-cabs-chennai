@@ -19,12 +19,12 @@ describe("2027 rate card — owner-confirmed 27 Dec 2026", () => {
     expect(local("sedan", "8hr-80km")).toBe(2300);
   });
 
-  it("Tempo Traveller 8 hr ₹7,000 and 12 hr ₹10,500; 9–11 hr have no published price", () => {
+  it("Tempo Traveller over 8 hr is billed as the 12 hr package at ₹10,500", () => {
     expect(local("tempo", "8hr-80km")).toBe(7000);
     expect(local("tempo", "12hr-120km")).toBe(10500);
     for (const k of ["9hr-90km", "10hr-100km", "11hr-110km"]) {
-      expect(LOCAL_PACKAGES[k].tempo).toBeUndefined();
-      expect(isLocalQuoteOnly("maxi_cab", k)).toBe(true);
+      expect(LOCAL_PACKAGES[k].tempo).toBe(10500);
+      expect(isLocalQuoteOnly("maxi_cab", k)).toBe(false);
       // The engine never returns less than a longer published package.
       expect(local("tempo", k)).toBe(10500);
     }
@@ -44,8 +44,12 @@ describe("2027 rate card — owner-confirmed 27 Dec 2026", () => {
     expect(ROUNDTRIP_RATES.sedan.garageBufferKm).toBe(0);
     expect(ROUNDTRIP_RATES.suv.garageBufferKm).toBe(10);
     expect(ROUNDTRIP_RATES.crysta.garageBufferKm).toBe(10);
+    expect(ROUNDTRIP_RATES.tempo.garageBufferKm).toBe(10);
+    for (const vehicleType of ["suv", "crysta", "tempo"]) {
+      expect(calculateFare({ serviceType: "outstation_roundtrip", vehicleType, distanceKm: 150, days: 1 }).billableKm).toBe(310);
+    }
     expect(calculateFare({ serviceType: "outstation_roundtrip", vehicleType: "sedan", distanceKm: 150, days: 1 }).billableKm).toBe(300);
-    expect(calculateFare({ serviceType: "outstation_roundtrip", vehicleType: "crysta", distanceKm: 150, days: 1 }).billableKm).toBe(320);
+    expect(calculateFare({ serviceType: "outstation_roundtrip", vehicleType: "crysta", distanceKm: 150, days: 1 }).billableKm).toBe(310);
   });
 
   it("Chennai → Vellore Sedan one-way is ₹2,800 all-inclusive; SUV and Crysta stay on the tariff", () => {

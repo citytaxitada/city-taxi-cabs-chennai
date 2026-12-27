@@ -79,7 +79,8 @@ export function renderTariffLocalSummaryHtml(): string {
 <h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">Sedan and SUV full-day packages</h3>
 <p style="margin:0 0 0.5rem">Sedan seats up to ${LOCAL_CAPACITY.sedan} passengers and SUV up to ${LOCAL_CAPACITY.suv} passengers, excluding the driver.</p>
 <h3 style="font-size:1.125rem;font-weight:600;margin:1rem 0 0.5rem">Tempo Traveller and Innova Crysta packages</h3>
-<p style="margin:0 0 0.5rem">Tempo Traveller seats up to ${LOCAL_CAPACITY.tempo} passengers and Innova Crysta up to ${LOCAL_CAPACITY.crysta}, excluding the driver. Tempo Traveller journeys beyond 12 hours / 120 km require a custom quotation. The Innova Crysta local package is 15 hours / 150 km and is separate from its outstation per-km tariff.</p>
+<p style="margin:0 0 0.5rem">Tempo Traveller seats up to ${LOCAL_CAPACITY.tempo} passengers and Innova Crysta up to ${LOCAL_CAPACITY.crysta}, excluding the driver. Tempo Traveller bookings over 8 hours (including 9, 10 and 11 hours) are billed as the 12 hr / 120 km package at ${inr(BASE.tempo)}. Journeys beyond 12 hours / 120 km require a custom quotation. The Innova Crysta local package is 15 hours / 150 km and is separate from its outstation per-km tariff.</p>
+<p style="margin:0 0 0.5rem">Round-trip garage allowance: Sedan none; SUV, Innova Crysta and Tempo Traveller 10 km total, added once to the return distance, not per leg. Existing multi-day minimum billing applies.</p>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:0.9375rem">
 <caption style="text-align:left;font-weight:600;margin-bottom:0.5rem">Local Chennai package fares (INR)</caption>
 <thead><tr><th scope="col" ${th}>Vehicle</th><th scope="col" ${th}>Duration</th><th scope="col" ${th}>Distance</th><th scope="col" ${th}>Fare</th><th scope="col" ${th}>Passengers (excl. driver)</th><th scope="col" ${th}>Package note</th></tr></thead>

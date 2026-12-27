@@ -74,6 +74,8 @@ export function chatbotPricingBlock(): string {
   const r = EDGE_RATES;
   return `=== VERIFIED TARIFF (only quote these numbers) ===
 Outstation one-way: Sedan ${r.oneWay.sedan} Rupees/km, SUV ${r.oneWay.suv} Rupees/km (minimum ${r.oneWayMinKm} km). Tempo Traveller one-way is billed as a round trip.
+Local Tempo Traveller: 8 hr / 80 km ₹7,000. Over 8 hours (including 9, 10 and 11) is billed as 12 hr / 120 km ₹10,500; beyond 12 hr / 120 km requires a custom quotation.
+Round-trip garage allowance: Sedan none; SUV, Innova Crysta and Tempo Traveller 10 km total, added once to the return distance, not per leg.
 Round trip: Sedan ${r.roundTrip.sedan} Rupees/km, SUV ${r.roundTrip.suv} Rupees/km, Innova Crysta ${r.roundTrip.crysta} Rupees/km, Innova Hycross ${r.hycrossPerKm} Rupees/km, Tempo Traveller ${r.roundTrip.tempo} Rupees/km (minimum ${r.roundTripMinKmPerDay} km per day).
 Chennai Airport transfers (sedan): ${EDGE_AIRPORT_SLABS[0].sedan} Rupees up to ${EDGE_AIRPORT_SLABS[0].maxKm} km, ${EDGE_AIRPORT_SLABS[1].sedan} Rupees for ${EDGE_AIRPORT_SLABS[0].maxKm}-${EDGE_AIRPORT_SLABS[1].maxKm} km; SUV from ${EDGE_AIRPORT_SUV_FROM} Rupees. Longer distances use the quote.
 Airport terminals: Terminal 1 and Terminal 4 are Domestic; Terminal 2 is International.
@@ -99,6 +101,8 @@ export function whatsappFareReply(): string {
 *Chennai Airport (sedan):* ${inr(EDGE_AIRPORT_SLABS[0].sedan)} up to ${EDGE_AIRPORT_SLABS[0].maxKm} km · ${inr(EDGE_AIRPORT_SLABS[1].sedan)} for ${EDGE_AIRPORT_SLABS[0].maxKm}–${EDGE_AIRPORT_SLABS[1].maxKm} km
 
 *Local Chennai full day (12 hr / 120 km):* Sedan ₹3,300 · SUV ₹4,700
+Tempo Traveller: 8 hr / 80 km ₹7,000; over 8 hours (including 9, 10 and 11) billed as 12 hr / 120 km ₹10,500. Beyond 12 hr / 120 km requires a custom quotation.
+Round-trip garage allowance: Sedan none; SUV, Crysta and Tempo Traveller 10 km total, added once (not per leg).
 For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs ₹250 for a Sedan or ₹350 for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. Online booking covers up to 12 hr / 120 km; nothing extra is collected online — it is confirmed manually by our operations team. Tempo Traveller beyond the published package: our live agent will quote.
 
 Tolls, permits and parking on per-km trips are shown in your quote.

@@ -976,13 +976,13 @@ var ONEWAY_RATES = {
   suv: { perKm: 22, driverBata: 600, margin: 220, garageBufferKm: 0, minKmPerDay: 0, minBillableKm: 130, forceRoundTrip: false },
   // Crysta: 2026 tariff sheet — ₹21/km, 250 km minimum, ₹600/day driver allowance.
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 200, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: CRYSTA_TARIFF_2026.outstation.minKmPerDay, forceRoundTrip: false },
-  tempo: { perKm: 24, driverBata: 1e3, margin: 400, garageBufferKm: 30, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
+  tempo: { perKm: 24, driverBata: 1e3, margin: 400, garageBufferKm: 10, minKmPerDay: 0, minBillableKm: 0, forceRoundTrip: true }
 };
 var ROUNDTRIP_RATES = {
   sedan: { perKm: 14, driverBata: 500, margin: 200, garageBufferKm: 0, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   suv: { perKm: 18, driverBata: 700, margin: 300, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false },
   crysta: { perKm: CRYSTA_TARIFF_2026.outstation.perKm, driverBata: CRYSTA_TARIFF_2026.outstation.driverBataPerDay, margin: 300, garageBufferKm: 10, minKmPerDay: CRYSTA_TARIFF_2026.outstation.minKmPerDay, minBillableKm: 0, forceRoundTrip: false },
-  tempo: { perKm: 24, driverBata: 1e3, margin: 500, garageBufferKm: 15, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
+  tempo: { perKm: 24, driverBata: 1e3, margin: 500, garageBufferKm: 10, minKmPerDay: 250, minBillableKm: 0, forceRoundTrip: false }
 };
 var AIRPORT_SLABS = {
   sedan: [
@@ -1036,9 +1036,9 @@ var LOCAL_PACKAGES = {
   "6hr-60km": { sedan: 1800, suv: 2700, tempo: 4e3 },
   "7hr-70km": { sedan: 2050, suv: 3050, tempo: 4500 },
   "8hr-80km": { sedan: 2300, suv: 3300, tempo: 7e3 },
-  "9hr-90km": { sedan: 2550, suv: 3650 },
-  "10hr-100km": { sedan: 2800, suv: 4e3 },
-  "11hr-110km": { sedan: 3050, suv: 4350 },
+  "9hr-90km": { sedan: 2550, suv: 3650, tempo: 10500 },
+  "10hr-100km": { sedan: 2800, suv: 4e3, tempo: 10500 },
+  "11hr-110km": { sedan: 3050, suv: 4350, tempo: 10500 },
   "12hr-120km": { sedan: 3300, suv: 4700, tempo: 10500 }
 };
 var localPackagePrice = (vehicle, packageKey) => {
@@ -1118,8 +1118,8 @@ var calculateFare = (input) => {
     let billableKm;
     let distanceLabel;
     if (days === 1) {
-      billableKm = (distance + r.garageBufferKm) * 2;
-      distanceLabel = `(${distance.toFixed(0)} + ${r.garageBufferKm} km) \xD7 2 = ${billableKm} km`;
+      billableKm = distance * 2 + r.garageBufferKm;
+      distanceLabel = `${distance.toFixed(0)} km \xD7 2 + ${r.garageBufferKm} km total garage = ${billableKm} km`;
     } else {
       billableKm = days * r.minKmPerDay;
       distanceLabel = `${days} days \xD7 ${r.minKmPerDay} km minimum = ${billableKm} km`;
@@ -1180,6 +1180,7 @@ var calculateFare = (input) => {
     key = p.key;
     price = p.price;
   }
+  if (vehicle === "tempo" && ["9hr-90km", "10hr-100km", "11hr-110km"].includes(key)) key = "12hr-120km";
   return {
     total: price,
     baseFare: price,
@@ -2022,21 +2023,21 @@ var rateSummary = (r) => ({
 });
 var TARIFF = {
   oneWay: {
-    formula: "billableKm \xD7 per-km + driver bata + operational charges. Sedan/SUV/Crysta: minimum 130 km billable. Tempo one-way is priced as round-trip (distance \xD7 2 + 30 km garage).",
+    formula: "billableKm \xD7 per-km + driver bata + operational charges. Sedan/SUV/Crysta: minimum 130 km billable. Tempo one-way is priced as round-trip (distance \xD7 2 + 10 km total garage).",
     sedan: rateSummary(ONEWAY_RATES.sedan),
     suv: rateSummary(ONEWAY_RATES.suv),
     crysta: rateSummary(ONEWAY_RATES.crysta),
     tempo: { ...rateSummary(ONEWAY_RATES.tempo), note: "Tempo is always billed as round-trip." }
   },
   roundTrip: {
-    formula: "1 day: (distance + buffer) \xD7 2 \xD7 per-km + bata + operational. Multi-day: days \xD7 250 km \xD7 per-km + bata \xD7 days + operational (250 km/day minimum).",
+    formula: "1 day: (distance \xD7 2 + total buffer) \xD7 per-km + bata + operational. Multi-day: days \xD7 250 km \xD7 per-km + bata \xD7 days + operational (250 km/day minimum).",
     sedan: rateSummary(ROUNDTRIP_RATES.sedan),
     suv: rateSummary(ROUNDTRIP_RATES.suv),
     crysta: rateSummary(ROUNDTRIP_RATES.crysta),
     tempo: rateSummary(ROUNDTRIP_RATES.tempo)
   },
   local: LOCAL_PACKAGES,
-  localNote: "Local packages list Sedan, SUV and Tempo Traveller prices. Tempo Traveller 9, 10 and 11 hour packages have no published price and are quoted on request. Innova Crysta and Hycross packages come from the premium tariff.",
+  localNote: "Local packages list Sedan, SUV and Tempo Traveller prices. Tempo Traveller bookings over 8 hours, including 9, 10 and 11 hours, are billed as the 12 hr / 120 km package at \u20B910,500. Beyond 12 hr / 120 km requires a custom quotation. Innova Crysta and Hycross packages come from the premium tariff.",
   airport: AIRPORT_SLABS,
   surcharges: {
     night: "None \u2014 the quoted price is final",
