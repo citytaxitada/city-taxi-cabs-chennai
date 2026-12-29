@@ -762,6 +762,53 @@ export type Database = {
         }
         Relationships: []
       }
+      rate_card_download_counter: {
+        Row: {
+          id: boolean
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          total?: number
+        }
+        Update: {
+          id?: boolean
+          total?: number
+        }
+        Relationships: []
+      }
+      rate_card_downloads: {
+        Row: {
+          button: string
+          created_at: string
+          download_number: number
+          email_error: string | null
+          email_status: string
+          id: string
+          metadata: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          button: string
+          created_at?: string
+          download_number: number
+          email_error?: string | null
+          email_status: string
+          id: string
+          metadata?: NonNullable<Json>
+        }
+        Update: {
+          button?: string
+          created_at?: string
+          download_number?: number
+          email_error?: string | null
+          email_status?: string
+          id?: string
+          metadata?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       redirects: {
         Row: {
           created_at: string | null
@@ -1506,6 +1553,24 @@ export type Database = {
       increment_visitor_count: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      record_rate_card_download: {
+        Args: { p_button: string; p_id: string; p_metadata: Json }
+        Returns: {
+          button: string
+          created_at: string
+          download_number: number
+          email_error: string | null
+          email_status: string
+          id: string
+          metadata: NonNullable<Json>
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "rate_card_downloads"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
     }
     Enums: {

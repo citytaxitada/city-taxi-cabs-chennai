@@ -1,0 +1,1 @@
+ALTER POLICY "Administrators can view rate card requests" ON public.rate_card_downloads USING((select public.has_role((select auth.uid()),'admin')));

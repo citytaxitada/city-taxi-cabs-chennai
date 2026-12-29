@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { trackEvent } from "@/lib/funnelTelemetry";
+import { trackRateCardDownload } from "@/lib/rateCardTracking";
 import Header from "@/components/Header";
 const Footer = lazy(() => import("@/components/Footer"));
 import PageStickyNav from "@/components/PageStickyNav";
@@ -775,7 +776,7 @@ const Tariff = () => {
             ))}
             <div className="rounded-lg border p-4 bg-muted/40 text-sm" role="note">
               <strong>Commercial tariff notice:</strong> the fares on this page are City Cabs Chennai's own published commercial rates for pre-booked private cabs. They are not a government-notified or government-approved tariff. Government auto-rickshaw or meter-fare notifications are separate regulatory references and do not apply to these bookings.{" "}
-              <a href={RATE_CARD_2027.href} download={RATE_CARD_2027.fileName} className="text-primary underline font-medium" data-testid="rate-card-download-top" onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "rate_card_pdf_top" })}>{RATE_CARD_2027.linkLabel}</a>
+              <a href={RATE_CARD_2027.href} download={RATE_CARD_2027.fileName} className="text-primary underline font-medium" data-testid="rate-card-download-top" onClick={() => trackRateCardDownload("top")}>{RATE_CARD_2027.linkLabel}</a>
             </div>
           </div>
         </section>
@@ -1365,7 +1366,7 @@ const Tariff = () => {
                 </ul>
               </div>
               <Button asChild className="min-h-[48px]">
-                <a href={RATE_CARD_2027.href} download={RATE_CARD_2027.fileName} data-testid="rate-card-download" onClick={() => trackEvent("funnel_cta_clicked", { source_page: "/tariff", cta_type: "rate_card_pdf" })}>
+                <a href={RATE_CARD_2027.href} download={RATE_CARD_2027.fileName} data-testid="rate-card-download" onClick={() => trackRateCardDownload("card")}>
                   {RATE_CARD_2027.linkLabel}
                 </a>
               </Button>

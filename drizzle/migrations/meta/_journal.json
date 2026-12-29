@@ -71,6 +71,27 @@
       "when": 1797239187847,
       "tag": "0009_restrict_visitor_increment",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798513551727,
+      "tag": "0010_rate_card_download_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798513595239,
+      "tag": "0011_optimize_rate_card_read_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798513716813,
+      "tag": "0012_restrict_rate_card_table_grants",
+      "breakpoints": true
     }
   ]
 }

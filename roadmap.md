@@ -154,3 +154,13 @@ Verified: 15/15 hubs have 6–12 distinct rendered source-page links, 0 weak hub
 - [x] Synchronize price-led title/description; move existing booking panel before callback without new dependencies or logic changes.
 - [x] 545 tests passed (1 skipped); full production/performance gates passed (homepage 44.6 KB / 45 KB); desktop/393px phone title, booking-before-callback, no overflow or page errors verified.
 - [ ] Publish and measure real visitor performance and search outcomes — waits on owner publication.
+
+# Approved credit reduction and rate-card tracking
+- [x] Read 7-day available logs: only 9 calls returned (6 MCP, 2 visitor, 1 pending-booking). This sparse sample cannot explain 38,138 billed invocations or prove what keeps Cloud awake; no runtime reductions applied. Visitor counter already skips bots and counts once daily.
+- [x] Fix fare-page round-trip garage allowance once; 3 tariff regressions and rendered Vellore ₹6,220/₹6,990/₹8,750 checked, finding resolved. Search-engine metadata continues to use the same fare source.
+- [x] Add consent-aware production download-request tracking, first-20 email policy, private paginated admin list and privacy wording. 600 regression tests passed (1 skipped), plus 12 final focused tests; both 234,160-byte PDFs download. Admin UI checked with mocked access; real account correctly denied.
+- [ ] Verify real business-inbox email and persisted download end-to-end — available account lacks administrator access; no test emails or live download records created.
+- [ ] Publish frontend to activate production download-click calls — not published this turn; only the new Cloud tracking function was deployed.
+- [ ] Set Project monitoring weekly / only-if-edited — requires owner setting change; no settings tool available here.
+- [ ] Runtime optimizations and shared-fare/inclusion/title refactors — remain separate approval steps, supported by representative measurements.
+- [ ] Compare comparable runtime usage after two weeks — requires later ingested records.

@@ -51,15 +51,15 @@ const fareFor = (vehicle: FareVehicle, distanceKm: number): VehicleFare => {
   const ow = ONEWAY_RATES[vehicle];
   const rt = ROUNDTRIP_RATES[vehicle];
 
-  // One-way: honour minBillableKm (130 km for sedan/suv/crysta) + garage buffer.
+  // One-way: honour each category's minBillableKm + garage buffer.
   // Tempo one-way auto-switches to round-trip pricing (× 2 + garage).
   const owBillable = ow.forceRoundTrip
     ? distanceKm * 2 + ow.garageBufferKm
     : Math.max(distanceKm + ow.garageBufferKm, ow.minBillableKm);
   const oneWayRaw = owBillable * ow.perKm + ow.driverBata + ow.margin;
 
-  // Round-trip single-day: (distance + garage) × 2 × perKm + driver + margin.
-  const rtBillable = (distanceKm + rt.garageBufferKm) * 2;
+  // Round-trip single-day: return distance + total garage allowance added once.
+  const rtBillable = distanceKm * 2 + rt.garageBufferKm;
   const rtRaw = rtBillable * rt.perKm + rt.driverBata + rt.margin;
 
   const round10 = (n: number) => Math.round(n / 10) * 10;
