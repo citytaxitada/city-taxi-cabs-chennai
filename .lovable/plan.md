@@ -9,7 +9,7 @@
 2. **"2027 Tariff" in the titles and descriptions** of the Pondicherry pages, kept within 60 / 160 characters.
 3. **The audit contradictions removed**: blog fares, the SUV / Innova Crysta mix-up, the round-trip footnote, the "fixed price, ." typo, missing sitemap dates and the outdated checks.
 
-Owner-confirmed fare meaning: ₹12,600 is one way, not a round trip; ₹14,600 applies when the vehicle returns the same day. The old ₹11,600 one-way Tempo figure is replaced by ₹12,600.
+Owner-confirmed fare meaning: completely remove ₹11,600 from every Pondicherry fare surface. ₹12,600 is only the one-way drop-off, never a round trip; ₹14,600 is the same-day return with the 400 km threshold.
 
 ## Step 1 — One source for the new fares
 - `src/data/pondyTempoFacts.ts` (new, small): the one-way and same-day-return prices, km limits, ₹25 extra km, vehicle wording and ready-made sentences. Every page, the raw HTML and the assistants read from this file, so each figure is typed once.
