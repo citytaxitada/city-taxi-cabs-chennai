@@ -27,14 +27,14 @@ Owner-confirmed fare meaning: ₹12,600 is one way, not a round trip; ₹14,600 
 
 ## Step 3 — Titles, descriptions and raw HTML
 - `scripts/vite-plugin-prerender.mjs`: the same titles / descriptions as the pages, byte for byte, with "2027 Tariff"; Tempo sentence added to the Pondicherry intros and FAQs.
-- `src/data/fareClusterMeta` entry for the Pondicherry fare page (shared by page and raw HTML).
+- `fareClusterMeta` in `src/data/fareDestinations.ts`: the Pondicherry fare-page title and description, shared by the page and raw HTML.
 - `public/llms.txt`: one line for the Tempo packages.
 
 ## Step 4 — Assistants and quotes stay consistent
 - `supabase/functions/_shared/canonicalRates.ts` and `supabase/functions/chatbot/index.ts`: the one-way and same-day-return fares, so chat and WhatsApp answer the same.
 - `src/data/inclusionCopy.ts` + `supabase/functions/_shared/inclusion.ts`: all-inclusive notes for the one-way drop and same-day return in confirmation and email.
 - `supabase/functions/_shared/fareFloor.ts`: allow the exact ₹12,600 one-way and ₹14,600 same-day-return prices at checkout.
-- `src/lib/mcp/` fare lookup: Tempo Pondicherry one way returns ₹12,600 and same-day return returns ₹14,600, not a per-km estimate.
+- `src/lib/mcp/tools/get-route-fare.ts`: Tempo Pondicherry one way returns ₹12,600 and same-day return returns ₹14,600, not a per-km estimate.
 - Sync tests: `src/lib/__tests__/edgeCanonicalSync.test.ts`, `src/lib/__tests__/edgeInclusionSync.test.ts`.
 - The general booking calculator and Tempo rules for other destinations are not touched.
 
@@ -42,13 +42,13 @@ Owner-confirmed fare meaning: ₹12,600 is one way, not a round trip; ₹14,600 
 | Finding | File | Fix |
 | --- | --- | --- |
 | Blog shows ₹3,000+ / ₹4,500 / ₹11,600 and "tolls billed separately" | `src/data/blogPosts.ts` (Pondicherry post) | ₹3,200 / ₹4,800 / ₹5,500 all-inclusive; Tempo ₹12,600 one way and ₹14,600 same-day return |
-| Blog title "(2026)" vs page title; description 164 chars | `blogPosts.ts`, `vite-plugin-prerender.mjs` | One identical title, description ≤160 |
-| Other posts: ₹13–18/km, "₹500–500", ₹14/₹18/₹22 Tempo | `blogPosts.ts` | Current tariff figures |
-| SUV ₹11,900 described as Innova Crysta | `ChennaiToPondicherryRoundTrip.tsx` line 36 | Wording separates SUV from Crysta |
-| Footnote says only the 1-day Sedan includes 300 km | same file, line 177 | Matches the Quick Answer (SUV and Crysta 1-day also 300 km) |
-| "fixed price, ." typo | `vite-plugin-prerender.mjs` one-way intro | Corrected |
-| 7 Pondicherry URLs without a sitemap date | `scripts/generate-sitemaps.mjs`, `generate-sitemap` function | One documented Pondicherry revision date from `src/data/contentRevision.ts` |
-| 3 outdated Pondicherry checks failing | `scripts/audit-pondy-cluster-parity.mjs`, `audit-pondy-commercial-facts.mjs`, `audit-pondy-fact-sync.mjs` | Read the shared package table and new Tempo facts |
+| Blog title "(2026)" vs page title; description 164 chars | `src/data/blogPosts.ts`, `scripts/vite-plugin-prerender.mjs` | One identical title, description ≤160 |
+| Other posts: ₹13–18/km, "₹500–500", ₹14/₹18/₹22 Tempo | `src/data/blogPosts.ts` | Current tariff figures |
+| SUV ₹11,900 described as Innova Crysta | `src/pages/ChennaiToPondicherryRoundTrip.tsx` | Wording separates SUV from Crysta |
+| Footnote says only the 1-day Sedan includes 300 km | `src/pages/ChennaiToPondicherryRoundTrip.tsx` | Matches the Quick Answer (SUV and Crysta 1-day also 300 km) |
+| "fixed price, ." typo | `scripts/vite-plugin-prerender.mjs` one-way intro | Corrected |
+| 7 Pondicherry URLs without a sitemap date | `scripts/generate-sitemaps.mjs`, `supabase/functions/generate-sitemap/index.ts` | One documented Pondicherry revision date from `src/data/contentRevision.ts` |
+| 3 outdated Pondicherry checks failing | `scripts/audit-pondy-cluster-parity.mjs`, `scripts/audit-pondy-commercial-facts.mjs`, `scripts/audit-pondy-fact-sync.mjs` | Read the shared package table and new Tempo facts |
 
 ## Keeping credits and speed tight
 - All edits in one pass; no homepage, tariff page, PDF, images or database changes.
