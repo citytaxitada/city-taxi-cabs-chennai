@@ -1,3 +1,4 @@
+import { PONDY_TEMPO } from "./pondyTempoFacts";
 import { SULLURUPETA_CENTRAL } from "./sullurupetaFacts";
 import { RAMESWARAM_PRIMARY, RAMESWARAM_ALTERNATE, RAMESWARAM_META_TITLE, RAMESWARAM_META_DESCRIPTION } from "./rameswaramFacts";
 // All popular routes from Chennai with filtering metadata
@@ -72,7 +73,7 @@ export const allRoutes: RouteInfo[] = [
     // Owner-published fixed fares (23 Aug 2026) — see src/data/canonicalFacts.ts
     sedanFare: { min: 3200, max: 3200 },
     suvFare: { min: 4800, max: 4800 },
-    maxiCabFare: { min: 11600, max: 12000 },
+    maxiCabFare: { min: PONDY_TEMPO.oneWay, max: PONDY_TEMPO.oneWay },
     hasDetailedInfo: true
   },
   {

@@ -42,6 +42,8 @@ export function isAllInclusiveTrip(from?: string, to?: string, serviceType?: str
   const a = (from || '').trim();
   const b = (to || '').trim();
   if (!a || !b) return false;
+  if (vehicle && /tempo|maxi|travell?er/i.test(vehicle) && ((/chennai|\bmaa\b|meenambakkam/i.test(a) && /pondicherr|puducherr|pondy(?!\s*baz)/i.test(b)) || (/chennai|\bmaa\b|meenambakkam/i.test(b) && /pondicherr|puducherr|pondy(?!\s*baz)/i.test(a))))
+    return !serviceType || ["outstation_oneway", "airport_transfer", "outstation_roundtrip"].includes(serviceType.replace(/-/g, "_"));
   // CHENNAI_AIRPORT_EKAM / TIRUPATI_AIRPORT_EKAM / NEMAM_EKAM: exact one-way, vehicle-aware policy.
   if (ekamCorridorFor(a, b)) return (!serviceType || ["outstation_oneway", "airport_transfer"].includes(serviceType.replace(/-/g, "_"))) && !!vehicle && ekamVehicleFor(vehicle) !== null;
   if (/ramesh?waram/i.test(`${a} ${b}`) && serviceType && !["outstation_oneway", "airport_transfer"].includes(serviceType.replace(/-/g, "_"))) return false;

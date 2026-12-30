@@ -1,3 +1,4 @@
+import { PONDY_TEMPO_ROUNDTRIP } from "./pondyTempoFacts";
 import { PONDY_BOOKING_PATHS } from './pondyAiStacks';
 import type { RouteHubContent } from './routeHubContent';
 
@@ -12,7 +13,7 @@ export const PONDY_ROUND_TRIP_PRICING = [
 const hub: RouteHubContent = {
   path: '/chennai-to-pondicherry-round-trip-taxi', name: 'Puducherry', aliases: ['Pondicherry', 'Pondy'],
   heading: 'Pondicherry (Puducherry) round-trip hub: coastal stays and return connections',
-  intro: `Pondicherry and Puducherry refer to the same destination. The existing round-trip packages are ${PONDY_ROUND_TRIP_PRICING.map(p => `${p.days}: Sedan ${p.fare}, SUV ${p.suv}`).join('; ')}. The 1-day package includes up to 300 km; sightseeing and detours count towards that allowance. Build the trip around your hotel, family pace and return time rather than treating every coastal attraction as an included stop.`,
+  intro: `${PONDY_TEMPO_ROUNDTRIP} Pondicherry and Puducherry refer to the same destination. The existing round-trip packages are ${PONDY_ROUND_TRIP_PRICING.map(p => `${p.days}: Sedan ${p.fare}, SUV ${p.suv}`).join('; ')}. The 1-day package includes up to 300 km; sightseeing and detours count towards that allowance. Build the trip around your hotel, family pace and return time rather than treating every coastal attraction as an included stop.`,
   sections: [
     {
       heading: 'ECR coast road or the Tindivanam approach',

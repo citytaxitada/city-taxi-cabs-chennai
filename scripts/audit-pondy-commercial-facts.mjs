@@ -52,7 +52,7 @@ const fail = (m) => errors.push(m);
 // ─── 1. Published pricing model exists and is wired ─────────────────────────
 const canonical = read("src/data/canonicalFacts.ts");
 if (!canonical) fail("src/data/canonicalFacts.ts is missing");
-else if (!/PUBLISHED_FIXED_ONE_WAY_ROUTES[\s\S]{0,120}"CHENNAI_PONDICHERRY"/.test(canonical)) {
+else if (!/PUBLISHED_FIXED_ONE_WAY_ROUTES\s*=\s*new Set\(\[([^\]]*)"CHENNAI_PONDICHERRY"/.test(canonical)) {
   fail("CHENNAI_PONDICHERRY is not registered as a PUBLISHED_FIXED_ONE_WAY route");
 }
 

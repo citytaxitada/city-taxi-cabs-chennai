@@ -1,3 +1,4 @@
+import { isPondyTempoCorridor, pondyTempoPrice } from "./pondyTempo.ts";
 import { ekamTransferFare, ekamCorridorFor } from "./ekam.ts";
 // Server-side fare authority for online payments.
 // The browser-submitted total_fare is never trusted: before a Razorpay order is
@@ -208,6 +209,14 @@ export async function checkFareFloor(booking: {
 
   const from = placeText(booking.pickup_locations);
   const to = placeText(booking.dropoff_locations, true);
+  if (v === 'tempo' && isPondyTempoCorridor(from, to)) {
+    // Standard package price; measured round-trip kilometres determine overage.
+    const round = service === 'outstation_roundtrip';
+    const measured = round ? await roadDistanceKm(from, to) : null;
+    const packageFare = pondyTempoPrice(service, days, measured == null ? 400 : measured * 2);
+    if (packageFare != null) return { ok: total === packageFare, floor: packageFare, ceiling: packageFare,
+      ...(total !== packageFare ? { reason: total < packageFare ? 'below_tariff' : 'above_tariff' } : {}) };
+  }
   if (ekamCorridorFor(from, to) && ['outstation_oneway', 'airport_transfer'].includes(service)) {
     const ekam = ekamTransferFare(from, to, booking.vehicle_type || chosenVehicle || '', service);
     if (!ekam) return { ok: false, floor: null, reason: 'vehicle_quote_required' };

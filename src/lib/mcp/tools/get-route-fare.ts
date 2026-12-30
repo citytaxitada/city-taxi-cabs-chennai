@@ -1,3 +1,4 @@
+import { PONDY_TEMPO, PONDY_TEMPO_SUMMARY } from "../../../data/pondyTempoFacts";
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { businessFacts } from "../../../data/businessFacts";
@@ -31,6 +32,9 @@ export default defineTool({
     const fares = fareSummary(fact);
     const result = {
       factId: fact.factId,
+      ...(["CHENNAI_PONDICHERRY", "CHENNAI_AIRPORT_PONDICHERRY", "PONDICHERRY_CHENNAI"].includes(fact.routeId) ? {
+        pondicherryTempo: { ...PONDY_TEMPO, allInclusive: true, description: PONDY_TEMPO_SUMMARY },
+      } : {}),
       routeId: fact.routeId,
       ...(fact.routeId.startsWith("CHENNAI_RAMESWARAM") ? {
         routeOptions: RAMESWARAM_ROUTE_OPTIONS,

@@ -1,3 +1,4 @@
+import { isPondyTempoCorridor, PONDY_TEMPO, pondyTempoPrice } from "@/data/pondyTempoFacts";
 /**
  * Owner-published (pinned) fare lookup for booking and quotation surfaces.
  *
@@ -105,11 +106,18 @@ export function pinnedFareFor(
   vehicleType: string,
   serviceType?: string,
   routeOptionId?: string,
+  days = 1,
+  totalKm = 400,
 ): PinnedFare | null {
   // Published pins are one-way transfer fares only.
   // Accept both "outstation-oneway" (UI) and "outstation_oneway"; airport
   // transfers are one-way too.
   const st = (serviceType || "").toLowerCase().replace(/-/g, "_");
+  if (normalizeVehicle(vehicleType) === "tempo" && isPondyTempoCorridor(asText(from), asText(to))) {
+    const total = pondyTempoPrice(st || "outstation_oneway", days, totalKm);
+    if (total !== null) return { routeId: "CHENNAI_PONDICHERRY", total, distanceKm: st === "outstation_roundtrip" ? Math.max(totalKm, PONDY_TEMPO.roundTripKm) : PONDY_TEMPO.oneWayKm, allInclusive: true,
+      note: st === "outstation_roundtrip" ? "Pondicherry one-day round trip, all-inclusive up to 400 km; beyond 400 km ₹25/km" : "Pondicherry fixed all-inclusive one-way drop" };
+  }
   if (st && st !== "outstation_oneway" && st !== "airport_transfer") return null;
   const ekam = ekamTransferFare(asText(from), asText(to), vehicleType, st);
   if (ekam) return ekam;

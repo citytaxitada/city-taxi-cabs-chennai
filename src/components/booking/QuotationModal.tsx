@@ -83,7 +83,7 @@ export const QuotationModal = ({
   const exceedsCapacity = (vehiclePax: number) => adults > vehiclePax;
 
   const getPinned = (vehicleType: string) =>
-    pinnedFareFor(pickup, dropoff, vehicleType, serviceType, rameswaramTrip ? rameswaramRoute : undefined);
+    pinnedFareFor(pickup, dropoff, vehicleType, serviceType, rameswaramTrip ? rameswaramRoute : undefined, days, distance * 2);
 
   const getBreakdown = (vehicleType: string): FareBreakdown =>
     calculateFare({
@@ -94,6 +94,10 @@ export const QuotationModal = ({
       packageKey: rentalPackage,
     });
 
+  const approvedFixedTransfer = (vehicleType: string) => {
+    const pin = getPinned(vehicleType);
+    return !!pin?.routeId.endsWith("_EKAM") || (pin?.routeId === "CHENNAI_PONDICHERRY" && /tempo|maxi|travell?er/i.test(vehicleType));
+  };
   const interstate = isInterstateTrip(pickup, dropoff);
 
   // Analytics: one funnel_quote_shown per real displayed vehicle quote (fare > 0).
@@ -106,7 +110,7 @@ export const QuotationModal = ({
       return String(o?.value ?? o?.address ?? "").slice(0, 120);
     };
     for (const v of vehicles) {
-      if (needsRoundTripSwitch(v, serviceType, !!getPinned(v.vehicle_type)?.routeId.endsWith("_EKAM"))) continue;
+      if (needsRoundTripSwitch(v, serviceType, approvedFixedTransfer(v.vehicle_type))) continue;
       if (isLocalQuoteOnly(v.vehicle_type, rentalPackage) && /^local[-_]cab$/.test(serviceType)) continue;
       const quoted = Math.round(getPinned(v.vehicle_type)?.total ?? getBreakdown(v.vehicle_type).total);
       if (!(quoted > 0)) continue;
@@ -268,7 +272,7 @@ export const QuotationModal = ({
               const recommended = category.recommendedPassengers;
               const isOverCapacity = exceedsCapacity(recommended);
               const bootSpace = BOOT_SPACE[vehicle.vehicle_type];
-              const locked = needsRoundTripSwitch(vehicle, serviceType, !!pinned?.routeId.endsWith("_EKAM"));
+              const locked = needsRoundTripSwitch(vehicle, serviceType, approvedFixedTransfer(vehicle.vehicle_type));
               // No published price for this package (Tempo Traveller 9–11 hr): quote on request.
               const quoteOnly = !locked && (serviceType === "local-cab" || serviceType === "local_cab") && isLocalQuoteOnly(vehicle.vehicle_type, rentalPackage);
               const quoteOnlyUrl = `https://wa.me/918428297982?text=${encodeURIComponent(`Hi City Cabs, please quote a ${vehicle.name} local package (${(rentalPackage || "").replace("hr-", " hr / ").replace("km", " km")}).`)}`;
@@ -303,7 +307,7 @@ export const QuotationModal = ({
 
                   <h3 className="text-base sm:text-lg font-bold mb-0.5">{vehicle.name}</h3>
                   <p className="text-xs text-muted-foreground mb-1">{vehicle.models}</p>
-                  {vehicle.roundTripOnly && (
+                  {vehicle.roundTripOnly && !approvedFixedTransfer(vehicle.vehicle_type) && (
                     <span className="inline-block self-start text-[10px] font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary mb-1">Round Trip only</span>
                   )}
 

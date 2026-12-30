@@ -246,6 +246,22 @@ var get_business_info_default = defineTool({
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.1";
 import { z } from "npm:zod@^4.6.7";
 
+// src/data/pondyTempoFacts.ts
+var PONDY_TEMPO = {
+  vehicle: "12+1 AC Tempo Traveller",
+  oneWay: 12600,
+  oneWayKm: 150,
+  roundTrip: 14600,
+  roundTripKm: 400,
+  extraKm: 25,
+  revised: "2026-12-30"
+};
+var inr = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
+var PONDY_TEMPO_ONEWAY = `${PONDY_TEMPO.vehicle}: ${inr(PONDY_TEMPO.oneWay)} all-inclusive for a one-way drop up to ${PONDY_TEMPO.oneWayKm} km, Chennai city or Chennai Airport \u2194 Pondicherry. Each one-way drop is priced separately.`;
+var PONDY_TEMPO_ROUNDTRIP = `${PONDY_TEMPO.vehicle}: ${inr(PONDY_TEMPO.roundTrip)} all-inclusive for a one-day round trip up to ${PONDY_TEMPO.roundTripKm} km, Chennai city or Chennai Airport \u2192 Pondicherry \u2192 Chennai city or Chennai Airport, or Pondicherry \u2192 Chennai city or Chennai Airport \u2192 Pondicherry. Mahabalipuram and ECR tourist spots can be covered within the agreed itinerary; beyond ${PONDY_TEMPO.roundTripKm} km, ${inr(PONDY_TEMPO.extraKm)}/km. Not a multi-day package. Attraction tickets and meals are separate.`;
+var PONDY_TEMPO_SHORT = `${PONDY_TEMPO.vehicle}: ${inr(PONDY_TEMPO.oneWay)} per one-way drop (${PONDY_TEMPO.oneWayKm} km); ${inr(PONDY_TEMPO.roundTrip)} one-day round trip up to ${PONDY_TEMPO.roundTripKm} km, then ${inr(PONDY_TEMPO.extraKm)}/km. All-inclusive, Chennai city or Chennai Airport \u2194 Pondicherry; round trip in either direction.`;
+var PONDY_TEMPO_SUMMARY = `${PONDY_TEMPO_ONEWAY} ${PONDY_TEMPO_ROUNDTRIP}`;
+
 // src/data/sullurupetaFacts.ts
 var SULLURUPETA_CONFIRMED_AT = "2026-12-25";
 var SULLURUPETA_EVIDENCE = "Distances confirmed 1 Oct 2026; fares updated by business owner 25 Dec 2026: Sullurupeta \u2192 Chennai Central 85 km and Sullurupeta \u2192 Chennai Airport 95 km, both about 3 hours via the City route / NH-16. Fixed one-way transfer fares inclusive of all charges: Sedan \u20B93,200, SUV (Ertiga/Rumion) \u20B94,500, Innova \u20B95,000, Innova Crysta \u20B96,000. Airport ORR option from Nallur Toll Plaza is optional, up to \u20B9400 extra.";
@@ -383,7 +399,7 @@ var allRoutes = [
     // Owner-published fixed fares (23 Aug 2026) — see src/data/canonicalFacts.ts
     sedanFare: { min: 3200, max: 3200 },
     suvFare: { min: 4800, max: 4800 },
-    maxiCabFare: { min: 11600, max: 12e3 },
+    maxiCabFare: { min: PONDY_TEMPO.oneWay, max: PONDY_TEMPO.oneWay },
     hasDetailedInfo: true
   },
   {
@@ -897,9 +913,9 @@ var OWNER_DIRECTIONAL_FARES = Object.freeze({
     note: "Owner-confirmed one-way fare from Chennai Airport or Chennai city (140 km) \u2014 inclusive of all charges"
   })
 });
-var inr = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
-var MADURAI_FARE_ANSWER = `Chennai to Madurai one-way cab fare is ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_MADURAI.sedan)} for Sedan and ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_MADURAI.suv)} for SUV. Driver allowance is included; highway tolls are extra at actuals. The fare is confirmed at booking.`;
-var VELLORE_FARE_ANSWER = `Chennai to Vellore one-way cab fare, from Chennai Airport or Chennai city, is ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_VELLORE.sedan)} for Sedan and ${inr(OWNER_DIRECTIONAL_FARES.CHENNAI_VELLORE.suv)} for SUV, inclusive of all charges \u2014 toll, parking, driver allowance and GST. Innova Crysta and Tempo Traveller are quoted on the per-km tariff, with tolls and parking at actuals. The fare is confirmed at booking.`;
+var inr2 = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
+var MADURAI_FARE_ANSWER = `Chennai to Madurai one-way cab fare is ${inr2(OWNER_DIRECTIONAL_FARES.CHENNAI_MADURAI.sedan)} for Sedan and ${inr2(OWNER_DIRECTIONAL_FARES.CHENNAI_MADURAI.suv)} for SUV. Driver allowance is included; highway tolls are extra at actuals. The fare is confirmed at booking.`;
+var VELLORE_FARE_ANSWER = `Chennai to Vellore one-way cab fare, from Chennai Airport or Chennai city, is ${inr2(OWNER_DIRECTIONAL_FARES.CHENNAI_VELLORE.sedan)} for Sedan and ${inr2(OWNER_DIRECTIONAL_FARES.CHENNAI_VELLORE.suv)} for SUV, inclusive of all charges \u2014 toll, parking, driver allowance and GST. Innova Crysta and Tempo Traveller are quoted on the per-km tariff, with tolls and parking at actuals. The fare is confirmed at booking.`;
 
 // src/data/sriCityAirportFacts.ts
 var SRI_CITY_AIRPORT_FACTS = Object.freeze({
@@ -1068,7 +1084,7 @@ var localPackagePrice = (vehicle, packageKey) => {
   const last = keys[keys.length - 1];
   return { key: last, price: LOCAL_PACKAGES[last][vehicle] };
 };
-var inr2 = (n) => `\u20B9${Math.round(n).toLocaleString("en-IN")}`;
+var inr3 = (n) => `\u20B9${Math.round(n).toLocaleString("en-IN")}`;
 var marginLabel = (v) => v === "crysta" ? "Premium Vehicle Charges" : "Operational Charges";
 var calculateFare = (input) => {
   let service = normalizeService(input.serviceType);
@@ -1095,10 +1111,10 @@ var calculateFare = (input) => {
       effectiveTripType: "round_trip",
       lineItems: [
         { label: "Base Distance", value: `${distance.toFixed(0)} km \xD7 2 + ${r.garageBufferKm} km garage = ${billableKm} km` },
-        { label: "Rate", value: `${inr2(r.perKm)}/km` },
-        { label: "Distance Charges", value: inr2(baseFare) },
-        { label: "Driver Allowance", value: inr2(r.driverBata) },
-        { label: marginLabel(vehicle), value: inr2(r.margin) }
+        { label: "Rate", value: `${inr3(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr3(baseFare) },
+        { label: "Driver Allowance", value: inr3(r.driverBata) },
+        { label: marginLabel(vehicle), value: inr3(r.margin) }
       ]
     };
   }
@@ -1122,10 +1138,10 @@ var calculateFare = (input) => {
       effectiveTripType: "one_way",
       lineItems: [
         { label: "Base Distance", value: distanceLabel },
-        { label: "Rate", value: `${inr2(r.perKm)}/km` },
-        { label: "Distance Charges", value: inr2(baseFare) },
-        { label: "Driver Allowance", value: inr2(r.driverBata) },
-        { label: marginLabel(vehicle), value: inr2(r.margin) }
+        { label: "Rate", value: `${inr3(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr3(baseFare) },
+        { label: "Driver Allowance", value: inr3(r.driverBata) },
+        { label: marginLabel(vehicle), value: inr3(r.margin) }
       ]
     };
   }
@@ -1158,10 +1174,10 @@ var calculateFare = (input) => {
       effectiveTripType: "round_trip",
       lineItems: [
         { label: "Base Distance", value: distanceLabel },
-        { label: "Rate", value: `${inr2(r.perKm)}/km` },
-        { label: "Distance Charges", value: inr2(baseFare) },
-        { label: `Driver Allowance${days > 1 ? ` \xD7 ${days} days` : ""}`, value: inr2(bata) },
-        { label: marginLabel(vehicle), value: inr2(r.margin) }
+        { label: "Rate", value: `${inr3(r.perKm)}/km` },
+        { label: "Distance Charges", value: inr3(baseFare) },
+        { label: `Driver Allowance${days > 1 ? ` \xD7 ${days} days` : ""}`, value: inr3(bata) },
+        { label: marginLabel(vehicle), value: inr3(r.margin) }
       ]
     };
   }
@@ -1177,12 +1193,12 @@ var calculateFare = (input) => {
       billableKm: distance,
       perKm: 0,
       days: 1,
-      formula: `Airport transfer slab up to ${slab.maxKm} km = ${inr2(slab.price)}`,
+      formula: `Airport transfer slab up to ${slab.maxKm} km = ${inr3(slab.price)}`,
       autoRoundTrip: false,
       effectiveTripType: "airport",
       lineItems: [
         { label: "Airport slab", value: `up to ${slab.maxKm} km` },
-        { label: "Fare", value: inr2(slab.price) }
+        { label: "Fare", value: inr3(slab.price) }
       ]
     };
   }
@@ -1207,12 +1223,12 @@ var calculateFare = (input) => {
     billableKm: 0,
     perKm: 0,
     days: 1,
-    formula: `Local package ${key} = ${inr2(price)}`,
+    formula: `Local package ${key} = ${inr3(price)}`,
     autoRoundTrip: false,
     effectiveTripType: "local",
     lineItems: [
       { label: "Package", value: key.replace("-", " / ") },
-      { label: "Fare", value: inr2(price) }
+      { label: "Fare", value: inr3(price) }
     ]
   };
 };
@@ -1228,14 +1244,14 @@ var BANGALORE_FACTS = Object.freeze({
   fares: Object.freeze({ sedan: 6500, suv: 9500, crysta: 11640, tempo: 21500 }),
   allInclusive: true
 });
-var inr3 = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
+var inr4 = (n) => `\u20B9${n.toLocaleString("en-IN")}`;
 var BANGALORE_TEXT = Object.freeze({
   distance: `${BANGALORE_FACTS.distanceKm} km`,
   duration: "About 6 hours",
-  sedan: inr3(BANGALORE_FACTS.fares.sedan),
-  suv: inr3(BANGALORE_FACTS.fares.suv),
-  crysta: inr3(BANGALORE_FACTS.fares.crysta),
-  tempo: inr3(BANGALORE_FACTS.fares.tempo),
+  sedan: inr4(BANGALORE_FACTS.fares.sedan),
+  suv: inr4(BANGALORE_FACTS.fares.suv),
+  crysta: inr4(BANGALORE_FACTS.fares.crysta),
+  tempo: inr4(BANGALORE_FACTS.fares.tempo),
   /** Raw numbers without ₹ for templates that prefix the symbol. */
   sedanNum: BANGALORE_FACTS.fares.sedan.toLocaleString("en-IN"),
   suvNum: BANGALORE_FACTS.fares.suv.toLocaleString("en-IN"),
@@ -1586,6 +1602,9 @@ function deriveFare(routeId, vehicle, serviceType, distanceKm) {
 function buildFares(routeId, serviceType, distanceKm) {
   return VEHICLES.reduce((acc, v) => {
     acc[v] = deriveFare(routeId, v, serviceType, distanceKm);
+    if (v === "tempo" && ["CHENNAI_PONDICHERRY", "CHENNAI_AIRPORT_PONDICHERRY", "PONDICHERRY_CHENNAI"].includes(routeId)) {
+      acc[v] = { ...acc[v], fare: PONDY_TEMPO.oneWay, fareStatus: "PUBLISHED", formula: "Owner-confirmed Pondicherry one-way drop, 2026-12-30" };
+    }
     return acc;
   }, {});
 }
@@ -1985,6 +2004,9 @@ var get_route_fare_default = defineTool3({
     const fares = fareSummary(fact);
     const result = {
       factId: fact.factId,
+      ...["CHENNAI_PONDICHERRY", "CHENNAI_AIRPORT_PONDICHERRY", "PONDICHERRY_CHENNAI"].includes(fact.routeId) ? {
+        pondicherryTempo: { ...PONDY_TEMPO, allInclusive: true, description: PONDY_TEMPO_SUMMARY }
+      } : {},
       routeId: fact.routeId,
       ...fact.routeId.startsWith("CHENNAI_RAMESWARAM") ? {
         routeOptions: RAMESWARAM_ROUTE_OPTIONS,

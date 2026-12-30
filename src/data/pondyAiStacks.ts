@@ -1,3 +1,4 @@
+import { PONDY_TEMPO_SUMMARY, PONDY_TEMPO_ONEWAY, PONDY_TEMPO_ROUNDTRIP } from "./pondyTempoFacts";
 import type { AICitationStackProps } from "@/components/seo/AICitationStack";
 
 /**
@@ -22,6 +23,7 @@ type Stack = Omit<AICitationStackProps, "pathId">;
 export const PONDY_AI_STACKS: Record<string, Stack> = {
   "chennai-to-pondicherry-one-way-taxi": {
     quickFacts: [
+      { label: "2027 Tempo Tariff", value: PONDY_TEMPO_SUMMARY },
       { label: "Distance", value: "150 km via ECR" },
       { label: "Travel time", value: "3 – 3.5 hours" },
       { label: "Sedan fare", value: "₹3,200 all-inclusive" },
@@ -39,7 +41,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
       "Drops within 10 km of Pondicherry city — Auroville, Chunnambar, Kalapet — are included.",
     ],
     summary:
-      "A Chennai to Pondicherry one-way drop taxi costs ₹3,200 for a sedan and ₹4,800 for an SUV, fully inclusive of toll, GST and driver bata. The 150 km ECR drive takes 3 to 3.5 hours with door-to-door pickup anywhere in Chennai, including Chennai International Airport. Night pickups between 22:00 and 06:00 add a flat ₹250. Trips run 24/7 on advance booking, subject to confirmation. Online/WhatsApp enquiries are accepted anytime; phone support is 05:00–22:00 IST.",
+      "A Chennai to Pondicherry one-way drop taxi costs ₹3,200 for a sedan and ₹4,800 for an SUV, fully inclusive of toll, GST and driver bata. The 150 km ECR drive takes 3 to 3.5 hours with door-to-door pickup anywhere in Chennai, including Chennai International Airport. The published all-inclusive fare remains unchanged for night pickups. Trips run 24/7 on advance booking, subject to confirmation. Online/WhatsApp enquiries are accepted anytime; phone support is 05:00–22:00 IST.",
     checklist: [
       "Share pickup address, drop address, date and time on WhatsApp.",
       "Confirm vehicle type — sedan for 3 pax, SUV for 6 pax.",
@@ -53,6 +55,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
 
   "chennai-to-pondicherry-round-trip-taxi": {
     quickFacts: [
+      { label: "2027 Tempo Tariff", value: PONDY_TEMPO_SUMMARY },
       { label: "1-day sedan", value: "₹5,680" },
       { label: "2-day sedan", value: "₹8,900" },
       { label: "3-day sedan", value: "₹12,400" },
@@ -87,6 +90,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
 
   "chennai-to-pondicherry-tour-package": {
     quickFacts: [
+      { label: "2027 Tempo Tariff", value: PONDY_TEMPO_SUMMARY },
       { label: "Route", value: "Chennai → Pondicherry → Chennai" },
       { label: "Typical span", value: "1 – 4 days" },
       { label: "Sedan from", value: "₹5,680 (1 day)" },
@@ -118,6 +122,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
 
   "chennai-airport-to-pondicherry-taxi": {
     quickFacts: [
+      { label: "2027 Tempo Tariff", value: PONDY_TEMPO_SUMMARY },
       { label: "From", value: "Chennai Airport (MAA)" },
       { label: "Distance", value: "150 km via ECR" },
       { label: "Travel time", value: "3 – 3.5 hours" },
@@ -149,6 +154,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
 
   "pondicherry-to-chennai-taxi": {
     quickFacts: [
+      { label: "2027 Tempo Tariff", value: PONDY_TEMPO_SUMMARY },
       { label: "Distance", value: "150 km via ECR" },
       { label: "Travel time", value: "3 hours" },
       { label: "Sedan fare", value: "₹3,200 all-inclusive" },
@@ -180,6 +186,7 @@ export const PONDY_AI_STACKS: Record<string, Stack> = {
 
   "chennai-to-pondicherry-taxi": {
     quickFacts: [
+      { label: "2027 Tempo Tariff", value: PONDY_TEMPO_SUMMARY },
       { label: "Distance", value: "150 km via ECR" },
       { label: "Travel time", value: "3 – 3.5 hours" },
       { label: "One-way sedan", value: "₹3,200 all-inclusive" },

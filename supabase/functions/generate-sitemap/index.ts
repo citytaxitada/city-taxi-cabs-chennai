@@ -14,6 +14,14 @@ const BUILD_DATE = '2026-04-26';
 // Real edit dates per route. Avoids stamping every URL with today.
 // ============================================================
 const PAGE_LASTMOD: Record<string, string> = {
+  '/chennai-to-pondicherry-one-way-taxi': '2026-12-30',
+  '/chennai-to-pondicherry-round-trip-taxi': '2026-12-30',
+  '/chennai-to-pondicherry-tour-package': '2026-12-30',
+  '/chennai-airport-to-pondicherry-taxi': '2026-12-30',
+  '/pondicherry-to-chennai-taxi': '2026-12-30',
+  '/fare-from-chennai-to-pondicherry': '2026-12-30',
+  '/blog/best-time-to-visit-pondicherry-from-chennai': '2026-12-30',
+
   '/': '2026-04-26',
   '/services': '2026-04-20',
   '/tariff': '2026-12-27',
@@ -36,7 +44,7 @@ const PAGE_LASTMOD: Record<string, string> = {
   '/corporate-cab-chennai': '2026-04-08',
   '/night-taxi-chennai': '2026-04-25',
   '/wedding-car-hire-chennai': '2026-04-08',
-  '/chennai-to-pondicherry-taxi': '2026-04-25',
+  '/chennai-to-pondicherry-taxi': '2026-12-30',
   '/chennai-to-tirupati-taxi': '2026-04-15',
   '/chennai-to-bangalore-taxi': '2026-04-15',
   '/tamil-nadu': '2026-04-22',
@@ -50,7 +58,7 @@ const PAGE_LASTMOD: Record<string, string> = {
   '/data-deletion': '2025-12-01',
 };
 
-const lm = (path: string) => PAGE_LASTMOD[path] ?? BUILD_DATE;
+const lm = (path: string) => PAGE_LASTMOD[path] ?? null;
 
 // ============================================================
 // SPLIT 1: PAGES — core, service, landing, policy
@@ -128,13 +136,13 @@ const chennaiLocalities = [
 
 const buildUrl = (
   loc: string,
-  lastmod: string,
+  lastmod: string | null,
   changefreq: string,
   priority: string,
 ) => `
   <url>
     <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
+    ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
@@ -233,7 +241,7 @@ serve(async (req) => {
 
     const locationsBody =
       chennaiLocalities
-        .map((slug) => buildUrl(`${HOST}/chennai/${slug}`, BUILD_DATE, 'weekly', '0.7'))
+        .map((slug) => buildUrl(`${HOST}/chennai/${slug}`, null, 'weekly', '0.7'))
         .join('') +
       filteredTn
         .map((loc: any) => {

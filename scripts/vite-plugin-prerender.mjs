@@ -71,7 +71,7 @@ const STATIC_PAGE_META = {
  },
  '/chennai-airport-drop-taxi': { title: 'Chennai Airport Drop Taxi ₹800 | MAA Terminal 1/2/4 · 24/7', description: 'Chennai Airport drop cab from ₹800 (sedan, up to 15 km) and ₹1,000 up to 20 km. MAA Terminal 1/2/4. Fixed distance-slab fare. WhatsApp 24/7.', h1: 'Chennai Airport Drop Taxi (MAA)' },
  '/sri-city-corporate-cab': { title: 'Sri City Corporate Cab | SEZ & Employee Transport', description: 'Arrange Sri City corporate cabs for employee shifts, factory visits, executive travel and airport drops. GST invoices available on request.', h1: 'Sri City Corporate Cab Service' },
- '/chennai-to-pondicherry-tour-package': { title: 'Chennai to Pondicherry Tour Package ₹5,680 | 1–4 Day Cab', description: 'Pondicherry tour package from Chennai with cab — 1D ₹5,680, 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. Auroville, Paradise Beach, Pichavaram itineraries.', h1: 'Chennai to Pondicherry Tour Package' },
+ '/chennai-to-pondicherry-tour-package': { title: 'Chennai to Pondicherry Tour Package | 2027 Tariff', description: '2027 Tariff: Pondicherry tours from ₹5,680 Sedan. 12+1 AC Tempo one-day tour ₹14,600, up to 400 km, then ₹25/km; Mahabalipuram and ECR stops.', h1: 'Chennai to Pondicherry Tour Package' },
  '/resources': { title: 'Chennai Cab Travel Resources | Guides & Route Explainers', description: 'Topical index of travel guides, route explainers and planning resources for Chennai cab travellers — airport, outstation, Sri City, corporate and more.', h1: 'Travel Resources & Guides' },
  '/about/official-profiles': { title: 'Official City Cabs Chennai Profiles | Verified Accounts', description: 'Verified list of every official City Cabs Chennai profile across Google, social media, video and directories. Confirm you are contacting the real operator.', h1: 'Official City Cabs Chennai Profiles' },
  '/blog/chennai-to-sri-city-cab-guide-krea-university': { title: 'Chennai to Sri City Travel Guide | Cabs & Krea', description: 'Explore Chennai to Sri City travel options, route details, Krea University pickups, airport transfers and cab booking guidance for students and visitors.', h1: 'How to Reach Chennai to Sri City — Cab, Train & KREA University Travel Guide' },
@@ -326,8 +326,8 @@ const STATIC_PAGE_META = {
 
  // ===== Patch v2 — CTR-optimized overrides for high-impression / zero-CTR clusters (GSC 2026-Q2) =====
  '/chennai-to-pondicherry-taxi': {
-  title: 'Chennai to Pondicherry Taxi ₹3,200 | 150 km ECR · 3 hrs',
-  description: 'Chennai to Pondicherry one-way taxi ₹3,200 sedan, ₹4,800 SUV (150 km, 3 hrs via ECR). All-inclusive drop taxi, no return fare. WhatsApp 84282 97982.',
+  title: 'Chennai to Pondicherry Taxi ₹3,200 | 2027 Tariff',
+  description: '2027 Tariff: Chennai–Pondicherry Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500. 12+1 AC Tempo ₹12,600 one way or ₹14,600 one-day return; all-inclusive.',
   h1: 'Chennai to Pondicherry Taxi — One-Way Cab & Fare',
   intro: 'Chennai to Pondicherry is 150 km / 3 hours along the scenic East Coast Road (ECR) past Mahabalipuram, Kalpakkam and Marakkanam. City Cabs runs pre-booked 24/7 one-way drop taxi at ₹3,200 sedan (Swift Dzire, Etios), ₹4,800 SUV (Ertiga) and ₹5,500 Innova Crysta — inclusive of all charges, no hidden charges and no return-leg charge. 1-day round trip, up to 300 km and all charges included: Sedan ₹5,680 (extra km ₹14/km), SUV ₹8,000 (extra km ₹18/km), Innova Crysta ₹9,000 (extra km ₹21/km). Doorstep pickup from any Chennai locality including Perungudi, Thiruvanmiyur and Velachery.',
   highlights: [
@@ -348,8 +348,8 @@ const STATIC_PAGE_META = {
   ],
  },
  '/pondicherry-to-chennai-taxi': {
-  title: 'Pondicherry to Chennai Taxi ₹3,200 | One Way Drop',
-  description: 'Pondicherry to Chennai drop taxi — Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500 all-inclusive, 150 km via ECR, 3 hr. MAA airport drop included.',
+  title: 'Pondicherry to Chennai Taxi ₹3,200 | 2027 Tariff',
+  description: '2027 Tariff: Pondicherry to Chennai city or airport drop—Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500, 12+1 AC Tempo ₹12,600. All-inclusive one way.',
   h1: 'Pondicherry to Chennai Taxi — One-Way Cab & Airport Drop',
   intro: 'Pondicherry to Chennai is 150 km via ECR — about 3 hours doorstep to doorstep. One-way all-inclusive fares: Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — the same published all-inclusive rates as Chennai to Pondicherry. Drop at Chennai Airport (MAA) is included at the same fare, with no extra charge for parking, toll or permit. Pickup from White Town, Auroville, Promenade Beach, Pondicherry Bus Stand or any hotel.',
   highlights: [
@@ -368,8 +368,8 @@ const STATIC_PAGE_META = {
  },
 
  '/chennai-airport-to-pondicherry-taxi': {
-  title: 'Chennai Airport to Pondicherry Taxi ₹3,200 | MAA → Pondy',
-  description: 'MAA to Pondicherry taxi: Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500; parking, toll, permit included. 150 km via ECR. 24/7 on advance booking.',
+  title: 'Chennai Airport to Pondicherry Taxi | 2027 Tariff',
+  description: '2027 Tariff: Chennai Airport to Pondicherry Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500; 12+1 AC Tempo ₹12,600 one way. All-inclusive MAA transfer.',
   h1: 'Chennai Airport to Pondicherry Taxi — MAA Direct Drop',
   intro: 'Chennai Airport (MAA) to Pondicherry is a fixed 150 km via ECR, about 3 to 3.5 hours. Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 — all-inclusive, covering airport parking, toll and interstate permit with no extra charge. Includes flight tracking, name placard at terminal arrivals, 30 minutes of complimentary waiting for domestic arrivals and 60 minutes for international arrivals and toll. Most popular with NRI families heading to Pondy beach hotels and Auroville guests.',
   highlights: [
@@ -387,10 +387,10 @@ const STATIC_PAGE_META = {
   ],
  },
  '/chennai-to-pondicherry-one-way-taxi': {
-  title: 'Chennai to Pondicherry One-Way Taxi ₹3,200 | Drop · 24/7',
-  description: 'Chennai to Pondicherry one-way drop taxi ₹3,200 sedan, ₹4,800 SUV. All-inclusive, no return fare. 150 km via ECR · 3 hrs. WhatsApp 84282 97982.',
+  title: 'Chennai to Pondicherry One Way Taxi | 2027 Tariff',
+  description: '2027 Tariff: Chennai to Pondicherry drop—Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500, 12+1 AC Tempo ₹12,600. 150 km, all-inclusive; city or airport.',
   h1: 'Chennai to Pondicherry One-Way Drop Taxi',
-  intro: 'One-way drop taxi from Chennai to Pondicherry — pay only the outbound 150 km, no empty return-leg charge. Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500, inclusive of all charges with no hidden charges. 24/7 pre-booked doorstep pickup, fixed price, .',
+  intro: 'One-way drop taxi from Chennai to Pondicherry — pay only the outbound 150 km, no empty return-leg charge. Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500, inclusive of all charges with no hidden charges. 24/7 pre-booked doorstep pickup, fixed price.',
   highlights: [
    'One-way only — no return charge',
    'Sedan ₹3,200 · SUV ₹4,800 · Innova Crysta ₹5,500',
@@ -404,8 +404,8 @@ const STATIC_PAGE_META = {
   ],
  },
  '/chennai-to-pondicherry-round-trip-taxi': {
-  title: 'Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan',
-  description: 'Chennai to Pondicherry round trip: 1-day Sedan ₹5,680 all-inclusive, up to 300 km, extra km ₹14/km. 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. 1D SUV ₹8,000, 300 km.',
+  title: 'Chennai to Pondicherry Round Trip ₹5,680 | 2027 Tariff',
+  description: '2027 Tariff: Chennai–Pondicherry 1-day Sedan ₹5,680. 12+1 AC Tempo ₹14,600, up to 400 km, then ₹25/km. All-inclusive round trip; city or airport.',
   h1: 'Chennai to Pondicherry Round-Trip Taxi',
   intro: 'Round-trip Pondicherry cab from Chennai — 1-day Sedan ₹5,680, inclusive of all charges with up to 300 km included and extra kilometres at ₹14/km. Sedan 2D ₹8,900, 3D ₹12,400, 4D ₹16,200; SUV 1D ₹8,000 (300 km incl., all charges, extra km ₹18/km), 2D ₹11,900, 3D ₹17,300, 4D ₹22,600; Innova Crysta 1D ₹9,000 (300 km incl., all charges, extra km ₹21/km), with the km allowance for multi-day trips confirmed in your quote. Perfect for Auroville stays, French Quarter weekends and Mahabalipuram + Pondy combo trips.',
   highlights: [
@@ -788,6 +788,19 @@ export function prerenderPlugin() {
     });
     try {
      const r = await ssrServer.ssrLoadModule('/src/data/allRoutes.ts');
+     const pt = await ssrServer.ssrLoadModule('/src/data/pondyTempoFacts.ts');
+     for (const slug of ['chennai-to-pondicherry-taxi', 'chennai-to-pondicherry-one-way-taxi', 'chennai-to-pondicherry-round-trip-taxi', 'chennai-to-pondicherry-tour-package', 'chennai-airport-to-pondicherry-taxi', 'pondicherry-to-chennai-taxi']) {
+      const meta = STATIC_PAGE_META[`/${slug}`];
+      meta.intro = `${pt.PONDY_TEMPO_SUMMARY} ${meta.intro}`;
+      meta.faqs = [...(meta.faqs || []), { question: 'What are the 2027 Tempo Traveller fares for Pondicherry?', answer: pt.PONDY_TEMPO_SUMMARY }];
+     }
+     const pb = (await ssrServer.ssrLoadModule('/src/data/blogPosts.ts')).blogPosts;
+     for (const slug of ['best-time-to-visit-pondicherry-from-chennai', 'top-10-tourist-destinations-near-chennai', 'essential-tips-outstation-travel-from-chennai']) {
+      const post = pb.find(p => p.slug === slug);
+      if (post && STATIC_PAGE_META[`/blog/${slug}`]) STATIC_PAGE_META[`/blog/${slug}`] = { ...STATIC_PAGE_META[`/blog/${slug}`], title: post.title, description: post.description, intro: slug.includes('pondicherry') ? `${pt.PONDY_TEMPO_SUMMARY} ${post.intro}` : post.intro, faqs: post.faqs,
+       answers: post.sections.map(section => ({ heading: section.heading, answer: (section.body || []).join(' '), points: section.list || [] })) };
+     }
+
      routes = r.allRoutes ?? [];
      const l = await ssrServer.ssrLoadModule('/src/data/chennaiLocalities.ts');
      localities = l.chennaiLocalities ?? [];

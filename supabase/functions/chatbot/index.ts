@@ -108,7 +108,7 @@ Minimum airport fare: Sedan 800, SUV 1500, Innova Crysta 2500, Tempo Traveller 3
 Chennai Airport to Outstation (40+ km, per-km):
 - Sedan: 15 Rupees per kilometer
 - SUV: 22 Rupees per kilometer
-- Tempo Traveller: 25 Rupees per kilometer, round trip only
+- Tempo Traveller: 25 Rupees per kilometer, round trip only except the owner-confirmed Pondicherry fixed one-way drop
 
 Night: no surcharge on airport transfers or local packages. For outstation round trips only, pickup or drop 23:00–05:00 may attract a driver allowance confirmed in the quotation. All-inclusive fares remain unchanged.
 
@@ -139,7 +139,7 @@ Sedan: 14 Rupees/km, minimum 250 km/day, driver allowance 500 Rupees/day
 SUV: 18 Rupees/km, minimum 250 km/day, driver allowance 700 Rupees/day
 Innova Crysta: 21 Rupees/km, minimum 250 km/day, driver allowance 600 Rupees/day
 Innova Hycross: 27 Rupees/km, minimum 300 km/day, driver allowance 800 Rupees/day
-Tempo Traveller (12 seater): 25 Rupees/km, round trip only, minimum 250 km/day, driver allowance 1000 Rupees/day
+Tempo Traveller (12 seater): 25 Rupees/km, general outstation round trip only; Pondicherry uses the separate fixed fares in the verified block, minimum 250 km/day, driver allowance 1000 Rupees/day
 
 *** LOCAL PACKAGE PRICING ***
 Half Day (6 hours / 60 km):
@@ -228,7 +228,7 @@ Visit https://cabschennai.in/locations for all localities.
    - Models: Force Tempo Traveller
    - Boot space: 500 litres
    - Best for: Large groups, weddings, corporate events
-   - Rate: 25 Rupees/km, round trip only (minimum 250 km per day)
+   - General outstation rate: 25 Rupees/km, round trip only (minimum 250 km per day). Pondicherry uses the separate fixed one-way and one-day round-trip fares in the verified block.
 
 4. PREMIUM: Toyota Innova Crysta (6+1 standard, 7+1 subject to availability) 21 Rupees/km with a 250 km minimum; Toyota Innova Hycross 27 Rupees/km with a 300 km per day minimum. These are separate from the SUV category.
 

@@ -1,3 +1,4 @@
+import { PONDY_TEMPO, PONDY_TEMPO_ROUNDTRIP, PONDY_TEMPO_SUMMARY, PONDY_TEMPO_SHORT } from "@/data/pondyTempoFacts";
 import { lazy, Suspense, useMemo } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
@@ -26,14 +27,15 @@ const RouteHubBlock = lazy(() => import("@/components/routes/RouteHubBlock"));
 
 const slug = "chennai-to-pondicherry-round-trip-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan";
-const pageDescription = "Chennai to Pondicherry round trip: 1-day Sedan ₹5,680 all-inclusive, up to 300 km, extra km ₹14/km. 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. 1D SUV ₹8,000, 300 km.";
+const pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 2027 Tariff";
+const pageDescription = "2027 Tariff: Chennai–Pondicherry 1-day Sedan ₹5,680. 12+1 AC Tempo ₹14,600, up to 400 km, then ₹25/km. All-inclusive round trip; city or airport.";
 
 const sedanPricing = PONDY_ROUND_TRIP_PRICING;
 
 const faqs = [
+  { q: "What are the 2027 Tempo Traveller fares for Pondicherry?", a: PONDY_TEMPO_SUMMARY },
   { q: "What does the Chennai to Pondicherry round-trip fare include?", a: "The 1-day Sedan round trip (₹5,680) is inclusive of all charges and includes up to 300 km; extra kilometres beyond 300 km are ₹14/km. The 1-day SUV ₹8,000 includes up to 300 km, all charges included, extra km ₹18/km. The 1-day Innova Crysta ₹9,000 includes up to 300 km, all charges included, extra km ₹21/km. Multi-day packages cover the vehicle, fuel, driver bata for the entire duration, tolls on ECR/NH-32 and GST; their kilometre allowance and any extra-km rate are confirmed in your written quote before booking." },
-  { q: "Sedan or SUV — what should I choose for a 2-day Pondicherry round trip?", a: "Choose Sedan (₹8,900) for 1–3 adults with light luggage. Choose SUV (₹11,900) for 4–6 passengers or when carrying heavy bags — Innova Crysta gives more legroom on the ECR and better suspension for backwater day-trips." },
+  { q: "Sedan or SUV — what should I choose for a 2-day Pondicherry round trip?", a: "Choose Sedan (₹8,900) for 1–3 adults with light luggage. Choose SUV (₹11,900) for 4–6 passengers or when carrying heavy bags; Innova Crysta is a separate category with its own fare." },
   { q: "Will the same driver and vehicle stay with us for all days?", a: "Yes. One driver and one vehicle remain assigned to your booking for the entire round-trip duration. The driver stays at a hotel near yours; his accommodation is already built into the package — no separate driver lodging payment." },
   { q: "What is the kilometre limit on the round-trip package?", a: "The 1-day Sedan round trip includes up to 300 km, which covers the Chennai → Pondicherry → Chennai loop (150 km each way via ECR); extra kilometres are ₹14/km. The 1-day SUV round trip (₹8,000) also includes up to 300 km, with extra kilometres at ₹18/km. The 1-day Innova Crysta round trip (₹9,000) includes up to 300 km, with extra kilometres at ₹21/km. For 2-, 3- or 4-day packages, the kilometre allowance is confirmed in your written quote." },
   { q: "Can I extend the round trip by one day at the last moment?", a: "Yes — pay the per-day rate (₹2,800 sedan / ₹3,500 SUV) plus actual toll. Inform the driver 4 hours before the planned return so we can confirm vehicle availability." },
@@ -63,6 +65,7 @@ const ChennaiToPondicherryRoundTrip = () => {
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
         areaServed: [{ "@type": "City", name: "Chennai" }, { "@type": "City", name: "Pondicherry" }],
         offers: [
+          { "@type": "Offer", name: `${PONDY_TEMPO.vehicle} one-day round trip, up to 400 km, all-inclusive`, price: String(PONDY_TEMPO.roundTrip), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Sedan 1 Day Round Trip", price: "5680", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Sedan 2 Days Round Trip", price: "8900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Sedan 3 Days Round Trip", price: "12400", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
@@ -120,6 +123,7 @@ const ChennaiToPondicherryRoundTrip = () => {
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
                     Chennai → Pondicherry → Chennai round trip costs <strong>₹5,680 (1D), ₹8,900 (2D), ₹12,400 (3D), ₹16,200 (4D)</strong> in a sedan and <strong>₹8,000 / ₹11,900 / ₹17,300 / ₹22,600</strong> in an SUV. The 1-day Sedan ₹5,680 includes up to 300 km, all charges included, extra km ₹14/km; the 1-day SUV ₹8,000 includes up to 300 km, all charges included, extra km ₹18/km; the 1-day Innova Crysta ₹9,000 includes up to 300 km, all charges included, extra km ₹21/km.
+                   {" "}{PONDY_TEMPO_SHORT}
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -174,7 +178,7 @@ const ChennaiToPondicherryRoundTrip = () => {
                       </TableBody>
                     </Table>
                     <p className="text-sm text-muted-foreground mt-4 text-justify">
-                      <strong>1-day Sedan ₹5,680:</strong> inclusive of all charges, up to 300 km included, extra kilometres ₹14/km. SUV and multi-day fares include vehicle, fuel, driver bata, driver accommodation, toll and GST; their kilometre allowance is confirmed in your written quote. Extra day add-on: ₹2,800 sedan / ₹3,500 SUV plus actual toll.
+                      {PONDY_TEMPO_ROUNDTRIP} <strong>1-day Sedan ₹5,680:</strong> inclusive of all charges, up to 300 km included, extra kilometres ₹14/km. 1-day SUV ₹8,000: up to 300 km included, all charges included, extra km ₹18/km. 1-day Innova Crysta ₹9,000: up to 300 km included, all charges included, extra km ₹21/km. Multi-day kilometre allowances are confirmed in your written quote. Extra day add-on: ₹2,800 sedan / ₹3,500 SUV plus actual toll.
                     </p>
                   </CardContent>
                 </Card>

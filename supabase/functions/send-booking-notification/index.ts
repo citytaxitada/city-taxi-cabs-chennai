@@ -1,3 +1,4 @@
+import { PONDY_TEMPO_ROUNDTRIP, isPondyTempoCorridor } from "../_shared/pondyTempo.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
@@ -274,7 +275,9 @@ serve(async (req) => {
     };
     const allInclusive = isAllInclusiveTrip(pickupText, dropoffText, bookingData.service_type,
       `${bookingData.vehicles?.vehicle_type || ''} ${bookingData.vehicles?.name || ''} ${/Vehicle chosen:[^|;]*/i.exec(bookingData.special_notes || '')?.[0] || ''}`);
-    const fareNoteHtml = allInclusive
+    const pondyTempoRound = bookingData.service_type === 'outstation_roundtrip' && isPondyTempoCorridor(pickupText, dropoffText)
+      && /tempo|maxi|travell?er/i.test(`${bookingData.vehicles?.vehicle_type || ''} ${bookingData.special_notes || ''}`);
+    const fareNoteHtml = pondyTempoRound ? PONDY_TEMPO_ROUNDTRIP : allInclusive
       ? `✓ All-inclusive fare: toll, interstate permit, parking, GST and driver charges are included.`
       : `*Toll, Parking, Interstate Permit, Heavy Luggage, Rooftop Carrier &amp; Waiting Charges are not included in the estimated fare.`;
     const adminCrmUrl = `https://cabschennai.in/admin?ref=${encodeURIComponent(bookingData.booking_reference)}`;

@@ -58,3 +58,12 @@ describe("MCP quotes owner-pinned fixed fares, never estimates", () => {
     expect(f.fares.sedan).toBe("₹3,200");
   });
 });
+
+ it.each(["Pondicherry", "Chennai Airport to Pondicherry", "Pondicherry to Chennai"])("Tempo fixed drop and one-day package are exposed for %s", async (destination) => {
+   const f = await call("get_route_fare", { destination });
+   expect(f.fares.maxiCab).toBe("₹12,600");
+   expect(f.pondicherryTempo.oneWay).toBe(12600);
+   expect(f.pondicherryTempo.roundTrip).toBe(14600);
+   expect(f.pondicherryTempo.roundTripKm).toBe(400);
+   expect(f.pondicherryTempo.extraKm).toBe(25);
+ });

@@ -1,3 +1,4 @@
+import { PONDY_TEMPO, PONDY_TEMPO_SUMMARY } from "./pondyTempoFacts";
 // Patch 2: Chennai → Destination fare cluster data
 // Used by FareClusterPage template to generate 7 indexable fare pages.
 //
@@ -137,7 +138,7 @@ const PONDY_FARES = (() => {
   // Owner-published 1-day round-trip packages (300 km incl., all charges) —
   // these replace the engine estimate so the fare page shows the fixed rates.
   const crysta = { ...f.crysta, roundTrip: 9000 };
-  return { ...f, sedan: { ...f.sedan, roundTrip: 5680 }, suv: { ...f.suv, roundTrip: 8000 }, crysta, innova: crysta };
+  return { ...f, sedan: { ...f.sedan, roundTrip: 5680 }, suv: { ...f.suv, roundTrip: 8000 }, crysta, innova: crysta, tempo: { ...f.tempo, oneWay: PONDY_TEMPO.oneWay, roundTrip: PONDY_TEMPO.roundTrip } };
 })();
 
 // Driver bata / night charge for marketing copy (per current rate card).
@@ -175,6 +176,7 @@ export const fareDestinations: Record<string, FareDestination> = {
     driverBata: BATA,
     nightCharge: NIGHT,
     published: getPublishedRouteCopy("CHENNAI_PONDICHERRY"),
+    directAnswer: `Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500 one way, all-inclusive. ${PONDY_TEMPO_SUMMARY}`,
     highlights: [
       "Scenic ECR (East Coast Road) via Mahabalipuram, Pondicherry — beach drive",
       "Alternate GST/NH32 via Tindivanum (faster in monsoon)",
@@ -301,6 +303,7 @@ export const fareDestinationList = Object.values(fareDestinations);
  * prerender plugin both call this so title / description never drift.
  */
 export const fareClusterMeta = (d: FareDestination) => {
+  if (d.slug === "pondicherry") return { title: "Chennai to Pondicherry Fare ₹3,200 | 2027 Tariff", description: "2027 Tariff: Compare Chennai–Pondicherry fares—Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500; 12+1 AC Tempo ₹12,600 drop or ₹14,600 one-day round trip.", intro: `Chennai to Pondicherry: 150 km via ECR. Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500 one way, all-inclusive. ${PONDY_TEMPO_SUMMARY}` };
   const fixed = d.published?.pricingModel === "PUBLISHED_FIXED_ONE_WAY";
   const inr = (n: number) => n.toLocaleString("en-IN");
   const title = fixed

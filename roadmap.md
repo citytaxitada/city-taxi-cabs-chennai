@@ -164,3 +164,9 @@ Verified: 15/15 hubs have 6–12 distinct rendered source-page links, 0 weak hub
 - [ ] Set Project monitoring weekly / only-if-edited — requires owner setting change; no settings tool available here.
 - [ ] Runtime optimizations and shared-fare/inclusion/title refactors — remain separate approval steps, supported by representative measurements.
 - [ ] Compare comparable runtime usage after two weeks — requires later ingested records.
+
+# Approved Pondicherry 2027 Tempo fares and audit repairs
+- [x] Align all eight Pondicherry pages, unique 2027 metadata, blog, route data and raw HTML with ₹12,600 one way / ₹14,600 one-day round trip / 400 km / ₹25 extra km.
+- [x] Stage matching assistant, checkout and email policies; no publication or live-function deployment.
+- [x] Repair eight scoped sitemap dates and three Pondicherry audits (150/150 parity checks); regression suite 623 passed; production truth/MCP/prerender/performance gates passed; eight desktop pages and two phone pages verified.
+- [ ] Publish frontend and activate matching Cloud functions together — awaits owner publication/deployment approval. Real payment and email delivery and live PageSpeed/indexing were not tested.

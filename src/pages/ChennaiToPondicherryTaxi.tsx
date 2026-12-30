@@ -1,3 +1,4 @@
+import { PONDY_TEMPO, PONDY_TEMPO_ROUNDTRIP, PONDY_TEMPO_SUMMARY, PONDY_TEMPO_SHORT } from "@/data/pondyTempoFacts";
 import { lazy, Suspense, useMemo } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
@@ -68,15 +69,15 @@ const distance = pondy.distanceText;
 const duration = "3 - 3.5 hours";
 const sedanFare = pondy.sedan.toLocaleString("en-IN");
 const suvFare = pondy.suv.toLocaleString("en-IN");
-const maxiCabFare = "11,600";
+const maxiCabFare = PONDY_TEMPO.oneWay.toLocaleString("en-IN");
 const tollCharges = "Included (all-in)";
 const slug = "chennai-to-pondicherry-taxi";
 
 const ChennaiToPondicherryTaxi = () => {
   const navigate = useNavigate();
   const pageUrl = `https://cabschennai.in/${slug}`;
-  const pageTitle = `Chennai to Pondicherry Taxi ₹3,200 | 150 km ECR · 3 hrs`;
-  const pageDescription = `Chennai to Pondicherry one-way taxi ₹3,200 sedan, ₹4,800 SUV (150 km, 3 hrs via ECR). All-inclusive drop taxi, no return fare. WhatsApp 84282 97982.`;
+  const pageTitle = "Chennai to Pondicherry Taxi ₹3,200 | 2027 Tariff";
+  const pageDescription = "2027 Tariff: Chennai–Pondicherry Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500. 12+1 AC Tempo ₹12,600 one way or ₹14,600 one-day return; all-inclusive.";
   const pageKeywords = [
     "Chennai to Pondicherry cab",
     "Chennai to Puducherry taxi",
@@ -192,10 +193,11 @@ const ChennaiToPondicherryTaxi = () => {
   };
 
   const faqs = [
+  { question: "What are the 2027 Tempo Traveller fares for Pondicherry?", answer: PONDY_TEMPO_SUMMARY },
     {
       question: "What is the cab fare from Chennai to Pondicherry?",
       answer:
-        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,800 for SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. Tempo Traveller (12+1) is ₹11,600. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,000 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600; Innova Crysta 1D ₹9,000 (up to 300 km, extra km ₹21/km).",
+        "Chennai to Pondicherry one-way drop taxi fare is ₹3,200 for Sedan (Maruti Ciaz, Swift Dzire, Hyundai Aura, Xcent, Toyota Etios) and ₹4,800 for SUV (Toyota Innova, Rumion, Mahindra Xylo, Maruti Ertiga) — both fully inclusive of toll, GST and driver bata. 12+1 AC Tempo Traveller is ₹12,600 for a separate one-way drop. Round-trip options: Sedan 1D ₹5,680 / 2D ₹8,900 / 3D ₹12,400 / 4D ₹16,200; SUV 1D ₹8,000 / 2D ₹11,900 / 3D ₹17,300 / 4D ₹22,600; Innova Crysta 1D ₹9,000 (up to 300 km, extra km ₹21/km).",
     },
     {
       question: "Can international travelers pay by credit or debit card?",
@@ -366,8 +368,8 @@ const ChennaiToPondicherryTaxi = () => {
               },
               {
                 "@type": "Offer",
-                itemOffered: { "@type": "Service", "name": "Tempo Traveller / Maxi Cab (12-14 seater)" },
-                priceSpecification: { "@type": "PriceSpecification", price: "11600", priceCurrency: "INR" },
+                itemOffered: { "@type": "Service", "name": PONDY_TEMPO.vehicle },
+                priceSpecification: { "@type": "PriceSpecification", price: String(PONDY_TEMPO.oneWay), priceCurrency: "INR" },
               },
             ],
           },
@@ -470,6 +472,7 @@ const ChennaiToPondicherryTaxi = () => {
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
                     Chennai to Pondicherry taxi costs <strong>₹3,200 (Sedan), ₹4,800 (SUV) or ₹5,500 (Innova Crysta)</strong>, all-inclusive of toll, GST and driver bata. The 150 km drive via ECR takes 3 to 3.5 hours. Book 24×7 on WhatsApp +91 84282 97982.
+                   {" "}{PONDY_TEMPO_SHORT}
                   </p>
                 </aside>
                 <p className="text-lg md:text-xl text-muted-foreground mb-6 text-justify md:text-center">
@@ -623,10 +626,10 @@ const ChennaiToPondicherryTaxi = () => {
                           <TableCell className="hidden md:table-cell">~$54</TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell className="font-medium">Maxi Cab / Tempo Traveller</TableCell>
-                          <TableCell>12-14 Passengers</TableCell>
-                          <TableCell className="font-bold text-primary">₹{maxiCabFare}+</TableCell>
-                          <TableCell className="hidden md:table-cell">~$140</TableCell>
+                          <TableCell className="font-medium">{PONDY_TEMPO.vehicle}</TableCell>
+                          <TableCell>12 passengers + driver</TableCell>
+                          <TableCell className="font-bold text-primary">₹{maxiCabFare}</TableCell>
+                          <TableCell className="hidden md:table-cell">Billed in INR</TableCell>
                         </TableRow>
                       </TableBody>
                     </Table>
@@ -946,7 +949,7 @@ const ChennaiToPondicherryTaxi = () => {
                 </h2>
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p className="text-justify">
-                    Pondicherry is exceptionally family-friendly. <strong>Cottages with private pools</strong> are available at Dune Eco Village, Windflower Resort, Le Pondy and Sea Side Boutique stays. For groups of 8+ travelers, we recommend booking a Tempo Traveller (12+1) which costs roughly ₹11,600 one-way and saves ~30% versus 2-3 sedans.
+                    Pondicherry is exceptionally family-friendly. <strong>Cottages with private pools</strong> are available at Dune Eco Village, Windflower Resort, Le Pondy and Sea Side Boutique stays. For groups of 8+ travelers, we recommend booking a 12+1 AC Tempo Traveller. {PONDY_TEMPO_SUMMARY}.
                   </p>
                   <h3 className="text-xl font-semibold text-foreground mt-6">Best Kids' Play Areas & Family Attractions</h3>
                   <ul className="space-y-2">
@@ -1010,7 +1013,7 @@ const ChennaiToPondicherryTaxi = () => {
                     </Card>
                   </div>
                   <p className="text-sm text-muted-foreground mt-4 text-justify">
-                    <strong>Indicative fare in foreign currency (subject to FX):</strong> Sedan ₹3,200 ≈ USD 38 / EUR 35 / GBP 31 / AED 141 / SGD 52 / AUD 58. SUV ₹4,800 ≈ USD 58. Innova Crysta ₹5,500 ≈ USD 66. Tempo Traveller ₹11,600 ≈ USD 140. Final billing always in INR; your card is charged the INR equivalent at your bank's prevailing exchange rate plus 4% gateway.
+                    <strong>Indicative fare in foreign currency (subject to FX):</strong> Sedan ₹3,200 ≈ USD 38 / EUR 35 / GBP 31 / AED 141 / SGD 52 / AUD 58. SUV ₹4,800 ≈ USD 58. Innova Crysta ₹5,500 ≈ USD 66. Tempo Traveller fare is billed only in INR: ₹{maxiCabFare} one way. Final billing always in INR; your card is charged the INR equivalent at your bank's prevailing exchange rate plus 4% gateway.
                   </p>
                 </div>
               </div>

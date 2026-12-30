@@ -1,3 +1,5 @@
+import { PONDY_TEMPO_SUMMARY } from "./pondyTempoFacts";
+import { PONDY_CONTENT_REVISED } from "./contentRevision";
 import { TIRUPATI_PACKAGE_SUMMARY } from "@/data/tirupatiPackageFacts";
 // Long-form, SEO/AEO/GEO/AI-search optimised blog articles for cabschennai.in
 // Each post ships full Article + BreadcrumbList + FAQPage + Speakable schema
@@ -78,7 +80,7 @@ export const blogPosts: BlogPost[] = [
     id: 'pondicherry',
     body: [
      'At 150 km via ECR (about 3.5 hours), Pondicherry is the highest-rated weekend destination from Chennai. The mustard-yellow French Quarter (White Town), the 1.5 km seafront Promenade, Sri Aurobindo Ashram and the international township of Auroville give 2-day visitors plenty to cover.',
-     'Sedan one-way fare from City Cabs Chennai starts at ₹3,000; SUV (Innova/Crysta/Ertiga) ₹4,500; 12-seater Tempo Traveller ₹11,600. Round-trip (with overnight halt and driver bata) is ₹6,500–₹7,500 for a sedan. Tip: book a one-way drop so you can stay flexible on the return — and let City Cabs handle the safe, on-time pickup while you focus on the memories.',
+     'Sedan one-way drop ₹3,200; SUV ₹4,800; Innova Crysta ₹5,500; 12+1 AC Tempo Traveller ₹12,600 — all-inclusive. Sedan one-day round trip ₹5,680, up to 300 km, extra km ₹14/km. Tempo one-day round trip ₹14,600, up to 400 km, extra km ₹25/km. Tip: book a one-way drop so you can stay flexible on the return — and let City Cabs handle the safe, on-time pickup while you focus on the memories.',
     ],
    },
    {
@@ -149,7 +151,7 @@ export const blogPosts: BlogPost[] = [
   faqs: [
    { question: 'What is the closest tourist destination to Chennai?', answer: 'Mahabalipuram at 58 km (1h 15m) is the closest major destination — a UNESCO World Heritage town with the 7th-century Shore Temple, Pancha Rathas, and beach access.' },
    { question: 'Which is the best weekend trip from Chennai?', answer: 'Pondicherry (150 km via ECR, ~3.5h) is consistently the top-rated weekend trip thanks to its French Quarter, Promenade, Auroville, and excellent food scene. 2 days/1 night is ideal.' },
-   { question: 'How much does a Chennai to Pondicherry cab cost?', answer: 'One-way drop fare from City Cabs Chennai is ₹3,200 for a sedan, ₹4,800 for an SUV, ₹5,500 for an Innova Crysta and ₹11,600 for a 12-seater Tempo Traveller. 1-day round trip: Sedan ₹5,680 (up to 300 km, extra km ₹14/km) or SUV ₹8,000 (up to 300 km, extra km ₹18/km), all charges included.' },
+   { question: 'How much does a Chennai to Pondicherry cab cost?', answer: PONDY_TEMPO_SUMMARY + ' One-way drop fare from City Cabs Chennai is ₹3,200 for a sedan, ₹4,800 for an SUV, ₹5,500 for an Innova Crysta and ₹12,600 for a 12-seater Tempo Traveller. 1-day round trip: Sedan ₹5,680 (up to 300 km, extra km ₹14/km) or SUV ₹8,000 (up to 300 km, extra km ₹18/km), all charges included.' },
    { question: 'Which hill station is closest to Chennai?', answer: 'Yelagiri at 235 km (4h) is the closest true hill station with year-round cool weather. Yercaud and Kolli Hills are at 360 km. Ooty and Kodaikanal are longer 8–9 hour drives.' },
    { question: 'Can I visit Tirupati in one day from Chennai?', answer: 'Yes. Most pilgrims book a midnight pickup, do early-morning darshan at Tirumala, and return by evening — a 16–18 hour round trip. One-way drop from ₹3,500 (Sedan). ' + TIRUPATI_PACKAGE_SUMMARY },
    { question: 'When is the best time to see flamingos at Pulicat Lake?', answer: 'October through March, with peak flamingo numbers in December–February. Visit at dawn for the best viewing and lighting.' },
@@ -185,17 +187,17 @@ export const blogPosts: BlogPost[] = [
    'Outstation cab travel from Chennai has become the default choice for families, corporate groups and pilgrims heading to Tirupati, Pondicherry, Bangalore, Madurai, Coimbatore and dozens of smaller destinations across Tamil Nadu, Andhra Pradesh and Karnataka. But fare confusion, last-minute cancellations and unfamiliar terms like "driver bata" and "minimum kilometres" trip up first-time bookers. This guide covers the 12 most important things to know before you book.',
   tldr: [
    'One-way drop = pay only outbound km (cheapest for one-direction trips)',
-   'Round-trip = ₹13–18/km × actual km + driver bata (₹500–₹700/night)',
+   'Round-trip = Sedan ₹14/km / SUV ₹18/km / Tempo ₹25/km × billable km + driver bata (₹500–₹700/night)',
    'Round-trip has a 250 km/day minimum charge even if you drive less',
    'Tolls are usually charged separately at actual cost',
    'Best departure times: 5–7 AM for hill stations, post-midnight for Tirupati',
   ],
   sections: [
    { heading: '1. Understand the two fare models', id: 'fare-models', body: [
-    'There are exactly two outstation fare structures: one-way drop and round-trip. One-way means the cab drops you and returns empty — you only pay for the outbound km plus toll. Round-trip means the same vehicle waits and returns with you — charged per km of total distance with a minimum 250 km/day and a driver bata of ₹500–500 per night halt. For a single-direction trip (e.g. flying back), always pick one-way; it saves 40–50%.',
+    'There are exactly two outstation fare structures: one-way drop and round-trip. One-way means the cab drops you and returns empty — you only pay for the outbound km plus toll. Round-trip means the same vehicle waits and returns with you — charged per km of total distance with a minimum 250 km/day and a driver bata of ₹500–₹700 per day, depending on vehicle. For a single-direction trip (e.g. flying back), always pick one-way; it saves 40–50%.',
    ] },
    { heading: '2. Know the per-km rates by vehicle', id: 'per-km-rates', body: [
-    'Sedan (Swift Dzire, Etios, Honda Amaze): ₹14/km outstation. SUV (Innova, Ertiga, Kia Carens): ₹18/km. Maxi-Cab / Tempo Traveller 12-seater: ₹22/km. These rates are inclusive of fuel, driver salary and basic maintenance — they DO NOT include tolls (paid at actuals) or, on round trips, driver bata.',
+    'Sedan (Swift Dzire, Etios, Honda Amaze): ₹14/km outstation. SUV (Innova, Ertiga, Kia Carens): ₹18/km. 12+1 AC Tempo Traveller: ₹25/km, general outstation round trip only. Pondicherry has separate fixed drop and one-day round-trip fares. These rates are inclusive of fuel, driver salary and basic maintenance — they DO NOT include tolls (paid at actuals) or, on round trips, driver bata.',
    ] },
    { heading: '3. The 250 km/day minimum rule', id: 'minimum-km', body: [
     'On round trips, even if you only drive 180 km in a day, you are billed for 250 km. This catches a lot of people off-guard for short Vellore or Kanchipuram trips. For sub-200 km round trips, ask for a special "local outstation package" — it\'s often cheaper than the standard formula.',
@@ -204,7 +206,7 @@ export const blogPosts: BlogPost[] = [
     'Driver bata (also "batta") is an overnight halt allowance paid to the chauffeur — ₹400 for a regular halt, ₹500 if the destination is a hill station or beyond 600 km. It covers the driver\'s dinner and accommodation. It applies per night, not per day. A 2-night Ooty trip = ₹1,000 bata. Most quotations show this as a separate line item.',
    ] },
    { heading: '5. Tolls and parking', id: 'tolls', body: [
-    'NH-corridor trips (Bangalore, Coimbatore, Trichy, Pondicherry) cross 2–6 toll plazas. Tolls are passed through at actual cost — you can pay the driver or use FASTag. For round trips, both legs are charged. Sample tolls: Chennai-Pondicherry ₹250, Chennai-Bangalore ₹820, Chennai-Coimbatore ₹650.',
+    'NH-corridor trips (Bangalore, Coimbatore, Trichy, Pondicherry) cross 2–6 toll plazas. Tolls are passed through at actual cost — you can pay the driver or use FASTag. For round trips, both legs are charged. Published Pondicherry fixed drop and one-day packages include tolls, so do not add them again. Other per-km routes follow their written quotation.',
    ] },
    { heading: '6. Choose the right vehicle', id: 'vehicle-choice', body: [
     'Sedan fits 4 passengers + 2 medium bags. SUV (Innova) fits 6 + 4 bags comfortably. Tempo Traveller fits 12 + 12 bags for group/family trips. For ghat roads (hill stations), SUVs handle better. For long highway runs (Bangalore, Hyderabad), sedans are most fuel-efficient.',
@@ -402,13 +404,13 @@ export const blogPosts: BlogPost[] = [
 
  {
   slug: 'best-time-to-visit-pondicherry-from-chennai',
-  title: 'Best Time to Visit Pondicherry from Chennai (Month-by-Month)',
+  title: 'Best Time to Visit Pondicherry | 2027 Tariff',
   h1: 'Best Time to Visit Pondicherry from Chennai',
-  description: 'Month-by-month Pondicherry weather, events and cab-fare guide for Chennai travellers — when to visit White Town, Auroville, Promenade beach for the best experience.',
+  description: 'Plan Pondicherry weather and ECR sightseeing. 2027 Tariff: Tempo ₹12,600 one way, ₹14,600 one-day return up to 400 km; Chennai city or airport.',
   excerpt: 'A month-by-month breakdown of Pondicherry weather, events, hotel pricing, and Chennai cab fares — pick the perfect weekend to visit the French Riviera of the East.',
   author: AUTHOR,
   datePublished: '2026-02-20',
-  dateModified: TODAY,
+  dateModified: PONDY_CONTENT_REVISED,
   category: 'Destinations',
   readMinutes: 12,
   image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200&auto=format&fit=crop',
@@ -434,10 +436,11 @@ export const blogPosts: BlogPost[] = [
   intro:
    'Pondicherry is the highest-rated weekend destination from Chennai, but the experience varies dramatically by season. A sun-soaked Promenade walk in January is heaven; the same walk in May at 39°C is punishing. This long-form guide combines month-by-month weather data, the full tourist-block map with distances from the city centre, luxury hotels and beach cottages, honeymoon spots, swimmable beaches and Chennai-to-Pondicherry cab fares — so you can plan a safe, memorable weekend. And once you decide your dates, City Cabs Chennai will take you there safely and on time, with drivers, fixed fares and zero hidden charges.',
   tldr: [
+   PONDY_TEMPO_SUMMARY,
    'Best months: October–March (cool, dry, festive)',
    'Avoid: April–June (heat) and October–November mid-week (NE monsoon storms)',
    'Cheapest hotels: July–September (off-season)',
-   'Cab fare from Chennai (150 km via ECR, ~3.5h): Sedan ₹3,000+ · SUV ₹4,500 · Tempo ₹11,600 — fixed, no hidden charges',
+   'Cab fare from Chennai (150 km via ECR, ~3.5h): Sedan ₹3,200 · SUV ₹4,800 · Crysta ₹5,500 · 12+1 AC Tempo ₹12,600 — fixed, no hidden charges',
    'Peak event: Pondicherry Heritage Festival (February)',
   ],
   sections: [
@@ -528,7 +531,7 @@ export const blogPosts: BlogPost[] = [
    ] },
    { heading: 'How City Cabs Chennai gets you to Pondicherry safely', id: 'safe-cab', body: [
     'The ECR (East Coast Road) Chennai → Pondicherry run is 150 km and takes ~3.5 hours with a single coffee halt at Mamallapuram or Marakkanam. City Cabs has been running this route since 2014 with verified, drivers, vehicles and a advance booking desk on +91 84282 97982.',
-    'Fixed one-way fares with no hidden charges: Sedan (Dzire/Etios/Aura/Xcent) ₹3,000+; SUV (Ertiga/Innova/Rumion) ₹4,500; 12+1 Tempo Traveller ₹11,600. Tolls (~₹150) and driver bata (₹500–₹700 per overnight halt) are billed transparently — not bundled into a surge price.',
+    'Fixed one-way fares, all-inclusive: Sedan ₹3,200; SUV ₹4,800; Innova Crysta ₹5,500; 12+1 AC Tempo Traveller ₹12,600. Toll, permit, parking, GST and driver bata are included. Tempo one-day round trip is ₹14,600 up to 400 km, then ₹25/km; Chennai city and Chennai Airport are covered.',
     'Solo travellers and families can book a one-way drop, a round trip with overnight halt, or request a multi-day itinerary. Driver and vehicle details are shared before pickup after confirmation.',
    ] },
   ],
@@ -536,7 +539,7 @@ export const blogPosts: BlogPost[] = [
    { question: 'When is the best month to visit Pondicherry from Chennai?', answer: 'December through February. Temperatures are 22–30°C, the north-east monsoon has cleared, the Promenade is at its best, and the Pondicherry Heritage Festival runs in February.' },
    { question: 'Is Pondicherry good in monsoon?', answer: 'July–September (south-west monsoon) is surprisingly pleasant in Pondicherry — much less rain than the Western Ghats. October–November (north-east monsoon) can bring cyclones; check IMD forecast 48 hours before travel.' },
    { question: 'How long is the Chennai to Pondicherry drive?', answer: '150 km via ECR (East Coast Road) — about 3.5 hours in normal traffic. Departure between 6–7 AM avoids Chennai weekend congestion. City Cabs drivers know every halt point and reroute around ECR construction zones.' },
-   { question: 'What is the cab fare from Chennai to Pondicherry?', answer: 'One-way drop from City Cabs Chennai: Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500, Tempo Traveller ₹11,600. One-way fares are all-inclusive. 1-day round trip: Sedan ₹5,680 (up to 300 km, extra km ₹14/km) or SUV ₹8,000 (up to 300 km, extra km ₹18/km), all charges included. No surge pricing.' },
+   { question: 'What is the cab fare from Chennai to Pondicherry?', answer: PONDY_TEMPO_SUMMARY + ' One-way drop from City Cabs Chennai: Sedan ₹3,200, SUV ₹4,800, Innova Crysta ₹5,500, Tempo Traveller ₹12,600. One-way fares are all-inclusive. 1-day round trip: Sedan ₹5,680 (up to 300 km, extra km ₹14/km) or SUV ₹8,000 (up to 300 km, extra km ₹18/km), all charges included. No surge pricing.' },
    { question: 'Do I need to book Pondicherry hotels in advance?', answer: 'For December–February weekends, book 4–6 weeks ahead. Long weekends (Diwali, Christmas, New Year, Pongal) need 8–10 weeks notice. Off-season (April–September) you can usually book a week ahead.' },
    { question: 'Is the Pondicherry beach swimmable?', answer: 'Promenade beach has no swimming due to rocky shoreline. Paradise Beach (accessed by boat from Chunnambar) and Serenity Beach (8 km north) are swimmable in calm conditions. Always check the lifeguard flag — green safe, red no entry.' },
    { question: 'Which are the best luxury hotels in Pondicherry?', answer: 'Top heritage boutique: Palais de Mahe, Maison Perumal, La Villa, Le Dupleix and Villa Shanti — all restored 19th-century mansions in the French/Tamil Quarter. Family-friendly resorts: Le Pondy, The Windflower and Dune Eco Beach Village.' },

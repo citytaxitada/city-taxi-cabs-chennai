@@ -1,3 +1,4 @@
+import { PONDY_TEMPO, PONDY_TEMPO_ROUNDTRIP, PONDY_TEMPO_SUMMARY, PONDY_TEMPO_SHORT } from "@/data/pondyTempoFacts";
 import { lazy, Suspense, useMemo } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
@@ -23,14 +24,14 @@ const Footer = lazy(() => import("@/components/Footer"));
 
 const slug = "chennai-to-pondicherry-tour-package";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai to Pondicherry Tour Package ₹5,680 | 1–4 Day Cab";
-const pageDescription = "Pondicherry tour package from Chennai with cab — 1D ₹5,680, 2D ₹8,900, 3D ₹12,400, 4D ₹16,200. Auroville, Paradise Beach, Pichavaram itineraries.";
+const pageTitle = "Chennai to Pondicherry Tour Package | 2027 Tariff";
+const pageDescription = "2027 Tariff: Pondicherry tours from ₹5,680 Sedan. 12+1 AC Tempo one-day tour ₹14,600, up to 400 km, then ₹25/km; Mahabalipuram and ECR stops.";
 
 const itineraries = [
   {
     title: "1-Day Pondicherry Highlights",
     fare: "Sedan ₹5,680 · SUV ₹8,000 · Innova Crysta ₹9,000",
-    note: "1-day Sedan ₹5,680: up to 300 km, all charges included, extra km ₹14/km. 1-day SUV ₹8,000: up to 300 km, all charges included, extra km ₹18/km. 1-day Innova Crysta ₹9,000: up to 300 km, all charges included, extra km ₹21/km.",
+    note: PONDY_TEMPO_ROUNDTRIP + " 1-day Sedan ₹5,680: up to 300 km, all charges included, extra km ₹14/km. 1-day SUV ₹8,000: up to 300 km, all charges included, extra km ₹18/km. 1-day Innova Crysta ₹9,000: up to 300 km, all charges included, extra km ₹21/km.",
     icon: Sun,
     plan: [
       "06:00 — Chennai pickup, ECR drive with breakfast stop at Mahabalipuram",
@@ -76,11 +77,12 @@ const itineraries = [
 ];
 
 const faqs = [
+  { q: "What are the 2027 Tempo Traveller fares for Pondicherry?", a: PONDY_TEMPO_SUMMARY },
   { q: "What is included in the Chennai to Pondicherry tour package?", a: "The all-inclusive package covers a private cab (sedan or SUV), fuel, driver bata, driver accommodation, all tolls and GST. Hotel stays, monument tickets, Matrimandir passes, boat rides and meals are paid separately and can be pre-arranged on request." },
   { q: "Can I customise the Pondicherry itinerary?", a: "Yes — every itinerary is fully flexible. Add Mahabalipuram + Crocodile Park, swap Auroville for Serenity Beach surf, replace Pichavaram with Gingee Fort, extend a day for Karaikal/Velankanni. WhatsApp +91 84282 97982 with your wishlist and we'll redraw the plan in 15 minutes." },
   { q: "Do you book Matrimandir inner-chamber passes?", a: "We share the official Auroville pass-booking link with the booking confirmation. Inner-chamber passes must be applied 2 days in advance on the official Auroville website. We can also help with hotel coordination near Auroville." },
   { q: "What is the best season for the Pondicherry tour package?", a: "October to March is peak season — pleasant 22–30°C, ideal for beach and walking tours. April–June is hot (30–38°C) but quieter and 20% cheaper hotels. July–September monsoon is romantic and budget-friendly; mangrove boat rides may pause during heavy rain." },
-  { q: "Are these itineraries suitable for elderly parents / kids under 10?", a: "Yes — all itineraries are paced with rest breaks every 90 minutes, hotel naps are built into the 2D/3D plans, and we provide child safety seats (₹250) on request. Avoid the 3-day Pichavaram/Chidambaram itinerary for very elderly travellers as the temple involves steps and standing." },
+  { q: "Are these itineraries suitable for elderly parents / kids under 10?", a: "Yes — all itineraries are paced with rest breaks every 90 minutes, hotel naps are built into the 2D/3D plans, and you should share mobility and luggage needs before booking. Child seats are not offered. Avoid the 3-day Pichavaram/Chidambaram itinerary for very elderly travellers as the temple involves steps and standing." },
   { q: "Can the same package start from Chennai Airport (MAA)?", a: "Yes — we offer direct MAA airport pickup with flight tracking and meet-and-greet at arrivals. Add ₹0 for terminal pickup (no surcharge). See our dedicated Airport → Pondicherry page for arrival logistics." },
 ];
 
@@ -109,6 +111,7 @@ const ChennaiToPondicherryTourPackage = () => {
         partOfTrip: { "@type": "Trip", name: "South India Coast Tour" },
         provider: { "@id": "https://cabschennai.in/#localbusiness" },
         offers: [
+          { "@type": "Offer", name: `${PONDY_TEMPO.vehicle} one-day round trip, up to 400 km, all-inclusive`, price: String(PONDY_TEMPO.roundTrip), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "1 Day Pondicherry tour (Sedan)", price: "5680", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "2 Day Pondicherry tour (Sedan)", price: "8900", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "3 Day Pondicherry tour (Sedan)", price: "12400", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
@@ -173,6 +176,7 @@ const ChennaiToPondicherryTourPackage = () => {
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
                     Pondicherry tour packages from Chennai start at <strong>₹5,680 (1 day), ₹8,900 (2 days), ₹12,400 (3 days), ₹16,200 (4 days)</strong> in a sedan. The 1-day Sedan tour is inclusive of all charges with up to 300 km included (extra km ₹14/km). Each plan includes a private cab covering French Quarter, Auroville, Paradise Beach and optional Pichavaram + Chidambaram extensions.
+                   {" "}{PONDY_TEMPO_SHORT}
                   </p>
                 </aside>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">

@@ -1,3 +1,4 @@
+import { PONDY_TEMPO_SUMMARY } from "./pondyTempo.ts";
 import { EKAM_ASSISTANT_FACTS } from "./ekam.ts";
 import { RAMESWARAM_ASSISTANT_FACTS } from './rameswaram.ts';
 // Deno-safe mirror of the approved tariff and airport facts for edge functions.
@@ -85,7 +86,7 @@ export function corridorLine(c: EdgeCorridor): string {
 export function chatbotPricingBlock(): string {
   const r = EDGE_RATES;
   return `=== VERIFIED TARIFF (only quote these numbers) ===
-Outstation one-way: Sedan ${r.oneWay.sedan} Rupees/km, SUV ${r.oneWay.suv} Rupees/km (minimum ${r.oneWayMinKm} km). Innova Crysta ${r.oneWay.crysta} Rupees/km with a ${r.roundTripMinKmPerDay} km minimum. Tempo Traveller (12 seater) is round trip only at ${r.roundTrip.tempo} Rupees/km: a one-way request is billed as a round trip.
+Outstation one-way: Sedan ${r.oneWay.sedan} Rupees/km, SUV ${r.oneWay.suv} Rupees/km (minimum ${r.oneWayMinKm} km). Innova Crysta ${r.oneWay.crysta} Rupees/km with a ${r.roundTripMinKmPerDay} km minimum. Except for the separate fixed Pondicherry fare below, Tempo Traveller (12 seater) is round trip only at ${r.roundTrip.tempo} Rupees/km: a one-way request is billed as a round trip.
 Local Tempo Traveller: 8 hr / 80 km ₹7,000. Over 8 hours (including 9, 10 and 11) is billed as 12 hr / 120 km ₹10,500; beyond 12 hr / 120 km requires a custom quotation.
 Round-trip garage allowance: Sedan none; SUV, Innova Crysta and Tempo Traveller 10 km total, added once to the return distance, not per leg.
 Round trip: Sedan ${r.roundTrip.sedan} Rupees/km, SUV ${r.roundTrip.suv} Rupees/km, Innova Crysta ${r.roundTrip.crysta} Rupees/km, Tempo Traveller ${r.roundTrip.tempo} Rupees/km (minimum ${r.roundTripMinKmPerDay} km per day); Innova Hycross ${r.hycrossPerKm} Rupees/km (minimum 300 km per day).
@@ -100,6 +101,7 @@ ${EDGE_AIRPORT_CHARGE_DISCLOSURE}
 
 === FIXED-FARE CORRIDORS (owner-confirmed) ===
 ${EDGE_CORRIDORS.map(corridorLine).join("\n")}
+${PONDY_TEMPO_SUMMARY}
 ${RAMESWARAM_ASSISTANT_FACTS}
 ${EKAM_ASSISTANT_FACTS}
 For any route not listed above, do not state a fare: say the exact fare is shown in the website quote or by calling +91 84282 97982. On per-km trips, tolls, state permits and parking are billed at actuals and shown in the quote.`;
@@ -113,7 +115,7 @@ export function whatsappFareReply(): string {
 *Outstation per km:*
 🚗 Sedan: ₹${r.oneWay.sedan}/km one-way · ₹${r.roundTrip.sedan}/km round trip
 🚙 SUV: ₹${r.oneWay.suv}/km one-way · ₹${r.roundTrip.suv}/km round trip
-🚐 Tempo Traveller (12 seater): ₹${r.roundTrip.tempo}/km · round trip only
+🚐 General outstation Tempo Traveller (12 seater): ₹${r.roundTrip.tempo}/km · round trip only
 
 *Chennai Airport (sedan):* ${inr(EDGE_AIRPORT_SLABS[0].sedan)} up to ${EDGE_AIRPORT_SLABS[0].maxKm} km · ${inr(EDGE_AIRPORT_SLABS[1].sedan)} for ${EDGE_AIRPORT_SLABS[0].maxKm}–${EDGE_AIRPORT_SLABS[1].maxKm} km
 *Chennai Airport (Innova Crysta):* from ${inr(EDGE_AIRPORT_CRYSTA[0].price)} up to ${EDGE_AIRPORT_CRYSTA[0].maxKm} km · *Tempo Traveller:* from ${inr(EDGE_AIRPORT_TEMPO[0].price)} up to ${EDGE_AIRPORT_TEMPO[0].maxKm} km
@@ -121,10 +123,11 @@ export function whatsappFareReply(): string {
 *Local Chennai full day (12 hr / 120 km):* Sedan ₹3,300 · SUV ₹4,700
 Tempo Traveller: 8 hr / 80 km ₹7,000; over 8 hours (including 9, 10 and 11) billed as 12 hr / 120 km ₹10,500. Beyond 12 hr / 120 km requires a custom quotation.
 Round-trip garage allowance: Sedan none; SUV, Crysta and Tempo Traveller 10 km total, added once (not per leg).
-For local full-day packages, exceeding either 12 hours or 120 km moves the booking to the next applicable package level. Each additional level costs ₹250 for a Sedan or ₹350 for an SUV and covers an additional 1 hour and 10 km. If both limits are exceeded within the same level, only one increment applies. Additional usage is calculated and confirmed by our operations team. Online booking covers up to 12 hr / 120 km; nothing extra is collected online — it is confirmed manually by our operations team. Tempo Traveller beyond 12 hr / 120 km: our live agent will quote.
+Exceeding 12 hr/120 km moves the booking to the next applicable package level: Sedan ₹250 or SUV ₹350 per further 1 hr/10 km. If both limits exceed one level, only one increment applies. Usage is confirmed manually by our operations team. Online booking ends at 12 hr/120 km; Tempo beyond that needs a live-agent quote.
 
 Tolls, permits and parking on per-km trips are shown in your quote.
 ${EDGE_CORRIDORS.filter(c => c.id.startsWith("SULLURUPETA")).map(corridorLine).join("\n")}
+Pondicherry: 12+1 AC Tempo Traveller ₹12,600 per one-way drop (150 km), ₹14,600 one-day round trip up to 400 km, then ₹25/km. Chennai city/airport ↔ Pondicherry; all-inclusive, either direction.
 ${RAMESWARAM_ASSISTANT_FACTS}
 ${EKAM_ASSISTANT_FACTS}
 

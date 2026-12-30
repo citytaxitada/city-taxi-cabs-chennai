@@ -18,6 +18,7 @@ const check = (name, ok, detail = "") => results.push({ name, ok: !!ok, detail }
 const canonical = read("src/data/canonicalFacts.ts");
 const stacks = read("src/data/pondyAiStacks.ts");
 const roundTrip = read("src/pages/ChennaiToPondicherryRoundTrip.tsx");
+const roundTable = read("src/data/pondyRoundTripContent.ts");
 const airport = read("src/pages/ChennaiAirportToPondicherryTaxi.tsx");
 const airportBlock = read("src/components/routes/PondyAirportConnectivity.tsx");
 const reverse = read("src/pages/PondicherryToChennaiTaxi.tsx");
@@ -129,8 +130,8 @@ for (const [name, src] of Object.entries(rtSurfaces)) {
   check(`${name}: no generic 250 km/day or ₹15/km`, !/250 km\/day|250 km per day|₹15\/km/.test(src));
 }
 check("round-trip title leads with ₹5,680 1-Day Sedan",
-  roundTrip.includes('pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan"') &&
-  prerenderEntry("/chennai-to-pondicherry-round-trip-taxi").includes("title: 'Chennai to Pondicherry Round Trip ₹5,680 | 1-Day Sedan'"));
+  roundTrip.includes('pageTitle = "Chennai to Pondicherry Round Trip ₹5,680 | 2027 Tariff"') &&
+  prerenderEntry("/chennai-to-pondicherry-round-trip-taxi").includes("title: 'Chennai to Pondicherry Round Trip ₹5,680 | 2027 Tariff'"));
 // 1-day SUV ₹8,000 must be labelled SUV (never Innova) and carry its own 300 km / ₹18/km rule.
 for (const [name, src] of Object.entries({ ...rtSurfaces, "tour page": tour, "AI stack tour": stackEntry("chennai-to-pondicherry-tour-package"), "llms.txt": llms })) {
   check(`${name}: 1-day SUV ₹8,000 labelled SUV`, /SUV[^\n]{0,40}₹8,000|₹8,000[^\n]{0,10}\(1 day|SUV ₹8,000/.test(src));
@@ -145,9 +146,9 @@ check("no Innova-labelled 8000 offer anywhere", !/name: "Innova[^"]*", price: "8
 check("round-trip schema ₹8,000 offer labelled SUV", /name: "SUV 1 Day Round Trip", price: "8000"/.test(roundTrip));
 check("tour schema ₹8,000 offer labelled SUV", /name: "1 Day Pondicherry tour \(SUV\)", price: "8000"/.test(tour));
 check("no Innova-labelled 8000 schema offer", !/name: "[^"]*Innova[^"]*", price: "8000"/.test(roundTrip + tour));
-check("round-trip table 1D Sedan ₹5,680 / SUV ₹8,000", roundTrip.includes('fare: "₹5,680", suv: "₹8,000"'));
+check("round-trip table 1D Sedan ₹5,680 / SUV ₹8,000", /fare: ['"]₹5,680['"], suv: ['"]₹8,000['"]/.test(roundTable));
 for (const [d, sd, su] of [["2", "8,900", "11,900"], ["3", "12,400", "17,300"], ["4", "16,200", "22,600"]]) {
-  check(`round-trip ${d}D Sedan ₹${sd} / SUV ₹${su} unchanged`, roundTrip.includes(`fare: "₹${sd}", suv: "₹${su}"`));
+  check(`round-trip ${d}D Sedan ₹${sd} / SUV ₹${su} unchanged`, roundTable.includes(`fare: '₹${sd}', suv: '₹${su}'`));
 }
 check("hub nav one-way SUV ₹4,800 and 1D SUV ₹8,000", hubNav.includes("₹4,800") && hubNav.includes("1D SUV ₹8,000"));
 check("round-trip schema has no 6400 offer", !/price: "6400"/.test(roundTrip));
@@ -159,7 +160,7 @@ for (const [name, src] of Object.entries({ "AI stack hub": stackEntry("chennai-t
 }
 
 // ── 6. Tour ──────────────────────────────────────────────────────────────
-const tourTitle = "Chennai to Pondicherry Tour Package ₹5,680 | 1–4 Day Cab";
+const tourTitle = "Chennai to Pondicherry Tour Package | 2027 Tariff";
 check("tour title 1–4 day (React)", tour.includes(`pageTitle = "${tourTitle}"`));
 check("tour title 1–4 day (prerender)", prerender.includes(`title: '${tourTitle}'`));
 check("no 1–3 day tour copy", !/1–3 Day|1 – 3 days|1–3 days/.test(tour + prerender + stackEntry("chennai-to-pondicherry-tour-package")));

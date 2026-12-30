@@ -1,3 +1,4 @@
+import { PONDY_TEMPO, PONDY_TEMPO_ROUNDTRIP, PONDY_TEMPO_SUMMARY, PONDY_TEMPO_SHORT } from "@/data/pondyTempoFacts";
 import { lazy, Suspense, useMemo } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
@@ -24,10 +25,11 @@ const Footer = lazy(() => import("@/components/Footer"));
 
 const slug = "chennai-airport-to-pondicherry-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai Airport to Pondicherry Taxi ₹3,200 | MAA → Pondy";
-const pageDescription = "MAA to Pondicherry taxi: Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500; parking, toll, permit included. 150 km via ECR. 24/7 on advance booking.";
+const pageTitle = "Chennai Airport to Pondicherry Taxi | 2027 Tariff";
+const pageDescription = "2027 Tariff: Chennai Airport to Pondicherry Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500; 12+1 AC Tempo ₹12,600 one way. All-inclusive MAA transfer.";
 
 const faqs = [
+  { q: "What are the 2027 Tempo Traveller fares for Pondicherry?", a: PONDY_TEMPO_SUMMARY },
   { q: "What is the taxi fare from Chennai Airport to Pondicherry?", a: "MAA airport to Pondicherry is ₹3,200 for a Sedan, ₹4,800 for an SUV and ₹5,500 for an Innova Crysta — all-inclusive, covering airport parking, toll, interstate permit, GST and driver bata. There is no extra charge for parking, toll or permit." },
   { q: "Where will the driver meet me at Chennai Airport?", a: "Yes. Terminal 1 / Terminal 4 handle domestic flights and Terminal 2 handles international flights. For pickup, follow the current airport pickup instructions provided for West MLCP (terminals are connected to West MLCP and cab service counters are near its ground-floor entrance); PRM and senior-citizen passengers may continue to be picked up at the arrival kerb. The driver holds a printed placard with your name. Driver's phone number and live photo are shared on WhatsApp 2 hours before landing." },
   { q: "Do you track international flight delays?", a: "Yes — flight tracking is complimentary. We monitor your flight number via the airline's live feed and dispatch the driver to match the actual landing time, not the scheduled time. No waiting charge for delays up to 90 minutes." },
@@ -63,6 +65,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
           { "@type": "City", name: "Pondicherry" },
         ],
         offers: [
+          { "@type": "Offer", name: `${PONDY_TEMPO.vehicle} one-way drop, all-inclusive`, price: String(PONDY_TEMPO.oneWay), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Sedan MAA→Pondicherry", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV MAA→Pondicherry", price: "4800", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Innova Crysta MAA→Pondicherry", price: "5500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
@@ -117,6 +120,7 @@ const ChennaiAirportToPondicherryTaxi = () => {
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
                     Chennai Airport (MAA) to Pondicherry taxi is <strong>₹3,200 (Sedan), ₹4,800 (SUV) or ₹5,500 (Innova Crysta)</strong>, all-inclusive of airport parking, toll and interstate permit. The 150 km drive via ECR takes 3 to 3.5 hours. Free flight tracking, meet-and-greet at arrivals, and 60-minute waiting included for international flights.
+                   {" "}{PONDY_TEMPO_SHORT}
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -177,6 +181,11 @@ const ChennaiAirportToPondicherryTaxi = () => {
                           <TableCell>6 pax</TableCell>
                           <TableCell className="font-bold text-primary text-lg">₹5,500</TableCell>
                           <TableCell className="hidden md:table-cell text-xs">Extra legroom, premium comfort</TableCell>
+                        </TableRow>
+                      <TableRow>
+                          <TableCell className="font-medium">{PONDY_TEMPO.vehicle}</TableCell>
+                          <TableCell>12 passengers + driver</TableCell>
+                          <TableCell className="font-bold text-primary">₹{PONDY_TEMPO.oneWay.toLocaleString("en-IN")}</TableCell>
                         </TableRow>
                       </TableBody>
                     </Table>

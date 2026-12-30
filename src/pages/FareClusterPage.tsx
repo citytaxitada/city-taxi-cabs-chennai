@@ -1,3 +1,4 @@
+import { PONDY_TEMPO_ROUNDTRIP } from "@/data/pondyTempoFacts";
 import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate, Navigate, useLocation } from "react-router-dom";
@@ -211,7 +212,7 @@ const FareClusterPage = () => {
                       <th className="p-3">Capacity</th>
                       {showPerKm && <th className="p-3">Per KM</th>}
                       <th className="p-3">{fixedOneWay ? "Published One-Way" : "One-Way"} ({data.distanceKm} km)</th>
-                      <th className="p-3">Round-Trip ({data.distanceKm * 2} km)</th>
+                      <th className="p-3">Round-Trip ({data.slug === "pondicherry" ? "Tempo up to 400 km; cars 300 km" : `${data.distanceKm * 2} km`})</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -232,7 +233,7 @@ const FareClusterPage = () => {
                   <>
                     <li>• One-way fare is a fixed published rate — {published?.fareSentence}</li>
                     <li>• Inclusive of toll, parking, permit, GST and driver bata. No hidden charges.</li>
-                    <li>• Round-trip includes 1 day stay (additional ₹{data.driverBata}/day for multi-day)</li>
+                    {data.slug === "pondicherry" ? <li>• {PONDY_TEMPO_ROUNDTRIP}</li> : <li>• Round-trip includes 1 day stay (additional ₹{data.driverBata}/day for multi-day)</li>}
                   </>
                 ) : (
                   <>

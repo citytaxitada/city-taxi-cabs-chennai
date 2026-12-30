@@ -77,6 +77,9 @@ const wrap = (comment, urls) =>
 // ---------- PAGES ----------
 // Static pages have no single page-specific source date → omit lastmod.
 const pagesLastmod = null;
+const pondyRevision = fs.readFileSync(path.join(ROOT, 'src/data/contentRevision.ts'), 'utf8').match(/PONDY_CONTENT_REVISED = "(\d{4}-\d{2}-\d{2})"/)[1];
+const pondyPaths = new Set(['/chennai-to-pondicherry-taxi', '/chennai-to-pondicherry-one-way-taxi', '/chennai-to-pondicherry-round-trip-taxi', '/chennai-to-pondicherry-tour-package', '/chennai-airport-to-pondicherry-taxi', '/pondicherry-to-chennai-taxi', '/fare-from-chennai-to-pondicherry', '/blog/best-time-to-visit-pondicherry-from-chennai']);
+
 const pages = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   // Tier-1 money services
@@ -344,8 +347,9 @@ const allEntries = [
 
 const seen = new Set();
 const dedupe = (arr) => arr.filter((e) => (seen.has(e.path) ? false : (seen.add(e.path), true)));
-const priorityEntries = dedupe(allEntries.filter((e) => PRIORITY_PATHS.has(e.path)));
-const longTailEntries = dedupe(allEntries.filter((e) => !PRIORITY_PATHS.has(e.path)));
+const datedEntries = allEntries.map(e => pondyPaths.has(e.path) ? { ...e, lastmod: pondyRevision } : e);
+const priorityEntries = dedupe(datedEntries.filter((e) => PRIORITY_PATHS.has(e.path)));
+const longTailEntries = dedupe(datedEntries.filter((e) => !PRIORITY_PATHS.has(e.path)));
 
 fs.writeFileSync(
   path.join(PUBLIC_DIR, 'sitemap-priority.xml'),

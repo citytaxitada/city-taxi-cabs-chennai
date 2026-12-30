@@ -69,7 +69,7 @@ else {
   if (!/CHENNAI_PONDICHERRY: 150,/.test(canonical)) {
     fail("canonicalFacts PUBLISHED_DISTANCES.CHENNAI_PONDICHERRY is not 150");
   }
-  if (!/ALL_INCLUSIVE_ROUTES[\s\S]{0,120}"CHENNAI_PONDICHERRY"/.test(canonical)) {
+  if (!/ALL_INCLUSIVE_ROUTES\s*=\s*new Set\(\[([^\]]*)"CHENNAI_PONDICHERRY"/.test(canonical)) {
     fail("CHENNAI_PONDICHERRY is not listed in ALL_INCLUSIVE_ROUTES");
   }
 }

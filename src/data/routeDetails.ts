@@ -1,3 +1,4 @@
+import { PONDY_TEMPO_ONEWAY } from "./pondyTempoFacts";
 export interface FarmHighlight {
   name: string;
   description: string;
@@ -128,7 +129,7 @@ export const routeDetails: RouteDetail[] = [
         { vehicleType: "Sedan", fare: "₹3,200" },
         { vehicleType: "SUV", fare: "₹4,800" },
         { vehicleType: "Innova Crysta", fare: "₹5,500" },
-        { vehicleType: "Maxi Cab", fare: "₹11,600 - ₹12,000" }
+        { vehicleType: "12+1 AC Tempo Traveller", fare: PONDY_TEMPO_ONEWAY }
       ],
       trustNote: CITY_CABS_TRUST_NOTE("Pondicherry")
     },

@@ -1,3 +1,4 @@
+import { PONDY_TEMPO } from "./pondyTempoFacts";
 import { EKAM_FARES, EKAM_CONFIRMED_AT, EKAM_ORIGINS, EKAM_ENDPOINT, EKAM_PRICE_ANSWER } from "./ekamFacts";
 import { OWNER_DIRECTIONAL_FARES, type OwnerDirectionalFare } from "./ownerDirectionalFares";
 /**
@@ -592,6 +593,9 @@ function buildFares(
 ): Record<FareVehicle, FareFact> {
   return VEHICLES.reduce((acc, v) => {
     acc[v] = deriveFare(routeId, v, serviceType, distanceKm);
+    if (v === "tempo" && ["CHENNAI_PONDICHERRY", "CHENNAI_AIRPORT_PONDICHERRY", "PONDICHERRY_CHENNAI"].includes(routeId)) {
+      acc[v] = { ...acc[v], fare: PONDY_TEMPO.oneWay, fareStatus: "PUBLISHED", formula: "Owner-confirmed Pondicherry one-way drop, 2026-12-30" };
+    }
     return acc;
   }, {} as Record<FareVehicle, FareFact>);
 }

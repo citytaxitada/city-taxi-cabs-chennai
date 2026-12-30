@@ -1,3 +1,4 @@
+import { PONDY_TEMPO, PONDY_TEMPO_ROUNDTRIP, PONDY_TEMPO_SUMMARY, PONDY_TEMPO_SHORT } from "@/data/pondyTempoFacts";
 import { lazy, Suspense, useMemo } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
@@ -28,10 +29,11 @@ const pondy = pondicherryForwardCopy!;
 
 const slug = "chennai-to-pondicherry-one-way-taxi";
 const pageUrl = `https://cabschennai.in/${slug}`;
-const pageTitle = "Chennai to Pondicherry One-Way Taxi ₹3,200 | Drop · 24/7";
-const pageDescription = "Chennai to Pondicherry one-way drop taxi ₹3,200 sedan, ₹4,800 SUV. All-inclusive, no return fare. 150 km via ECR · 3 hrs. WhatsApp 84282 97982.";
+const pageTitle = "Chennai to Pondicherry One Way Taxi | 2027 Tariff";
+const pageDescription = "2027 Tariff: Chennai to Pondicherry drop—Sedan ₹3,200, SUV ₹4,800, Crysta ₹5,500, 12+1 AC Tempo ₹12,600. 150 km, all-inclusive; city or airport.";
 
 const faqs = [
+  { q: "What are the 2027 Tempo Traveller fares for Pondicherry?", a: PONDY_TEMPO_SUMMARY },
   { q: "What is the exact one-way drop fare from Chennai to Pondicherry?", a: "Sedan (Swift Dzire, Etios, Aura, Ciaz) is ₹3,200, SUV (Ertiga, Rumion) is ₹4,800 and Innova Crysta is ₹5,500 — both fully inclusive of toll, GST and driver bata. No hidden surcharges, no per-kilometre meter once the trip is confirmed." },
   { q: "Why is one-way cheaper than round trip from Chennai to Pondicherry?", a: "A one-way drop taxi charges only for the outbound 150 km. The empty return leg is covered by the operator on the back-haul, so you save roughly 40–45% compared to a same-day round-trip booking." },
   { q: "How many hours does the one-way Chennai to Pondicherry drive take?", a: "3 to 3.5 hours via East Coast Road (ECR / SH-49) covering 150 km. NH-32 via Tindivanam is 165 km and slightly faster in off-peak hours. Drivers pick the faster route based on live Google Maps traffic." },
@@ -83,6 +85,7 @@ const ChennaiToPondicherryOneWay = () => {
           { "@type": "City", name: "Pondicherry" },
         ],
         offers: [
+          { "@type": "Offer", name: `${PONDY_TEMPO.vehicle} one-way drop, all-inclusive`, price: String(PONDY_TEMPO.oneWay), priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Sedan one-way drop (all-inclusive)", price: "3200", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "SUV one-way drop (all-inclusive)", price: "4800", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
           { "@type": "Offer", name: "Innova Crysta one-way drop (all-inclusive)", price: "5500", priceCurrency: "INR", availability: "https://schema.org/InStock", url: pageUrl },
@@ -145,6 +148,7 @@ const ChennaiToPondicherryOneWay = () => {
                   <p className="text-base leading-relaxed">
                     <span className="font-semibold text-primary">Quick answer: </span>
                     Chennai to Pondicherry one-way drop taxi is <strong>₹3,200 (Sedan), ₹4,800 (SUV) or ₹5,500 (Innova Crysta)</strong>, fully inclusive of toll, GST and driver bata. The 150 km journey on East Coast Road takes 3 to 3.5 hours. Book in under 2 minutes on WhatsApp; pay after the trip.
+                   {" "}{PONDY_TEMPO_SHORT}
                   </p>
                 </aside>
                 <div className="flex flex-wrap justify-center gap-3 mb-6">
@@ -208,6 +212,11 @@ const ChennaiToPondicherryOneWay = () => {
                           <TableCell>6 – 7 passengers</TableCell>
                           <TableCell className="font-bold text-primary text-lg">₹5,500</TableCell>
                           <TableCell className="hidden md:table-cell text-xs">Toll · GST · Driver bata</TableCell>
+                        </TableRow>
+                      <TableRow>
+                          <TableCell className="font-medium">{PONDY_TEMPO.vehicle}</TableCell>
+                          <TableCell>12 passengers + driver</TableCell>
+                          <TableCell className="font-bold text-primary">₹{PONDY_TEMPO.oneWay.toLocaleString("en-IN")}</TableCell>
                         </TableRow>
                       </TableBody>
                     </Table>
