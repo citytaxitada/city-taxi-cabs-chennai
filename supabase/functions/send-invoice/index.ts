@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@4.0.0";
 import { getFrom } from "../_shared/email-sender.ts";
+import { checkFareFloor, isFareConsistent } from "../_shared/fareFloor.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -72,11 +73,33 @@ serve(async (req) => {
     // Fetch booking details
     const { data: booking, error: bookingError } = await supabase
       .from("bookings")
-      .select("*")
+      .select("*, vehicles(vehicle_type)")
       .eq("id", bookingId)
       .single();
 
     if (bookingError) throw bookingError;
+
+    // The stored fare was typed into the public booking form. Invoice it only
+    // once staff have saved the booking (fare_confirmed_at) or it matches the
+    // published tariff for the trip.
+    if (!booking.fare_confirmed_at) {
+      const veh = booking.vehicles;
+      const verified = isFareConsistent(booking) && (await checkFareFloor({
+        service_type: booking.service_type,
+        vehicle_type: Array.isArray(veh) ? veh[0]?.vehicle_type : veh?.vehicle_type,
+        pickup_locations: booking.pickup_locations,
+        dropoff_locations: booking.dropoff_locations,
+        total_fare: Number(booking.total_fare) || 0,
+        pickup_date: booking.pickup_date,
+        special_notes: booking.special_notes,
+      })).ok;
+      if (!verified) {
+        return new Response(
+          JSON.stringify({ error: "The fare on this booking is not confirmed. Open the booking, check the fare and save it before sending the invoice." }),
+          { status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+    }
 
     // Generate invoice HTML
     const invoiceHtml = generateInvoiceHTML(booking);

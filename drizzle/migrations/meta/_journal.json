@@ -92,6 +92,13 @@
       "when": 1798513716813,
       "tag": "0012_restrict_rate_card_table_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798652271382,
+      "tag": "0013_booking_fare_confirmation",
+      "breakpoints": true
     }
   ]
 }

@@ -6,7 +6,7 @@ import { getLocalityAirportFacts } from "@/data/localityAirportFacts";
 import { LOCALITY_META } from "@/data/localityMeta";
 import { allRoutes } from "@/data/allRoutes";
 import { routeContentMap } from "@/data/routeContent";
-import { computeFloor, computeCeiling } from "../../../supabase/functions/_shared/fareFloor";
+import { computeFloor, computeCeiling, matchesPublishedPin } from "../../../supabase/functions/_shared/fareFloor";
 
 const MAA = "Chennai International Airport (MAA), Meenambakkam, Chennai";
 
@@ -25,9 +25,9 @@ describe("Chennai Airport → Sriperumbudur owner fare", () => {
     expect(pinnedFareFor(MAA, "Sriperumbudur, Tamil Nadu", "crysta", "airport-transfer")).toBeNull();
   });
   it("is accepted by the online payment check", () => {
-    expect(computeFloor("airport_transfer", "sedan", 35)).toBeLessThanOrEqual(1300);
+    expect(matchesPublishedPin("sedan", 35, 1300)).toBe(true);
     expect(computeCeiling("airport_transfer", "sedan", 35 * 1.25)).toBeGreaterThanOrEqual(1300);
-    expect(computeFloor("airport_transfer", "suv", 35)).toBeLessThanOrEqual(1800);
+    expect(matchesPublishedPin("suv", 35, 1800)).toBe(true);
   });
 });
 

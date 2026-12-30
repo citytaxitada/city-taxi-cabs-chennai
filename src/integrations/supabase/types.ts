@@ -124,6 +124,8 @@ export type Database = {
           edited_by: string | null
           email_sent_at: string | null
           extra_baggage_charge: number | null
+          fare_confirmed_at: string | null
+          fare_confirmed_by: string | null
           id: string
           internal_notes: string | null
           invoice_sent: boolean | null
@@ -192,6 +194,8 @@ export type Database = {
           edited_by?: string | null
           email_sent_at?: string | null
           extra_baggage_charge?: number | null
+          fare_confirmed_at?: string | null
+          fare_confirmed_by?: string | null
           id?: string
           internal_notes?: string | null
           invoice_sent?: boolean | null
@@ -259,6 +263,8 @@ export type Database = {
           edited_by?: string | null
           email_sent_at?: string | null
           extra_baggage_charge?: number | null
+          fare_confirmed_at?: string | null
+          fare_confirmed_by?: string | null
           id?: string
           internal_notes?: string | null
           invoice_sent?: boolean | null

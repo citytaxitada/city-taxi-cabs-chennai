@@ -2,14 +2,18 @@ import { isPondyTempoCorridor, pondyTempoPrice } from "./pondyTempo.ts";
 import { ekamTransferFare, ekamCorridorFor } from "./ekam.ts";
 // Server-side fare authority for online payments.
 // The browser-submitted total_fare is never trusted: before a Razorpay order is
-// created we re-measure the road distance with Google and compute the lowest
-// and highest fare our published tariff could produce for that trip. Rates mirror
+// created (and before a fare is emailed or invoiced) we re-measure the trip and
+// recalculate the published fare for it — per-km charge, minimum kilometres,
+// garage allowance, driver allowance and operational charge, airport slab or
+// local package price. A stored fare below that is accepted only when it is
+// exactly an owner-fixed corridor fare for the same vehicle and trip length. Rates mirror
 // src/lib/pricing.ts (sedan ₹15/₹14, SUV ₹22/₹18, Crysta ₹21, Tempo ₹25; airport
 // minimum ₹800). Owner-pinned corridor fares can sit below the per-km formula
 // (e.g. Gummidipoondi ₹1,800), so exact owner-pinned corridors are handled separately.
 
 import { EDGE_CORRIDORS } from './canonicalRates.ts';
 import { rameswaramFare, rameswaramEndpoints } from './rameswaram.ts';
+import { AIRPORT_SLAB_MIRROR, LOCAL_PACKAGE_MIRROR, PINNED_FARE_MIRROR } from './tariffMirror.ts';
 
 type Vehicle = 'sedan' | 'suv' | 'crysta' | 'tempo';
 
@@ -94,15 +98,43 @@ export function coordinateDistanceKm(from: unknown, to: unknown): number | null 
 /** Pure tariff floor for a measured trip (no network). */
 export { matchesPinnedFare };
 
-export function computeFloor(service: string, vehicle: string, km: number): number {
+export function computeFloor(service: string, vehicle: string, km: number, days = 1): number {
   const v = vehicleOf(vehicle);
   const s = (service || '').toLowerCase();
+  const d = Math.max(0, km);
   if (s === 'halfday') return LOCAL_MIN[v];
-  if (s === 'airport_transfer') return AIRPORT_MIN[v];
-  if (s === 'outstation_roundtrip' || s === 'fullday') return Math.round(km * 2 * ROUND_PER_KM[v]);
-  // one-way: per-km on measured distance, never below the 130 km minimum billable for cars
-  const billable = v === 'tempo' ? km * 2 : Math.max(km, 130);
-  return Math.round(billable * ONEWAY_PER_KM[v]);
+  if (s === 'airport_transfer') {
+    const slabs = AIRPORT_SLAB_MIRROR[v];
+    return (slabs.find(([maxKm]) => d <= maxKm) ?? slabs[slabs.length - 1])[1];
+  }
+  if (s === 'fullday') return Math.round(d * 2 * ROUND_PER_KM[v]);
+  if (s === 'outstation_roundtrip') {
+    const rt = ROUND_EXTRA[v];
+    const oneDay = Math.round((d * 2 + rt.bufferKm) * ROUND_PER_KM[v]) + rt.bataPerDay + rt.margin;
+    if (days < 2) return oneDay;
+    // Multi-day trips bill the daily minimum; one day fewer is allowed so a
+    // date counted differently by the browser never blocks a genuine booking.
+    const n = Math.max(2, Math.floor(days) - 1);
+    return Math.min(oneDay, Math.round(n * rt.minKmPerDay * ROUND_PER_KM[v]) + rt.bataPerDay * n + rt.margin);
+  }
+  // One-way: published engine fare, fixed charges included. Tempo bills both ways.
+  const ow = ONEWAY_EXTRA[v];
+  const billable = v === 'tempo' ? d * 2 + ow.bufferKm : Math.max(d + ow.bufferKm, ow.minKm);
+  return Math.round(billable * ONEWAY_PER_KM[v]) + ow.fixed;
+}
+
+/** True when the fare is exactly an owner-fixed one-way fare for this vehicle and trip length. */
+export function matchesPublishedPin(vehicle: string, km: number, total: number): boolean {
+  const v = vehicleOf(vehicle);
+  return PINNED_FARE_MIRROR.some(([pv, fare, pinKm]) =>
+    pv === v && total === fare && km <= (pinKm == null ? 130 : pinKm * 1.25));
+}
+
+/** Local package price recorded with the booking ("Package: 8hr-80km"), or the entry package. */
+export function localPackageFloor(vehicle: string, notes?: string | null): number {
+  const v = vehicleOf(vehicle);
+  const key = /Package:\s*(\d+hr-\d+km)/i.exec(notes || '')?.[1]?.toLowerCase();
+  return (key && LOCAL_PACKAGE_MIRROR[key]?.[v]) || LOCAL_MIN[v];
 }
 
 // ─── Fare ceiling ──────────────────────────────────────────────────────────
@@ -200,8 +232,9 @@ export async function checkFareFloor(booking: {
   const total = Number(booking.total_fare) || 0;
   const days = tripDays(booking.pickup_date, booking.special_notes);
 
-  if (service === 'halfday' || service === 'fullday' && !placeText(booking.dropoff_locations)) {
-    const floor = LOCAL_MIN[v];
+  const hasPackage = /Package:\s*\d+hr-\d+km/i.test(booking.special_notes || '');
+  if (service === 'halfday' || service === 'fullday' && (hasPackage || !placeText(booking.dropoff_locations))) {
+    const floor = localPackageFloor(v, booking.special_notes);
     const ceiling = computeCeiling('halfday', booking.vehicle_type, 0);
     if (total > ceiling) return { ok: false, floor, ceiling, reason: 'above_tariff' };
     return { ok: total >= floor, floor, ceiling };
@@ -249,6 +282,10 @@ export async function checkFareFloor(booking: {
   const ceiling = computeCeiling(service, booking.vehicle_type, roadKm != null ? roadKm * 1.25 : (km / 1.2) * 2, days);
   if (total > ceiling) return { ok: false, floor: null, ceiling, reason: 'above_tariff' };
 
-  const floor = computeFloor(service, v, km);
-  return { ok: total >= floor || matchesPinnedFare(v, km, total, from, to), floor, ceiling };
+  // Distance tolerance: the browser quote and this measurement can differ a
+  // little, and the straight-line fallback is an estimate.
+  const floor = computeFloor(service, v, km * (roadKm != null ? 0.9 : 0.85), days);
+  const pinned = (service === 'outstation_oneway' || service === 'airport_transfer')
+    && (matchesPinnedFare(v, km, total, from, to) || matchesPublishedPin(v, km, total));
+  return { ok: total >= floor || pinned, floor, ceiling };
 }

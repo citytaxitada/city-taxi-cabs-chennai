@@ -23,7 +23,7 @@ describe("server fare authority", () => {
 
   it("rejects a tampered one-way Tirupati fare but accepts ₹3,500", () => {
     const floor = computeFloor("outstation_oneway", "sedan", 160);
-    expect(floor).toBe(2400);
+    expect(floor).toBe(3050);
     expect(passes(1000, floor)).toBe(false);
     expect(passes(3500, floor)).toBe(true);
   });
@@ -50,7 +50,7 @@ describe("server fare authority", () => {
         dropoff_locations: [{ value: "Tambaram, Chennai", coordinates: { lat: 12.68, lng: 80.0 } }],
         total_fare: 1800,
       });
-      expect(result).toMatchObject({ ok: true, floor: 1950 });
+      expect(result).toMatchObject({ ok: true, floor: 2600 });
     } finally {
       vi.unstubAllGlobals();
     }
@@ -63,7 +63,7 @@ describe("server fare authority", () => {
   });
 
   it("rejects an SUV one-way priced at sedan rates on a long trip", () => {
-    // 330 km Bangalore: SUV floor 330*22=7260; sedan ₹4,950 must fail
+    // 330 km Bangalore: SUV floor 330*22+820=8080; sedan ₹4,950 must fail
     expect(passes(4950, computeFloor("outstation_oneway", "suv", 330))).toBe(false);
   });
 
@@ -74,9 +74,9 @@ describe("server fare authority", () => {
     expect(isFareConsistent({ total_fare: 3250, base_fare: 3000, night_surcharge: 250 })).toBe(true);
   });
 
-  it("allows no discount below the tariff floor (₹1,850 vs ₹1,950)", () => {
+  it("allows no discount below the tariff floor (₹1,850 vs ₹2,600)", () => {
     const floor = computeFloor("outstation_oneway", "sedan", 100);
-    expect(floor).toBe(1950);
+    expect(floor).toBe(2600);
     expect(passes(1850, floor) || matchesPinnedFare("sedan", 100, 1850)).toBe(false);
   });
 
