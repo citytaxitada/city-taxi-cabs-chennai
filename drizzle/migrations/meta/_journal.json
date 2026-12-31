@@ -99,6 +99,13 @@
       "when": 1798652271382,
       "tag": "0013_booking_fare_confirmation",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798691858165,
+      "tag": "0014_bookings_admin_only_update",
+      "breakpoints": true
     }
   ]
 }
