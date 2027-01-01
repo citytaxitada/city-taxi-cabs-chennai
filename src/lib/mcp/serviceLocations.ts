@@ -17,6 +17,7 @@
  */
 
 import { businessFacts } from "../../data/businessFacts";
+import { tadaBranchProfile } from "../../data/officialProfiles";
 
 export type LocationScope = "head office" | "operations point" | "service location";
 
@@ -27,6 +28,10 @@ export interface McpServiceLocation {
   state: string;
   country: string;
   pincode?: string;
+  /** Street line, only for entries with a verified public address. */
+  street?: string;
+  /** Verified Google Maps listing, only where Google has verified the profile. */
+  googleMapsUrl?: string;
   latitude?: number;
   longitude?: number;
   /** What this entry actually is. Never upgraded to "branch" without a source. */
@@ -38,6 +43,7 @@ export interface McpServiceLocation {
 
 const hq = businessFacts.headquarters;
 const sriCity = businessFacts.branches.find((b) => b.locality === "Sri City");
+const tada = businessFacts.branches.find((b) => b.locality === "Tada");
 
 export const mcpServiceLocations: McpServiceLocation[] = [
   {
@@ -83,17 +89,35 @@ export const mcpServiceLocations: McpServiceLocation[] = [
         },
       ]
     : []),
-  {
-    name: "City Cabs — Tada service location",
-    locality: "Tada",
-    city: "Tada",
-    state: "Andhra Pradesh",
-    country: "IN",
-    scope: "service location",
-    sourceType: "owner_provided",
-    verifiedAt: "2026-09-16",
-    freshnessStatus: "verified",
-  },
+  // Tada office: address read from businessFacts (Google-verified profile
+  // "Sri City Cabs Chennai", restored 2027-01-01). Falls back to the plain
+  // service location if the branch record is ever removed.
+  tada
+    ? {
+        name: tada.name,
+        locality: tada.locality,
+        city: tada.city,
+        state: tada.state,
+        country: tada.country,
+        pincode: tada.pincode,
+        street: tada.street,
+        googleMapsUrl: tadaBranchProfile.url,
+        scope: "operations point" as const,
+        sourceType: "first_party" as const,
+        verifiedAt: tadaBranchProfile.restoredOn,
+        freshnessStatus: "verified" as const,
+      }
+    : {
+        name: "City Cabs — Tada service location",
+        locality: "Tada",
+        city: "Tada",
+        state: "Andhra Pradesh",
+        country: "IN",
+        scope: "service location" as const,
+        sourceType: "owner_provided" as const,
+        verifiedAt: "2026-09-16",
+        freshnessStatus: "verified" as const,
+      },
   {
     name: "City Cabs — Ponneri service location",
     locality: "Ponneri",

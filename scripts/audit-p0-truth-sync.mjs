@@ -189,7 +189,7 @@ requires('8. llms.txt states the verified operating facts', 'public/llms.txt', [
   /60 minutes for international/,
   /60–90 minutes before the scheduled pickup/,
   /Physical offices \(4\)/,
-  /NH16, near ILARA Hotels & Spa, Sullurupeta, Tada, Sri City, Andhra Pradesh 524401/,
+  /Shop No 1, NH16, near ILARA Hotels & Spa, Tada, Sri City, Andhra Pradesh 524401/,
   /KAT Complex, 221, GNT Rd, Gummidipoondi/,
   /NOT branch offices/,
   /Sedan ₹15\/km, SUV ₹22\/km/,

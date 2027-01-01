@@ -77,11 +77,10 @@ const tadaBranch = businessFacts.branches.find(branch => branch.locality === "Ta
 const tadaAddress = `${tadaBranch.street}, ${tadaBranch.city}, ${tadaBranch.state} ${tadaBranch.pincode}`;
 
 /**
- * Owner-confirmed 2026-12-24: the Tada Google Business Profile is suspended and
- * the appeal is under review. Keep the public profile link hidden until the
- * profile is restored — set this back to true then.
+ * Owner-confirmed 2027-01-01: Google approved the appeal and restored the Tada
+ * Google Business Profile. Set back to false only if the profile is suspended.
  */
-const TADA_PROFILE_LINK_ENABLED = false;
+const TADA_PROFILE_LINK_ENABLED = true;
 
 const physicalOffices = [
  {
@@ -98,10 +97,8 @@ const physicalOffices = [
   name: "Sri City Cabs Chennai — Tada office",
   address: tadaAddress,
   profileUrl: tadaBranchProfile.url,
-  // Neutral coordinate embed centred on NH16 next to ILARA Hotels & Spa. The
-  // previous brand-name search embed resolved to a competitor pin while the
-  // Google Business Profile is suspended.
-  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3880.8!2d80.0410!3d13.5780!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sNH16%2C%20near%20ILARA%20Hotels%2C%20Tada!5e0!3m2!1sen!2sin!4v1701590000005!5m2!1sen!2sin"
+  // Pinned to the verified Google listing (restored 2027-01-01).
+  mapEmbed: tadaBranchProfile.mapEmbed
  },
  {
   name: "City Cabs Gummidipoondi Branch",
@@ -117,7 +114,7 @@ const physicalOffices = [
 const operatingHubs = [
  { name: "Gummidipoondi", note: "Branch office at KAT Complex, GNT Rd, plus stationed fleet for SIPCOT and the GNT Road corridor" },
  { name: "Ponneri", note: "Stationed fleet — Ponneri taluk and Minjur–Kattupalli belt" },
- { name: "Tada", note: "Branch office (Sri City Cabs Chennai, NH16 near ILARA Hotels & Spa) plus stationed fleet for Tada and Sri City north gates" },
+ { name: "Tada", note: "Branch office (Sri City Cabs Chennai, Shop No 1, NH16 near ILARA Hotels & Spa) plus stationed fleet for Tada and Sri City north gates" },
  { name: "Sullurupeta", note: "Stationed fleet — Sullurupeta and Sriharikota road" },
  { name: "Naidupeta", note: "Stationed fleet — NH-16 Naidupeta junction" },
  { name: "Gudur", note: "Stationed fleet — Gudur town and rail head" },
@@ -241,7 +238,7 @@ export default function Contact() {
    {
     "@type": "TaxiService",
     "@id": "https://cabschennai.in/#localbusiness-tada",
-    "hasMap": tadaBranchProfile.knowledgeGraphUrl,
+    "hasMap": tadaBranchProfile.url,
     "sameAs": [tadaBranchProfile.url],
     "name": "Sri City Cabs Chennai",
     "telephone": "+918428297982",
@@ -249,9 +246,9 @@ export default function Contact() {
     "address": {
      "@type": "PostalAddress",
      "streetAddress": tadaBranch.street,
-     "addressLocality": "Sri City",
-     "addressRegion": "Andhra Pradesh",
-     "postalCode": "524401",
+     "addressLocality": tadaBranch.city,
+     "addressRegion": tadaBranch.state,
+     "postalCode": tadaBranch.pincode,
      "addressCountry": "IN"
     },
     "openingHoursSpecification": [{
@@ -695,7 +692,7 @@ export default function Contact() {
         City Cabs Chennai Offices
        </h2>
        <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
-        We have four physical offices — the Anna Nagar head office in Chennai, the Sri City branch and the Tada branch (Sri City Cabs Chennai, NH16 near ILARA Hotels & Spa) in Andhra Pradesh, and the Gummidipoondi branch at KAT Complex, GNT Rd. Visit any of them for in-person assistance with your travel needs.
+        We have four physical offices — the Anna Nagar head office in Chennai, the Sri City branch and the Tada branch (Sri City Cabs Chennai, Shop No 1, NH16 near ILARA Hotels & Spa) in Andhra Pradesh, and the Gummidipoondi branch at KAT Complex, GNT Rd. Visit any of them for in-person assistance with your travel needs.
        </p>
 
        <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
@@ -714,7 +711,7 @@ export default function Contact() {
            {TADA_PROFILE_LINK_ENABLED && "profileUrl" in office && office.profileUrl && (
             <a href={office.profileUrl} target="_blank" rel="noopener noreferrer"
              className="inline-flex items-center min-h-12 text-sm text-primary underline mb-2">
-             View Tada Google Business Profile
+             View Sri City Cabs Chennai on Google Maps
             </a>
            )}
            <div className="w-full h-[200px] rounded-lg overflow-hidden border-2 border-primary/20">

@@ -112,10 +112,11 @@ export const businessFacts: BusinessFacts = {
       role: "branch",
     },
     {
-      // Owner-confirmed verified 2026-12-18. Google Business Profile ID 18227082280845206455.
-      // Street/city together reproduce the owner-provided GBP address exactly.
+      // Owner-confirmed 2027-01-01: Google restored the profile after appeal.
+      // Google Business Profile ID 18227082280845206455; Maps CID 11540161458018956187.
+      // Street/city together reproduce the live GBP address exactly.
       name: "Sri City Cabs Chennai",
-      street: "NH16, near ILARA Hotels & Spa, Sullurupeta, Tada",
+      street: "Shop No 1, NH16, near ILARA Hotels & Spa, Tada",
       locality: "Tada",
       city: "Sri City",
       state: "Andhra Pradesh",

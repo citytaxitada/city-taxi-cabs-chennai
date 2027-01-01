@@ -69,10 +69,11 @@ var businessFacts = {
       role: "branch"
     },
     {
-      // Owner-confirmed verified 2026-12-18. Google Business Profile ID 18227082280845206455.
-      // Street/city together reproduce the owner-provided GBP address exactly.
+      // Owner-confirmed 2027-01-01: Google restored the profile after appeal.
+      // Google Business Profile ID 18227082280845206455; Maps CID 11540161458018956187.
+      // Street/city together reproduce the live GBP address exactly.
       name: "Sri City Cabs Chennai",
-      street: "NH16, near ILARA Hotels & Spa, Sullurupeta, Tada",
+      street: "Shop No 1, NH16, near ILARA Hotels & Spa, Tada",
       locality: "Tada",
       city: "Sri City",
       state: "Andhra Pradesh",
@@ -2173,9 +2174,117 @@ var get_business_profile_default = defineTool5({
 // src/lib/mcp/tools/get-branch-locations.ts
 import { defineTool as defineTool6 } from "npm:@lovable.dev/mcp-js@0.20.1";
 
+// src/data/officialProfiles.ts
+var officialProfiles = [
+  {
+    category: "map",
+    platform: "Google Business Profile",
+    url: "https://maps.google.com/?cid=13392160875195607514",
+    verified: true,
+    note: "Primary NAP source \u2014 Anna Nagar HQ; used by Google Search, Maps and AI Overviews."
+  },
+  {
+    category: "social",
+    platform: "Facebook",
+    url: "https://www.facebook.com/www.citytaxi.co.in/",
+    verified: true
+  },
+  {
+    category: "social",
+    platform: "X (Twitter)",
+    url: "https://x.com/AirportTaxi_Cab",
+    verified: true
+  },
+  {
+    category: "social",
+    platform: "Instagram",
+    url: "https://www.instagram.com/citycabsoutstation/",
+    verified: true
+  },
+  {
+    category: "professional",
+    platform: "LinkedIn",
+    url: "https://www.linkedin.com/in/city-taxi-461053227/",
+    verified: true
+  },
+  {
+    category: "video",
+    platform: "YouTube",
+    url: "https://www.youtube.com/@taxitrends",
+    verified: true,
+    note: "Airport pickup walk-throughs, driver introductions, route previews."
+  },
+  {
+    category: "directory",
+    platform: "citytaxi.co.in",
+    url: "https://www.citytaxi.co.in",
+    verified: true,
+    note: "Sister brand \u2014 same operator, same fleet, alternate booking channel."
+  }
+];
+var sameAsUrls = officialProfiles.filter((p) => p.verified).map((p) => p.url);
+var sameAsMatchesBusinessFacts = businessFacts.sameAs.length === sameAsUrls.length && businessFacts.sameAs.every((u) => sameAsUrls.includes(u));
+var googleProfiles = [
+  {
+    id: "profile-a",
+    brand: "City Cabs Chennai",
+    cid: "13392160875195607514",
+    mapUrl: "https://maps.google.com/?cid=13392160875195607514",
+    role: "primary-service-area",
+    locality: "Chennai (service area)",
+    rating: 4.8,
+    reviewCount: 76,
+    isCanonicalWebsiteEntity: true,
+    emitInStructuredData: true,
+    note: "Primary business profile for cabschennai.in. Service-area listing \u2014 Anna Nagar is historical/fleet-origin context, not a public storefront."
+  },
+  {
+    id: "profile-b",
+    brand: "City Taxi",
+    cid: "12627201769963955742",
+    mapUrl: "https://maps.google.com/?cid=12627201769963955742",
+    role: "operating-location",
+    locality: "Pazhavanthangal, Chennai",
+    rating: 4.9,
+    reviewCount: 27,
+    isCanonicalWebsiteEntity: false,
+    emitInStructuredData: false,
+    note: "Active operating location under the City Taxi brand. Recorded for Phase 3; not emitted as City Cabs Chennai identity."
+  },
+  {
+    id: "profile-c",
+    brand: "City Taxi",
+    cid: "5986832973508693242",
+    mapUrl: "https://maps.google.com/?cid=5986832973508693242",
+    role: "operating-location",
+    locality: "Kannambakkam / Gummidipoondi",
+    rating: 5,
+    reviewCount: 47,
+    isCanonicalWebsiteEntity: false,
+    emitInStructuredData: false,
+    note: "Active operating location under the City Taxi brand. Recorded for Phase 3; not emitted as City Cabs Chennai identity."
+  }
+];
+var tadaBranchProfile = {
+  businessProfileId: "18227082280845206455",
+  brand: "Sri City Cabs Chennai",
+  placeId: "ChIJP8-C6lV3TToRm7PfI7TjJqA",
+  cid: "11540161458018956187",
+  /** Permanent listing link — the only Tada profile URL published on the site. */
+  url: "https://maps.google.com/?cid=11540161458018956187",
+  reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJP8-C6lV3TToRm7PfI7TjJqA",
+  /** Map embed pinned to the verified listing (feature ID : CID). */
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3880.8!2d80.0410!3d13.5780!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d7755ea82cf3f%3A0xa026e3b423dfb39b!2sSri%20City%20Cabs%20Chennai!5e0!3m2!1sen!2sin!4v1798761600000!5m2!1sen!2sin",
+  verified: true,
+  restoredOn: "2027-01-01"
+};
+var canonicalGoogleProfile = googleProfiles.find((p) => p.isCanonicalWebsiteEntity) ?? googleProfiles[0];
+var canonicalCidMatchesBusinessFacts = businessFacts.sameAs.includes(canonicalGoogleProfile.mapUrl);
+
 // src/lib/mcp/serviceLocations.ts
 var hq = businessFacts.headquarters;
 var sriCity = businessFacts.branches.find((b) => b.locality === "Sri City");
+var tada = businessFacts.branches.find((b) => b.locality === "Tada");
 var mcpServiceLocations = [
   {
     name: hq.name,
@@ -2218,7 +2327,23 @@ var mcpServiceLocations = [
       freshnessStatus: "verified"
     }
   ] : [],
-  {
+  // Tada office: address read from businessFacts (Google-verified profile
+  // "Sri City Cabs Chennai", restored 2027-01-01). Falls back to the plain
+  // service location if the branch record is ever removed.
+  tada ? {
+    name: tada.name,
+    locality: tada.locality,
+    city: tada.city,
+    state: tada.state,
+    country: tada.country,
+    pincode: tada.pincode,
+    street: tada.street,
+    googleMapsUrl: tadaBranchProfile.url,
+    scope: "operations point",
+    sourceType: "first_party",
+    verifiedAt: tadaBranchProfile.restoredOn,
+    freshnessStatus: "verified"
+  } : {
     name: "City Cabs \u2014 Tada service location",
     locality: "Tada",
     city: "Tada",

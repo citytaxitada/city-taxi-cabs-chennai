@@ -181,13 +181,23 @@ export const gummidipoondiBranchProfile = {
   category: "Transportation service",
 } as const;
 
-/** Owner-confirmed verified Tada branch; never substitute this ID for a Maps CID. */
+/**
+ * Tada branch Google Business Profile. Owner-confirmed 2027-01-01: restored by
+ * Google after appeal. businessProfileId is the GBP manager ID, not the Maps
+ * CID. The Place ID decodes to the same CID (0xa026e3b423dfb39b).
+ */
 export const tadaBranchProfile = {
   businessProfileId: "18227082280845206455",
   brand: "Sri City Cabs Chennai",
-  url: "https://share.google/hylIFpCnFhCgeMayP",
-  knowledgeGraphUrl: "https://www.google.com/search?kgmid=/g/11_2b3qts1",
+  placeId: "ChIJP8-C6lV3TToRm7PfI7TjJqA",
+  cid: "11540161458018956187",
+  /** Permanent listing link — the only Tada profile URL published on the site. */
+  url: "https://maps.google.com/?cid=11540161458018956187",
+  reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJP8-C6lV3TToRm7PfI7TjJqA",
+  /** Map embed pinned to the verified listing (feature ID : CID). */
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3880.8!2d80.0410!3d13.5780!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d7755ea82cf3f%3A0xa026e3b423dfb39b!2sSri%20City%20Cabs%20Chennai!5e0!3m2!1sen!2sin!4v1798761600000!5m2!1sen!2sin",
   verified: true,
+  restoredOn: "2027-01-01",
 } as const;
 
 /** The single profile that represents the canonical cabschennai.in entity. */
