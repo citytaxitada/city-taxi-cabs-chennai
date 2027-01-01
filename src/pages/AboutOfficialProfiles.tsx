@@ -8,7 +8,8 @@ import SEOHead from "@/components/SEOHead";
 import TimestampBadge from "@/components/TimestampBadge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ExternalLink, ShieldCheck } from "lucide-react";
-import { officialProfiles, CATEGORY_LABEL, ProfileCategory } from "@/data/officialProfiles";
+import { officialProfiles, branchGoogleProfiles, CATEGORY_LABEL, ProfileCategory } from "@/data/officialProfiles";
+import { GBP_REVIEW_URL } from "@/lib/gbpLocalBusiness";
 import { businessFacts } from "@/data/businessFacts";
 import { ENTITY_IDS, SITE_ORIGIN } from "@/lib/entityGraph";
 import { serializeGraph } from "@/lib/schemaSerializer";
@@ -142,6 +143,48 @@ export default function AboutOfficialProfiles() {
                   </CardContent>
                 </Card>
               ))}
+
+              {branchGoogleProfiles.length > 0 && (
+                <Card>
+                  <CardContent className="p-5">
+                    <h2 className="text-xl font-semibold mb-3">Branch Google Listings</h2>
+                    <ul className="space-y-3">
+                      {branchGoogleProfiles.map((p) => (
+                        <li key={p.url} className="flex items-start gap-3">
+                          <ExternalLink className="w-4 h-4 mt-1 text-primary shrink-0" aria-hidden="true" />
+                          <div className="flex-1">
+                            <a
+                              href={p.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-medium text-foreground hover:text-primary transition-colors break-all"
+                            >
+                              {p.platform}
+                            </a>
+                            <div className="text-xs text-muted-foreground break-all">{p.url}</div>
+                            {p.note && <p className="text-sm text-muted-foreground mt-1">{p.note}</p>}
+                            <span className="inline-block mt-1 text-[10px] uppercase tracking-wide px-2 py-0.5 rounded bg-primary/10 text-primary">
+                              Verified
+                            </span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              )}
+
+              <Card>
+                <CardContent className="p-5">
+                  <h2 className="text-xl font-semibold mb-2">Leave a Google review</h2>
+                  <p className="text-sm text-muted-foreground">
+                    Reviews for City Cabs Chennai are collected only on our main Google listing.{" "}
+                    <a href={GBP_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-all">
+                      {GBP_REVIEW_URL}
+                    </a>
+                  </p>
+                </CardContent>
+              </Card>
 
               <Card>
                 <CardContent className="p-5">

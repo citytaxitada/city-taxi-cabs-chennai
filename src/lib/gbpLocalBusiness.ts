@@ -15,7 +15,10 @@ import { businessFacts } from "@/data/businessFacts";
 
 
 /** GBP CID → maps.google.com deep link used as `hasMap` + `sameAs`. */
-export const GBP_CID_URL = "https://maps.google.com/?cid=13392160875195607514";
+export const GBP_CID_URL = "https://maps.google.com/?cid=15051048667743216335";
+
+/** Owner-supplied 2027-01-01: direct "write a review" link for the main City Cabs Chennai listing (same CID). */
+export const GBP_REVIEW_URL = "https://g.page/r/Cc9i8_kEEeDQEAE/review";
 
 export interface GbpBusinessOptions {
   /** Schema @id (page-scoped). Defaults to the sitewide LocalBusiness id. */

@@ -135,7 +135,7 @@ var businessFacts = {
     "https://www.instagram.com/citycabsoutstation/",
     "https://www.linkedin.com/in/city-taxi-461053227/",
     "https://www.youtube.com/@taxitrends",
-    "https://maps.google.com/?cid=13392160875195607514",
+    "https://maps.google.com/?cid=15051048667743216335",
     "https://www.citytaxi.co.in"
   ],
   lastVerified: "2026-10-04"
@@ -155,7 +155,7 @@ var SOURCES = {
   googleBusinessProfile: src(
     "Google Business Profile",
     "third_party_platform",
-    "https://www.google.com/search?q=City+Cabs+Chennai"
+    "https://maps.google.com/?cid=15051048667743216335"
   ),
   ownerProvided: src("City Cabs Chennai (owner-provided)", "owner_provided", null)
 };
@@ -2179,7 +2179,7 @@ var officialProfiles = [
   {
     category: "map",
     platform: "Google Business Profile",
-    url: "https://maps.google.com/?cid=13392160875195607514",
+    url: "https://maps.google.com/?cid=15051048667743216335",
     verified: true,
     note: "Primary NAP source \u2014 Anna Nagar HQ; used by Google Search, Maps and AI Overviews."
   },
@@ -2228,8 +2228,8 @@ var googleProfiles = [
   {
     id: "profile-a",
     brand: "City Cabs Chennai",
-    cid: "13392160875195607514",
-    mapUrl: "https://maps.google.com/?cid=13392160875195607514",
+    cid: "15051048667743216335",
+    mapUrl: "https://maps.google.com/?cid=15051048667743216335",
     role: "primary-service-area",
     locality: "Chennai (service area)",
     rating: 4.8,
@@ -2278,6 +2278,16 @@ var tadaBranchProfile = {
   verified: true,
   restoredOn: "2027-01-01"
 };
+var tadaBranchFacts = businessFacts.branches.find((b) => b.locality === "Tada");
+var branchGoogleProfiles = tadaBranchProfile.verified && tadaBranchFacts ? [
+  {
+    category: "map",
+    platform: `Google Business Profile \u2014 ${tadaBranchProfile.brand} (Tada branch)`,
+    url: tadaBranchProfile.url,
+    verified: true,
+    note: `Branch listing \u2014 ${tadaBranchFacts.street}, ${tadaBranchFacts.city}, ${tadaBranchFacts.state} ${tadaBranchFacts.pincode}.`
+  }
+] : [];
 var canonicalGoogleProfile = googleProfiles.find((p) => p.isCanonicalWebsiteEntity) ?? googleProfiles[0];
 var canonicalCidMatchesBusinessFacts = businessFacts.sameAs.includes(canonicalGoogleProfile.mapUrl);
 
@@ -3551,7 +3561,7 @@ var eeatFacts = {
     "Yellow-board commercial registration with Tamil Nadu RTO",
     "GST registration 33AAGFC... (India)"
   ],
-  googleBusinessProfile: "https://maps.google.com/?cid=13392160875195607514",
+  googleBusinessProfile: "https://maps.google.com/?cid=15051048667743216335",
   awards: [],
   memberships: [],
   safetySops: [],

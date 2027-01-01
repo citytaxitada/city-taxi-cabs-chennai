@@ -3,7 +3,7 @@
  * Profile rating claim shown on the site.
  *
  * Authoritative source: the live Google Business Profile for
- * "City Cabs Chennai" (https://www.google.com/search?q=City+Cabs+Chennai),
+ * "City Cabs Chennai" (https://maps.google.com/?cid=15051048667743216335),
  * which currently shows 4.8 / 5 across 76 Google reviews.
  *
  * IMPORTANT — display only, never structured data:

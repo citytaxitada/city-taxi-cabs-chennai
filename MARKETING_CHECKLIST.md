@@ -7,8 +7,8 @@ are **off-page** — they cannot be done in code. Track them here.
 
 ## 1. Google Business Profile (highest ROI for Maps #1)
 
-- [ ] Get the **Place ID** from the GBP dashboard and replace `GBP_REVIEW_URL`
-      in `src/pages/Review.tsx` with the real `placeid=...` value.
+- [x] `/review` opens the direct Google review link
+      (`GBP_REVIEW_URL` in `src/lib/gbpLocalBusiness.ts`, owner-supplied 2027-01-01).
 - [ ] Print 200 QR-code stickers pointing to `https://cabschennai.in/review`
       and stick one in every cab on the dashboard.
 - [ ] Train drivers to verbally request a review at drop-off ("If you had a

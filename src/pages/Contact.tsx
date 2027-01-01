@@ -19,7 +19,7 @@ import { submitLead } from '@/lib/leads';
 import { attributionPayload } from "@/lib/attribution";
 import { trackEvent } from "@/lib/funnelTelemetry";
 import { businessFacts } from "@/data/businessFacts";
-import { tadaBranchProfile } from "@/data/officialProfiles";
+import { tadaBranchProfile, canonicalGoogleProfile } from "@/data/officialProfiles";
 import { CONTACT_HERO } from "@/data/staticPageHeroes";
 import { pageSEO } from "@/config/seoConfig";
 
@@ -86,6 +86,9 @@ const physicalOffices = [
  {
   name: "City Cabs Chennai Head Office - Anna Nagar",
   address: "#W 303, 20th St, C-Sector, Anna Nagar West Extension, Chennai 600101",
+  // Main City Cabs Chennai Google listing (service-area profile).
+  profileUrl: canonicalGoogleProfile.mapUrl,
+  profileLabel: "View City Cabs Chennai on Google",
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3886.5!2d80.2089!3d13.0878!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAnna%20Nagar%20West%20Extension%2C%20Chennai!5e0!3m2!1sen!2sin!4v1701590000000!5m2!1sen!2sin"
  },
  {
@@ -96,7 +99,8 @@ const physicalOffices = [
   {
   name: "Sri City Cabs Chennai — Tada office",
   address: tadaAddress,
-  profileUrl: tadaBranchProfile.url,
+  profileUrl: TADA_PROFILE_LINK_ENABLED ? tadaBranchProfile.url : undefined,
+  profileLabel: "View Sri City Cabs Chennai on Google Maps",
   // Pinned to the verified Google listing (restored 2027-01-01).
   mapEmbed: tadaBranchProfile.mapEmbed
  },
@@ -299,7 +303,8 @@ export default function Contact() {
      "https://x.com/AirportTaxi_Cab",
      "https://www.instagram.com/citycabsoutstation/",
      "https://www.linkedin.com/in/city-taxi-461053227/",
-     "https://www.youtube.com/@taxitrends"
+     "https://www.youtube.com/@taxitrends",
+     canonicalGoogleProfile.mapUrl
     ]
    },
    {
@@ -708,10 +713,10 @@ export default function Contact() {
            <p className="text-muted-foreground text-sm mb-4 flex-1 whitespace-pre-line">
             {office.address}
            </p>
-           {TADA_PROFILE_LINK_ENABLED && "profileUrl" in office && office.profileUrl && (
+           {"profileUrl" in office && office.profileUrl && (
             <a href={office.profileUrl} target="_blank" rel="noopener noreferrer"
              className="inline-flex items-center min-h-12 text-sm text-primary underline mb-2">
-             View Sri City Cabs Chennai on Google Maps
+             {office.profileLabel}
             </a>
            )}
            <div className="w-full h-[200px] rounded-lg overflow-hidden border-2 border-primary/20">

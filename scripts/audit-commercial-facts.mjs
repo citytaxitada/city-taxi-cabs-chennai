@@ -43,7 +43,10 @@ const reported = [];
 const rec = (bucket, name, pass, expected, actual) =>
   bucket.push({ name, pass: Boolean(pass), expected: String(expected), actual: String(actual) });
 
-const RETIRED_CID = "15051048667743216335";
+// Owner-corrected 2027-01-01: Google's redirect from the owner's own review link resolves the main
+// listing to 15051048667743216335, so the CID retired on 2026-08-21 is live again and
+// 13392160875195607514 (which no longer opens the listing) is the retired one.
+const RETIRED_CID = "13392160875195607514";
 
 /** Natural-language query an agent would use for each mandatory route. */
 const QUERY_FOR = {

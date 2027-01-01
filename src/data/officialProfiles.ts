@@ -33,7 +33,7 @@ export const officialProfiles: OfficialProfile[] = [
   {
     category: "map",
     platform: "Google Business Profile",
-    url: "https://maps.google.com/?cid=13392160875195607514",
+    url: "https://maps.google.com/?cid=15051048667743216335",
     verified: true,
     note: "Primary NAP source — Anna Nagar HQ; used by Google Search, Maps and AI Overviews.",
   },
@@ -112,7 +112,7 @@ export interface GoogleBusinessProfileRecord {
   id: "profile-a" | "profile-b" | "profile-c";
   /** Public-facing brand shown on the Google profile. */
   brand: "City Cabs Chennai" | "City Taxi";
-  /** Google Maps CID (owner-confirmed 2026-08-21). */
+  /** Google Maps CID (profile-a re-confirmed 2027-01-01 from the owner's review link; b/c owner-confirmed 2026-08-21). */
   cid: string;
   mapUrl: string;
   role: GoogleProfileRole;
@@ -131,8 +131,8 @@ export const googleProfiles: GoogleBusinessProfileRecord[] = [
   {
     id: "profile-a",
     brand: "City Cabs Chennai",
-    cid: "13392160875195607514",
-    mapUrl: "https://maps.google.com/?cid=13392160875195607514",
+    cid: "15051048667743216335",
+    mapUrl: "https://maps.google.com/?cid=15051048667743216335",
     role: "primary-service-area",
     locality: "Chennai (service area)",
     rating: 4.8,
@@ -199,6 +199,24 @@ export const tadaBranchProfile = {
   verified: true,
   restoredOn: "2027-01-01",
 } as const;
+
+/**
+ * Verified branch listings shown on /about/official-profiles. Kept OUT of
+ * officialProfiles / sameAsUrls on purpose: a branch listing is a separate
+ * Google entity and must never enter the sitewide Organization.sameAs.
+ */
+const tadaBranchFacts = businessFacts.branches.find((b) => b.locality === "Tada");
+export const branchGoogleProfiles: OfficialProfile[] = tadaBranchProfile.verified && tadaBranchFacts
+  ? [
+      {
+        category: "map",
+        platform: `Google Business Profile — ${tadaBranchProfile.brand} (Tada branch)`,
+        url: tadaBranchProfile.url,
+        verified: true,
+        note: `Branch listing — ${tadaBranchFacts.street}, ${tadaBranchFacts.city}, ${tadaBranchFacts.state} ${tadaBranchFacts.pincode}.`,
+      },
+    ]
+  : [];
 
 /** The single profile that represents the canonical cabschennai.in entity. */
 export const canonicalGoogleProfile: GoogleBusinessProfileRecord =

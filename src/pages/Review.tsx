@@ -3,20 +3,16 @@ import { Helmet } from "react-helmet";
 import { Star, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
+import { GBP_REVIEW_URL } from "@/lib/gbpLocalBusiness";
 
 /**
  * /review — short, memorable URL printed on QR-code cards inside cabs and on
- * post-trip WhatsApp follow-ups. Redirects to the Google Business Profile
- * review intent URL with a pre-suggested keyword phrase to lift Maps ranking
- * for "Chennai drop taxi" / "Chennai to {destination}" searches.
+ * post-trip WhatsApp follow-ups. Redirects to the direct Google review box of
+ * the main City Cabs Chennai listing (GBP_REVIEW_URL in gbpLocalBusiness.ts).
  *
  * NoIndex: this page exists for conversion only, not for organic discovery.
  */
-const GBP_REVIEW_URL =
-  "https://www.google.com/search?q=City+Cabs+Chennai";
-// Opens the City Cabs Chennai Google listing (same link as the header icon).
-// Until then, the manual fallback below works and the auto-redirect is delayed
-// so visitors can still tap through.
+// The auto-redirect is delayed so visitors can also tap the button themselves.
 
 const Review = () => {
   useEffect(() => {
